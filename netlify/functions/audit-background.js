@@ -813,7 +813,9 @@ function callClaude(prompt, pdfBase64) {
       { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdfBase64 } },
       { type: 'text', text: prompt },
     ],
-    maxTokens: 32000,
+    // 64000 (2026-11-30): a long contract + counters ran past 32000 at 4:55 AM
+    // and the audit failed outright. Billed only for tokens actually made.
+    maxTokens: 64000,
     maxTokensError: 'Audit response hit max_tokens -- output was truncated before completion. '
       + 'Raise max_tokens in callClaude and re-run this job.',
   });
