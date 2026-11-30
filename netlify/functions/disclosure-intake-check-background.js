@@ -1038,7 +1038,10 @@ const BOOKLET_NAME = /(homeowner'?s?\s*guide|environmental\s*hazards?|earthquake
 //   - a FORM sent under the booklet's name (8855 St. Ives Drive, 2026-11-05:
 //     "Homeowner's Guide to Earthquake Safety (form).pdf" was the Residential
 //     Earthquake Risk Disclosure Statement, skipped unread, then asked for).
-const NEVER_BLOCK = /(\bavid\b|agent\s*visual\s*inspection|buyer'?s?\s*inspection\s*(advisory|waiver)|inspection\s*(advisory|waiver)|\bbia\b|\bbiw\b|receipt|acknowledg|signature|\b6\s*(?:_|-)?\s*of\s*(?:_|-)?\s*6\b|\(\s*form\s*\)|risk\s*disclosure|disclosure\s*statement)/i;
+// A file NAMED for the TDS or SPQ is always read, whatever else its name says
+// (5063 O Sullivan, 2026-11-30: "SPQ, TDS and Seller Invoices.pdf" was skipped
+// whole for "invoice", so the seller's answers were never reviewed).
+const NEVER_BLOCK = /(\btds\b|\bspq\b|transfer\s*disclosure|property\s*questionnaire|\bavid\b|agent\s*visual\s*inspection|buyer'?s?\s*inspection\s*(advisory|waiver)|inspection\s*(advisory|waiver)|\bbia\b|\bbiw\b|receipt|acknowledg|signature|\b6\s*(?:_|-)?\s*of\s*(?:_|-)?\s*6\b|\(\s*form\s*\)|risk\s*disclosure|disclosure\s*statement)/i;
 
 /** The real booklets run 40+ pages; a booklet-named file this short is a form or receipt, and is read. */
 const BOOKLET_MAX_FORM_PAGES = 4;
