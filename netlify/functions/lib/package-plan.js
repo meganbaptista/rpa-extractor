@@ -128,7 +128,10 @@ function classifyFile(file) {
   // A home warranty the seller ordered (2647 E Wilson: an order confirmation):
   // never in the package, saved and attached as a seller report (Megan 10/23).
   if (RX.homeWarranty.test(name) || RX.homeWarranty.test(first)) return { attach: 'Seller Report - Home Warranty' };
-  if (RX.wildfireReport.test(name)) return { attach: 'Wildfire Report' };
+  // By its first page's title too (901 Malcolm, 2026-11-30: a 12-page "Wildfire
+  // Disclosure Report" under a plain file name stayed in the package). Longer
+  // than 3 pages, so the 2-page C.A.R. wildfire advisory can never match.
+  if (RX.wildfireReport.test(name) || (RX.wildfireReport.test(first) && (file.pages || 0) > 3)) return { attach: 'Wildfire Report' };
   // By its first page's title too: "3345RubioC_PIDReport_4197582.pdf" opens
   // with "Residential NHD Report with Environmental Hazards & Forms".
   // ...and by the vendor (26012 Lucerne, 2026-10-28: "..._FANHD.pdf", First
@@ -184,7 +187,19 @@ function planPackage(input) {
     if (/booklet|for reference only/i.test(f.name || '') || RX.booklet.test(f.name || '')) return true;
     return (pages || []).some((p) => (f.forms || []).some((fm) => (fm.pages || []).includes(p) && !fm.code && RX.booklet.test(fm.name || '')));
   };
-  const dupFiles = new Map(((input.flags || {}).duplicates || []).filter((x) => x.n != null && !bookletPage(x.ofN, x.pages)).map((x) => [x.n, x.of]));
+  /*
+    TWO DIFFERENT FORMS ARE NEVER COPIES (901 Malcolm, 2026-11-30: the MCA was
+    left out as a "duplicate" of the SBSA on the strength of a shared office
+    footer). When the audit named both files and no form code is shared, the
+    text match is wrong, whatever it scored.
+  */
+  const codesOf = (n) => new Set(((input.files || []).find((f) => f.n === n)?.forms || []).map((fm) => String(fm.code || '').trim().toUpperCase()).filter(Boolean));
+  const differentForms = (n, ofN) => {
+    if (ofN == null) return false;
+    const a = codesOf(n); const b = codesOf(ofN);
+    return a.size > 0 && b.size > 0 && ![...a].some((c) => b.has(c));
+  };
+  const dupFiles = new Map(((input.flags || {}).duplicates || []).filter((x) => x.n != null && !bookletPage(x.ofN, x.pages) && !differentForms(x.n, x.ofN)).map((x) => [x.n, x.of]));
   const dupExtras = new Map(((input.flags || {}).duplicates || []).filter((x) => x.key != null).map((x) => [x.key, x.of]));
   const dupList = (input.flags || {}).duplicates || [];
   // Pages that are only signature lines (Stillwater p100: the termite work

@@ -54,6 +54,8 @@ exports.handler = async function (event) {
         if (job.source.threadId && gmail.modifyThread) await gmail.modifyThread(job.source.threadId, { remove: [job.source.labelId] });
         else await gmail.modifyMessage(job.source.messageId, { remove: [job.source.labelId] });
         unlabelled = true;
+        // Recorded, so putting the label back is read as the deliberate re-run (poller jobIdToRun).
+        await J.updateJob(store, jobId, (j) => { j.labelRemovedAt = Date.now(); }).catch(() => {});
       } catch (err) {
         console.warn(`[intake-job] ${jobId}: could not remove the label after the failure (${err.message})`);
       }

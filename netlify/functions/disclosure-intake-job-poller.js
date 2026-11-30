@@ -71,7 +71,18 @@ async function jobIdToRun(store, messageId, mode) {
     // takes the label off (disclosure-intake-job-step-background); re-adding
     // it is the deliberate re-run. Here: still labelled after a failure means
     // the removal did not happen, so leave it alone.
-    if (cur.job.status === 'failed') return '';
+    /*
+      RE-LABELLED AFTER A FAILURE = RUN IT AGAIN (Megan, 2026-11-30, 901
+      Malcolm: put the label back and nothing happened). The failure takes the
+      label off and records labelRemovedAt, so a label seen now was put back on
+      purpose: the next run number. A job that failed before that was recorded
+      counts too once it is half an hour old, which a label the removal missed
+      cannot loop on for long: MAX_RERUNS caps it.
+    */
+    if (cur.job.status === 'failed') {
+      if (mode === 'live' && (cur.job.labelRemovedAt || Date.now() - (cur.job.updatedAt || 0) > 30 * 60 * 1000)) continue;
+      return '';
+    }
     // Shadow never removes the label, so a finished job means "already seen".
     // Live removes it, so a finished job whose message is labelled again was
     // re-labelled on purpose: run it again.

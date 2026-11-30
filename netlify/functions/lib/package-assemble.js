@@ -91,6 +91,28 @@ const span = (pages) => {
 const rank = (s) => (s.n != null ? 0 : String(s.key).startsWith('d:') ? 2 : 1);
 function findDuplicates(sources, { threshold = 0.8 } = {}) {
   const sh = sources.map((s) => ({ ...s, pages: (s.texts || []).map((t) => ({ num: t.num, ...shingles(t.text) })) }));
+  /*
+    TEXT ON SEVERAL DIFFERENT FILES IS NOT EVIDENCE (901 Malcolm, 2026-11-30).
+    Its zipForm pages had no readable form text (a font with no letter map),
+    only the office footer: "City Living Realty 2316 Union Ave ... 901 Malcolm
+    David Raposa Authentisign". Every form carried it, so the MCA was "92% in
+    the SBSA", the WFA "91% in the WCMD", the SFLS and DBD "in the WHSD", and
+    all four left the buyer's package. A phrase found in three or more files
+    is boilerplate: it is dropped before comparing, and a page left with too
+    little of its own text is treated as image-only (never a duplicate).
+  */
+  const fileCount = new Map();
+  for (const s of sh) {
+    const seen = new Set();
+    for (const p of s.pages) for (const x of p.set) seen.add(x);
+    for (const x of seen) fileCount.set(x, (fileCount.get(x) || 0) + 1);
+  }
+  for (const s of sh) {
+    for (const p of s.pages) {
+      const own = new Set([...p.set].filter((x) => (fileCount.get(x) || 0) < 3));
+      if (own.size < p.set.size) { p.set = own; p.words = Math.min(p.words, own.size + 2); }
+    }
+  }
   const out = [];
   for (const a of sh) {
     const readable = a.pages.filter((p) => p.words >= MIN_WORDS);
