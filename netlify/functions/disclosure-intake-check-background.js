@@ -1046,6 +1046,21 @@ const NEVER_BLOCK = /(\btds\b|\bspq\b|transfer\s*disclosure|property\s*questionn
 /** The real booklets run 40+ pages; a booklet-named file this short is a form or receipt, and is read. */
 const BOOKLET_MAX_FORM_PAGES = 4;
 
+/*
+  A FILE SKIPPED FOR ITS NAME IS LOOKED INSIDE FIRST, FOR FREE (Megan,
+  2026-11-30, after 5063 O Sullivan's "SPQ, TDS and Seller Invoices.pdf"). The
+  name rule had been fooled three times (Schoolcraft's "6 of 6 - Signature",
+  St. Ives' "(form)", Sullivan's "Invoices"). Its pages' TEXT LAYER is read
+  here, on this server, with no model call; a seller disclosure form's title
+  on any page means the file is read after all. A file with no readable text
+  is skipped as before.
+*/
+const DISCLOSURE_FORM_TITLE = /(real\s*estate\s*transfer\s*disclosure\s*statement|seller\s*property\s*questionnaire|agent\s*visual\s*inspection\s*disclosure|natural\s*hazard\s*disclosure\s*statement|water\s*heater\s*(?:and|&)\s*smoke\s*detector|lead[-\s]*based\s*paint\s*(?:and|&)\s*lead[-\s]*based\s*paint\s*hazards\s*disclosure|\b(?:TDS|SPQ|AVID|FHDS|WCMD|WHSD|SFLS|LPD)\s+(?:REVISED|PAGE)\b)/i;
+async function holdsDisclosureForm(buf) {
+  const pages = await pdfPageTexts(buf).catch(() => []);
+  return pages.some((p) => DISCLOSURE_FORM_TITLE.test(p.text || ''));
+}
+
 function isBlockedName(name, pages) {
   const n = name || '';
   if (NEVER_BLOCK.test(n)) return false;
@@ -1230,7 +1245,7 @@ async function loadDocuments(documents, report = null) {
       // zip branch above has always filtered them; the single-attachment path did
       // not, so anything emailed as a loose attachment (the common case) bypassed
       // the blocklist entirely and was billed in full.
-      if (isBlockedName(name, BOOKLET_NAME.test(name) ? await pdfPageCount(buf).catch(() => 0) : 0)) { console.log(`[disclosure-intake] ${name} blocked (non-disclosure), skipping`); skip(name, 'not reviewed by rule (booklet, report or record, by its file name)', false, buf); continue; }
+      if (isBlockedName(name, BOOKLET_NAME.test(name) ? await pdfPageCount(buf).catch(() => 0) : 0) && !(await holdsDisclosureForm(buf))) { console.log(`[disclosure-intake] ${name} blocked (non-disclosure), skipping`); skip(name, 'not reviewed by rule (booklet, report or record, by its file name)', false, buf); continue; }
       if (buf.length > MAX_DOC_BYTES) { console.warn(`[disclosure-intake] ${name} too large (${buf.length}B), skipping`); skip(name, `too large to review (${Math.round(buf.length / 1048576)}MB)`, false, buf); continue; }
       out.push({ name, base64: buf.toString('base64') });
     } catch (err) {
