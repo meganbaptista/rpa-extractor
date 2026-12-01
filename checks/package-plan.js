@@ -184,5 +184,20 @@ ok('no guide label says "other documents"', [dn, w, s].some((x) => x.guide.some(
   ok('the database notice is not in the package', plan.units.some((u) => u.section != null && /DATABASE/.test(u.label)), false);
 }
 
+// The city's report (9A) is its own attachment, never in the disclosures (Edelyn, 4050 Hayvenhurst, 2026-12-01).
+{
+  ok('a 9A file is attached apart', (P.classifyFile({ name: '9A Report.pdf', pages: 6, forms: [] }) || {}).attach, 'City Report');
+  ok('a file opening with the LA report is attached apart', (P.classifyFile({ name: 'scan.pdf', pages: 6, forms: [{ name: 'Report of Residential Property Records' }] }) || {}).attach, 'City Report');
+  ok('SPQ 9A is not the city report', P.classifyFile({ name: 'SPQ 9A: Are you aware of flooding', pages: 2, forms: [] }), null);
+  const plan = P.planPackage({
+    address: '4050 Hayvenhurst Dr, Encino, CA 91436',
+    files: [{ n: 1, name: 'Disclosures.pdf', pages: 12, forms: [{ name: 'Real Estate Transfer Disclosure Statement', code: 'TDS', pages: [1, 2, 3] }, { name: 'Report of Residential Property Records', code: '', pages: [4, 5] }, { name: 'Seller Property Questionnaire', code: 'SPQ', pages: [6, 7, 8, 9, 10, 11, 12] }] }],
+    extras: [],
+    dropIns: {},
+  });
+  ok('the 9A inside the disclosures PDF leaves the package', plan.units.some((u) => u.section != null && /Residential Property Records/.test(u.label || '')), false);
+  ok('...and goes out as "City Report"', plan.attachments.some((a) => a.name === 'City Report' && a.src.pages && a.src.pages.join() === '4,5'), true);
+}
+
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nall package-plan checks pass');
 process.exit(failed ? 1 : 0);

@@ -65,6 +65,13 @@ const RX = {
   eqDisclosure: /residential earthquake risk disclosure/i,
   prelim: /prelim(?:inary)?\b.*\b(?:title|report)|clta preliminary|\bptr\b/i,
   wildfireReport: /wildfire (?:risk |disclosure )?report|fire risk report/i,
+  /*
+    THE CITY'S OWN REPORT: LA's 9A ("Report of Residential Property Records"),
+    a city's resale / pre-sale report or certificate. Its own attachment,
+    never inside the disclosures (Edelyn, 4050 Hayvenhurst, 2026-12-01: "9A to
+    be removed on the disclosures package").
+  */
+  cityReport: /\b9a\b(?!\s*[:.]?\s*(?:are you|is the|has|have))|report of residential (?:property|building) records|residential property report|residential (?:resale|building) (?:report|record)|pre-?sale (?:inspection )?report|city report|presale report|certificate of (?:compliance|occupancy)\b.*\bcity\b|ladbs/i,
   homeInspection: /home inspection|property inspection report|pre-?listing inspection|general inspection/i,
   // Old city permit pages carry no word "permit" (747 Robinson St): "Application for the Erection of Frame Buildings", "For Department Use Only".
   report: /\binvoice\b|change\s+order|audit\s+trail|application for the erection|for department use only|\bsewer\b|report|inspection|estimate|proposal|letter|permit|termite|wood destroying|work order|improvement|photo|remediation|mitigation|restoration|warranty|invoice\/order|association disclosure|hoa|certificate|clearance/i,
@@ -151,6 +158,8 @@ function classifyFile(file) {
   // Disclosure Report" under a plain file name stayed in the package). Longer
   // than 3 pages, so the 2-page C.A.R. wildfire advisory can never match.
   if (RX.wildfireReport.test(name) || (RX.wildfireReport.test(first) && (file.pages || 0) > 3)) return { attach: 'Wildfire Report' };
+  // The city's report (9A) as a file of its own: attached apart, never in the package.
+  if (RX.cityReport.test(name) || RX.cityReport.test(first)) return { attach: 'City Report' };
   // By its first page's title too: "3345RubioC_PIDReport_4197582.pdf" opens
   // with "Residential NHD Report with Environmental Hazards & Forms".
   // ...and by the vendor (26012 Lucerne, 2026-10-28: "..._FANHD.pdf", First
@@ -464,8 +473,14 @@ function planPackage(input) {
     else out.units.push({ section: SECTION.REPORTS, order: 0, kind: 'REPORT', code: '', label: x.name.replace(/\.pdf$/i, ''), src: x.src || { type: 'extra', key: x.key }, pages: null, pagesKnown: x.pages || 0, file: x.name, seq: out.units.length });
   }
 
+  // The city's report (9A) inside the delivery: its own attachment, whatever its length (Hayvenhurst, 2026-12-01).
+  for (const u of out.units.filter((v) => v.kind === 'REPORT' && v.pages && RX.cityReport.test(v.label || ''))) {
+    out.attachments.push({ name: 'City Report', src: { ...u.src, pages: u.pages } });
+    out.leftOut.push({ what: `${u.file}, p${span(u.pages)} (${u.label})`, why: 'the city report (9A): attached separately as "City Report", not in the disclosures' });
+    u.section = null;
+  }
   // Long seller reports inside the delivery go out as separate attachments too.
-  for (const u of out.units.filter((v) => v.kind === 'REPORT' && v.pages && (v.pages.length > longPages || RX.homeInspection.test(v.label) || RX.homeWarranty.test(v.label)))) {
+  for (const u of out.units.filter((v) => v.section !== null && v.kind === 'REPORT' && v.pages && (v.pages.length > longPages || RX.homeInspection.test(v.label) || RX.homeWarranty.test(v.label)))) {
     if (RX.homeWarranty.test(u.label)) u.label = 'Home Warranty';
     else u.label = reportTitle(u, dupList, input.files || []) || u.label;
     out.attachments.push({ name: sellerReportName(u.label), src: { ...u.src, pages: u.pages } });
