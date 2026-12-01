@@ -87,5 +87,13 @@ ok('home warranty countered', [hw.home_warranty, hw.home_warranty_amount, hw.hom
 applyCounterTerms(hw, [counter({ kind: 'BCO', number: '1', date: '10/04/2026', home_warranty: 'Buyer waives home warranty' })])
 ok('home warranty waived by a later counter', [hw.home_warranty, hw.home_warranty_amount], ['No', ''])
 
+// The buyer's broker compensation as countered (1411 Hepner Ave, 2026-12-01): the RPA's 2.5% becomes the SMCO's 2%.
+const bb = { buyer_agent_commission_amount: '2.5%' }
+applyCounterTerms(bb, [counter({ kind: 'SMCO', number: '1', date: '11/24/2026', buyer_broker_compensation: "Seller shall pay 2% Buyer's Broker Compensation" })])
+ok('buyer broker compensation countered', bb.buyer_agent_commission_amount, '2%')
+const bbAmt = { buyer_agent_commission_amount: '2.5%' }
+applyCounterTerms(bbAmt, [counter({ kind: 'SCO', number: '1', date: '11/24/2026', buyer_broker_compensation: 'Seller to pay $15,000 to buyer broker' })])
+ok('a dollar amount too', bbAmt.buyer_agent_commission_amount, '$15,000')
+
 if (failed) { console.error(`\n${failed} failed`); process.exit(1); }
 console.log('\ncounter terms: all pass');

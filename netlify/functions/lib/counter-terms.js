@@ -56,12 +56,13 @@ const COUNTER_TOOL = {
             loan: { type: 'string', description: 'Loan contingency as THIS counter sets it: days, or "waived"/"removed". Empty if unchanged.' },
             disclosures: { type: 'string', description: 'Days for the seller to deliver disclosures if THIS counter changes them. Empty if unchanged.' },
             home_warranty: { type: 'string', description: 'The home warranty as THIS counter sets it, as written: the dollar cap ("Seller to pay up to $1,000 for a home warranty"), who pays, or "waived". Empty if it does not mention the home warranty. Also write it in other_terms.' },
+            buyer_broker_compensation: { type: 'string', description: 'The buyer\'s broker compensation as THIS counter sets it, as written: a percentage ("2%") or an amount ("$15,000"), e.g. from "Seller shall pay 2% Buyer\'s Broker Compensation". Empty if it does not mention the buyer\'s broker or agent compensation. Also write it in other_terms.' },
             other_terms: { type: 'string', description: 'Every other change THIS counter makes, word for word (credits, who pays what, leasebacks, "as-is", attachments). Empty if none.' },
             made_by_signed: { type: 'string', description: 'Date the party MAKING this counter signed it (paragraph 4 on SCO/BCO), as written. Empty if unsigned.' },
             accepted_signed: { type: 'string', description: 'Date the OTHER party signed ACCEPTANCE of this counter (paragraph 5 on SCO/BCO; on an SMCO also the seller\'s final re-signature, paragraph 7). Empty if not signed.' },
             unsure: { type: 'string', description: 'Anything in this counter you could not read with certainty: crossed-out or handwritten-over numbers, illegible values, boxes you cannot tell are checked. Name the term and what you saw. Empty if everything is clear.' },
           },
-          required: ['kind', 'number', 'date', 'counters_what', 'price', 'close_of_escrow', 'emd_amount', 'emd_days', 'inspection', 'appraisal', 'loan', 'disclosures', 'home_warranty', 'other_terms', 'made_by_signed', 'accepted_signed', 'unsure'],
+          required: ['kind', 'number', 'date', 'counters_what', 'price', 'close_of_escrow', 'emd_amount', 'emd_days', 'inspection', 'appraisal', 'loan', 'disclosures', 'home_warranty', 'buyer_broker_compensation', 'other_terms', 'made_by_signed', 'accepted_signed', 'unsure'],
         },
       },
     },
@@ -181,6 +182,19 @@ function applyCounterTerms(fields, counters) {
         if (payer) set('home_warranty_who_pays', payer, c, 'home warranty');
         if (!a && !payer) review.push(`${label(c)} changes the home warranty but it could not be read ("${hw}")`);
       }
+    }
+    /*
+      THE BUYER'S BROKER COMPENSATION, AS COUNTERED (Megan, 2026-12-01, 1411
+      Hepner Ave: the SMCO's "Seller shall pay 2% Buyer's Broker Compensation"
+      stayed 2.5% from the RPA's 3G(3)). The latest counter's figure wins.
+    */
+    if (!blank(c.buyer_broker_compensation)) {
+      const v = String(c.buyer_broker_compensation);
+      const pct = /(\d+(?:\.\d+)?)\s*%/.exec(v);
+      const amt = /\$\s*[\d,]+(?:\.\d{2})?/.exec(v);
+      if (pct) set('buyer_agent_commission_amount', `${pct[1]}%`, c, "buyer's broker compensation");
+      else if (amt) set('buyer_agent_commission_amount', `$${Number(money(amt[0])).toLocaleString('en-US')}`, c, "buyer's broker compensation");
+      else review.push(`${label(c)} changes the buyer's broker compensation but it could not be read ("${v}")`);
     }
     if (!blank(c.emd_amount)) {
       const a = money(c.emd_amount);

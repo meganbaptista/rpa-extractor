@@ -93,7 +93,7 @@ const FIELDS = {
       backup_offer: { type: "string", description: "Yes/No. 'Yes' if this purchase agreement is a BACK-UP offer: a C.A.R. Back-Up Offer Addendum (BUO) is in the packet, or the agreement or a counter states it is accepted in back-up position. 'No' otherwise." },
 
       final_purchase_price: { type: "string", description: "Final agreed purchase price. Use the LATEST counter offer price (BCO or SCO) if any exist; otherwise use RPA paragraph 3A. Numeric only, e.g. '1315000' or '1,315,000'." },
-      buyer_agent_commission_amount: { type: "string", description: "Buyer's broker compensation from RPA paragraph 3G(3). Either percentage (e.g. '2.5%') or fixed amount (e.g. '$15,000')." },
+      buyer_agent_commission_amount: { type: "string", description: "Buyer's broker compensation AS FINALLY AGREED: RPA paragraph 3G(3), unless a counter offer (SCO, SMCO, BCO) or addendum changes it - then the LATEST one (e.g. 'Seller shall pay 2% Buyer's Broker Compensation' -> '2%'). Either percentage (e.g. '2.5%') or fixed amount (e.g. '$15,000')." },
       seller_credit_referenced: { type: "string", description: "Yes/No. 'Yes' if any Seller credit to Buyer is referenced in paragraph 3G(1) or 3G(2); 'No' otherwise." },
       is_all_cash: { type: "string", description: "Yes/No. 'Yes' if 'All Cash' box is checked in RPA paragraph 3A; 'No' if a loan amount is specified." },
       // Megan, 2026-10-06: read it off the boxes so the wizard's "FHA/VA loan?" is filled and she only verifies.
