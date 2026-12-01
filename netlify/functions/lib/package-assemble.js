@@ -51,7 +51,26 @@ function shingles(text) {
   const w = words(text);
   const s = new Set();
   for (let i = 0; i + 2 < w.length; i++) s.add(`${w[i]} ${w[i + 1]} ${w[i + 2]}`);
-  return { set: s, words: w.length };
+  // A page whose text layer is scrambled (a font with no letter map) reads as
+  // junk tokens; it counts as image-only, never as words to compare.
+  return { set: s, words: scrambled(text) ? 0 : w.length };
+}
+
+/*
+  SCRAMBLED TEXT (338 N Irving, 901 Malcolm, 2026-11-30). zipForm pages can
+  carry a text layer of glyph codes ("! "# $% $&!%'"). Everyday words are the
+  tell: real form pages measured 34-39% of their words from this list,
+  scrambled ones 0-24%.
+*/
+const COMMON = new Set('the and of to in a is for or be by any this that with as on property seller buyer are not if from have has will an all which other agent'.split(' '));
+function scrambled(text) {
+  const w = String(text || '').toLowerCase().match(/[a-z]+/g) || [];
+  if (w.length < 40) return false;
+  // Both tells: few everyday words AND mostly symbols (scrambled pages were
+  // 4-56% letters; real text, in any language, is well over 60%).
+  const chars = String(text || '').replace(/\s+/g, '');
+  const letterShare = chars.length ? (chars.match(/[A-Za-z]/g) || []).length / chars.length : 1;
+  return letterShare < 0.6 && w.filter((x) => COMMON.has(x)).length / w.length < 0.28;
 }
 
 /*
@@ -122,13 +141,25 @@ function findDuplicates(sources, { threshold = 0.8 } = {}) {
       // an extra beats a deal-folder file, then the earlier delivered file wins.
       if (b === a || b.pages.length < a.pages.length) continue;
       if (b.pages.length === a.pages.length && !(rank(b) < rank(a) || (rank(b) === rank(a) && b.n != null && a.n != null && b.n < a.n))) continue;
+      /*
+        A PAGE THAT CANNOT BE COMPARED IS NOT A DIFFERENCE (338 N Irving,
+        2026-11-30). The listing side's link and its email attachment were the
+        same 96-page package, but the attachment's AVID (4 pages) had no
+        readable text, so every page had to match and both copies went to the
+        buyer: 139 pages, "a second TDS ... both kept" fourteen times. A miss
+        is forgiven when the other copy has at least that many unreadable
+        pages, the misses are a small share, and nine in ten pages matched.
+      */
       const hits = [];
+      let misses = 0;
+      const unreadableB = b.pages.filter((q) => q.words < MIN_WORDS).length;
+      const allowed = Math.min(unreadableB, Math.max(2, Math.floor(readable.length * 0.1)));
       for (const p of readable) {
         const m = b.pages.find((q) => q.words >= MIN_WORDS && overlap(p, q) >= threshold);
-        if (!m) break;
+        if (!m) { if (++misses > allowed) break; continue; }
         hits.push(m.num);
       }
-      if (hits.length === readable.length) {
+      if (misses <= allowed && hits.length + misses === readable.length && hits.length >= readable.length * 0.9) {
         out.push({ ...(a.n != null ? { n: a.n } : { key: a.key, name: a.name }), of: `${b.name} ${span(hits)}`, ofN: b.n, pages: [...new Set(hits)].sort((x, y) => x - y) });
         break;
       }
