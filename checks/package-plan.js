@@ -174,5 +174,15 @@ ok('no guide label says "other documents"', [dn, w, s].some((x) => x.guide.some(
   ok('the sewer report is one seller report', plan.warnings.some((w) => /SEWER LINE/.test(w)), false);
 }
 
+// 747 Robinson St p83 (2026-12-01): myNHD's "Notice of Database Disclosure"
+// is a page of the NHD report, known by the vendor's header, not a seller form.
+{
+  const forms = [['TDS', 'TDS', [1, 2, 3]], ['', 'NOTICE OF DATABASE DISCLOSURE', [4]], ['', 'CONTAMINATED WATER ADVISORY', [5]], ['', 'RESIDENTIAL CENTRAL AIR CONDITIONERS', [6]]].map(([code, name, pages]) => ({ code, name, pages }));
+  const header = 'myNHD Report Date: 10/7/2026 Report Number: 89669-115 Subject Property: 747 ROBINSON ST';
+  const plan = P.planPackage({ address: '747 Robinson St, Los Angeles, CA 90026', files: [{ n: 1, name: 'Seller Disclosures.pdf', pages: 6, forms }], extras: [], dropIns: null, flags: { firstText: { '1:4': header, '1:5': header, '1:6': header } } });
+  ok("the vendor's header puts a page in the NHD report", JSON.stringify(plan.attachments.find((a) => a.name === 'Natural Hazard Disclosure Report')?.src?.pages), '[4,5,6]');
+  ok('the database notice is not in the package', plan.units.some((u) => u.section != null && /DATABASE/.test(u.label)), false);
+}
+
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nall package-plan checks pass');
 process.exit(failed ? 1 : 0);

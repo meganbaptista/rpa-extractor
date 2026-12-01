@@ -78,6 +78,9 @@ const RX = {
   */
   nhdSection: /flood,? fire (?:&|and) tax|natural hazard disclosure report summary|explanations and notices|city\/county hazard disclosure|mello-?roos|1915 bond act|breakdown of the .*property tax|supplemental property tax|naturally occurring asbestos|2013 energy efficiency/i,
   nhdWeak: /environmental report|notice of database disclosure|mold addendum|terms and conditions/i,
+  // The vendor's own header on every page of its report (747 Robinson St p83:
+  // myNHD's "Notice of Database Disclosure" read as a seller's form).
+  nhdVendorPage: /mynhd|disclosure source|first american natural hazard|jcp-?lgs|snapnhd|property i\.?d\.?\s+natural hazard|report number:?[\s\S]{0,80}subject property/i,
   prelimSection: /^\s*schedule\s*"?[ab]"?\b|list of printed exceptions|informational notes|preliminary (?:title )?report\b(?!.*advisory)/i,
   prelimWeak: /^\s*exhibit\s*"?a"?\b|^\s*notes?\s*$|^\s*notice\s*$|what does .*title company|^\s*facts\b/i,
 };
@@ -334,7 +337,11 @@ function planPackage(input) {
     // prelim's sections, attached separately as one file each, as a whole
     // NHD report or prelim file already is (classifyFile).
     for (const [as, strong, weak] of [['Natural Hazard Disclosure Report', RX.nhdSection, RX.nhdWeak], ['Preliminary Title Report', RX.prelimSection, RX.prelimWeak]]) {
-      units.forEach((u) => { if (!u.code && strong.test(u.name || '')) u.attachAs = as; });
+      units.forEach((u) => {
+        if (u.code) return;
+        const vendorPage = as.startsWith('Natural') && RX.nhdVendorPage.test(String(firstText[`${file.n}:${u.pages[0]}`] || ''));
+        if (strong.test(u.name || '') || vendorPage) u.attachAs = as;
+      });
       // A weak title, or an NHD statement page, joins a run it touches on either side.
       for (let pass = 0; pass < 2; pass++) {
         for (let i = 0; i < units.length; i++) {
