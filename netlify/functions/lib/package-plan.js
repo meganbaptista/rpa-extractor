@@ -66,9 +66,20 @@ const RX = {
   prelim: /prelim(?:inary)?\b.*\b(?:title|report)|clta preliminary|\bptr\b/i,
   wildfireReport: /wildfire (?:risk |disclosure )?report|fire risk report/i,
   homeInspection: /home inspection|property inspection report|pre-?listing inspection|general inspection/i,
-  report: /\binvoice\b|change\s+order|audit\s+trail|report|inspection|estimate|proposal|letter|permit|termite|wood destroying|work order|improvement|photo|remediation|mitigation|restoration|warranty|invoice\/order|association disclosure|hoa|certificate|clearance/i,
+  // Old city permit pages carry no word "permit" (747 Robinson St): "Application for the Erection of Frame Buildings", "For Department Use Only".
+  report: /\binvoice\b|change\s+order|audit\s+trail|application for the erection|for department use only|\bsewer\b|report|inspection|estimate|proposal|letter|permit|termite|wood destroying|work order|improvement|photo|remediation|mitigation|restoration|warranty|invoice\/order|association disclosure|hoa|certificate|clearance/i,
   listingBrokerage: /affiliated business|business arrangement disclosure|hold harmless|mold disclosure|local area disclosure|brokerage|realty|real estate|sotheby|compass|coldwell|keller|truline|carolwood|seven gables/i,
   mlsOrProfile: /property details|property profile|\bmls\b|listing (?:report|detail)|vendor enhanced/i,
+  /*
+    A REPORT'S OWN SECTIONS, INSIDE A COMBINED FILE (747 Robinson St,
+    2026-12-01: one 128-page PDF carried the NHD report and the prelim after
+    the forms, and both went out with the seller's paperwork). Strong titles
+    start a run; weak ones only join a run they touch.
+  */
+  nhdSection: /flood,? fire (?:&|and) tax|natural hazard disclosure report summary|explanations and notices|city\/county hazard disclosure|mello-?roos|1915 bond act|breakdown of the .*property tax|supplemental property tax|naturally occurring asbestos|2013 energy efficiency/i,
+  nhdWeak: /environmental report|notice of database disclosure|mold addendum|terms and conditions/i,
+  prelimSection: /^\s*schedule\s*"?[ab]"?\b|list of printed exceptions|informational notes|preliminary (?:title )?report\b(?!.*advisory)/i,
+  prelimWeak: /^\s*exhibit\s*"?a"?\b|^\s*notes?\s*$|^\s*notice\s*$|what does .*title company|^\s*facts\b/i,
 };
 
 /** One "unit" = a run of pages in one file that is one form or document. */
@@ -109,6 +120,11 @@ function classify(unit) {
   if (!code && /square\s+footage/i.test(name)) return { section: SECTION.FORMS, kind: 'SFLS' };
   if (RX.mlsOrProfile.test(name)) return { kind: 'MLS_PROFILE' };   // follows the SFLS it backs up
   if (!code && RX.listingBrokerage.test(name) && !RX.report.test(name)) return { section: SECTION.ADVISORIES, order: 0, kind: 'LISTING_BROKERAGE' };
+  // An advisory that names a report is still an advisory (747 Robinson St,
+  // 2026-12-01: "BUYER PRELIMINARY TITLE REPORT (PTR) ADVISORY" went out with
+  // the seller's paperwork), and so is the C.A.R. acknowledgment that the
+  // seller or tenant secures their belongings.
+  if (!code && (/\badvisory\b/i.test(name) || /acknowledg\w*\s+of\s+obligation|secure and protect personal belongings/i.test(name)) && !RX.homeInspection.test(name)) return { section: SECTION.ADVISORIES, order: 1, kind: 'ADVISORY' };
   if (!code && RX.report.test(name)) return { section: SECTION.REPORTS, kind: 'REPORT' };
   // A form with no C.A.R. code still says what it is (26012 Lucerne): an
   // "... Advisory" goes with the advisories, a "... Disclosure (Notice)" with
@@ -314,6 +330,37 @@ function planPackage(input) {
       i++;
     }
 
+    // REPORT RUNS INSIDE THE FILE (747 Robinson St): the NHD report's and the
+    // prelim's sections, attached separately as one file each, as a whole
+    // NHD report or prelim file already is (classifyFile).
+    for (const [as, strong, weak] of [['Natural Hazard Disclosure Report', RX.nhdSection, RX.nhdWeak], ['Preliminary Title Report', RX.prelimSection, RX.prelimWeak]]) {
+      units.forEach((u) => { if (!u.code && strong.test(u.name || '')) u.attachAs = as; });
+      // A weak title, or an NHD statement page, joins a run it touches on either side.
+      for (let pass = 0; pass < 2; pass++) {
+        for (let i = 0; i < units.length; i++) {
+          const u = units[i];
+          if (u.attachAs || u.code || !(weak.test(u.name || '') || (as.startsWith('Natural') && RX.nhdStatement.test(u.name || '')))) continue;
+          const touch = (v) => v && v.attachAs === as && (v.pages[0] === u.pages[u.pages.length - 1] + 1 || u.pages[0] === v.pages[v.pages.length - 1] + 1);
+          if (touch(units[i - 1]) || touch(units[i + 1])) u.attachAs = as;
+        }
+      }
+    }
+    for (const as of ['Natural Hazard Disclosure Report', 'Preliminary Title Report']) {
+      const run = units.filter((u) => u.attachAs === as)
+      if (!run.length) continue
+      const pages = run.flatMap((u) => u.pages).sort((a, b) => a - b)
+      // Only a real run: one stray page titled like a section is not a report.
+      if (pages.length < 3) { run.forEach((u) => delete u.attachAs); continue }
+      out.attachments.push({ name: as, src: { type: 'file', n: file.n, pages } })
+      out.leftOut.push({ what: `${file.name}, p${span(pages)} (${as})`, why: `${as.startsWith('Natural') ? 'the NHD report' : 'the preliminary title report'} inside this file: attached separately as "${as}"` })
+      if (as.startsWith('Natural')) nhdReport = nhdReport || { ...file, forms: run.map((u) => ({ name: u.name, pages: u.pages })) }
+      // The NHD statement page stays in the package as well (her rule): only the report's own pages leave.
+      for (const u of run) if (!RX.nhdStatement.test(u.name || '')) { account(file.n, u.pages, `attached separately (${as})`); u.gone = true }
+    }
+    const keep = units.filter((u) => !u.gone)
+    units.length = 0
+    units.push(...keep)
+
     let prev = null;
     for (const u of units) {
       // A whole file the map could not title is named by its file name
@@ -484,7 +531,7 @@ function planPackage(input) {
     Solar, SWPI, FHDS, SFLS, prop profile, MLS, then...AVIDS...then the rest";
     the NHD statement "right before the FHDS"; "PSD, that can go after the
     SPQ"). The seller's own written disclosures follow the SPQ; WBSA with the
-    SWPI; LPD and WHSD/WCMD close the group. Every one of these sits in the
+    SWPI. LPD and WHSD/WCMD follow the AVIDs (2026-12-01). Every one of these sits in the
     seller's section, before the AVIDs; the rest (the seller's documents and
     reports, the booklet receipt, advisories, brokerage) follows the AVIDs.
   */
@@ -614,9 +661,8 @@ const FRONT = [
   [(u) => u.code === 'SFLS' || u.kind === 'SFLS', 11],
   [(u) => u.kind === 'PROFILE' || u.kind === 'LISTING_PROFILE', 12],
   [(u) => u.kind === 'MLS', 13],
-  [(u) => u.code === 'LPD', 14],
-  [(u) => u.code === 'WHSD', 15],
-  [(u) => u.code === 'WCMD', 16],
+  // LPD, WHSD and WCMD are "the rest", after the AVIDs (Megan, 2026-12-01, 747
+  // Robinson St: "the AVID should have gone after the SFLS/Prop Profile/MLS").
 ];
 function frontRank(u) {
   const hit = FRONT.find(([test]) => test(u));

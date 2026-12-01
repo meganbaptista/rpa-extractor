@@ -135,7 +135,9 @@ ok('no guide label says "other documents"', [dn, w, s].some((x) => x.guide.some(
   files[10].forms = [{ code: '', name: 'SELLER SUPPLEMENTAL DISCLOSURE ADDENDUM NO. 1', pages: [1, 2] }];
   const lu = P.planPackage({ files, extras: [], dropIns: {} });
   const order = lu.units.map((u) => (u.kind === 'AVID' ? 'AVID' : u.code || (/supplemental/i.test(u.label) ? 'SUPP' : /natural hazard/i.test(u.label) ? 'NHD' : /booklet/i.test(u.label) ? 'RECEIPT' : u.label)));
-  ok('her order, front to the AVID', order.slice(0, order.indexOf('AVID') + 1).join(' '), 'TDS SPQ SUPP PSD EQ SOLAR SWPI NHD FHDS SFLS LPD WCMD AVID');
+  // LPD and WCMD follow the AVIDs (Megan, 2026-12-01, 747 Robinson St).
+  ok('her order, front to the AVID', order.slice(0, order.indexOf('AVID') + 1).join(' '), 'TDS SPQ SUPP PSD EQ SOLAR SWPI NHD FHDS SFLS AVID');
+  ok('LPD and WCMD after the AVID', order.indexOf('LPD') > order.indexOf('AVID') && order.indexOf('WCMD') > order.indexOf('AVID'), true);
   ok('the booklet receipt and advisories after the AVID', order.indexOf('RECEIPT') > order.indexOf('AVID') && order.indexOf('SBSA') > order.indexOf('AVID'), true);
   ok('the guide: seller disclosures, then the AVID on its own', lu.guide[0].label === 'Seller Disclosures' && /Visual Inspection/.test(lu.guide[1].label), true);
 }
@@ -148,6 +150,28 @@ ok('no guide label says "other documents"', [dn, w, s].some((x) => x.guide.some(
   ];
   const plan = P.planPackage({ files, extras: [], flags: { duplicates: [{ n: 3, of: 'Hazard Booklets - For Reference ONLY.pdf page 97', ofN: 21, pages: [97] }] } });
   ok('a booklet copy never removes the signed form', !plan.leftOut.some((l) => /EQ Hazard/.test(l.what) && /duplicate/.test(l.why)), true);
+}
+
+// 747 Robinson St (2026-12-01): one combined PDF with the NHD report and the
+// prelim after the forms. Each report goes as its own attachment; the NHD
+// statement and the two advisories stay in the package.
+{
+  const forms = [
+    ['TDS', 'TDS', [1, 2, 3]], ['', 'BUYER PRELIMINARY TITLE REPORT ("PTR") ADVISORY', [4]],
+    ['', 'Seller or Tenant Acknowledgment of Obligation to Secure and Protect Personal Belongings', [5]],
+    ['', 'FLOOD, FIRE & TAX UPFRONT', [6]], ['', 'NATURAL HAZARD DISCLOSURE STATEMENT', [7]], ['', 'NATURAL HAZARD DISCLOSURE REPORT SUMMARY', [8]],
+    ['', 'EXPLANATIONS AND NOTICES', [9, 10]], ['', 'MELLO-ROOS COMMUNITY FACILITIES DISTRICT(S)', [11]], ['', 'ENVIRONMENTAL REPORT', [12, 13]], ['', 'TERMS AND CONDITIONS', [14]],
+    ['', 'SCHEDULE "A"', [15]], ['', 'EXHIBIT "A"', [16]], ['', 'SCHEDULE "B"', [17, 18]], ['', 'INFORMATIONAL NOTES', [19]],
+    ['', 'SEWER LINE VIDEO INSPECTION CO. INC.', [20]], ['', 'SEWER LINE', [21]],
+  ].map(([code, name, pages]) => ({ code, name, pages }));
+  const plan = P.planPackage({ address: '747 Robinson St, Los Angeles, CA 90026', files: [{ n: 1, name: 'Seller Disclosures.pdf', pages: 21, forms }], extras: [], dropIns: null, flags: {} });
+  const att = (n) => plan.attachments.find((a) => a.name === n);
+  ok('the NHD report inside a combined file is attached separately', JSON.stringify(att('Natural Hazard Disclosure Report')?.src?.pages), '[6,7,8,9,10,11,12,13,14]');
+  ok('the prelim inside a combined file is attached separately', JSON.stringify(att('Preliminary Title Report')?.src?.pages), '[15,16,17,18,19]');
+  ok('the NHD statement stays in the package', plan.units.some((u) => u.section != null && /NATURAL HAZARD DISCLOSURE STATEMENT/.test(u.label)), true);
+  ok('an advisory naming a report is an advisory', plan.units.find((u) => /PTR/.test(u.label))?.section, P.SECTION.ADVISORIES);
+  ok('the belongings acknowledgment is an advisory', plan.units.find((u) => /Personal Belongings/.test(u.label))?.section, P.SECTION.ADVISORIES);
+  ok('the sewer report is one seller report', plan.warnings.some((w) => /SEWER LINE/.test(w)), false);
 }
 
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nall package-plan checks pass');
