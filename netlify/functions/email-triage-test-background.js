@@ -58,15 +58,27 @@ exports.handler = async (event) => {
   const q = { ...(event.queryStringParameters || {}), ...body };
   const jobId = String(q.job || '').trim();
   const nonce = String(q.nonce || '').trim();
-  console.log(`[email-triage-test] started: job ${jobId || '(none)'}, nonce ${nonce ? 'given' : 'missing'}`);
   rt.connect(event);
   const store = rt.jobStore();
-  const job = jobId ? await store.get(`job/${jobId}`, { type: 'json', consistency: 'strong' }).catch(() => null) : null;
+  // PROGRESS KEPT IN BLOBS (the function log shows background functions blank): test/progress/<job>.
+  const trail = [];
+  const mark = async (m) => {
+    trail.push(`${new Date().toISOString()} ${m}`);
+    console.log(`[email-triage-test] ${m}`);
+    await store.setJSON(`test/progress/${jobId || 'none'}`, trail).catch(() => undefined);
+  };
+  await mark(`started (job ${jobId || 'none'}, nonce ${nonce ? 'given' : 'missing'})`);
+  let job = null;
+  try {
+    job = jobId ? await store.get(`job/${jobId}`, { type: 'json', consistency: 'strong' }) : null;
+  } catch (err) {
+    await mark(`could not read the job: ${err.message}`);
+  }
   if (!job || !nonce || job.nonce !== nonce) {
-    console.log(`[email-triage-test] refused: ${job ? 'wrong nonce' : 'no such job'} (${jobId})`);
+    await mark(`refused: ${job ? 'wrong nonce' : 'no such job'}`);
     return { statusCode: 403 };
   }
-  console.log(`[email-triage-test] ${jobId}: job found, re-running finish as a trial`);
+  await mark('job found, re-running finish as a trial');
   // A clean slate each time: the previous test's effects go, so a new draft is made.
   await store.delete(`test/out/${jobId}/finish-effects`).catch(() => undefined);
   const ctx = {
@@ -87,9 +99,9 @@ exports.handler = async (event) => {
   };
   try {
     await steps.run('finish', ctx);
-    console.log(`[email-triage-test] ${jobId}: test draft made for ${TEST_RECIPIENT}`);
+    await mark(`done: test draft made for ${TEST_RECIPIENT}`);
   } catch (err) {
-    console.log(`[email-triage-test] ${jobId}: FAILED: ${err && err.stack ? err.stack.split('\n').slice(0, 4).join(' | ') : err}`);
+    await mark(`FAILED: ${err && err.stack ? err.stack.split('\n').slice(0, 5).join(' | ') : err}`);
   }
   return { statusCode: 202 };
 };
