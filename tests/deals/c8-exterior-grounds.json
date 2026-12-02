@@ -1,0 +1,60 @@
+{
+ "deal": "8855 St Ives Dr (C8)",
+ "rule": "Megan 2026-11-24: 'C8 is more like exterior grounds'; a C8 reason mixing the SPQ 10A garage water and the drainage corrections is asked about the lot only, never the leak",
+ "date": "2026-11-24",
+ "source": "fixture built from the rule comment at netlify/functions/disclosure-intake-check-background.js:3784 (no stored review)",
+ "address": "8855 St Ives Dr, Los Angeles, CA 90069",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "11/5/2026",
+   "seller": "St Ives Seller"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/24",
+   "signed": "11/5/2026",
+   "seller": "St Ives Seller"
+  }
+ ],
+ "flags": [
+  {
+   "form": "TDS",
+   "item": "C8",
+   "issue": "answer_contradicts_package",
+   "discrepancy_type": "",
+   "marked": "No",
+   "should_be": "Yes",
+   "reason": "SPQ 10A discloses water intrusion into the garage from the upper deck, and the seller notes drainage corrections were made in the rear yard",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": false
+  }
+ ],
+ "reconciled": {
+  "overall": "complete",
+  "present": [],
+  "still_needed": [],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "email": [
+   "TDS C8",
+   "drainage"
+  ],
+  "notInEmail": [
+   "garage",
+   "10A",
+   "upper deck"
+  ]
+ }
+}

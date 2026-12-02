@@ -43,7 +43,11 @@ function bucketOf(f) {
   if (MLS.test(txt(f)) && !/\b(SPQ|TDS)\b/.test(String(f.other_form || ''))) return ['hold', 'an MLS mismatch'];
   if (f.issue === 'yes_no_explanation' && POINTED_ELSEWHERE.test(String(f.reason || '')) && Number(f.pass_count || 0) < Number(f.pass_total || 0))
     return ['hold', 'the seller answered it by pointing to another document'];
+  // A checked box with its own detail left blank is asked (Megan, 15408 Sutton / 8301 Rayford, 2026-11-24: "220V with no location"; tests/deals).
+  if (f.issue === 'detail_incomplete' && /\b(left\s+)?blank\b|\bnot\s+(filled|given|stated|provided)\b|\bno\s+location\b/i.test(txt(f))) return ['must', ''];
   if ((f.issue === 'explanation_unclear' || f.issue === 'detail_incomplete') && !MATERIAL.test(txt(f))) return ['hold', 'minor wording in an explanation, no buyer impact'];
+  // A seller form left unsigned is always asked, whatever the review called it (2506 Westminster: "the TDS and its addendum are not signed" was held as minor; tests/deals).
+  if (/\b(not|never)\s+(been\s+)?(signed|dated|initialed)\b|\bunsigned\b|\bsignature\b[^.;]{0,30}\b(missing|blank|absent)\b/i.test(txt(f))) return ['must', ''];
   if (f.issue === 'unanswered' || f.issue === 'yes_no_explanation' || f.issue === 'answer_contradicts_package'
     || f.issue === 'explanation_misplaced' || f.issue === 'seller_signature_missing' || f.issue === 'entity_signer'
     || MATERIAL.test(txt(f))) return ['must', ''];
@@ -85,7 +89,8 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [] } = {
     if (!f) continue;
     // Her never-chase rule (2026-11-24): nothing is asked off the earthquake statement, its own answers or another form read against it.
     if (/earthquake risk disclosure|earthquake (?:hazards? )?(?:statement|disclosure)/i.test(`${f.form || ''} ${f.other_form || ''} ${f.document || ''}`)) continue;
-    const key = `${ref(f)}|${f.issue}|${f.fixed_line || ''}`.toUpperCase();
+    // A fixed line is ONE ask whichever form raised it (the ADU header box on the TDS and the SPQ printed twice, 231 S Orchard; tests/deals).
+    const key = (f.fixed_line ? `FIXED|${f.fixed_line}` : `${ref(f)}|${f.issue}`).toUpperCase();
     if (seen.has(key)) continue;
     seen.add(key);
     const [b, why] = bucketOf(f);
@@ -96,14 +101,20 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [] } = {
   const sheets = new Map();
   for (const v of verify) {
     if (!v) continue;
+    // NOT THE SFLS square-footage note (Megan, 2026-10-12: "we can take off the SFLS red notes"; the old box skipped it, the rewrite forgot, 9828 Easton 2026-12-02).
+    if (/^\s*sfls\b|square\s+footage/i.test(String(v.item || ''))) continue;
     if (v.kind === 'addendum') {
       const sheet = String(v.sheet || "the seller's explanations sheet").replace(/\s*\([^()]*\)\s*\)?$/, '').trim();
       sheets.set(sheet, [...(sheets.get(sheet) || []), [v.form, v.sub].filter(Boolean).join(' ')]);
       continue;
     }
     const note = String(v.short || v.note || '').trim();
-    const first = note.split(/(?<=[.!?])\s+(?=[A-Z])/)[0] || note;
-    const line = { item: String(v.item || 'Item').trim(), why: first.length > 200 ? `${first.slice(0, 197).trim()}...` : first };
+    // The first sentence, never cut after "No." ("Addendum No. ONE" left "SPQ 8A: Addendum No.", 9828 Easton, 2026-12-02).
+    // A possible addendum match keeps its whole line, Megan's wording: <doc> says '<quote>'. Confirm it covers this. (2026-12-02)
+    const whole = /Confirm it covers this\.?$/.test(note);
+    const first = whole ? note : note.split(/(?<!\b(?:No|Nos|Sec|St|Dr|Ave|approx|e\.g|i\.e|vs)\.)(?<=[.!?])\s+(?=[A-Z])/)[0] || note;
+    const cap = whole ? 320 : 200;
+    const line = { item: String(v.item || 'Item').trim(), why: first.length > cap ? `${first.slice(0, cap - 3).trim()}...` : first };
     if (GLANCE.test(note)) glance.push(line);
     else held.push(line);
   }
@@ -202,7 +213,10 @@ function plainBody(firstName, topics) {
     lines.push(`**${t.name}**`);
     for (const f of t.items) {
       const r = ref(f) || f.form;
-      lines.push(`- ${f.fixed_line ? f.fixed_line : `${r}: ${String(f.reason || '').trim().replace(/\.$/, '')}.`}`);
+      // The item said once (Megan, 12273 Donald Reed, 2026-10-22: "these all say the section twice"): "SPQ 6G: 6G is marked" -> "SPQ 6G: marked".
+      const item = String(f.item || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const said = item ? String(f.reason || '').trim().replace(new RegExp(`^(?:${String(f.form || '').trim()}\\s+)?${item}\\b[\\s:,-]*`, 'i'), '') : String(f.reason || '').trim();
+      lines.push(`- ${f.fixed_line ? f.fixed_line : `${r}: ${said.replace(/\.$/, '')}.`}`);
     }
     lines.push('');
   }

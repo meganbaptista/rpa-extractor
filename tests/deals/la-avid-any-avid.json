@@ -1,0 +1,53 @@
+{
+ "deal": "LA AVID satisfied by any AVID",
+ "rule": "Megan 2026-09-02: 'any AVID that arrives satisfies' LA AVID (14018 Valley Vista chased a DocuSigned AVID as missing)",
+ "date": "2026-09-02",
+ "source": "fixture built from the rule comment at netlify/functions/disclosure-intake-check-background.js:172-187 (no stored review)",
+ "address": "14018 Valley Vista Blvd, Sherman Oaks, CA 91423",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "9/1/2026",
+   "seller": "Avid Seller"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/24",
+   "signed": "9/1/2026",
+   "seller": "Avid Seller"
+  },
+  {
+   "code": "AVID",
+   "name": "Agent Visual Inspection Disclosure",
+   "revision": "12/22",
+   "signed": "9/1/2026",
+   "seller": ""
+  }
+ ],
+ "flags": [],
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "LA AVID",
+   "SBSA"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "email": [
+   "SBSA"
+  ],
+  "notInEmail": [
+   "LA AVID"
+  ],
+  "notInGlance": [
+   "LA AVID"
+  ]
+ }
+}

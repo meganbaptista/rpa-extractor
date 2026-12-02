@@ -1,5 +1,12 @@
 # RPA Extractor — Handoff for Claude Code
 
+## 00. THE AUDIT'S REGRESSION TESTS MUST ALL PASS (Megan, 2026-12-02)
+"No change to the audit counts as done until all of them pass." Run `npm run test:audit` after ANY change to the disclosure audit (disclosure-intake-check-background.js, lib/intake-steps.js, lib/email-triage.js, lib/agent-voice.js, lib/seller-answer-rules.js, lib/package-plan.js) and report the per-deal PASS/FAIL. Each `tests/deals/<deal>.json` is a real deal's stored review (or a fixture from the rule's comment) plus what her or Edelyn's correction says the email must say, must NOT say, and what goes to "Needs a human glance". A failing test means a correction came undone: fix the code, never the expectation (unless Megan changes the rule herself).
+- **When Megan or Edelyn corrects a draft, the correction becomes a new test**: `netlify dev:exec -- node tests/snapshot-job.js <jobId> <file-name> "<deal>" "<who, date: what they said>"`, then fill in `expect` from the correction and run it.
+- `tests/run.js` runs the same post-review code live runs, with no AI (plain-mode email, the stored reconcile answer) and no network. It cannot check prompt-only or PDF-reading rules; say so when a rule is one of those.
+- When replacing a step, port every old exclusion (the rewrite of 2026-12-02 dropped her 2026-10-12 SFLS rule: "we change one thing and go back 10 steps").
+- Test drafts go only to megan@meganbaptista.com, never her business address.
+
 ## 0. READ FIRST — accuracy caveat
 This was written from a long chat session that had repeated confusion about *which file is live*. **Before acting on any specific detail here — line numbers, exact field lists, webhook IDs, whether a given change is already deployed — recon the actual repo files and confirm.** Treat this document as a map, not ground truth. Open the real files, verify, then act. The architecture, conventions, and the nature of the recent changes are reliable; exact line numbers and downstream Zapier specifics are not and must be checked.
 

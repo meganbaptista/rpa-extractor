@@ -1,0 +1,1051 @@
+{
+ "deal": "2506 Westminster Ave",
+ "rule": "Megan 2026-10-21/22: upkeep (monthly MOXI pest control, sprinklers redone, pool equipment replaced) is not a problem, so SPQ 11D/13E are held for her, never chased; the blank booklet/vendor earthquake statement is never chased; a seller form left unsigned is always asked (found by the tests 2026-12-02)",
+ "date": "2026-10-21",
+ "source": "stored job j_1a160dd8cc5628e9",
+ "address": "2506 Westminster Ave, Costa Mesa, CA 92627",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "LA AVID",
+   "Trust Advisory",
+   "Orange County Local Area Disclosures"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "02 Transfer Disclosure Statement.pdf"
+   },
+   {
+    "n": 1,
+    "name": "03 Seller Property Questionnaire.pdf"
+   },
+   {
+    "n": 2,
+    "name": "04 Residential Earthquake risk Disclosure Statement.pdf"
+   },
+   {
+    "n": 3,
+    "name": "05 Additional Agent Acknowledgment - Sale.pdf"
+   },
+   {
+    "n": 4,
+    "name": "06 Compass Affiliated Business Arrangement Disclosure Statement (Seller) - SoCal.pdf"
+   },
+   {
+    "n": 5,
+    "name": "07 Compass Artificial Intelligence (AI) Advisory.pdf"
+   },
+   {
+    "n": 6,
+    "name": "09 Compass California Water Restrictions, Shortages, and Conservation Advisory.pdf"
+   },
+   {
+    "n": 7,
+    "name": "12 Compass Seller or Tenant Acknowledgement of Obligation to Secure and Protect Personal Belongings.pdf"
+   },
+   {
+    "n": 8,
+    "name": "13 Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum.pdf"
+   },
+   {
+    "n": 9,
+    "name": "14 Market Conditions Advisory.pdf"
+   },
+   {
+    "n": 10,
+    "name": "16 MLS Agent Full.pdf"
+   },
+   {
+    "n": 11,
+    "name": "17 Property Details - Realist Report - 2506_Westminster_Ave_Costa_Mesa.pdf"
+   },
+   {
+    "n": 12,
+    "name": "18 Square Footage and Lot Size Disclosure and Advisory.pdf"
+   },
+   {
+    "n": 13,
+    "name": "19 Statewide Buyer and Seller Advisory.pdf"
+   },
+   {
+    "n": 14,
+    "name": "20 Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector notice.pdf"
+   },
+   {
+    "n": 15,
+    "name": "22 Natural Hazard Disclosure Report.pdf"
+   },
+   {
+    "n": 16,
+    "name": "23 Governmental Handbooks.pdf"
+   },
+   {
+    "n": 17,
+    "name": "21 Wildfire Disaster Advisory.pdf"
+   },
+   {
+    "n": 18,
+    "name": "10 Compass Environmental Hazards Advisory, Acknowledgement, and Agreement.pdf"
+   },
+   {
+    "n": 19,
+    "name": "01 Cover Sheet.pdf"
+   },
+   {
+    "n": 20,
+    "name": "08 Compass Buyer Preliminary Title Report (\"PTR\") Advisory.pdf"
+   },
+   {
+    "n": 21,
+    "name": "11 Compass Receipt for Links to Booklets.pdf"
+   },
+   {
+    "n": 22,
+    "name": "15 Natural Hazard Disclosure Receipt.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false
+    },
+    {
+     "n": 1,
+     "skipBooklet": false
+    },
+    {
+     "n": 2,
+     "skipBooklet": false
+    },
+    {
+     "n": 3,
+     "skipBooklet": false
+    },
+    {
+     "n": 4,
+     "skipBooklet": false
+    },
+    {
+     "n": 5,
+     "skipBooklet": false
+    },
+    {
+     "n": 6,
+     "skipBooklet": false
+    },
+    {
+     "n": 7,
+     "skipBooklet": false
+    },
+    {
+     "n": 8,
+     "skipBooklet": false
+    },
+    {
+     "n": 9,
+     "skipBooklet": false
+    }
+   ],
+   [
+    {
+     "n": 10,
+     "skipBooklet": false
+    },
+    {
+     "n": 11,
+     "skipBooklet": false
+    },
+    {
+     "n": 12,
+     "skipBooklet": false
+    },
+    {
+     "n": 13,
+     "skipBooklet": false
+    },
+    {
+     "n": 14,
+     "skipBooklet": false
+    },
+    {
+     "n": 15,
+     "skipBooklet": false
+    },
+    {
+     "n": 16,
+     "skipBooklet": false
+    },
+    {
+     "n": 17,
+     "skipBooklet": false
+    },
+    {
+     "n": 18,
+     "skipBooklet": false
+    },
+    {
+     "n": 19,
+     "skipBooklet": false
+    }
+   ],
+   [
+    {
+     "n": 20,
+     "skipBooklet": false
+    },
+    {
+     "n": 21,
+     "skipBooklet": false
+    },
+    {
+     "n": 22,
+     "skipBooklet": false
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "2506 Westminster Ave, Costa Mesa, CA 92627",
+    "forms": [
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "10/21/2026",
+      "seller": "The Sheaffer Family Trust (Jessica Sheaffer, William Sheaffer)"
+     },
+     {
+      "code": "TOA",
+      "name": "Text Overflow Addendum",
+      "revision": "6/23",
+      "signed": "10/21/2026",
+      "seller": "The Sheaffer Family Trust (Jessica Sheaffer, William Sheaffer)"
+     },
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "",
+      "seller": "The Sheaffer Family Trust"
+     },
+     {
+      "code": "AIA",
+      "name": "Compass Artificial Intelligence (AI) Advisory",
+      "revision": "8/26",
+      "signed": "10/21/2026",
+      "seller": "Jessica Sheaffer, William Sheaffer"
+     },
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+      "revision": "6/26",
+      "signed": "10/21/2026",
+      "seller": "The Sheaffer Family Trust (Jessica Sheaffer, William Sheaffer)"
+     },
+     {
+      "code": "AAA",
+      "name": "Additional Agent Acknowledgement",
+      "revision": "6/26",
+      "signed": "10/21/2026",
+      "seller": "The Sheaffer Family Trust (Jessica Sheaffer, William Sheaffer)"
+     },
+     {
+      "code": "WCA",
+      "name": "Compass California Water Restrictions, Shortages and Conservation Advisory",
+      "revision": "6/22",
+      "signed": "10/21/2026",
+      "seller": "The Sheaffer Family Trust (Jessica Sheaffer, William Sheaffer)"
+     },
+     {
+      "code": "ERDS",
+      "name": "Residential Earthquake Risk Disclosure Statement",
+      "revision": "",
+      "signed": "10/21/2026",
+      "seller": "The Sheaffer Family Trust (Jessica Sheaffer, William Sheaffer)"
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "10/21/2026",
+      "seller": "The Sheaffer Family Trust (Jessica Sheaffer, William Sheaffer)"
+     },
+     {
+      "code": "ABA",
+      "name": "Compass Affiliated Business Arrangement Disclosure Statement (Seller)",
+      "revision": "10/26",
+      "signed": "10/21/2026",
+      "seller": "The Sheaffer Family Trust (Jessica Sheaffer, William Sheaffer)"
+     },
+     {
+      "code": "SPPB",
+      "name": "Compass Seller or Tenant Acknowledgment of Obligation to Secure and Protect Personal Belongings",
+      "revision": "12/18",
+      "signed": "10/21/2026",
+      "seller": "The Sheaffer Family Trust (Jessica Sheaffer, William Sheaffer)"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "TDS",
+      "item": "C2",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "C. 2: Fences are shared with neighbors.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (TDS)",
+      "source": "",
+      "addendum_item": "C. 2",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C4",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "C. 4: From previous owner: permits were not obtained for (i) the detached shed/office; and (ii) primary bedroom, non-load bearing barn door wall added back in 2022.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (TDS)",
+      "source": "",
+      "addendum_item": "C. 4",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C7",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "C. 7: Notified of natural home settling during April 2022 purchase; consistent with homes in Eastside Costa Mesa.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (TDS)",
+      "source": "",
+      "addendum_item": "C. 7",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C11",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the seller marked SPQ 16A and 6E Yes and discloses airplane noise outside the property",
+      "other_form": "SPQ",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "seller signature",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "the TDS and its Text Overflow Addendum No. 1 are not signed, dated, or initialed by the seller; please have the seller sign, date, and initial them and resend",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "5A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the SPQ and TDS addenda cite disclosures from the previous owners provided during the April 2022 purchase",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "7. A: New French doors in garage, 2022, Renewal by Anderson; New top windows in living room, 2022; New vinyl floors in garage and 2 guest rooms, 2022; New fences 2025; Epoxy pipe lining 2025; New garage door 2024",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "7. A",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7C",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "7. C: Monthly MOXI pest control, bi-weekly landscaping, quarterly hedge trimming, weekly pool cleaning",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "7. C",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "8. A: Property Item Defects; Appliances: Freezer in main kitchen needs repair; Plumbing: Epoxy pipe lining installed in 2025 to prevent root growth from trees; Foundation: Normal settling consistent with homes in Eastside Costa Mesa",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 2 (SPQ)",
+      "source": "",
+      "addendum_item": "8. A",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "11D",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the SPQ addendum discloses ongoing monthly MOXI pest control",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "13E",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the SPQ addendum discloses backyard sprinkler irrigation lines redone and pool equipment replaced in 2014",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "15D",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the seller marked TDS C2 Yes and states the fences are shared with neighbors",
+      "other_form": "TDS",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "yes",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "02 Transfer Disclosure Statement.pdf: all 4pp (classifier bypassed)",
+     "03 Seller Property Questionnaire.pdf: all 7pp (classifier bypassed)",
+     "04 Residential Earthquake risk Disclosure Statement.pdf: all 2pp (classifier bypassed)",
+     "05 Additional Agent Acknowledgment - Sale.pdf: all 1pp (classifier bypassed)",
+     "06 Compass Affiliated Business Arrangement Disclosure Statement (Seller) - SoCal.pdf: all 2pp (classifier bypassed)",
+     "07 Compass Artificial Intelligence (AI) Advisory.pdf: all 1pp (classifier bypassed)",
+     "09 Compass California Water Restrictions, Shortages, and Conservation Advisory.pdf: all 1pp (classifier bypassed)",
+     "12 Compass Seller or Tenant Acknowledgement of Obligation to Secure and Protect Personal Belongings.pdf: all 1pp (classifier bypassed)",
+     "13 Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum.pdf: all 2pp (classifier bypassed)",
+     "14 Market Conditions Advisory.pdf: all 2pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "02 Transfer Disclosure Statement.pdf": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "03 Seller Property Questionnaire.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "04 Residential Earthquake risk Disclosure Statement.pdf": [
+      1,
+      2
+     ],
+     "05 Additional Agent Acknowledgment - Sale.pdf": [
+      1
+     ],
+     "06 Compass Affiliated Business Arrangement Disclosure Statement (Seller) - SoCal.pdf": [
+      1,
+      2
+     ],
+     "07 Compass Artificial Intelligence (AI) Advisory.pdf": [
+      1
+     ],
+     "09 Compass California Water Restrictions, Shortages, and Conservation Advisory.pdf": [
+      1
+     ],
+     "12 Compass Seller or Tenant Acknowledgement of Obligation to Secure and Protect Personal Belongings.pdf": [
+      1
+     ],
+     "13 Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum.pdf": [
+      1,
+      2
+     ],
+     "14 Market Conditions Advisory.pdf": [
+      1,
+      2
+     ]
+    }
+   },
+   "identify:1": {
+    "propertyAddress": "2506 Westminster Ave, Costa Mesa, CA 92627",
+    "forms": [
+     {
+      "code": "NHD",
+      "name": "Natural Hazard Disclosure Report (MyNHD)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "10/21/2026",
+      "seller": "Jessica Sheaffer, William Sheaffer, The Sheaffer Family Trust"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "10/21/2026",
+      "seller": "Jessica Sheaffer, William Sheaffer, The Sheaffer Family Trust"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "10/21/2026",
+      "seller": "Jessica Sheaffer, William Sheaffer, The Sheaffer Family Trust"
+     },
+     {
+      "code": "WFDA",
+      "name": "Wildfire Disaster Advisory",
+      "revision": "12/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "EHAA",
+      "name": "Compass Environmental Hazards Advisory, Acknowledgement, and Agreement",
+      "revision": "11/19",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "BOOKLET RECEIPT",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Environmental Hazards and Earthquake Safety, Federal Lead, Toxic Mold, and Home Energy Rating booklets)",
+      "revision": "9/10",
+      "signed": "",
+      "seller": ""
+     }
+    ],
+    "dropped": []
+   },
+   "review:1": {
+    "responseFlags": [
+     {
+      "form": "Package",
+      "item": "index",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Only the cover, document index and buyer signature pages were provided, while the index lists the Transfer Disclosure Statement (4 pages), Seller Property Questionnaire (7 pages) and other forms; please send the complete disclosure package so the seller's answers can be reviewed.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "Disclosure package",
+      "item": "documents",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "",
+      "should_be": "",
+      "reason": "The provided pages contain only the cover, the table of contents, and the buyer signature page, and the listed Transfer Disclosure Statement, Seller Property Questionnaire, and other forms are not included, so please provide the complete 2506 Westminster Ave disclosure packet.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2,
+      "from_scan": true
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "na",
+     "hoa_any_no": "na",
+     "fire_clearance": "na",
+     "fire_clearance_item": "",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "16 MLS Agent Full.pdf: all 2pp (classifier bypassed)",
+     "17 Property Details - Realist Report - 2506_Westminster_Ave_Costa_Mesa.pdf: all 4pp (classifier bypassed)",
+     "18 Square Footage and Lot Size Disclosure and Advisory.pdf: all 1pp (classifier bypassed)",
+     "19 Statewide Buyer and Seller Advisory.pdf: text-driven 0/15pp [none]",
+     "20 Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector notice.pdf: all 1pp (classifier bypassed)",
+     "22 Natural Hazard Disclosure Report.pdf: text-driven 2/31pp [1,9]",
+     "23 Governmental Handbooks.pdf: text-driven 0/127pp [none] +scan-classified 0/1 scanned pp [none]",
+     "21 Wildfire Disaster Advisory.pdf: all 2pp (classifier bypassed)",
+     "10 Compass Environmental Hazards Advisory, Acknowledgement, and Agreement.pdf: all 1pp (classifier bypassed)",
+     "01 Cover Sheet.pdf: all 3pp (classifier bypassed) [scanned: 1,2,3]"
+    ],
+    "reviewedPages": {
+     "16 MLS Agent Full.pdf": [
+      1,
+      2
+     ],
+     "17 Property Details - Realist Report - 2506_Westminster_Ave_Costa_Mesa.pdf": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "18 Square Footage and Lot Size Disclosure and Advisory.pdf": [
+      1
+     ],
+     "20 Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector notice.pdf": [
+      1
+     ],
+     "22 Natural Hazard Disclosure Report.pdf": [
+      1,
+      9
+     ],
+     "21 Wildfire Disaster Advisory.pdf": [
+      1,
+      2
+     ],
+     "10 Compass Environmental Hazards Advisory, Acknowledgement, and Agreement.pdf": [
+      1
+     ],
+     "01 Cover Sheet.pdf": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "identify:2": {
+    "propertyAddress": "2506 Westminster Ave, Costa Mesa, CA 92627",
+    "forms": [
+     {
+      "code": "NHD Receipt",
+      "name": "Natural Hazard Disclosure Statement Acknowledgment/Signature Page (MyNHD)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "Booklet Receipt",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Compass Receipt for Links to Booklets)",
+      "revision": "5/26",
+      "signed": "10/21/2026",
+      "seller": "Jessica Sheaffer, William Sheaffer, The Sheaffer Family Trust"
+     },
+     {
+      "code": "ERDS",
+      "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "PTR Advisory",
+      "name": "Buyer Preliminary Title Report (PTR) Advisory (Compass)",
+      "revision": "6/22",
+      "signed": "10/21/2026",
+      "seller": "Jessica Sheaffer, William Sheaffer, The Sheaffer Family Trust"
+     }
+    ],
+    "dropped": []
+   },
+   "review:2": {
+    "responseFlags": [
+     {
+      "form": "Residential Earthquake Risk Disclosure Statement",
+      "item": "1",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether the water heater is braced is left unanswered.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Residential Earthquake Risk Disclosure Statement",
+      "item": "2",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether the home is bolted to its foundation is left unanswered.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Residential Earthquake Risk Disclosure Statement",
+      "item": "3a",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether the exterior crawl space walls are braced is left unanswered; the form provides a Doesn't Apply option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Residential Earthquake Risk Disclosure Statement",
+      "item": "3b",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether unconnected concrete piers and posts have been strengthened is left unanswered; the form provides a Doesn't Apply option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Residential Earthquake Risk Disclosure Statement",
+      "item": "4",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether an unreinforced masonry foundation has been strengthened is left unanswered; the form provides a Doesn't Apply option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Residential Earthquake Risk Disclosure Statement",
+      "item": "5a",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether exterior tall foundation walls on a hillside are braced is left unanswered; the form provides a Doesn't Apply option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Residential Earthquake Risk Disclosure Statement",
+      "item": "5b",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether tall posts or columns on a hillside are built or strengthened to resist earthquakes is left unanswered; the form provides a Doesn't Apply option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Residential Earthquake Risk Disclosure Statement",
+      "item": "6",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether unreinforced masonry exterior walls have been strengthened is left unanswered; the form provides a Doesn't Apply option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Residential Earthquake Risk Disclosure Statement",
+      "item": "7",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether the garage door opening wall below a room over the garage is built or strengthened to resist earthquakes is left unanswered; the form provides a Doesn't Apply option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Earthquake Risk Disclosure",
+      "item": "1",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether the water heater is braced is left unanswered.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Earthquake Risk Disclosure",
+      "item": "2",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether the home is bolted to its foundation is left unanswered.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Earthquake Risk Disclosure",
+      "item": "3a",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether the exterior crawl space walls are braced is left unanswered; Doesn't Apply is an available option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Earthquake Risk Disclosure",
+      "item": "3b",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether unconnected concrete piers and posts have been strengthened is left unanswered; Doesn't Apply is an available option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Earthquake Risk Disclosure",
+      "item": "4",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether an unreinforced masonry foundation has been strengthened is left unanswered; Doesn't Apply is an available option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Earthquake Risk Disclosure",
+      "item": "5a",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether exterior tall foundation walls on a hillside are braced is left unanswered; Doesn't Apply is an available option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Earthquake Risk Disclosure",
+      "item": "5b",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether tall posts or columns on a hillside are built to resist earthquakes or have been strengthened is left unanswered; Doesn't Apply is an available option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Earthquake Risk Disclosure",
+      "item": "6",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether unreinforced masonry exterior walls have been strengthened is left unanswered; Doesn't Apply is an available option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Earthquake Risk Disclosure",
+      "item": "7",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Whether the garage door opening wall below a room over the garage is built to resist earthquakes or has been strengthened is left unanswered; Doesn't Apply is an available option.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "na",
+     "hoa_any_no": "na",
+     "fire_clearance": "na",
+     "fire_clearance_item": "",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "08 Compass Buyer Preliminary Title Report (\"PTR\") Advisory.pdf: all 1pp (classifier bypassed)",
+     "11 Compass Receipt for Links to Booklets.pdf: all 1pp (classifier bypassed)",
+     "15 Natural Hazard Disclosure Receipt.pdf: all 5pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "08 Compass Buyer Preliminary Title Report (\"PTR\") Advisory.pdf": [
+      1
+     ],
+     "11 Compass Receipt for Links to Booklets.pdf": [
+      1
+     ],
+     "15 Natural Hazard Disclosure Receipt.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "TDS seller signature"
+  ],
+  "notInEmail": [
+   "SPQ 11D",
+   "SPQ 13E",
+   "Earthquake Risk",
+   "braced"
+  ],
+  "glance": [],
+  "held": [
+   "SPQ 11D",
+   "SPQ 13E"
+  ]
+ }
+}

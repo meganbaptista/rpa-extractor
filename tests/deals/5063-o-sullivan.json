@@ -1,0 +1,337 @@
+{
+  "deal": "5063 O Sullivan Dr",
+  "rule": "NOT TESTABLE OFFLINE: its rule is the file-skip-by-name fix (background.js:1043-1056, before the review); the stored job never had the 'SPQ, TDS and Seller Invoices.pdf' file, so no TDS/SPQ answers were reviewed",
+  "date": "2026-11-30",
+  "source": "stored job j_1a22e55ca58d79c9",
+  "address": "5063 O Sullivan Dr, Los Angeles, California 90032",
+  "senderName": "",
+  "auditList": "TDS\nSPQ\nAVID",
+  "reconciled": {
+    "overall": "outstanding",
+    "present": [],
+    "still_needed": [
+      "TDS",
+      "SPQ",
+      "SPQ 7E: Yes, property built prior to 1978",
+      "NHD Statement",
+      "MCA"
+    ],
+    "verify": [],
+    "not_applicable": [],
+    "summary": ""
+  },
+  "stored": {
+    "docs": [
+      {
+        "n": 0,
+        "name": "6 of 6 - Homeowner's Guide - Signature.pdf"
+      },
+      {
+        "n": 1,
+        "name": "5063 O Sullivan  WHSD.pdf"
+      },
+      {
+        "n": 2,
+        "name": "5063 O Sullivan LA AVID.pdf"
+      },
+      {
+        "n": 3,
+        "name": "5063 O Sullivan EQHR.pdf"
+      },
+      {
+        "n": 4,
+        "name": "5063 O Sullivan FHDS.pdf"
+      },
+      {
+        "n": 5,
+        "name": "5063 O Sullivan LPD.pdf"
+      },
+      {
+        "n": 6,
+        "name": "5063 O Sullivan SBSA.pdf"
+      },
+      {
+        "n": 7,
+        "name": "5063 O Sullivan SFLS.pdf"
+      },
+      {
+        "n": 8,
+        "name": "5063 O Sullivan SIR Affiliated.pdf"
+      },
+      {
+        "n": 9,
+        "name": "5063 O Sullivan SIR Privacy (1).pdf"
+      },
+      {
+        "n": 10,
+        "name": "5063 O Sullivan WCMD.pdf"
+      },
+      {
+        "n": 11,
+        "name": "5063 O Sullivan WFDA.pdf"
+      }
+    ],
+    "plan": [
+      [
+        {
+          "n": 0,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 1,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 2,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 3,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 4,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 5,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 6,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 7,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 8,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 9,
+          "skipBooklet": false,
+          "skipPages": []
+        }
+      ],
+      [
+        {
+          "n": 10,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 11,
+          "skipBooklet": false,
+          "skipPages": []
+        }
+      ]
+    ],
+    "outs": {
+      "identify:0": {
+        "propertyAddress": "5063 O Sullivan Drive, Los Angeles, California 90032",
+        "forms": [
+          {
+            "code": "SBSA",
+            "name": "Statewide Buyer and Seller Advisory",
+            "revision": "6/26",
+            "signed": "11/23/2026",
+            "seller": "Samuel W. Gorski, Sarah G. Gorski"
+          },
+          {
+            "code": "FHDS",
+            "name": "Fire Hardening and Defensible Space Disclosure and Addendum",
+            "revision": "6/25",
+            "signed": "11/23/2026",
+            "seller": "Sarah G. Gorski, Samuel W. Gorski"
+          },
+          {
+            "code": "DSDT",
+            "name": "Defensible Space Decision Tree",
+            "revision": "6/22",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "SIR Privacy",
+            "name": "Privacy Notice for Sotheby's International Realty Clients",
+            "revision": "",
+            "signed": "3/24/2026",
+            "seller": "Samuel W. Gorski, Sarah G. Gorski"
+          },
+          {
+            "code": "ABA",
+            "name": "Affiliated Business Arrangement Disclosure Statement (Sotheby's International Realty)",
+            "revision": "",
+            "signed": "3/24/2026",
+            "seller": "Samuel W. Gorski, Sarah G. Gorski"
+          },
+          {
+            "code": "Booklet Receipt",
+            "name": "Earthquake/Environmental Hazards Booklet Receipt (Homeowner's Guide to Environmental Hazards and Earthquake Safety, Federal Lead, Toxic Mold Update and Home Energy Rating booklets)",
+            "revision": "9/10",
+            "signed": "11/23/2026",
+            "seller": "Samuel W. Gorski, Sarah G. Gorski"
+          },
+          {
+            "code": "AVID",
+            "name": "Agent Visual Inspection Disclosure",
+            "revision": "6/24",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "LPD",
+            "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+            "revision": "6/26",
+            "signed": "11/23/2026",
+            "seller": "Samuel W. Gorski, Sarah G. Gorski"
+          },
+          {
+            "code": "WHSD",
+            "name": "Water Heater and Smoke Alarm Statement of Compliance",
+            "revision": "12/23",
+            "signed": "11/23/2026",
+            "seller": "Samuel W. Gorski, Sarah G. Gorski"
+          },
+          {
+            "code": "SFLS",
+            "name": "Square Footage and Lot Size Advisory and Disclosure",
+            "revision": "12/24",
+            "signed": "3/24/2026",
+            "seller": "Samuel W. Gorski, Sarah G. Gorski"
+          },
+          {
+            "code": "EQHR",
+            "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety)",
+            "revision": "",
+            "signed": "11/23/2026",
+            "seller": "Sarah Gorski, Sam Gorski"
+          }
+        ],
+        "dropped": []
+      },
+      "review:0": {
+        "responseFlags": [],
+        "keyAnswers": {
+          "spq_7e": "na",
+          "hoa_any_no": "na",
+          "fire_clearance": "na",
+          "fire_clearance_item": "",
+          "fhds": "yes"
+        },
+        "dropped": [],
+        "incomplete": false,
+        "selections": [
+          "6 of 6 - Homeowner's Guide - Signature.pdf: all 1pp (classifier bypassed)",
+          "5063 O Sullivan  WHSD.pdf: all 1pp (classifier bypassed)",
+          "5063 O Sullivan LA AVID.pdf: all 3pp (classifier bypassed)",
+          "5063 O Sullivan EQHR.pdf: all 2pp (classifier bypassed)",
+          "5063 O Sullivan FHDS.pdf: all 4pp (classifier bypassed)",
+          "5063 O Sullivan LPD.pdf: all 2pp (classifier bypassed)",
+          "5063 O Sullivan SBSA.pdf: text-driven 0/15pp [none]",
+          "5063 O Sullivan SFLS.pdf: all 1pp (classifier bypassed)",
+          "5063 O Sullivan SIR Affiliated.pdf: all 3pp (classifier bypassed)",
+          "5063 O Sullivan SIR Privacy (1).pdf: all 4pp (classifier bypassed)"
+        ],
+        "reviewedPages": {
+          "6 of 6 - Homeowner's Guide - Signature.pdf": [
+            1
+          ],
+          "5063 O Sullivan  WHSD.pdf": [
+            1
+          ],
+          "5063 O Sullivan LA AVID.pdf": [
+            1,
+            2,
+            3
+          ],
+          "5063 O Sullivan EQHR.pdf": [
+            1,
+            2
+          ],
+          "5063 O Sullivan FHDS.pdf": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "5063 O Sullivan LPD.pdf": [
+            1,
+            2
+          ],
+          "5063 O Sullivan SFLS.pdf": [
+            1
+          ],
+          "5063 O Sullivan SIR Affiliated.pdf": [
+            1,
+            2,
+            3
+          ],
+          "5063 O Sullivan SIR Privacy (1).pdf": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "identify:1": {
+        "propertyAddress": "5062 O Sullivan",
+        "forms": [
+          {
+            "code": "WFDA",
+            "name": "Wildfire Disaster Advisory",
+            "revision": "12/25",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "WCMD",
+            "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+            "revision": "6/24",
+            "signed": "11/23/2026",
+            "seller": "Samuel W. Gorski, Sarah G. Gorski"
+          }
+        ],
+        "dropped": []
+      },
+      "review:1": {
+        "responseFlags": [],
+        "keyAnswers": {
+          "spq_7e": "na",
+          "hoa_any_no": "na",
+          "fire_clearance": "na",
+          "fire_clearance_item": "",
+          "fhds": "na"
+        },
+        "dropped": [],
+        "incomplete": false,
+        "selections": [
+          "5063 O Sullivan WCMD.pdf: all 1pp (classifier bypassed)",
+          "5063 O Sullivan WFDA.pdf: all 2pp (classifier bypassed)"
+        ],
+        "reviewedPages": {
+          "5063 O Sullivan WCMD.pdf": [
+            1
+          ],
+          "5063 O Sullivan WFDA.pdf": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "expect": {}
+}

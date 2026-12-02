@@ -1,0 +1,104 @@
+{
+ "deal": "9828 Easton Dr (review before 12-02)",
+ "rule": "Edelyn 2026-12-02 ('Explanations provided in ADM1'): a stored review with no review_version and an addendum in the package: every Yes-no-explanation is a glance ('check ... explains it'), never the email",
+ "date": "2026-12-02",
+ "source": "fixture built from the rule comment at netlify/functions/disclosure-intake-check-background.js:4761-4778 (no stored review)",
+ "address": "9828 Easton Dr, Beverly Hills, CA 90210",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "12/1/2026",
+   "seller": "Benjamin R. Bruno"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/24",
+   "signed": "12/1/2026",
+   "seller": "Benjamin R. Bruno"
+  },
+  {
+   "code": "ADM",
+   "name": "Addendum No. ONE (to TDS & SPQ)",
+   "revision": "6/25",
+   "signed": "12/1/2026",
+   "seller": "Benjamin R. Bruno"
+  }
+ ],
+ "flags": [
+  {
+   "form": "SPQ",
+   "item": "7A",
+   "issue": "yes_no_explanation",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": false
+  },
+  {
+   "form": "SPQ",
+   "item": "10A",
+   "issue": "yes_no_explanation",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": false
+  },
+  {
+   "form": "SPQ",
+   "item": "7D",
+   "issue": "yes_no_explanation",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "7D (painting within the past 12 months) is marked Yes, but neither the item 7 line nor Addendum No. ONE describes any painting",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": false
+  }
+ ],
+ "reconciled": {
+  "overall": "complete",
+  "present": [],
+  "still_needed": [],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "notInEmail": [
+   "SPQ 7A",
+   "SPQ 10A",
+   "SPQ 7D"
+  ],
+  "glance": [
+   "SPQ 7A: check Addendum No. ONE",
+   "SPQ 10A: check Addendum No. ONE",
+   "SPQ 7D: check Addendum No. ONE",
+   "explains it before asking"
+  ],
+  "email": [
+   "Thank you! This is received."
+  ]
+ }
+}

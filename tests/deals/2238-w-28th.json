@@ -1,0 +1,700 @@
+{
+  "deal": "2238 W 28th St",
+  "rule": "Megan 2026-11-24: never chase the Residential Earthquake Risk Disclosure Statement; the two ADU header-box flags become ONE fixed line naming the box",
+  "date": "2026-11-24",
+  "source": "stored job j_1a20b007f6c415fa",
+  "address": "2238 W 28th St, Los Angeles, CA 90018",
+  "senderName": "",
+  "auditList": "TDS\nSPQ\nAVID",
+  "reconciled": {
+    "overall": "outstanding",
+    "present": [],
+    "still_needed": [
+      "LA AVID"
+    ],
+    "verify": [],
+    "not_applicable": [],
+    "summary": ""
+  },
+  "stored": {
+    "docs": [
+      {
+        "n": 0,
+        "name": "24 - TDS - need Buyer SA.pdf"
+      },
+      {
+        "n": 1,
+        "name": "22 - SFLS - need Buyer.pdf"
+      },
+      {
+        "n": 2,
+        "name": "25 - SPQ - need Buyer.pdf"
+      },
+      {
+        "n": 3,
+        "name": "26 - EQ Hazard Report - need Buyer.pdf"
+      },
+      {
+        "n": 4,
+        "name": "14 - FVAC1 - need LA Buyer SA.pdf"
+      },
+      {
+        "n": 5,
+        "name": "32 - WCMD - need Buyer.pdf"
+      },
+      {
+        "n": 6,
+        "name": "30 - SBSA - need Buyer.pdf"
+      },
+      {
+        "n": 7,
+        "name": "33 - MCA - need Buyer.pdf"
+      },
+      {
+        "n": 8,
+        "name": "35 - Hazard Rcpt - need Buyer SA.pdf"
+      },
+      {
+        "n": 9,
+        "name": "36 - NSF - need Buyer.pdf"
+      },
+      {
+        "n": 10,
+        "name": "37 - LPD - need Buyer SA.pdf"
+      },
+      {
+        "n": 11,
+        "name": "42 - RECO LA Gas and Toilet - need Buyer.pdf"
+      },
+      {
+        "n": 12,
+        "name": "42 - REC Mold Disc - need Buyer.pdf"
+      },
+      {
+        "n": 13,
+        "name": "42 - RECO ESA - need Buyer.pdf"
+      },
+      {
+        "n": 14,
+        "name": "42 - RECO Low Flow Disc - need Buyer.pdf"
+      },
+      {
+        "n": 15,
+        "name": "42 - RECO Sq Ft Disc - need Buyer.pdf"
+      },
+      {
+        "n": 16,
+        "name": "45 - NHD Rcpt - unsigned.pdf"
+      },
+      {
+        "n": 17,
+        "name": "42 - RECO POSA Addlt Disc - unsigned.pdf"
+      },
+      {
+        "n": 18,
+        "name": "45 - NHD Report.pdf"
+      },
+      {
+        "n": 19,
+        "name": "CATC Privacy Policy - unsigned.pdf"
+      },
+      {
+        "n": 20,
+        "name": "CATC Disclaimer.pdf"
+      },
+      {
+        "n": 21,
+        "name": "Hazard Booklets - For Reference ONLY.pdf"
+      }
+    ],
+    "plan": [
+      [
+        {
+          "n": 0,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 1,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 2,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 3,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 4,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 5,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 6,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 7,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 8,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 9,
+          "skipBooklet": false,
+          "skipPages": []
+        }
+      ],
+      [
+        {
+          "n": 10,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 11,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 12,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 13,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 14,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 15,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 16,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 17,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 18,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 19,
+          "skipBooklet": false,
+          "skipPages": []
+        }
+      ],
+      [
+        {
+          "n": 20,
+          "skipBooklet": false,
+          "skipPages": []
+        },
+        {
+          "n": 21,
+          "skipBooklet": true,
+          "skipPages": []
+        }
+      ]
+    ],
+    "outs": {
+      "identify:0": {
+        "propertyAddress": "2238 W 28th St, Los Angeles, CA 90018",
+        "forms": [
+          {
+            "code": "SBSA",
+            "name": "Statewide Buyer and Seller Advisory",
+            "revision": "6/26",
+            "signed": "11/23/2026",
+            "seller": "Oliver Dallmer"
+          },
+          {
+            "code": "TDS",
+            "name": "Real Estate Transfer Disclosure Statement",
+            "revision": "6/24",
+            "signed": "11/23/2026",
+            "seller": "Oliver Dallmer"
+          },
+          {
+            "code": "HAZARD RECEIPT",
+            "name": "Earthquake/Environmental Hazards Booklet Receipt",
+            "revision": "9/10",
+            "signed": "11/23/2026",
+            "seller": "Oliver Dallmer"
+          },
+          {
+            "code": "SPQ",
+            "name": "Seller Property Questionnaire",
+            "revision": "6/26",
+            "signed": "11/23/2026",
+            "seller": "Oliver Dallmer"
+          },
+          {
+            "code": "FVAC",
+            "name": "FHA/VA Amendatory Clause",
+            "revision": "6/25",
+            "signed": "11/23/2026",
+            "seller": "Oliver Dallmer"
+          },
+          {
+            "code": "NSF",
+            "name": "Use of Non-Standard Forms Advisory",
+            "revision": "6/22",
+            "signed": "11/23/2026",
+            "seller": ""
+          },
+          {
+            "code": "MCA",
+            "name": "Market Conditions Advisory",
+            "revision": "6/24",
+            "signed": "11/23/2026",
+            "seller": "Oliver Dallmer"
+          },
+          {
+            "code": "SFLS",
+            "name": "Square Footage and Lot Size Advisory and Disclosure",
+            "revision": "12/24",
+            "signed": "11/23/2026",
+            "seller": "Oliver Dallmer"
+          },
+          {
+            "code": "WCMD",
+            "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+            "revision": "6/24",
+            "signed": "11/23/2026",
+            "seller": "Oliver Dallmer"
+          },
+          {
+            "code": "EQ",
+            "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety)",
+            "revision": "",
+            "signed": "11/23/2026",
+            "seller": "Oliver Dallmer"
+          }
+        ],
+        "dropped": []
+      },
+      "review:0": {
+        "responseFlags": [
+          {
+            "form": "SPQ",
+            "item": "7E(1)",
+            "issue": "unanswered",
+            "discrepancy_type": "",
+            "marked": "blank",
+            "should_be": "",
+            "reason": "7E is marked Yes (built before 1978), so 7E(1) must be answered, but both its Yes and No boxes are blank",
+            "other_form": "",
+            "document": "",
+            "source": "",
+            "addendum_item": "",
+            "pass_count": 2,
+            "pass_total": 2
+          },
+          {
+            "form": "SPQ",
+            "item": "additional dwelling units",
+            "issue": "answer_contradicts_package",
+            "discrepancy_type": "inconsistent",
+            "marked": "blank",
+            "should_be": "Yes",
+            "reason": "the TDS header box for a property with additional dwelling units is checked, and SPQ 8E discloses a permitted ADU built in 2023",
+            "other_form": "TDS",
+            "document": "",
+            "source": "",
+            "addendum_item": "",
+            "pass_count": 1,
+            "pass_total": 2
+          },
+          {
+            "form": "TDS",
+            "item": "C12",
+            "issue": "answer_contradicts_package",
+            "discrepancy_type": "inconsistent",
+            "marked": "Yes",
+            "should_be": "",
+            "reason": "SPQ 14D (CC&R's or other deed restrictions or obligations) is marked No",
+            "other_form": "SPQ",
+            "document": "",
+            "source": "",
+            "addendum_item": "",
+            "pass_count": 1,
+            "pass_total": 2
+          },
+          {
+            "form": "Earthquake",
+            "item": "1",
+            "issue": "answer_contradicts_package",
+            "discrepancy_type": "inconsistent",
+            "marked": "Doesn't Apply",
+            "should_be": "Yes",
+            "reason": "the TDS shows the property has a gas water heater, and the seller certifies in TDS D2 that it is braced, anchored or strapped",
+            "other_form": "TDS",
+            "document": "",
+            "source": "",
+            "addendum_item": "",
+            "pass_count": 1,
+            "pass_total": 2
+          },
+          {
+            "form": "SPQ",
+            "item": "14D",
+            "issue": "answer_contradicts_package",
+            "discrepancy_type": "inconsistent",
+            "marked": "No",
+            "should_be": "",
+            "reason": "The seller marked TDS C12 (CC&R's or other deed restrictions or obligations) Yes and explained that the property is in the Jefferson Park HPOZ, while SPQ 14D asks the same question and is marked No.",
+            "other_form": "TDS",
+            "document": "",
+            "source": "",
+            "addendum_item": "",
+            "pass_count": 1,
+            "pass_total": 2
+          },
+          {
+            "form": "Residential Earthquake Risk Disclosure Statement",
+            "item": "1",
+            "issue": "answer_contradicts_package",
+            "discrepancy_type": "inconsistent",
+            "marked": "Doesn't Apply",
+            "should_be": "",
+            "reason": "The TDS Section II A shows the property has a gas water heater, so whether it is braced should be answered Yes, No, or Don't Know rather than Doesn't Apply.",
+            "other_form": "TDS",
+            "document": "",
+            "source": "",
+            "addendum_item": "",
+            "pass_count": 1,
+            "pass_total": 2
+          },
+          {
+            "form": "SPQ",
+            "item": "ADU box",
+            "issue": "answer_contradicts_package",
+            "discrepancy_type": "inconsistent",
+            "marked": "blank",
+            "should_be": "",
+            "reason": "The TDS header box indicating the property has additional dwelling units is checked and SPQ 8E discloses a permitted ADU, but the matching SPQ page 1 header box is unchecked.",
+            "other_form": "TDS",
+            "document": "",
+            "source": "",
+            "addendum_item": "",
+            "pass_count": 1,
+            "pass_total": 2
+          }
+        ],
+        "keyAnswers": {
+          "spq_7e": "yes",
+          "hoa_any_no": "yes",
+          "fire_clearance": "no",
+          "fire_clearance_item": "17G",
+          "fhds": "na"
+        },
+        "dropped": [],
+        "incomplete": false,
+        "selections": [
+          "24 - TDS - need Buyer SA.pdf: all 3pp (classifier bypassed)",
+          "22 - SFLS - need Buyer.pdf: all 1pp (classifier bypassed)",
+          "25 - SPQ - need Buyer.pdf: all 5pp (classifier bypassed)",
+          "26 - EQ Hazard Report - need Buyer.pdf: all 1pp (classifier bypassed)",
+          "14 - FVAC1 - need LA Buyer SA.pdf: all 1pp (classifier bypassed)",
+          "32 - WCMD - need Buyer.pdf: all 1pp (classifier bypassed)",
+          "30 - SBSA - need Buyer.pdf: text-driven 0/15pp [none]",
+          "33 - MCA - need Buyer.pdf: all 2pp (classifier bypassed)",
+          "35 - Hazard Rcpt - need Buyer SA.pdf: all 1pp (classifier bypassed)",
+          "36 - NSF - need Buyer.pdf: all 1pp (classifier bypassed)"
+        ],
+        "reviewedPages": {
+          "24 - TDS - need Buyer SA.pdf": [
+            1,
+            2,
+            3
+          ],
+          "22 - SFLS - need Buyer.pdf": [
+            1
+          ],
+          "25 - SPQ - need Buyer.pdf": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "26 - EQ Hazard Report - need Buyer.pdf": [
+            1
+          ],
+          "14 - FVAC1 - need LA Buyer SA.pdf": [
+            1
+          ],
+          "32 - WCMD - need Buyer.pdf": [
+            1
+          ],
+          "33 - MCA - need Buyer.pdf": [
+            1,
+            2
+          ],
+          "35 - Hazard Rcpt - need Buyer SA.pdf": [
+            1
+          ],
+          "36 - NSF - need Buyer.pdf": [
+            1
+          ]
+        }
+      },
+      "identify:1": {
+        "propertyAddress": "2238 W 28th St, Los Angeles, CA 90018",
+        "forms": [
+          {
+            "code": "NHD",
+            "name": "Natural Hazard Disclosure Report (MyNHD, incl. Environmental Report)",
+            "revision": "",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "NHD Receipt",
+            "name": "NHD Receipt - Natural Hazard Disclosure Statement Signature/Acknowledgment Page (MyNHD)",
+            "revision": "",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "LPD",
+            "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+            "revision": "6/26",
+            "signed": "11/23/2026",
+            "seller": "Oliver Dallmer"
+          },
+          {
+            "code": "RECO-ESA",
+            "name": "Advisory Regarding Completing Documents Electronically (Real Estate Collective)",
+            "revision": "",
+            "signed": "11/23/2026",
+            "seller": ""
+          },
+          {
+            "code": "RECO-POSA",
+            "name": "Point-of-Sale Advisory / Local Area Ordinances & Disclosures (Real Estate Collective)",
+            "revision": "10/20",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "RECO-MOLD",
+            "name": "Mold Disclosure (Real Estate Collective)",
+            "revision": "",
+            "signed": "11/23/2026",
+            "seller": ""
+          },
+          {
+            "code": "RECO-GAS",
+            "name": "Disclosure of City of Los Angeles Seismic Gas Shutoff Valve Ordinance (Real Estate Collective)",
+            "revision": "",
+            "signed": "11/23/2026",
+            "seller": ""
+          },
+          {
+            "code": "RECO-LOWFLOW",
+            "name": "Disclosure of City of Los Angeles Low-Flow Retrofit Ordinance (Real Estate Collective)",
+            "revision": "",
+            "signed": "11/23/2026",
+            "seller": ""
+          },
+          {
+            "code": "RECO-SQFT",
+            "name": "Square Footage, Lot Size and Boundary Lines Advisory (Real Estate Collective)",
+            "revision": "",
+            "signed": "11/23/2026",
+            "seller": ""
+          },
+          {
+            "code": "CATC-PRIVACY",
+            "name": "CA-TC Transaction Coordination Privacy Policy",
+            "revision": "",
+            "signed": "",
+            "seller": ""
+          }
+        ],
+        "dropped": []
+      },
+      "review:1": {
+        "responseFlags": [],
+        "keyAnswers": {
+          "spq_7e": "na",
+          "hoa_any_no": "na",
+          "fire_clearance": "na",
+          "fire_clearance_item": "",
+          "fhds": "na"
+        },
+        "dropped": [],
+        "incomplete": false,
+        "selections": [
+          "37 - LPD - need Buyer SA.pdf: all 2pp (classifier bypassed)",
+          "42 - RECO LA Gas and Toilet - need Buyer.pdf: all 1pp (classifier bypassed)",
+          "42 - REC Mold Disc - need Buyer.pdf: all 1pp (classifier bypassed)",
+          "42 - RECO ESA - need Buyer.pdf: all 1pp (classifier bypassed)",
+          "42 - RECO Low Flow Disc - need Buyer.pdf: all 1pp (classifier bypassed)",
+          "42 - RECO Sq Ft Disc - need Buyer.pdf: all 1pp (classifier bypassed)",
+          "45 - NHD Rcpt - unsigned.pdf: all 1pp (classifier bypassed)",
+          "42 - RECO POSA Addlt Disc - unsigned.pdf: all 8pp (classifier bypassed)",
+          "45 - NHD Report.pdf: text-driven 2/32pp [2,10]",
+          "CATC Privacy Policy - unsigned.pdf: all 1pp (classifier bypassed)"
+        ],
+        "reviewedPages": {
+          "37 - LPD - need Buyer SA.pdf": [
+            1,
+            2
+          ],
+          "42 - RECO LA Gas and Toilet - need Buyer.pdf": [
+            1
+          ],
+          "42 - REC Mold Disc - need Buyer.pdf": [
+            1
+          ],
+          "42 - RECO ESA - need Buyer.pdf": [
+            1
+          ],
+          "42 - RECO Low Flow Disc - need Buyer.pdf": [
+            1
+          ],
+          "42 - RECO Sq Ft Disc - need Buyer.pdf": [
+            1
+          ],
+          "45 - NHD Rcpt - unsigned.pdf": [
+            1
+          ],
+          "42 - RECO POSA Addlt Disc - unsigned.pdf": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "45 - NHD Report.pdf": [
+            2,
+            10
+          ],
+          "CATC Privacy Policy - unsigned.pdf": [
+            1
+          ]
+        }
+      },
+      "identify:2": {
+        "propertyAddress": "2238 W 28th St, Los Angeles, CA 90018",
+        "forms": [
+          {
+            "code": "RERDS",
+            "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety, 2020 Edition)",
+            "revision": "",
+            "signed": "",
+            "seller": "Oliver Dallmer"
+          },
+          {
+            "code": "HERS Receipt",
+            "name": "What Is Your Home Energy Rating? Booklet Receipt (CEC-400-2009-008-BR-REV1 acknowledgment page)",
+            "revision": "6/11",
+            "signed": "",
+            "seller": "Oliver Dallmer"
+          },
+          {
+            "code": "EHB",
+            "name": "Residential Environmental Hazards: A Guide for Homeowners, Homebuyers, Landlords and Tenants (booklet only, no receipt page)",
+            "revision": "1/11",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "Lead Pamphlet",
+            "name": "Protect Your Family From Lead in Your Home (EPA/CPSC/HUD pamphlet)",
+            "revision": "1/26",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "HERS Booklet",
+            "name": "What Is Your Home Energy Rating? (California Energy Commission HERS booklet)",
+            "revision": "6/11",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "EQ Guide",
+            "name": "Homeowner's Guide to Earthquake Safety (California Seismic Safety Commission, 2020 Edition)",
+            "revision": "",
+            "signed": "",
+            "seller": ""
+          }
+        ],
+        "dropped": []
+      },
+      "review:2": {
+        "responseFlags": [],
+        "keyAnswers": {
+          "spq_7e": "na",
+          "hoa_any_no": "na",
+          "fire_clearance": "na",
+          "fire_clearance_item": "",
+          "fhds": "na"
+        },
+        "dropped": [],
+        "incomplete": false,
+        "selections": [
+          "CATC Disclaimer.pdf: all 1pp (classifier bypassed)",
+          "Hazard Booklets - For Reference ONLY.pdf: text-driven 0/122pp [none] (earthquake guide booklet pp84-122: 12 page(s) not reviewed, its blank statement skipped because a separate copy is in this delivery) +scan-classified 0/19 scanned pp [none]"
+        ],
+        "reviewedPages": {
+          "CATC Disclaimer.pdf": [
+            1
+          ]
+        }
+      }
+    }
+  },
+  "expect": {
+    "email": [
+      "SPQ Top of page (above section 1): box to be checked since there are additional dwelling units."
+    ],
+    "notInEmail": [
+      "Residential Earthquake Risk",
+      "Earthquake 1",
+      "braced",
+      "Doesn't Apply",
+      "ADU box",
+      "additional dwelling units.\n- SPQ Top of page"
+    ],
+    "glance": [],
+    "notInGlance": [
+      "earthquake"
+    ]
+  }
+}

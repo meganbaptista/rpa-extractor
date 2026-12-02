@@ -1,0 +1,978 @@
+{
+ "deal": "533 Lincoln Blvd",
+ "rule": "Megan 2026-11-02/03 (533 Lincoln): one line per question (SPQ 5B/6H/7A/9A were asked twice across batches; onePerQuestion) and a form code on the versions sheet matches only that code (TOA 6/23 'to SPQ' is not an outdated SPQ 6/26)",
+ "date": "2026-11-02",
+ "source": "stored job j_1a19815c578b4487",
+ "address": "533 Lincoln Blvd, Santa Monica, CA 90402",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "MCA",
+   "SBSA"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "I1S6022 FD Lincoln Fire Incident Report (1).pdf"
+   },
+   {
+    "n": 1,
+    "name": "I1S6022 FD Significant Incident log (1).pdf"
+   },
+   {
+    "n": 2,
+    "name": "I1S6022 FD Investigation Report (1).pdf"
+   },
+   {
+    "n": 3,
+    "name": "RFR 533 Lincoln.pdf"
+   },
+   {
+    "n": 4,
+    "name": "Agent Visual Inspection Disclosure #1 - 624 (1).pdf"
+   },
+   {
+    "n": 5,
+    "name": "Trust Advisory - 625.pdf"
+   },
+   {
+    "n": 6,
+    "name": "NHD_Report_(25).pdf"
+   },
+   {
+    "n": 7,
+    "name": "[LPD]_Lead-Based_Paint_and_Lead-Based_Paint_Hazards_Disclosure,_Acknowledgment_and_Addendum.pdf"
+   },
+   {
+    "n": 8,
+    "name": "[SFLS]_Square_Footage_and_Lot_Size_Disclosure_and_Advisory.pdf"
+   },
+   {
+    "n": 9,
+    "name": "[SPQ]_Seller_Property_Questionnaire.pdf"
+   },
+   {
+    "n": 10,
+    "name": "[TDS]_Real_Estate_Transfer_Disclosure_Statement.pdf"
+   },
+   {
+    "n": 11,
+    "name": "Disclosure Package.pdf"
+   },
+   {
+    "n": 12,
+    "name": "BBBD7FB7-D95E-4F57-A561-F01E4EB22B70 (2).pdf"
+   },
+   {
+    "n": 13,
+    "name": "D150BAAE-9B0B-4B12-A8E1-69C09E20FBDE (2).pdf"
+   },
+   {
+    "n": 14,
+    "name": "PRELIM-LINKED-titleLOOK (2).PDF"
+   },
+   {
+    "n": 15,
+    "name": "766abb53-d8a6-4893-930b-be87d62034f5 (1).pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 1,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 2,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 3,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 4,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 5,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 6,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 7,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 8,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 9,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ],
+   [
+    {
+     "n": 10,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 11,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 12,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 13,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 14,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 15,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "533 Lincoln Boulevard, Santa Monica, CA 90402",
+    "forms": [
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "10/8/2026",
+      "seller": "The Anthony A Spaulding And Helen L Spaulding Trust (signed by Matthew Spaulding; Steven Mark Spaulding)"
+     },
+     {
+      "code": "TOA",
+      "name": "Text Overflow Addendum No. 1 (to SPQ)",
+      "revision": "6/23",
+      "signed": "10/8/2026",
+      "seller": "The Anthony A Spaulding And Helen L Spaulding Trust (signed by Matthew Spaulding; Steven Mark Spaulding)"
+     },
+     {
+      "code": "NHD",
+      "name": "Natural Hazard Disclosure Report (MyNHD, incl. Environmental Report)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "NHD Receipt",
+      "name": "Natural Hazard Disclosure Statement - Signature/Acknowledgment Page (MyNHD)",
+      "revision": "",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding"
+     },
+     {
+      "code": "TA",
+      "name": "Trust Advisory",
+      "revision": "6/25",
+      "signed": "9/22/2026",
+      "seller": "Anthony A. Spaulding and Helen Spaulding Trust dated (signed by Matthew Spaulding; Steven Mark Spaulding)"
+     },
+     {
+      "code": "AVID",
+      "name": "Agent Visual Inspection Disclosure",
+      "revision": "6/24",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+      "revision": "6/26",
+      "signed": "10/8/2026",
+      "seller": "The Anthony A Spaulding And Helen L Spaulding Trust (signed by Matthew Spaulding; Steven Mark Spaulding)"
+     },
+     {
+      "code": "RFR",
+      "name": "Receipt for Reports",
+      "revision": "12/25",
+      "signed": "",
+      "seller": "The Anthony A Spaulding And Helen L Spaulding Trust, The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "10/8/2026",
+      "seller": "The Anthony A Spaulding And Helen L Spaulding Trust (signed by Matthew Spaulding; Steven Mark Spaulding)"
+     },
+     {
+      "code": "SMFD-IR",
+      "name": "Santa Monica Fire Department Incident Report",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "SMFD-OC",
+      "name": "Santa Monica Fire Department Origin and Cause Full Report (Structure Fire Investigation)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "SMFD-SIL",
+      "name": "Santa Monica Fire Department Significant Incident Log",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "SPQ",
+      "item": "5B",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "Documents about the condition of the Property were prepared during the seller's ownership and are listed as in the seller's possession.",
+      "other_form": "",
+      "document": "the Receipt for Reports, which lists an Origin and Cause Full Report and Significant Incident Log from the Santa Monica Fire Department dated 8/9/2026, plus an Asbestos Report and a Lead Report in the seller's possession",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "6H",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The insurance document is dated the same day as the fire that caused extensive damage to the Property.",
+      "other_form": "",
+      "document": "the Receipt for Reports, which lists a Travelers insurance document dated 08/09/2026",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "6L",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "An explanation is provided, so this should be marked Yes. The item 6 explanation discloses the August 9, 2026 fire and the extensive damage to the interior and exterior.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The seller discloses that the main sewer line was replaced and that heating and fireplace repairs were made in the past 12 months, and the AVID notes that part of the garage was converted to an office and storage area.",
+      "other_form": "SPQ Text Overflow Addendum No. 1 and the AVID",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Heating: The heating system was repaired in the past 12 months. Appliances: The dishwasher was repaired in the past 6 months. Sewer: The main sewer line was repaired/replaced during the past 12 months. Fireplace: Repairs were made to the fireplace in the living room during the past 12 months",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1",
+      "source": "",
+      "addendum_item": "8. A",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8B",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The solar panel system was leased. It was partially damaged in the fire.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1",
+      "source": "",
+      "addendum_item": "8. B",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8B",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "SPQ 8B is marked Yes, which requires the seller to provide C.A.R. Form SOLAR, but no SOLAR form is in the package; please have the seller complete and provide the SOLAR form.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "9A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The Property sustained extensive fire damage on 8/9/2026, and an insurance document from Travelers is dated that same day.",
+      "other_form": "",
+      "document": "the Receipt for Reports, which lists a Travelers insurance document dated 08/09/2026",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "LPD",
+      "item": "1B",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "No",
+      "should_be": "",
+      "reason": "LPD 1B states the seller has no lead-based paint records or reports, but the Receipt for Reports lists a Lead Report (Lead XRF Results) in the seller's possession; please revise 1B to list the report and provide it to the buyer.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "15B",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The seller discloses in 7B and 8B that the solar panel system on the Property is leased.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "yes",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "I1S6022 FD Lincoln Fire Incident Report (1).pdf: image-classified 0/24pp [none]",
+     "I1S6022 FD Significant Incident log (1).pdf: all 3pp (classifier bypassed) [scanned: 3]",
+     "I1S6022 FD Investigation Report (1).pdf: text-driven 0/13pp [none]",
+     "RFR 533 Lincoln.pdf: all 2pp (classifier bypassed)",
+     "Agent Visual Inspection Disclosure #1 - 624 (1).pdf: all 3pp (classifier bypassed)",
+     "Trust Advisory - 625.pdf: all 2pp (classifier bypassed)",
+     "NHD_Report_(25).pdf: text-driven 2/30pp [1,9]",
+     "[LPD]_Lead-Based_Paint_and_Lead-Based_Paint_Hazards_Disclosure,_Acknowledgment_and_Addendum.pdf: all 2pp (classifier bypassed)",
+     "[SFLS]_Square_Footage_and_Lot_Size_Disclosure_and_Advisory.pdf: all 1pp (classifier bypassed)",
+     "[SPQ]_Seller_Property_Questionnaire.pdf: all 6pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "I1S6022 FD Significant Incident log (1).pdf": [
+      1,
+      2,
+      3
+     ],
+     "RFR 533 Lincoln.pdf": [
+      1,
+      2
+     ],
+     "Agent Visual Inspection Disclosure #1 - 624 (1).pdf": [
+      1,
+      2,
+      3
+     ],
+     "Trust Advisory - 625.pdf": [
+      1,
+      2
+     ],
+     "NHD_Report_(25).pdf": [
+      1,
+      9
+     ],
+     "[LPD]_Lead-Based_Paint_and_Lead-Based_Paint_Hazards_Disclosure,_Acknowledgment_and_Addendum.pdf": [
+      1,
+      2
+     ],
+     "[SFLS]_Square_Footage_and_Lot_Size_Disclosure_and_Advisory.pdf": [
+      1
+     ],
+     "[SPQ]_Seller_Property_Questionnaire.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "identify:1": {
+    "propertyAddress": "533 Lincoln Boulevard, Santa Monica, CA 90402",
+    "forms": [
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "TOA",
+      "name": "Text Overflow Addendum",
+      "revision": "6/23",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+      "revision": "6/26",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "WFDA",
+      "name": "Wildfire Disaster Advisory",
+      "revision": "12/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "TA",
+      "name": "Trust Advisory",
+      "revision": "6/25",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "RCSD-S",
+      "name": "Representative Capacity Signature Disclosure (For Seller Representatives)",
+      "revision": "6/23",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding, Co-Trustee; Steven Mark Spaulding, Co-Trustee - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "RERDS",
+      "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety, 2020 Edition)",
+      "revision": "",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "NHD",
+      "name": "Natural Hazard Disclosure Report (MyNHD)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "NHD Receipt",
+      "name": "Natural Hazard Disclosure Statement Signature/Acknowledgment Page (MyNHD)",
+      "revision": "",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding"
+     },
+     {
+      "code": "Booklet Receipt",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Compass Receipt for Links to Booklets)",
+      "revision": "5/26",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "LAD",
+      "name": "Local Area Disclosures - Greater Los Angeles and Surrounding Areas (Compass)",
+      "revision": "9/25",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "SMRETDS",
+      "name": "Santa Monica Real Estate Transfer Disclosure Statement (Historic Status, SMMC Chapter 9.33)",
+      "revision": "",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "PTR",
+      "name": "Preliminary Title Report (Lawyers Title)",
+      "revision": "2/23",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "PTR Advisory",
+      "name": "Buyer Preliminary Title Report Advisory (Compass)",
+      "revision": "6/22",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "EHA",
+      "name": "Environmental Hazards Advisory, Acknowledgement, and Agreement (Compass)",
+      "revision": "11/19",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "WRSA",
+      "name": "California Water Restrictions, Shortages and Conservation Advisory (Compass)",
+      "revision": "6/22",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "AIA",
+      "name": "Artificial Intelligence (AI) Advisory (Compass)",
+      "revision": "8/26",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding"
+     },
+     {
+      "code": "ABAD",
+      "name": "Affiliated Business Arrangement Disclosure Statement (Compass, SoCal)",
+      "revision": "1/26",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "ESA",
+      "name": "Advisory Regarding Completing Documents Electronically (Compass)",
+      "revision": "10/15",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding"
+     },
+     {
+      "code": "SPB",
+      "name": "Seller or Tenant Acknowledgment of Obligation to Secure and Protect Personal Belongings (Compass)",
+      "revision": "12/18",
+      "signed": "10/8/2026",
+      "seller": "Matthew Spaulding; Steven Mark Spaulding - The Anthony A Spaulding And Helen L Spaulding Trust"
+     },
+     {
+      "code": "Asbestos Report",
+      "name": "Envirocheck Asbestos Results Summary",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "Lead XRF Report",
+      "name": "Lead XRF Results",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "Insurance Letter",
+      "name": "Travelers Insurance Friable Asbestos Notice Letter (Claim I1S6022)",
+      "revision": "1/26",
+      "signed": "",
+      "seller": ""
+     }
+    ],
+    "dropped": []
+   },
+   "review:1": {
+    "responseFlags": [
+     {
+      "form": "SPQ",
+      "item": "5C",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "TDS Section I lists a property insurance report regarding asbestos and lead, which is a document regarding the Property's condition prepared during the seller's ownership.",
+      "other_form": "TDS",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "6H",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The property suffered extensive fire damage on August 9, 2026, and the property insurance company prepared a report on the Property.",
+      "other_form": "",
+      "document": "the TDS Text Overflow Addendum",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "9A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The property suffered extensive fire damage on August 9, 2026, and the property insurance company prepared a report on the Property.",
+      "other_form": "",
+      "document": "the TDS Text Overflow Addendum",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The SPQ addendum states the main sewer line was replaced and the heating system and fireplace were repaired in the past 12 months.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "15D",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The seller marked TDS C2 Yes, disclosing shared walls on each side of the property.",
+      "other_form": "TDS",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8B",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "SPQ 8B is marked Yes for a solar power system, but the C.A.R. Form SOLAR that the form requires is not in the package; please provide the SOLAR form.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C1",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C2",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C9",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8A",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8B",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "5B",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the TDS lists a property insurance report regarding asbestos and lead, and the TDS Text Overflow Addendum states the property insurance company did a report and found asbestos on the property",
+      "other_form": "",
+      "document": "the TDS Section I listing and TDS Text Overflow Addendum",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "LPD",
+      "item": "1A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The seller wrote None for known lead-based paint, but the Lead XRF Results in the package show positive lead readings on the guest bedroom door, door casing, window sash and sill, the guest closet baseboards, door casing and window sash, the hallway and office door casings, the office door, and the exterior stucco walls.",
+      "other_form": "",
+      "document": "Lead XRF Results, 533 Lincoln Boulevard",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "LPD",
+      "item": "1B",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The seller wrote None for lead-based paint records or reports, but a Lead XRF Results report for the property is included in this package and should be listed.",
+      "other_form": "",
+      "document": "Lead XRF Results, 533 Lincoln Boulevard",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "yes",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "[TDS]_Real_Estate_Transfer_Disclosure_Statement.pdf: all 4pp (classifier bypassed)",
+     "Disclosure Package.pdf: text-driven 21/71pp [4,11,18,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,41,49]",
+     "BBBD7FB7-D95E-4F57-A561-F01E4EB22B70 (2).pdf: all 6pp (classifier bypassed)",
+     "D150BAAE-9B0B-4B12-A8E1-69C09E20FBDE (2).pdf: all 4pp (classifier bypassed)",
+     "PRELIM-LINKED-titleLOOK (2).PDF: text-driven 0/25pp [none] +scan-classified 0/1 scanned pp [none]",
+     "766abb53-d8a6-4893-930b-be87d62034f5 (1).pdf: all 3pp (classifier bypassed) [scanned: 1,3]"
+    ],
+    "reviewedPages": {
+     "[TDS]_Real_Estate_Transfer_Disclosure_Statement.pdf": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "Disclosure Package.pdf": [
+      4,
+      11,
+      18,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      41,
+      49
+     ],
+     "BBBD7FB7-D95E-4F57-A561-F01E4EB22B70 (2).pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "D150BAAE-9B0B-4B12-A8E1-69C09E20FBDE (2).pdf": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "766abb53-d8a6-4893-930b-be87d62034f5 (1).pdf": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  }
+ },
+ "formVersions": [
+  {
+   "key": "SPQ",
+   "version": "6/26"
+  },
+  {
+   "key": "TDS",
+   "version": "6/24"
+  },
+  {
+   "key": "LPD",
+   "version": "6/26"
+  }
+ ],
+ "expect": {
+  "email": [
+   "SPQ 5B",
+   "SPQ 6H",
+   "SPQ 9A",
+   "LPD 1A"
+  ],
+  "notInEmail": [
+   "insurance company prepared a report",
+   "The SPQ addendum states the main sewer",
+   "property insurance company did a report",
+   "Text Overflow Addendum"
+  ],
+  "glance": []
+ }
+}

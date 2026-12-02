@@ -1,0 +1,55 @@
+{
+ "deal": "28935 Palos Verdes Dr E",
+ "rule": "2026-09-17: the compliance list's only FHDS line reads like a check ('FHDS w. Boxes Checked...'); with no FHDS in the package it is a REQUEST in the email, not a VERIFY",
+ "date": "2026-09-17",
+ "source": "fixture built from the rule comment at netlify/functions/disclosure-intake-check-background.js:4532 (no stored review)",
+ "address": "28935 Palos Verdes Dr E, Rancho Palos Verdes, CA 90275",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "9/15/2026",
+   "seller": "PV Seller"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/24",
+   "signed": "9/15/2026",
+   "seller": "PV Seller"
+  },
+  {
+   "code": "AVID",
+   "name": "Agent Visual Inspection Disclosure",
+   "revision": "12/22",
+   "signed": "9/15/2026",
+   "seller": ""
+  }
+ ],
+ "flags": [],
+ "keyAnswers": {
+  "fhds": "na"
+ },
+ "reconciled": {
+  "overall": "complete",
+  "present": [],
+  "still_needed": [],
+  "verify": [
+   {
+    "item": "FHDS w. Boxes Checked in Sec 2 and YES Checked in Sec 3",
+    "note": "Confirm FHDS Section 2 boxes are checked and Section 3 is marked YES"
+   }
+  ],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "email": [
+   "FHDS w. Boxes Checked in Sec 2"
+  ],
+  "notInGlance": [
+   "FHDS"
+  ]
+ }
+}

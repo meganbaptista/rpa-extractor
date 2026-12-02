@@ -1,0 +1,17 @@
+{
+ "deal": "3175 Sunburst Pl (SPQ 15D)",
+ "rule": "Megan 2026-11-24 (3175 Sunburst, her option #2): SPQ 15D Yes with its own line blank, explained only on TDS C2; one read said no explanation, the other misplaced. Each form stands on its own: asked",
+ "source": "fixture built from the rule comment at disclosure-intake-check-background.js:3275 (the stored review never raised 15D)",
+ "date": "2026-11-24",
+ "address": "3175 Sunburst Pl, Thousand Oaks, CA 91360",
+ "forms": [
+  { "code": "TDS", "name": "Real Estate Transfer Disclosure Statement", "revision": "6/24", "signed": "11/20/2026", "seller": "Test Seller" },
+  { "code": "SPQ", "name": "Seller Property Questionnaire", "revision": "6/26", "signed": "11/20/2026", "seller": "Test Seller" }
+ ],
+ "flags": [
+  { "form": "SPQ", "item": "15D", "issue": "yes_no_explanation", "marked": "Yes", "reason": "15D is marked Yes but no explanation is given on the SPQ; the related note is only on the TDS (C2)", "pass_count": 1, "pass_total": 2 },
+  { "form": "SPQ", "item": "15D", "issue": "explanation_misplaced", "marked": "Yes", "found_on": "TDS C2", "reason": "the shared wall and fence are explained only on TDS C2", "pass_count": 1, "pass_total": 2 }
+ ],
+ "reconciled": { "overall": "complete", "present": [], "still_needed": [], "verify": [], "not_applicable": [], "summary": "" },
+ "expect": { "email": ["SPQ 15D"] }
+}

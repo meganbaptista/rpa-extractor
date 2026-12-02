@@ -41,7 +41,12 @@ assert.ok(!solar.includes('SOLAR 5A'), 'the MLS mismatch is held back');
 assert.ok(t.held.some((h) => /SOLAR 5A/.test(h.item) && /MLS/.test(h.why)), 'SOLAR 5A held: an MLS mismatch');
 assert.ok(t.held.some((h) => /13B\(2\)/.test(h.item)), 'SPQ 13B(2) held: minor wording');
 assert.ok(!JSON.stringify(t).includes('"7E"'), 'SPQ 7E vs the earthquake statement is never asked or listed');
-assert.deepStrictEqual(t.glance.map((g) => g.item).sort(), ['NHD seller signature', 'SFLS', 'SOLAR 3E', 'TDS II A'].sort(), 'check/confirm items are "Needs a human glance"');
+assert.deepStrictEqual(t.glance.map((g) => g.item).sort(), ['NHD seller signature', 'SOLAR 3E', 'TDS II A'].sort(), 'check/confirm items are "Needs a human glance"; never the SFLS note (Megan 2026-10-12)');
+// "Addendum No. ONE" is not the end of a sentence (9828 Easton, 2026-12-02: the line read "SPQ 8A: Addendum No.").
+{
+  const e = T.triage({ verify: [{ item: 'SPQ 8A', short: 'Addendum No. ONE discloses a 2023 roof leak (scanned page, look at the mark)' }] });
+  assert.ok(/discloses a 2023 roof leak/.test(e.glance[0].why), 'kept past "No."');
+}
 assert.ok(t.held.some((h) => /SPQ 7A, SPQ 7B/.test(h.item) && /spot-check/.test(h.why)), 'addendum explanations: one held line');
 assert.strictEqual(t.trimmed, false);
 

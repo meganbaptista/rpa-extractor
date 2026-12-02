@@ -1,0 +1,338 @@
+{
+ "deal": "15408 Sutton St",
+ "rule": "Megan 2026-11-24 (15408 Sutton): an unchecked TDS II A box beside a checked one (Pool with no Pool/Spa Heater) is never asked; stored review has no such flag, so this locks the invariant that real blanks the form requires are still asked",
+ "date": "2026-11-05",
+ "source": "stored job j_1a1a84c8adaee0e1",
+ "address": "15408 Sutton St, Sherman Oaks, CA 91403",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "NHD Statement",
+   "Earthquake Booklet Receipt",
+   "San Fernando Local Area Disclosures"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "15408 Sutton - TDS(no Sub to be checked), SPQ,FHDS,EQ,LPD,SBSA,WCMD,LA-AVID,WFDA - BTS.pdf"
+   },
+   {
+    "n": 1,
+    "name": "15408 Sutton - TA,DIA,SFLS&PubRec,MCA - BTS.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 1,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "15408 Sutton St, Sherman Oaks, CA 91403",
+    "forms": [
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "10/27/2026",
+      "seller": "The Joseph Kohan Trust, 12/24/2019"
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "10/27/2026",
+      "seller": "The Joseph Kohan Trust, 12/24/2019"
+     },
+     {
+      "code": "FHDS",
+      "name": "Fire Hardening and Defensible Space Disclosure and Addendum",
+      "revision": "6/25",
+      "signed": "",
+      "seller": "The Joseph Kohan Trust, 12/24/2019"
+     },
+     {
+      "code": "DSDT",
+      "name": "Defensible Space Decision Tree",
+      "revision": "6/22",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "EQ",
+      "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety)",
+      "revision": "",
+      "signed": "10/27/2026",
+      "seller": "The Joseph Kohan Trust, 12/24/2019"
+     },
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+      "revision": "6/26",
+      "signed": "10/27/2026",
+      "seller": "The Joseph Kohan Trust, 12/24/2019"
+     },
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "11/3/2026",
+      "seller": "The Joseph Kohan Trust, 12/24/2019"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "10/27/2026",
+      "seller": "The Joseph Kohan Trust, 12/24/2019"
+     },
+     {
+      "code": "AVID",
+      "name": "Agent Visual Inspection Disclosure",
+      "revision": "6/24",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "WFDA",
+      "name": "Wildfire Disaster Advisory",
+      "revision": "12/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "TA",
+      "name": "Trust Advisory",
+      "revision": "6/25",
+      "signed": "9/17/2026",
+      "seller": "The Joseph Kohan Trust"
+     },
+     {
+      "code": "DIA",
+      "name": "Disclosure Information Advisory (For Sellers)",
+      "revision": "12/25",
+      "signed": "9/17/2026",
+      "seller": "The Joseph Kohan Trust"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "9/17/2026",
+      "seller": "The Joseph Kohan Trust"
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "9/17/2026",
+      "seller": "The Joseph Kohan Trust"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "TDS",
+      "item": "Section I",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "none of the Section I (Substituted Disclosures) boxes is checked; one of them, usually 'No substituted disclosures for this transfer', should be",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "TDS",
+      "item": "C16",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "neither Yes nor No is marked for C16 (lawsuits or claims affecting the property)",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "SPQ",
+      "item": "6J",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "neither Yes nor No is marked for 6J (non-compliant plumbing fixtures under Civil Code 1101.3)",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "SPQ",
+      "item": "7A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "on TDS C4 the seller states the house was completely renovated in 2021 to 2022 with no permit, and SPQ 6L discloses two bathrooms added",
+      "other_form": "TDS",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "SPQ",
+      "item": "7E",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "7E(1) and 7E(2) are both marked Yes (lead-based paint renovations started or completed), but no explanation is provided",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "SPQ",
+      "item": "8A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "on TDS Section II B the seller discloses the roof above the garage was leaking and was fixed, and 8A includes past roof defects that have been repaired",
+      "other_form": "TDS",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "SPQ",
+      "item": "10C",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "neither Yes nor No is marked for 10C (rivers, streams, flood channels, underground springs, high water table, floods or tides)",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "SPQ",
+      "item": "13B",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "neither Yes nor No is marked for 13B (operational sprinklers on the Property)",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "yes",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "yes"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "15408 Sutton - TDS(no Sub to be checked), SPQ,FHDS,EQ,LPD,SBSA,WCMD,LA-AVID,WFDA - BTS.pdf: image-classified 11/36pp [1,2,4,5,6,7,8,9,10,13,14] [scanned: 1,2,4,5,6,7,8,9,10,13,14]",
+     "15408 Sutton - TA,DIA,SFLS&PubRec,MCA - BTS.pdf: all 11pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "15408 Sutton - TDS(no Sub to be checked), SPQ,FHDS,EQ,LPD,SBSA,WCMD,LA-AVID,WFDA - BTS.pdf": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      13,
+      14
+     ],
+     "15408 Sutton - TA,DIA,SFLS&PubRec,MCA - BTS.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "TDS C16",
+   "TDS Section I",
+   "SPQ 6J",
+   "SPQ 13B"
+  ],
+  "notInEmail": [
+   "Pool/Spa Heater"
+  ],
+  "glance": []
+ }
+}

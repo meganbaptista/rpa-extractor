@@ -1,0 +1,128 @@
+{
+ "deal": "9828 Easton Dr (possible match)",
+ "rule": "Megan 2026-12-02: a Yes the review matched to an addendum sentence goes to Needs a human glance with the sentence word for word ('Confirm it covers this'), never the email; the other read's 'no explanation' for it is dropped; a Yes with no match is asked",
+ "date": "2026-12-02",
+ "source": "fixture built from the rule comment at netlify/functions/disclosure-intake-check-background.js:4738-4760 (no stored review)",
+ "address": "9828 Easton Dr, Beverly Hills, CA 90210",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "12/1/2026",
+   "seller": "Benjamin R. Bruno"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/24",
+   "signed": "12/1/2026",
+   "seller": "Benjamin R. Bruno"
+  },
+  {
+   "code": "ADM",
+   "name": "Addendum No. ONE (to TDS & SPQ)",
+   "revision": "6/25",
+   "signed": "12/1/2026",
+   "seller": "Benjamin R. Bruno"
+  }
+ ],
+ "flags": [
+  {
+   "form": "SPQ",
+   "item": "7A",
+   "issue": "explanation_possible_match",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "7A is marked Yes; Addendum No. ONE describes roof work that may be what 7A refers to",
+   "other_form": "",
+   "document": "Addendum No. ONE",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 1,
+   "pass_total": 2,
+   "from_scan": false,
+   "quote": "Roof leaked in 2023 and was repaired by a licensed roofer",
+   "review_version": 2
+  },
+  {
+   "form": "SPQ",
+   "item": "7A",
+   "issue": "yes_no_explanation",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 1,
+   "pass_total": 2,
+   "from_scan": false,
+   "review_version": 2
+  },
+  {
+   "form": "SPQ",
+   "item": "10A",
+   "issue": "explanation_possible_match",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "10A is marked Yes; Addendum No. ONE describes water in the garage",
+   "other_form": "",
+   "document": "Addendum No. ONE",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": false,
+   "quote": "Water came into the garage from the upper deck in 2022; the deck was resealed",
+   "review_version": 2
+  },
+  {
+   "form": "SPQ",
+   "item": "7D",
+   "issue": "yes_no_explanation",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "7D (painting within the past 12 months) is marked Yes, but neither the item 7 line nor Addendum No. ONE describes any painting",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": false,
+   "review_version": 2
+  }
+ ],
+ "reconciled": {
+  "overall": "complete",
+  "present": [],
+  "still_needed": [],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "email": [
+   "SPQ 7D"
+  ],
+  "notInEmail": [
+   "SPQ 7A",
+   "SPQ 10A"
+  ],
+  "glance": [
+   "SPQ 7A: Addendum No. ONE says 'Roof leaked in 2023",
+   "Confirm it covers this",
+   "SPQ 10A: Addendum No. ONE says 'Water came into the garage"
+  ],
+  "notInGlance": [
+   "SPQ 7A: marked Yes but no explanation",
+   "SPQ 7D"
+  ]
+ }
+}

@@ -1,0 +1,677 @@
+{
+ "deal": "2643 34th St",
+ "rule": "Megan 2026-11-02: the sellers' 2018 purchase TDS is a prior sale, so its flags (220V location, Section I/III, operating condition) are dropped; SPQ 8B 'no SOLAR form included' is not chased when the SOLAR form is in the package",
+ "date": "2026-11-02",
+ "source": "stored job j_1a19356d440ba1e7",
+ "address": "2643 34th St, Santa Monica, CA 90405",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "LA AVID"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "Sellers 2018 Purchase Disclosure_Reports Package .pdf"
+   },
+   {
+    "n": 1,
+    "name": "Sellers Disclosures 2643.pdf"
+   },
+   {
+    "n": 2,
+    "name": "NHD Report 2643.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ],
+   [
+    {
+     "n": 1,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 2,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "2643 34th Street, Santa Monica, CA 90405",
+    "forms": [
+     {
+      "code": "LAD",
+      "name": "Local Area Disclosures and Commission Agreement - Los Angeles County (Berkshire Hathaway HomeServices California Properties)",
+      "revision": "3/18",
+      "signed": "8/23/2018",
+      "seller": "James J Ko, Elizabeth C Ko"
+     },
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "4/14",
+      "signed": "8/8/2018",
+      "seller": "James J. Ko, Elizabeth C. Ko"
+     },
+     {
+      "code": "AVID",
+      "name": "Agent Visual Inspection Disclosure (Listing Agent - Sotheby's International Realty)",
+      "revision": "11/13",
+      "signed": "8/24/2018",
+      "seller": "James J. Ko, Elizabeth C. Ko"
+     },
+     {
+      "code": "AVID",
+      "name": "Agent Visual Inspection Disclosure (Buyer's Agent - Berkshire Hathaway)",
+      "revision": "11/13",
+      "signed": "9/6/2018",
+      "seller": "James J Ko, Elizabeth C Ko"
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/18",
+      "signed": "8/8/2018",
+      "seller": "James J. Ko, Elizabeth C. Ko"
+     },
+     {
+      "code": "EHB Receipt",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Homeowner's Guide to Environmental Hazards and Earthquake Safety, Federal Lead booklet, Toxic Mold Update, Home Energy Rating booklet)",
+      "revision": "9/10",
+      "signed": "8/24/2018",
+      "seller": "James Ko, Elizabeth Ko"
+     },
+     {
+      "code": "NHD Receipt",
+      "name": "NHD Receipt - Natural Hazard Disclosure Statement signature/acknowledgment page (Disclosure Source)",
+      "revision": "",
+      "signed": "8/24/2018",
+      "seller": "James Ko, Elizabeth Ko"
+     },
+     {
+      "code": "WDO",
+      "name": "Wood Destroying Pests and Organisms Inspection Report (Brothers Termite Company)",
+      "revision": "10/01",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "HOME INSPECTION",
+      "name": "General Home Inspection Report (Bass Building Inspection)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "CHIMNEY",
+      "name": "Chimney Inspection Report (Certified Chimney Inspectors)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "POOL",
+      "name": "Pool & Spa Inspection Report (Bob Culver Pools)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "ROOF",
+      "name": "Roof Inspection Letter (Economy Roofing)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "SEWER",
+      "name": "Sewer Line Inspection Report (Drain-Aid)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "DRAINAGE",
+      "name": "Foundation and Surface Drainage Report (McGrath Contracting)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "TDS",
+      "item": "Section I",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "none of the Section I (Substituted Disclosures) boxes is checked; one of them, usually 'No substituted disclosures for this transfer', should be",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "TDS",
+      "item": "II A",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "the question asking whether any of the checked items are not in operating condition has neither Yes nor No marked",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "TDS",
+      "item": "II A 220 Volt Wiring",
+      "issue": "detail_incomplete",
+      "discrepancy_type": "",
+      "marked": "present",
+      "should_be": "",
+      "reason": "the location is left blank",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "TDS",
+      "item": "Section III",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "",
+      "should_be": "",
+      "reason": "TDS page 3 of 3 is not included in the package, so Section III (the listing agent's Inspection Disclosure) and the seller signature block cannot be confirmed; please resend the complete TDS with Section III completed and page 3 signed",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "TDS",
+      "item": "II A operating condition",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "neither Yes nor No is checked for whether any of the listed items are not in operating condition",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2,
+      "from_scan": true
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "no",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "L6",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "Sellers 2018 Purchase Disclosure_Reports Package .pdf: text-driven 0/161pp [none] +scan-classified 6/12 scanned pp [12,13,21,22,23,24] [scanned: 12,13,21,22,23,24]"
+    ],
+    "reviewedPages": {
+     "Sellers 2018 Purchase Disclosure_Reports Package .pdf": [
+      12,
+      13,
+      21,
+      22,
+      23,
+      24
+     ]
+    }
+   },
+   "identify:1": {
+    "propertyAddress": "2643 34th Street, Santa Monica, CA 90405",
+    "forms": [
+     {
+      "code": "AC",
+      "name": "Confirmation of Real Estate Agency Relationships",
+      "revision": "6/26",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "AEA",
+      "name": "Amendment of Existing Agreement Terms",
+      "revision": "6/25",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "TOA",
+      "name": "Text Overflow Addendum",
+      "revision": "6/23",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "AVID",
+      "name": "Agent Visual Inspection Disclosure",
+      "revision": "6/24",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "WHSD",
+      "name": "Water Heater and Smoke Alarm Statement of Compliance",
+      "revision": "12/23",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "SOLAR",
+      "name": "Solar Advisory and Questionnaire",
+      "revision": "12/25",
+      "signed": "10/29/2026",
+      "seller": "Son 2018 Revocable Trust (Aaron Son, Sonali Son)"
+     },
+     {
+      "code": "ADM",
+      "name": "Addendum",
+      "revision": "6/25",
+      "signed": "10/29/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "AAA",
+      "name": "Additional Agent Acknowledgement",
+      "revision": "6/26",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "TA",
+      "name": "Trust Advisory",
+      "revision": "6/25",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "RCSD-S",
+      "name": "Representative Capacity Signature Disclosure (for Seller Representatives)",
+      "revision": "6/23",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust, dated August 15, 2018; Sonali Son, Trustee; Aaron Son, Trustee"
+     },
+     {
+      "code": "ABAD",
+      "name": "Affiliated Business Arrangement Disclosure Statement (Berkshire Hathaway HomeServices California Properties)",
+      "revision": "9/26",
+      "signed": "10/30/2026",
+      "seller": "Sonali Son, Aaron Son"
+     },
+     {
+      "code": "SMTDS",
+      "name": "Santa Monica Real Estate Transfer Disclosure Statement (Historic Status)",
+      "revision": "",
+      "signed": "10/30/2026",
+      "seller": "Sonali Son, Aaron Son"
+     },
+     {
+      "code": "DIA",
+      "name": "Disclosure Information Advisory (for Sellers)",
+      "revision": "12/25",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "NSF",
+      "name": "Use of Non-Standard Forms Advisory",
+      "revision": "6/22",
+      "signed": "10/30/2026",
+      "seller": "Sonali Son, Aaron Son"
+     },
+     {
+      "code": "PVOH",
+      "name": "Property Visit and Open House Advisory",
+      "revision": "12/24",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "SPT",
+      "name": "Notice of Your Supplemental Property Tax Bill",
+      "revision": "6/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "WFDA",
+      "name": "Wildfire Disaster Advisory",
+      "revision": "12/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "CCPA",
+      "name": "California Consumer Privacy Act Advisory",
+      "revision": "6/26",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "BCA",
+      "name": "Broker Compensation Advisory",
+      "revision": "6/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "PRBS-B",
+      "name": "Disclosure and Buyer Consent to Possible Representation of More Than One Buyer, and Dual Agency in a Transaction",
+      "revision": "6/26",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "HAZ-BOOKLET-RECEIPT",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Homeowner's Guide to Environmental Hazards and Earthquake Safety)",
+      "revision": "9/10",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "NHD Receipt",
+      "name": "NHD Receipt (MyNHD Natural Hazard Disclosure Statement Signature/Acknowledgment Page)",
+      "revision": "",
+      "signed": "10/30/2026",
+      "seller": "Sonali Son, Aaron Son"
+     },
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "10/30/2026",
+      "seller": "Son 2018 Revocable Trust (Sonali Son, Aaron Son)"
+     },
+     {
+      "code": "RFR",
+      "name": "Receipt for Reports",
+      "revision": "12/25",
+      "signed": "",
+      "seller": "Son 2018 Revocable Trust"
+     },
+     {
+      "code": "NHD",
+      "name": "Natural Hazard Disclosure Report (MyNHD)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     }
+    ],
+    "dropped": []
+   },
+   "review:1": {
+    "responseFlags": [
+     {
+      "form": "TDS",
+      "item": "C11",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "On SPQ 16A the seller discloses that the Santa Monica airport is in the vicinity and that a multi-unit housing complex is to the east and south of the property.",
+      "other_form": "SPQ",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14D",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "On TDS C12 the seller marks Yes to CC&Rs and explains 'CC&Rs on prelim', so paragraph 14D applies to the property.",
+      "other_form": "TDS",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8B",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "SPQ 8B is marked Yes for a solar power system, but no C.A.R. Form SOLAR is included in the package and the explanation describes a rooftop pool water heating structure; please either provide the SOLAR form or correct 8B if there is no solar power system.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "3D(2)",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "3D is marked No, so 3D(2) (how the system is attached to the roof and whether any roofing material was removed or replaced) must be answered, and it is left blank",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "4",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "1B is marked Owned, but the paragraph 4 header box 'Solar Power System is Owned and Conveying with the Property' is not checked",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "3B",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "3B says the system is not connected to a utility service, but 3C says there is no battery bank or power wall that lets it run off-grid",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "3",
+      "issue": "explanation_unclear",
+      "discrepancy_type": "",
+      "marked": "No",
+      "should_be": "",
+      "reason": "the item 3 explanation reads 'Refer to Addendum 1', but every item 3 sub-item is marked No and Addendum 1 is not included in the package",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "4",
+      "issue": "explanation_unclear",
+      "discrepancy_type": "",
+      "marked": "No",
+      "should_be": "",
+      "reason": "the item 4 explanation reads 'Refer to Addendum 1', but 4A, 4B and 4C are all marked No and Addendum 1 is not included in the package",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "3",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "",
+      "should_be": "",
+      "reason": "The item 3 and item 4 explanation lines say 'Refer to Addendum 1', but Addendum 1 is not in this package; please provide it.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "no",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "Sellers Disclosures 2643.pdf: text-driven 21/74pp [3,4,5,6,7,8,9,10,11,12,13,17,18,19,20,21,24,25,26,33,34]",
+     "NHD Report 2643.pdf: text-driven 2/33pp [1,10]"
+    ],
+    "reviewedPages": {
+     "Sellers Disclosures 2643.pdf": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      17,
+      18,
+      19,
+      20,
+      21,
+      24,
+      25,
+      26,
+      33,
+      34
+     ],
+     "NHD Report 2643.pdf": [
+      1,
+      10
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "SOLAR"
+  ],
+  "notInEmail": [
+   "220 Volt",
+   "Section I",
+   "operating condition",
+   "SPQ 8B"
+  ],
+  "glance": []
+ }
+}

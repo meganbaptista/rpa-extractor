@@ -1,0 +1,68 @@
+{
+ "deal": "1747 Haynes (SPQ 7E lead paint)",
+ "rule": "Megan 2026-10-09: 'we dont need an explanation if the following are No'; SPQ 7E (built before 1978) Yes with 7E(1)/(2) No is not asked for an explanation",
+ "date": "2026-10-09",
+ "source": "fixture built from the rule comment at netlify/functions/disclosure-intake-check-background.js:3462-3491 (no stored review)",
+ "address": "1747 Haynes Ln, Redondo Beach, CA 90278",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "10/7/2026",
+   "seller": "Haynes Seller"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/24",
+   "signed": "10/7/2026",
+   "seller": "Haynes Seller"
+  }
+ ],
+ "flags": [
+  {
+   "form": "SPQ",
+   "item": "7E",
+   "issue": "yes_no_explanation",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "7E (built before 1978) is marked Yes but no explanation is provided",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": false
+  }
+ ],
+ "keyAnswers": {
+  "spq_7e": "yes"
+ },
+ "dealContext": {
+  "yearBuilt": 1962,
+  "hasHoa": null,
+  "highFireHazard": null
+ },
+ "reconciled": {
+  "overall": "complete",
+  "present": [],
+  "still_needed": [],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "notInEmail": [
+   "7E"
+  ],
+  "notInGlance": [
+   "7E"
+  ],
+  "email": [
+   "Thank you! This is received."
+  ]
+ }
+}

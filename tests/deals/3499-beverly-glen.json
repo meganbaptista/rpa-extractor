@@ -1,0 +1,174 @@
+{
+ "deal": "3499 Beverly Glen Blvd",
+ "rule": "2026-09-14: the signed earthquake statement (named with its booklet in parentheses) satisfies 'Earthquake Hazard Report 1960'; the vendor NHD report's blank FHDS template is not chased when the signed FHDS is complete in another document; a cited attachment the review could not see is not 'missing'",
+ "date": "2026-09-14",
+ "source": "fixture built from the rule comments at netlify/functions/disclosure-intake-check-background.js:230, :3699, :3733 (no stored review)",
+ "address": "3499 Beverly Glen Blvd, Sherman Oaks, CA 91423",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "Earthquake Hazard Report 1960"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "SnapNHD Report.pdf"
+   },
+   {
+    "n": 1,
+    "name": "Disclosures.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0
+    }
+   ],
+   [
+    {
+     "n": 1
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "3499 Beverly Glen Blvd, Sherman Oaks, CA 91423",
+    "dropped": [],
+    "forms": [
+     {
+      "code": "FHDS",
+      "name": "Fire Hardening and Defensible Space Disclosure and Addendum",
+      "revision": "6/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "DSDT",
+      "name": "Defensible Space Decision Tree",
+      "revision": "6/22",
+      "signed": "",
+      "seller": ""
+     }
+    ]
+   },
+   "review:0": {
+    "keyAnswers": {},
+    "dropped": [],
+    "responseFlags": [
+     {
+      "form": "FHDS",
+      "item": "Section 2",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "",
+      "should_be": "",
+      "reason": "the FHDS is present but Section 2 is not completed",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": false
+     },
+     {
+      "form": "FHDS",
+      "item": "Section 3",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "",
+      "should_be": "",
+      "reason": "the FHDS is present but Section 3 is not completed",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": false
+     }
+    ]
+   },
+   "identify:1": {
+    "propertyAddress": "3499 Beverly Glen Blvd, Sherman Oaks, CA 91423",
+    "dropped": [],
+    "forms": [
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "9/10/2026",
+      "seller": "Glen Seller"
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/24",
+      "signed": "9/10/2026",
+      "seller": "Glen Seller"
+     },
+     {
+      "code": "FHDS",
+      "name": "Fire Hardening and Defensible Space Disclosure and Addendum",
+      "revision": "6/25",
+      "signed": "9/10/2026",
+      "seller": "Glen Seller"
+     },
+     {
+      "code": "",
+      "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety)",
+      "revision": "2020",
+      "signed": "9/10/2026",
+      "seller": "Glen Seller"
+     }
+    ]
+   },
+   "review:1": {
+    "keyAnswers": {},
+    "dropped": [],
+    "responseFlags": [
+     {
+      "form": "SPQ",
+      "item": "7A",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "7A says 'see attached renovations list', but the attached renovations list is not included in the package",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": false
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "notInEmail": [
+   "Earthquake Hazard Report",
+   "FHDS",
+   "Section 2",
+   "Section 3",
+   "SPQ 7A"
+  ],
+  "glance": [
+   "FHDS Section 2",
+   "FHDS Section 3",
+   "SPQ 7A"
+  ],
+  "email": [
+   "Thank you! This is received."
+  ]
+ }
+}

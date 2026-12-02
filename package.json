@@ -2,7 +2,8 @@
   "name": "rpa-extractor",
   "version": "1.0.0",
   "scripts": {
-    "build": "echo 'No build needed'"
+    "build": "echo 'No build needed'",
+    "test:audit": "node tests/run.js"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",

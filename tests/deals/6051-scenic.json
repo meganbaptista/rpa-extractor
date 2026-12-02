@@ -1,0 +1,36 @@
+{
+  "deal": "6051 Scenic Ave",
+  "rule": "NOT TESTABLE OFFLINE: a revision job (addenda + revised SPQ) with 0 stored outputs; its rules live in the revision/buyer-update path (intake-steps.js:672; revision-check.js:45,270,330,352; buyer-email.js:151,397; mime.js:45; package-assemble.js:14; buyer-email-draft-background.js:121), not the listing audit this harness runs",
+  "date": "2026-10-26",
+  "source": "stored job j_1a1694a99facdde5_r1",
+  "address": "6051 Scenic Ave, Los Angeles, CA 90068",
+  "senderName": "",
+  "auditList": "TDS\nSPQ\nAVID",
+  "reconciled": {
+    "overall": "outstanding",
+    "present": [],
+    "still_needed": [],
+    "verify": [],
+    "not_applicable": [],
+    "summary": ""
+  },
+  "stored": {
+    "docs": [
+      {
+        "n": 0,
+        "name": "Addendum #3 - 625.pdf"
+      },
+      {
+        "n": 1,
+        "name": "Addendum #2 - 625.pdf"
+      },
+      {
+        "n": 2,
+        "name": "SPQ revised.pdf"
+      }
+    ],
+    "plan": [],
+    "outs": {}
+  },
+  "expect": {}
+}

@@ -1,0 +1,485 @@
+{
+ "deal": "25732 Via Viento",
+ "rule": "Megan 2026-11-24 (25732 Via Viento): a BHAA in the package is not evidence of an HOA; SPQ 14A resting on it alone is dropped (not asked, not on the check list)",
+ "date": "2026-11-10",
+ "source": "stored job j_1a1c70fa93753efe",
+ "address": "25732 Via Viento, Mission Viejo, CA 92691",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "LA AVID"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "[LPD]_Lead-Based_Paint_and_Lead-Based_Paint_Hazards_Disclosure,_Acknowledgment_and_Addendum.pdf"
+   },
+   {
+    "n": 1,
+    "name": "[SPQ]_Seller_Property_Questionnaire.pdf"
+   },
+   {
+    "n": 2,
+    "name": "[TDS]_Real_Estate_Transfer_Disclosure_Statement.pdf"
+   },
+   {
+    "n": 3,
+    "name": "BHAA.pdf"
+   },
+   {
+    "n": 4,
+    "name": "Building Permit-8.pdf"
+   },
+   {
+    "n": 5,
+    "name": "EQ.pdf"
+   },
+   {
+    "n": 6,
+    "name": "Market_Conditions_Advisory_-_624_ts26956.pdf"
+   },
+   {
+    "n": 7,
+    "name": "NHD_report.pdf"
+   },
+   {
+    "n": 8,
+    "name": "Orange-County-Local-Area-Disclosure-Rev-9-23_6364-Sheridan-Way_03-22-2024.pdf"
+   },
+   {
+    "n": 9,
+    "name": "Square_Foot_and_Lot_Size_Advisory_-_1224_ts28518.pdf"
+   },
+   {
+    "n": 10,
+    "name": "Statewide_Buyer_and_Seller_Advisory_-_626_ts22269.pdf"
+   },
+   {
+    "n": 11,
+    "name": "Water-Conserving_Plum_Fixtures__Carbon_Monoxide_Det_Notice_-_624_ts23831.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 1,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 2,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 3,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 4,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 5,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 6,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 7,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 8,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 9,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ],
+   [
+    {
+     "n": 10,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 11,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "25732 Via Viento, Mission Viejo, CA 92691",
+    "forms": [
+     {
+      "code": "OCLAD",
+      "name": "Orange County Local Area Disclosures",
+      "revision": "9/23",
+      "signed": "11/10/2026",
+      "seller": ""
+     },
+     {
+      "code": "NHD",
+      "name": "Natural Hazard Disclosure Report (MyNHD)",
+      "revision": "",
+      "signed": "11/10/2026",
+      "seller": ""
+     },
+     {
+      "code": "NHD Receipt",
+      "name": "Natural Hazard Disclosure Statement Acknowledgment/Signature Page (MyNHD)",
+      "revision": "",
+      "signed": "11/10/2026",
+      "seller": ""
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "11/10/2026",
+      "seller": "Grant Fluegge"
+     },
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "11/10/2026",
+      "seller": "Grant Fluegge"
+     },
+     {
+      "code": "TOA",
+      "name": "Text Overflow Addendum",
+      "revision": "6/23",
+      "signed": "11/10/2026",
+      "seller": "Grant Fluegge"
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "11/10/2026",
+      "seller": "F&I Properties Group LLC"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "11/10/2026",
+      "seller": "F&I Properties Group LLC"
+     },
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+      "revision": "6/26",
+      "signed": "11/10/2026",
+      "seller": "Grant Fluegge"
+     },
+     {
+      "code": "BHAA",
+      "name": "Buyers Homeowners' Association Advisory",
+      "revision": "6/24",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "EQ Receipt",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt",
+      "revision": "9/10",
+      "signed": "11/10/2026",
+      "seller": "F&I Properties Group LLC"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "SPQ",
+      "item": "15D",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the seller marks TDS C2 Yes and explains the rear fence is old and may need repairs in future",
+      "other_form": "TDS",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "7. A: We remodeled home, new floors, cabinets, counters, doors, windows, pex piping, plumbing fixtures, bathrooms. We added approximately 350 square feet to property all permitted items.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "7",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7D",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "7. D: Yes interior and exterior property was painted within last 2 months",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "7",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7F",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "7. F (1): Addition at rear of property, new windows, new flooring, new doors, new cabinets, new counter tops, new appliances, new painting, new pex piping. Invoices will be provided prior to close of escrow",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "7",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "8. A: Appliances: All were replaced with new; Piping: Water piping replaced with new; Doors: All doors and windows replaced except front upstairs deck doors; Windows: All windows replaced",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "8",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7F",
+      "issue": "detail_incomplete",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Note 1 requires the name and contact information for each contractor who performed services of $1,000 or more, and the 7F explanation does not list any contractor name or contact information.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "II A Sprinklers",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "SPQ 13B is marked Yes for operational, manually operated sprinklers on the Property.",
+      "other_form": "SPQ",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "19B",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "a Text Overflow Addendum with explanations is attached to the SPQ but the 19B Additional Comments box is not checked.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14A",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "a Buyers Homeowners' Association Advisory is included in the package while the seller marked SPQ 6G and TDS C12 to C14 No and wrote Section 14 not applicable; please confirm whether the property is subject to an HOA.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "yes",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "[LPD]_Lead-Based_Paint_and_Lead-Based_Paint_Hazards_Disclosure,_Acknowledgment_and_Addendum.pdf: all 2pp (classifier bypassed)",
+     "[SPQ]_Seller_Property_Questionnaire.pdf: all 6pp (classifier bypassed)",
+     "[TDS]_Real_Estate_Transfer_Disclosure_Statement.pdf: all 4pp (classifier bypassed)",
+     "BHAA.pdf: all 2pp (classifier bypassed)",
+     "Building Permit-8.pdf: all 1pp (classifier bypassed)",
+     "EQ.pdf: all 1pp (classifier bypassed)",
+     "Market_Conditions_Advisory_-_624_ts26956.pdf: all 2pp (classifier bypassed)",
+     "NHD_report.pdf: text-driven 2/30pp [1,9]",
+     "Orange-County-Local-Area-Disclosure-Rev-9-23_6364-Sheridan-Way_03-22-2024.pdf: all 6pp (classifier bypassed) [scanned: 1,2,3,4,5,6]",
+     "Square_Foot_and_Lot_Size_Advisory_-_1224_ts28518.pdf: all 1pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "[LPD]_Lead-Based_Paint_and_Lead-Based_Paint_Hazards_Disclosure,_Acknowledgment_and_Addendum.pdf": [
+      1,
+      2
+     ],
+     "[SPQ]_Seller_Property_Questionnaire.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "[TDS]_Real_Estate_Transfer_Disclosure_Statement.pdf": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "BHAA.pdf": [
+      1,
+      2
+     ],
+     "Building Permit-8.pdf": [
+      1
+     ],
+     "EQ.pdf": [
+      1
+     ],
+     "Market_Conditions_Advisory_-_624_ts26956.pdf": [
+      1,
+      2
+     ],
+     "NHD_report.pdf": [
+      1,
+      9
+     ],
+     "Orange-County-Local-Area-Disclosure-Rev-9-23_6364-Sheridan-Way_03-22-2024.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "Square_Foot_and_Lot_Size_Advisory_-_1224_ts28518.pdf": [
+      1
+     ]
+    }
+   },
+   "identify:1": {
+    "propertyAddress": "25732 Via Viento",
+    "forms": [
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "11/10/2026",
+      "seller": "F&I Properties Group LLC"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "11/10/2026",
+      "seller": "F&I Properties Group LLC"
+     }
+    ],
+    "dropped": []
+   },
+   "review:1": {
+    "responseFlags": [],
+    "keyAnswers": {
+     "spq_7e": "na",
+     "hoa_any_no": "na",
+     "fire_clearance": "na",
+     "fire_clearance_item": "",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "Statewide_Buyer_and_Seller_Advisory_-_626_ts22269.pdf: text-driven 0/15pp [none]",
+     "Water-Conserving_Plum_Fixtures__Carbon_Monoxide_Det_Notice_-_624_ts23831.pdf: all 1pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "Water-Conserving_Plum_Fixtures__Carbon_Monoxide_Det_Notice_-_624_ts23831.pdf": [
+      1
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "SPQ 15D"
+  ],
+  "notInEmail": [
+   "SPQ 14A",
+   "Homeowners"
+  ],
+  "glance": [],
+  "notInGlance": [
+   "SPQ 14A"
+  ]
+ }
+}

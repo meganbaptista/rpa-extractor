@@ -1,0 +1,678 @@
+{
+ "deal": "12273 Donald Reed Ln",
+ "rule": "Megan 2026-10-22/23: TDS C1 vs SPQ 10B is not a mismatch; SPQ 9A/11D with only a blank follow-up are answered; the 6H lawsuit is the insurance claim (held); say the item once ('SPQ 6G is marked', not 'SPQ 6G: 6G is marked')",
+ "date": "2026-10-22",
+ "source": "stored job j_1a164dc25ac6f1b1",
+ "address": "12273 Donald Reed Ln, Garden Grove, CA 92840",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "NHD Statement",
+   "LA AVID",
+   "Earthquake Booklet Receipt",
+   "Orange County Local Area Disclosures"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "Buyers Investigation Elections - 625pdf.pdf"
+   },
+   {
+    "n": 1,
+    "name": "Market Conditions Advisory - 624pdf.pdf"
+   },
+   {
+    "n": 2,
+    "name": "Notice of Your Supplemental Property Tax Bill - 625pdf.pdf"
+   },
+   {
+    "n": 3,
+    "name": "Megans Law Data Base Disclosure - 623pdf.pdf"
+   },
+   {
+    "n": 4,
+    "name": "Notice of Private Transfer Fee 1 - 625pdf.pdf"
+   },
+   {
+    "n": 5,
+    "name": "Sellers Affidavit of Nonforeign Status (FIRPTA) 1 - 625pdf.pdf"
+   },
+   {
+    "n": 6,
+    "name": "Seller Property Questionnaire 1 - 626pdf.pdf"
+   },
+   {
+    "n": 7,
+    "name": "Real Estate Transfer Disclosure Statement 1.pdf"
+   },
+   {
+    "n": 8,
+    "name": "Sellers Affidavit of Nonforeign Status (FIRPTA) 2 - 625pdf.pdf"
+   },
+   {
+    "n": 9,
+    "name": "Sellers Advisory - 626pdf.pdf"
+   },
+   {
+    "n": 10,
+    "name": "Statewide Buyer and Seller Advisory - 626pdf.pdf"
+   },
+   {
+    "n": 11,
+    "name": "Square Foot and Lot Size Advisory - 1224pdf.pdf"
+   },
+   {
+    "n": 12,
+    "name": "Sellers Intent to Exchange Addendum - 625pdf.pdf"
+   },
+   {
+    "n": 13,
+    "name": "Trust Advisory - 625pdf.pdf"
+   },
+   {
+    "n": 14,
+    "name": "Water Heater and Smoke Detector Statement of Compliance - 1223pdf.pdf"
+   },
+   {
+    "n": 15,
+    "name": "Water-Conserving Plum Fixtures  Carbon Monoxide Det Notice - 624pdf.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 1,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 2,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 3,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 4,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 5,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 6,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 7,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 8,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 9,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ],
+   [
+    {
+     "n": 10,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 11,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 12,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 13,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 14,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 15,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "12273 Donald Reed Ln, Garden Grove, CA 92840",
+    "forms": [
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "10/22/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "SA",
+      "name": "Seller's Advisory",
+      "revision": "6/26",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "AS",
+      "name": "Seller's Affidavit of Nonforeign Status (FIRPTA)",
+      "revision": "6/25",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE"
+     },
+     {
+      "code": "AS",
+      "name": "Seller's Affidavit of Nonforeign Status (FIRPTA)",
+      "revision": "6/25",
+      "signed": "10/21/2026",
+      "seller": "SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "DBD",
+      "name": "Megan's Law Data Base Disclosure",
+      "revision": "6/23",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "NTF",
+      "name": "Notice of Private Transfer Fee",
+      "revision": "6/25",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "BIE",
+      "name": "Buyer's Investigation Elections",
+      "revision": "6/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "SPT",
+      "name": "Notice of Your Supplemental Property Tax Bill",
+      "revision": "6/25",
+      "signed": "",
+      "seller": ""
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "SPQ",
+      "item": "6G",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "6G is marked Yes but the item 6 explanation addresses only the landlord and tenant roof leak lawsuit, not the condominium or planned unit development status",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "9A",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "9A is marked Yes but its follow-up asking whether federal flood disaster assistance was conditioned on maintaining flood insurance has both boxes blank",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "10B",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "10B (mold, mildew, fungus or spores) is marked Yes but the explanation addresses only the laundry hookup and roof leaks, with no mention of mold",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "11A",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "11A (past or present pets) is marked Yes but the explanation addresses only bees, cockroaches and termites",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "11C",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "11C (odors, urine, feces, stains or damage) is marked Yes but the explanation does not describe any odors, stains or damage",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "11D",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "11D is marked Yes but its 'If so, when and by whom' line is left blank",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14A",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "14A is marked Yes but the item 14 explanation addresses only the improvements and the HOA fee increase, not the condominium or planned unit development status",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14B",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "14B is marked Yes but the item 14 explanation addresses only the improvements and the HOA fee increase, not the HOA's authority over the property",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14C",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "14C is marked Yes but the item 14 explanation does not describe the common area",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14D",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "14D is marked Yes but the item 14 explanation does not describe the CC&Rs or other deed restrictions",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C12",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "C12 (CC&Rs or other deed restrictions) is marked Yes but no explanation addresses the CC&Rs",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C1",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the seller marks SPQ 10B Yes for a problem with mold, mildew, fungus or spores, and mold is listed among the C1 environmental hazards",
+      "other_form": "SPQ",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "disclosure date",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "the disclosure date near the top of page 1 is left blank",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "II A Water Supply",
+      "issue": "detail_incomplete",
+      "discrepancy_type": "",
+      "marked": "present",
+      "should_be": "",
+      "reason": "the type (City/Well/Private Utility or Other) is left blank",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "II A Gas Supply",
+      "issue": "detail_incomplete",
+      "discrepancy_type": "",
+      "marked": "present",
+      "should_be": "",
+      "reason": "the type (Utility/Bottled) is left blank",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "II A 220 Volt Wiring",
+      "issue": "detail_incomplete",
+      "discrepancy_type": "",
+      "marked": "present",
+      "should_be": "",
+      "reason": "the location is left blank",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "6H",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "6H (insurance claims within the past 5 years) is marked Yes but the item 6 explanation describes a lawsuit and does not identify any insurance claim.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "no",
+     "hoa_any_no": "no",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "Buyers Investigation Elections - 625pdf.pdf: all 1pp (classifier bypassed)",
+     "Market Conditions Advisory - 624pdf.pdf: all 2pp (classifier bypassed)",
+     "Notice of Your Supplemental Property Tax Bill - 625pdf.pdf: all 1pp (classifier bypassed)",
+     "Megans Law Data Base Disclosure - 623pdf.pdf: all 1pp (classifier bypassed)",
+     "Notice of Private Transfer Fee 1 - 625pdf.pdf: all 1pp (classifier bypassed)",
+     "Sellers Affidavit of Nonforeign Status (FIRPTA) 1 - 625pdf.pdf: all 2pp (classifier bypassed)",
+     "Seller Property Questionnaire 1 - 626pdf.pdf: all 5pp (classifier bypassed)",
+     "Real Estate Transfer Disclosure Statement 1.pdf: all 3pp (classifier bypassed)",
+     "Sellers Affidavit of Nonforeign Status (FIRPTA) 2 - 625pdf.pdf: all 2pp (classifier bypassed)",
+     "Sellers Advisory - 626pdf.pdf: all 2pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "Buyers Investigation Elections - 625pdf.pdf": [
+      1
+     ],
+     "Market Conditions Advisory - 624pdf.pdf": [
+      1,
+      2
+     ],
+     "Notice of Your Supplemental Property Tax Bill - 625pdf.pdf": [
+      1
+     ],
+     "Megans Law Data Base Disclosure - 623pdf.pdf": [
+      1
+     ],
+     "Notice of Private Transfer Fee 1 - 625pdf.pdf": [
+      1
+     ],
+     "Sellers Affidavit of Nonforeign Status (FIRPTA) 1 - 625pdf.pdf": [
+      1,
+      2
+     ],
+     "Seller Property Questionnaire 1 - 626pdf.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "Real Estate Transfer Disclosure Statement 1.pdf": [
+      1,
+      2,
+      3
+     ],
+     "Sellers Affidavit of Nonforeign Status (FIRPTA) 2 - 625pdf.pdf": [
+      1,
+      2
+     ],
+     "Sellers Advisory - 626pdf.pdf": [
+      1,
+      2
+     ]
+    }
+   },
+   "identify:1": {
+    "propertyAddress": "12273 Donald Reed ln, Garden Grove, CA 92840",
+    "forms": [
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "TA",
+      "name": "Trust Advisory",
+      "revision": "6/25",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "SXA",
+      "name": "Seller's Intent to Exchange Addendum",
+      "revision": "6/25",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "WHSD",
+      "name": "Water Heater and Smoke Alarm Statement of Compliance",
+      "revision": "12/23",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "10/21/2026",
+      "seller": "Chong Sin Geh TRUSTEE, SUGIARTI HALIM, TRUSTEE"
+     }
+    ],
+    "dropped": []
+   },
+   "review:1": {
+    "responseFlags": [],
+    "keyAnswers": {
+     "spq_7e": "na",
+     "hoa_any_no": "na",
+     "fire_clearance": "na",
+     "fire_clearance_item": "",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "Statewide Buyer and Seller Advisory - 626pdf.pdf: text-driven 0/15pp [none]",
+     "Square Foot and Lot Size Advisory - 1224pdf.pdf: all 1pp (classifier bypassed)",
+     "Sellers Intent to Exchange Addendum - 625pdf.pdf: all 1pp (classifier bypassed)",
+     "Trust Advisory - 625pdf.pdf: all 2pp (classifier bypassed)",
+     "Water Heater and Smoke Detector Statement of Compliance - 1223pdf.pdf: all 1pp (classifier bypassed)",
+     "Water-Conserving Plum Fixtures  Carbon Monoxide Det Notice - 624pdf.pdf: all 1pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "Square Foot and Lot Size Advisory - 1224pdf.pdf": [
+      1
+     ],
+     "Sellers Intent to Exchange Addendum - 625pdf.pdf": [
+      1
+     ],
+     "Trust Advisory - 625pdf.pdf": [
+      1,
+      2
+     ],
+     "Water Heater and Smoke Detector Statement of Compliance - 1223pdf.pdf": [
+      1
+     ],
+     "Water-Conserving Plum Fixtures  Carbon Monoxide Det Notice - 624pdf.pdf": [
+      1
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "SPQ 10B"
+  ],
+  "notInEmail": [
+   "TDS C1:",
+   "SPQ 9A",
+   "SPQ 11D",
+   "SPQ 6H",
+   "SPQ 6G: 6G is marked"
+  ],
+  "glance": [],
+  "held": [
+   "SPQ 6H"
+  ]
+ }
+}

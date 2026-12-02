@@ -1,0 +1,28 @@
+{
+  "deal": "1222 N Kings Rd #8",
+  "rule": "NOT TESTABLE OFFLINE: a revision job (APD reply) with 0 stored outputs; its rules live in the revision/buyer-update path (intake-steps.js:130,759; buyer-email.js:370,392; revision-check.js:139; buyer-revision.js:99; package-assemble.js:13), not the listing audit this harness runs",
+  "date": "2026-10-22",
+  "source": "stored job j_1a165c54e8ef5eae",
+  "address": "1222 N Kings Rd #8, West Hollywood, CA 90069",
+  "senderName": "",
+  "auditList": "TDS\nSPQ\nAVID",
+  "reconciled": {
+    "overall": "outstanding",
+    "present": [],
+    "still_needed": [],
+    "verify": [],
+    "not_applicable": [],
+    "summary": ""
+  },
+  "stored": {
+    "docs": [
+      {
+        "n": 0,
+        "name": "[APD] Amendment to Prior Disclosure.pdf"
+      }
+    ],
+    "plan": [],
+    "outs": {}
+  },
+  "expect": {}
+}

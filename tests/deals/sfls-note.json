@@ -1,0 +1,59 @@
+{
+ "deal": "SFLS square-footage note",
+ "rule": "Megan 2026-10-12: 'we can take off the SFLS red notes'; the SFLS square-footage verify never shows in Needs a human glance or the email",
+ "date": "2026-10-12",
+ "source": "fixture built from the rule comments at netlify/functions/disclosure-intake-check-background.js:4218 and netlify/functions/lib/email-triage.js:90 (no stored review)",
+ "address": "1 Sfls Way, Los Angeles, CA 90001",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "10/10/2026",
+   "seller": "Sfls Seller"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/24",
+   "signed": "10/10/2026",
+   "seller": "Sfls Seller"
+  },
+  {
+   "code": "SFLS",
+   "name": "Square Footage and Lot Size Disclosure",
+   "revision": "6/21",
+   "signed": "10/10/2026",
+   "seller": "Sfls Seller"
+  }
+ ],
+ "flags": [],
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "SBSA"
+  ],
+  "verify": [
+   {
+    "item": "SFLS - 1,882 sqft",
+    "note": "SFLS received; confirm it states 1,882 sq ft."
+   }
+  ],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "email": [
+   "SBSA"
+  ],
+  "notInEmail": [
+   "SFLS",
+   "1,882"
+  ],
+  "notInGlance": [
+   "SFLS",
+   "1,882"
+  ]
+ }
+}

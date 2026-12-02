@@ -1,0 +1,100 @@
+{
+ "deal": "10323 Dunkirk",
+ "rule": "2026-10-02/10-09: the earthquake statement with only a typed name goes to the check list as unsigned ONCE (full name, ERD and HGES are one form), never the email; the AVID is not a seller-signed form; 'ESD' earthquake items are the statement's and never chased; never 'Hi Truline'",
+ "date": "2026-10-09",
+ "source": "fixture built from the rule comments at netlify/functions/disclosure-intake-check-background.js:3122, :3142-3155, :3186, :4319 (no stored review)",
+ "address": "10323 Dunkirk Ave, Los Angeles, CA 90025",
+ "senderName": "Truline Disclosures",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "10/1/2026",
+   "seller": "Carol Ann Walsh"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/24",
+   "signed": "10/1/2026",
+   "seller": "Carol Ann Walsh"
+  },
+  {
+   "code": "",
+   "name": "Residential Earthquake Risk Disclosure Statement",
+   "revision": "2020",
+   "signed": "",
+   "seller": "Carol Ann Walsh, Trustee"
+  },
+  {
+   "code": "ERD",
+   "name": "Earthquake Risk Disclosure",
+   "revision": "2020",
+   "signed": "",
+   "seller": "Carol Ann Walsh, Trustee"
+  },
+  {
+   "code": "HGES",
+   "name": "Homeowner's Guide to Earthquake Safety",
+   "revision": "2020",
+   "signed": "",
+   "seller": "Carol Ann Walsh, Trustee"
+  },
+  {
+   "code": "AVID",
+   "name": "Agent Visual Inspection Disclosure",
+   "revision": "12/22",
+   "signed": "",
+   "seller": ""
+  }
+ ],
+ "flags": [
+  {
+   "form": "ESD",
+   "item": "3",
+   "issue": "answer_contradicts_package",
+   "discrepancy_type": "document",
+   "marked": "No",
+   "should_be": "Yes",
+   "reason": "the water heater is marked as not braced, but the inspection report shows it strapped",
+   "other_form": "",
+   "document": "Home inspection report",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": false
+  }
+ ],
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "SBSA"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "email": [
+   "Hi,",
+   "SBSA"
+  ],
+  "notInEmail": [
+   "Hi Truline",
+   "signature",
+   "ESD",
+   "water heater"
+  ],
+  "glance": [
+   "Residential Earthquake Risk Disclosure Statement seller signature"
+  ],
+  "notInGlance": [
+   "ERD seller signature",
+   "HGES seller signature",
+   "AVID seller signature"
+  ]
+ }
+}

@@ -416,6 +416,47 @@ function answeredElsewhere(flags, fileNames = []) {
 /** The Residential Earthquake Risk Disclosure Statement, however the review names it ("Earthquake", "RERDS"). */
 const isEarthquakeStatement = (form) => /^(residential\s+)?(eq|earthquake)(\s+risk)?(\s+disclosure)?(\s+statement)?$|\brerds\b/i.test(String(form || '').trim());
 
+/**
+ * THE STORED BATCHES, MERGED (the start of finish): each batch's identify and
+ * review, with the same filters as live (a prior sale's flags, the earthquake
+ * statement, answered elsewhere, the ADU header box). Its own function so the
+ * regression tests (tests/run.js) run exactly what live runs on a stored review.
+ */
+async function mergeStoredBatches({ core, docs, lite, getOut, log = () => {}, now = Date.now() }) {
+  const byN = new Map(docs.map((d) => [d.n, d]));
+  const batches = lite.map((b) => b.map((x) => ({ name: byN.get(x.n).name })));
+  const outcomes = [];
+  const reviewed = {};
+  for (let i = 0; i < lite.length; i++) {
+    const idr = await getOut(`identify:${i}`);
+    const rev = await getOut(`review:${i}`);
+    if (rev && rev.reviewedPages) {
+      for (const [name, pages] of Object.entries(rev.reviewedPages)) reviewed[name] = (reviewed[name] || []).concat(pages);
+    }
+    if (!idr) { outcomes.push({ ok: false, err: new Error('identify gave up') }); continue; }
+    // An earlier sale's forms (signed over a year ago) are not this seller's
+    // answers: their review flags are dropped (2643 34th St, the 2018 TDS).
+    if (rev && Array.isArray(rev.responseFlags) && core.historicalFormCodes) {
+      const old = core.historicalFormCodes(idr.forms, now);
+      const keep = rev.responseFlags.filter((f) => !old.has(String((f && f.form) || '').trim().toUpperCase()));
+      if (keep.length < rev.responseFlags.length) log(`batch ${i + 1}: ${rev.responseFlags.length - keep.length} flag(s) on a prior sale's forms (${[...old].join(', ')}) dropped`);
+      rev.responseFlags = keep;
+    }
+    // THE EARTHQUAKE STATEMENT IS NEVER CHASED (Megan, 2026-11-24, 2238 W 28th
+    // St: "as long as they check the boxes we are fine. we look super AI doing
+    // that"). Its answers are never sent back for revision.
+    if (rev && Array.isArray(rev.responseFlags)) {
+      rev.responseFlags = answeredElsewhere(rev.responseFlags, docs.map((d) => d.name));
+      const keep = rev.responseFlags.filter((f) => !isEarthquakeStatement(f && f.form)).map(aduHeaderBox);
+      if (keep.length < rev.responseFlags.length) log(`batch ${i + 1}: ${rev.responseFlags.length - keep.length} flag(s) on the Earthquake statement dropped`);
+      rev.responseFlags = keep;
+    }
+    const settled = rev ? { status: 'fulfilled', value: rev } : { status: 'rejected', reason: new Error('review gave up') };
+    outcomes.push({ ok: true, r: core.combineIdentifyReview(idr, settled) });
+  }
+  return { merged: core.mergeBatchResults(batches, outcomes), reviewed, lite };
+}
+
 async function finish(ctx) {
   const { store, job, core } = ctx;
   const live = job.mode === 'live';
@@ -429,38 +470,7 @@ async function finish(ctx) {
   }
 
   const lite = (await J.getOut(store, job.id, 'plan')) || [];
-  const byN = new Map(job.docs.map((d) => [d.n, d]));
-  const batches = lite.map((b) => b.map((x) => ({ name: byN.get(x.n).name })));
-  const outcomes = [];
-  const reviewed = {};
-  for (let i = 0; i < lite.length; i++) {
-    const idr = await J.getOut(store, job.id, `identify:${i}`);
-    const rev = await J.getOut(store, job.id, `review:${i}`);
-    if (rev && rev.reviewedPages) {
-      for (const [name, pages] of Object.entries(rev.reviewedPages)) reviewed[name] = (reviewed[name] || []).concat(pages);
-    }
-    if (!idr) { outcomes.push({ ok: false, err: new Error('identify gave up') }); continue; }
-    // An earlier sale's forms (signed over a year ago) are not this seller's
-    // answers: their review flags are dropped (2643 34th St, the 2018 TDS).
-    if (rev && Array.isArray(rev.responseFlags) && core.historicalFormCodes) {
-      const old = core.historicalFormCodes(idr.forms, Date.now());
-      const keep = rev.responseFlags.filter((f) => !old.has(String((f && f.form) || '').trim().toUpperCase()));
-      if (keep.length < rev.responseFlags.length) ctx.log(`batch ${i + 1}: ${rev.responseFlags.length - keep.length} flag(s) on a prior sale's forms (${[...old].join(', ')}) dropped`);
-      rev.responseFlags = keep;
-    }
-    // THE EARTHQUAKE STATEMENT IS NEVER CHASED (Megan, 2026-11-24, 2238 W 28th
-    // St: "as long as they check the boxes we are fine. we look super AI doing
-    // that"). Its answers are never sent back for revision.
-    if (rev && Array.isArray(rev.responseFlags)) {
-      rev.responseFlags = answeredElsewhere(rev.responseFlags, job.docs.map((d) => d.name));
-      const keep = rev.responseFlags.filter((f) => !isEarthquakeStatement(f && f.form)).map(aduHeaderBox);
-      if (keep.length < rev.responseFlags.length) ctx.log(`batch ${i + 1}: ${rev.responseFlags.length - keep.length} flag(s) on the Earthquake statement dropped`);
-      rev.responseFlags = keep;
-    }
-    const settled = rev ? { status: 'fulfilled', value: rev } : { status: 'rejected', reason: new Error('review gave up') };
-    outcomes.push({ ok: true, r: core.combineIdentifyReview(idr, settled) });
-  }
-  const merged = core.mergeBatchResults(batches, outcomes);
+  const { merged, reviewed } = await mergeStoredBatches({ core, docs: job.docs, lite, getOut: (k) => J.getOut(store, job.id, k), log: ctx.log });
 
   const address = ctx.canonicalAddress(merged.propertyAddress || job.source.propertyAddress || '');
   if (!address) throw new Error('could not read a property address from the documents');
@@ -881,4 +891,4 @@ async function run(name, ctx) {
 }
 
 module.exports = {
-  isEarthquakeStatement, isHeaderAduBox, aduHeaderBox, answeredElsewhere, run, shareLinks, isPdfOrZip, laterReplies };
+  isEarthquakeStatement, isHeaderAduBox, aduHeaderBox, answeredElsewhere, run, shareLinks, isPdfOrZip, laterReplies, mergeStoredBatches };

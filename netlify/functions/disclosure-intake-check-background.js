@@ -1473,10 +1473,19 @@ const ANSWER_REVIEW_PROMPT =
   'form or on any separate sheet;\n' +
   'NEVER invent an addendum entry. You may only raise "explanation_on_addendum" for a sub-item whose ITEM NUMBER ' +
   'actually appears on the sheet: if the sheet lists entries 5, 7, 8, 11, 13 and 14, then SPQ 6G has NO entry ' +
-  '(there is no 6) and MUST be reported as "yes_no_explanation", not as explained. Do not stretch a nearby entry to ' +
-  'cover a sub-item it does not address. If in doubt, use "yes_no_explanation": asking a seller to explain ' +
-  'something they already explained is recoverable, but silently treating an unanswered question as answered is ' +
-  'not;\n' +
+  '(there is no 6). Do not stretch a numbered entry to cover a sub-item it does not address;\n' +
+  // ADDENDA READ BY MEANING (Megan, 2026-12-02, after 9828 Easton: "when a package has any addendum, the audit
+  // reads it by meaning ... Never treat a possible match as settled, and never invent a quote").
+  '(b2a) ADDENDA READ BY MEANING. Many sellers explain their Yes answers on an addendum (ADM, "Addendum No. ONE", ' +
+  'TOA, a typed explanations page) in plain sentences WITHOUT item numbers ("The roof leaked in 2023 and was ' +
+  'repaired"). When this package has ANY addendum or explanations page, then for EACH Yes sub-item with no ' +
+  'explanation on the form and no numbered entry (b2), read every addendum by MEANING and look for a sentence ' +
+  'that plausibly explains that Yes. If you find one, raise "issue":"explanation_possible_match", set "document" ' +
+  'to the addendum\'s title as printed, and set "quote" to that sentence copied WORD FOR WORD (at most about 25 ' +
+  'words, trimmed but never reworded). This is a POSSIBLE match for a person to confirm, never settled: do not ' +
+  'treat the question as answered. NEVER invent, paraphrase or tidy a quote; if you cannot read the sentence ' +
+  'exactly, do not quote it. Raise "yes_no_explanation" ONLY when no sentence in ANY addendum or explanations page ' +
+  'plausibly covers that Yes;\n' +
   '(b3) EXPLANATION ON THE WRONG LINE OR UNDER THE WRONG LETTER. If a Yes sub-item\'s explanation IS written on ' +
   'the form but on ANOTHER item\'s explanation line (e.g. the item 7 alterations written on the item 8 line), or ' +
   'labeled with the wrong letter (e.g. labeled "D" while D is No and E is the Yes), do NOT use "yes_no_explanation" ' +
@@ -1672,9 +1681,12 @@ const ANSWER_REVIEW_PROMPT =
   'shows the property was built in 2010 or later, a blank 2B/2C is CORRECT and the form still counts as "yes" ' +
   'provided Section 3 is done. Never return "no" solely because Section 2 is blank on a 2010-or-later property.\n\n' +
   'Respond with ONLY this JSON (no prose, no fences): ' +
-  '{"response_flags":[{"form":"SPQ","item":"6K","issue":"unanswered|yes_no_explanation|explanation_on_addendum|explanation_misplaced|explanation_unclear|answer_contradicts_package|detail_incomplete|verify_mismatch","discrepancy_type":"incorrect|inconsistent|document|transaction","marked":"Yes|No|blank","should_be":"Yes|No","reason":"<for incorrect; for explanation_on_addendum, a short quote of the addendum entry>","other_form":"<for inconsistent>","document":"<for document; for explanation_on_addendum, the sheet it was found on>","source":"<for transaction>","found_on":"<for explanation_misplaced>"}],' +
+  '{"response_flags":[{"form":"SPQ","item":"6K","issue":"unanswered|yes_no_explanation|explanation_on_addendum|explanation_possible_match|explanation_misplaced|explanation_unclear|answer_contradicts_package|detail_incomplete|verify_mismatch","discrepancy_type":"incorrect|inconsistent|document|transaction","marked":"Yes|No|blank","should_be":"Yes|No","quote":"<for explanation_possible_match only: the addendum sentence, word for word>","reason":"<for incorrect; for explanation_on_addendum, a short quote of the addendum entry>","other_form":"<for inconsistent>","document":"<for document; for explanation_on_addendum, the sheet it was found on>","source":"<for transaction>","found_on":"<for explanation_misplaced>"}],' +
   '"addendum_entries":[{"form":"SPQ","item":"7","text":"<verbatim text of that entry>"}],' +
   '"key_answers":{"spq_7e":"yes|no|blank|na","hoa_any_no":"yes|no|na","fire_clearance":"yes|no|blank|na","fire_clearance_item":"17F","fhds":"yes|no|na"}}';
+
+/** The review prompt's version, stamped on each flag (2: addenda read by meaning, 2026-12-02). */
+const REVIEW_VERSION = 2;
 
 const EMPTY_KEY_ANSWERS = { spq_7e: 'na', hoa_any_no: 'na', fire_clearance: 'na', fire_clearance_item: '', fhds: 'na' };
 
@@ -2633,6 +2645,9 @@ function parseAnswerReview(raw, extraEntries = []) {
       document: String(r.document || '').trim(),
       source: String(r.source || '').trim(),
       addendum_item: String(r.addendum_item || '').trim(),
+      quote: String(r.quote || '').trim(),
+      // Which review prompt raised it: 2 = addenda read by meaning (possible matches). Stored reviews from before have none.
+      review_version: REVIEW_VERSION,
     }))
     .filter((r) => r.form || r.item || r.reason || r.other_form || r.document || r.source) : [];
   const addendumEntries = Array.isArray(parsed.addendum_entries) ? parsed.addendum_entries
@@ -3204,7 +3219,7 @@ function routeUnconfirmedFlags(allFlags, opts = {}) {
   const misplaced = new Set(allFlags.filter((f) => f && f.issue === 'explanation_misplaced').map(keyOfFlag));
   for (const f of allFlags) {
     if (!f || f.issue === 'cited_attachment_unseen' || f.issue === 'explanation_on_addendum'
-      || f.issue === 'duplicate_form_copy') continue;
+      || f.issue === 'explanation_possible_match' || f.issue === 'addendum_possible_match_dup' || f.issue === 'duplicate_form_copy') continue;
     /*
       ONE READ SAID "NO EXPLANATION", THE OTHER DID NOT, AND THE PACKAGE HAS AN
       OVERFLOW ADDENDUM (Edelyn, 231 S Orchard Dr, 2026-12-02: TDS II A asked
@@ -3622,6 +3637,8 @@ function groupReviseLines(flags) {
     lines.splice(first, 0, { blankGroup: blanks.map((b) => b.one) });
   }
   const out = lines.map((x) => {
+    // A fixed line (the ADU header box, in Megan's words) is its own text, as is (crashed every package carrying one; found by tests/run.js, 2026-12-02).
+    if (typeof x === 'string') return x;
     if (x.blankGroup) return `${joinRefs(x.blankGroup)} were left unanswered. Could the seller mark Yes or No on those?`;
     if (x.one) return reviseLineFor(x.one);
     const g = groups.get(x.key);
@@ -4323,7 +4340,8 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   // what reconcile and every deterministic rule below consume: a prior sale's ESD
   // must not put this deal on the exempt path, and a prior sale's TDS must not
   // count as this seller's. See the historical-documents section.
-  const { current: currentForms, historical, aging, dealTokens, leases } = partitionByVintage(received, Date.now());
+  // opts.now: the day a stored test case ran (tests/run.js), so a signature does not age into "prior sale" later.
+  const { current: currentForms, historical, aging, dealTokens, leases } = partitionByVintage(received, opts.now || Date.now());
   if (leases.length) console.log(`[disclosure-intake] ${address}: ${leases.length} tenant lease document(s) set aside (not this sale's disclosures): ${leases.map(vintageLabel).join('; ')}`);
   if (historical.length) {
     console.warn(`[disclosure-intake] ${address}: ${historical.length} form(s) read as a PRIOR TRANSACTION `
@@ -4335,7 +4353,8 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   let listText = (auditList && String(auditList).trim()) || '';
   if (!listText) listText = await fetchAuditListByAddress(address);
   if (!listText) throw new Error(`No audit list for "${address}" — pass auditList in the body, or add a matching row to the AUDIT_LIST_CSV_URL sheet.`);
-  const result = await reconcile(listText, currentForms);
+  // Tests (tests/run.js) pass the stored reconcile answer instead of asking the model again.
+  const result = opts.reconciled ? JSON.parse(JSON.stringify(opts.reconciled)) : await reconcile(listText, currentForms);
 
   // Exempt-seller path: an ESD retires the TDS/SPQ (and the FHDS + Residential
   // Earthquake Hazards Report) and makes the WHSD required. Deterministic backstop
@@ -4365,7 +4384,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   // Cross-check the seller's answers against our own records (Year Built, HOA from
   // the master sheet) — facts the disclosure package may not contain. Adds flags the
   // package-only check can't catch (e.g. SPQ 7E when the build year isn't in the pack).
-  const ctx = await fetchDealContext(address);
+  const ctx = opts.dealContext || await fetchDealContext(address);
   const ka = keyAnswers || {};
   // Tolerant parse: the model may answer "Yes" / "marked yes" / "y" etc., not exactly "yes".
   const norm7e = String(ka.spq_7e || '').toLowerCase();
@@ -4410,8 +4429,9 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     to No). A typo of the current year reads as brand new, so it is a question
     for the team, never a correction sent to the seller.
   */
-  if (ctx.yearBuilt && ctx.yearBuilt >= new Date().getFullYear() && sev === 'yes' && !hasFlag(/7e/i)) {
-    ctxVerify.push({ item: 'SPQ 7E', note: `answered Yes (built before 1978), but the deal says year built ${ctx.yearBuilt}. Check the year built on the deal before asking the seller to change it` });
+  if (ctx.yearBuilt && ctx.yearBuilt >= new Date(opts.now || Date.now()).getFullYear() && sev === 'yes' && !hasFlag(/7e/i)) {
+    // keep: a question for a person, never read off as "marked Yes as expected" by the loop below (1120 S Lucerne; tests/deals).
+    ctxVerify.push({ keep: true, item: 'SPQ 7E', note: `answered Yes (built before 1978), but the deal says year built ${ctx.yearBuilt}. Check the year built on the deal before asking the seller to change it` });
   } else if (ctx.yearBuilt && sev && !hasFlag(/7e/i)) {
     if (ctx.yearBuilt >= 1978 && sev === 'yes') {
       ctxFlags.push({ form: 'SPQ', item: '7E', issue: 'answer_contradicts_package', discrepancy_type: 'incorrect', marked: 'Yes', should_be: 'No', reason: `the property was built in ${ctx.yearBuilt}` });
@@ -4546,6 +4566,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   const confirmedReadings = [];
   const verifyKept = [];
   for (const v of verify) {
+    if (v && v.keep) { verifyKept.push(v); continue; }
     const hay = `${v.item || ''} ${v.note || ''}`;
     const r = VERIFY_READINGS.find((x) => x.re.test(hay));
 
@@ -4709,7 +4730,58 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
       if (longer) allFlags.splice(i, 1)
     }
   }
-  const { fhdsDefault, scanUnconfirmed } = routeUnconfirmedFlags(allFlags, { hasAddendum: presentCodes.has('TOA') || presentCodes.has('ADM') || presentCodes.has('APD') });
+  const hasAddendum = presentCodes.has('TOA') || presentCodes.has('ADM') || presentCodes.has('APD');
+  // A "no explanation" from one read for a question the other read MATCHED on an addendum is dropped before any routing: the match is what a person checks (tests/deals/easton-possible-match).
+  const quoteKey = (f) => `${String(f.form || '').trim().toUpperCase()}|${String(f.item || '').trim().toUpperCase()}`;
+  const matched = new Set(allFlags.filter((f) => f && f.issue === 'explanation_possible_match').map(quoteKey));
+  for (const f of allFlags) {
+    if (f && f.issue === 'yes_no_explanation' && matched.has(quoteKey(f))) { f.original_issue = f.issue; f.issue = 'addendum_possible_match_dup'; }
+  }
+  const { fhdsDefault, scanUnconfirmed } = routeUnconfirmedFlags(allFlags, { hasAddendum });
+  /*
+    ADDENDA READ BY MEANING (Megan, 2026-12-02, after 9828 Easton; review rule
+    b2a). A Yes the review matched to an addendum sentence is a POSSIBLE match:
+    it goes to "Needs a human glance" with the sentence word for word, never to
+    the agent and never as settled. A "no explanation" for the same question
+    from the other read is dropped, the match is what a person checks.
+  */
+  const possible = allFlags.filter((f) => f && f.issue === 'explanation_possible_match');
+  const seenMatch = new Set();
+  for (const f of possible) {
+    if (seenMatch.has(quoteKey(f))) continue;
+    seenMatch.add(quoteKey(f));
+    const doc = String(f.document || '').trim() || 'The addendum';
+    const quote = String(f.quote || '').trim().replace(/^["'\u2018\u201c]+|["'\u2019\u201d]+$/g, '');
+    verify.push({
+      item: [f.form, f.item].filter(Boolean).join(' ') || 'this item',
+      short: quote ? `${doc} says '${quote}'. Confirm it covers this.` : `${doc} may explain it. Confirm it covers this.`,
+      note: `a possible match on ${doc}, NOT settled and NOT put in the email. Confirm it covers this Yes before sending; `
+        + 'if it does not, ask the seller for an explanation.' + (quote ? ` It says: "${quote}"` : ''),
+    });
+  }
+  /*
+    A REVIEW FROM BEFORE ADDENDA WERE READ BY MEANING (stored reviews, no
+    review_version): it never offered possible matches, so with an addendum in
+    the package each "Yes, no explanation" is a glance, never a chase (Edelyn,
+    9828 Easton, 2026-12-02: "Explanations provided in ADM1"). A current review
+    only says "no explanation" after finding no plausible sentence, so its
+    flag is a seller question.
+  */
+  if (hasAddendum) {
+    const addendumName = (currentForms.find((f) => /^(ADM|TOA|APD)$/i.test(String((f && f.code) || ''))) || {}).name || 'the addendum';
+    for (const f of allFlags) {
+      // TDS and SPQ only: the addenda explain those forms' answers. SOLAR 3H stays a seller question (Megan, 231 S Orchard, 2026-12-02; tests/deals/231-s-orchard).
+      if (!f || f.issue !== 'yes_no_explanation' || Number(f.review_version) >= 2 || !/^(TDS|SPQ)$/i.test(String(f.form || '').trim())) continue;
+      f.original_issue = f.issue;
+      f.issue = 'addendum_unconfirmed';
+      verify.push({
+        item: [f.form, f.item].filter(Boolean).join(' ') || 'this item',
+        short: `check ${addendumName} explains it before asking (not sent)`,
+        note: `the package has ${addendumName}, where sellers often explain their Yes answers without item numbers, so this was NOT put in the email. `
+          + `Check the addendum before requesting anything. The review reported: "${String(f.reason || '').trim()}"`,
+      });
+    }
+  }
   /**
    * 17F/17G (BRUSH CLEARANCE) ON A CONDO IS NEVER CHASED, whatever the review
    * compares it with. 5733 E Stillwater Ave #2 (2026-10-23): "SPQ 17G is marked
@@ -4822,6 +4894,9 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     && f.issue !== 'claim_explained'
     && f.issue !== 'condo_brush_exempt'
     && f.issue !== 'not_worth_chasing'
+    && f.issue !== 'addendum_unconfirmed'
+    && f.issue !== 'explanation_possible_match'
+    && f.issue !== 'addendum_possible_match_dup'
     && f.issue !== 'scan_unconfirmed')));
   for (const f of unseenAttachment) {
     const ref = [f.form, f.item].filter(Boolean).join(' ') || 'this item';
@@ -4903,7 +4978,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   // Form-version currency: flag any received form whose printed revision is OLDER
   // than the current version listed in the Current Form Versions sheet, so we can
   // request the up-to-date version from the listing side.
-  const formVersions = await fetchFormVersions();
+  const formVersions = opts.formVersions || await fetchFormVersions();
   const outdated = findOutdatedForms(currentForms, formVersions);
   const outdatedLine = (o) => `${o.name}: received ${o.received}, current ${o.current}`;
   const revisionsRead = (currentForms || []).filter((f) => f.revision).map((f) => `${f.code || f.name}=${f.revision}`).join(', ') || '(none read)';

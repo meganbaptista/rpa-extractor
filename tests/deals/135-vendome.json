@@ -1,0 +1,156 @@
+{
+ "deal": "135 N Vendome St",
+ "rule": "Megan 2026-10-28/29: disclosures sent as a later Drive-link reply must be read, an unopened link holds the draft, leases are not a previous sale (all load-stage; this snapshot read only the purchase contract, so it checks invariants only)",
+ "date": "2026-10-28",
+ "source": "stored job j_1a179584c9d1da46",
+ "address": "135 N Vendome St, Los Angeles, CA 90026",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "TDS",
+   "TDS - TRIPLEX: 1 TDS for each unit or ALL units (check top of page 1)",
+   "SPQ",
+   "SPQ 7E: Yes, property built prior to 1978 (SPQ not yet received)",
+   "SPQ - TRIPLEX: 1 SPQ for each unit or ALL units (check top of page 1)",
+   "Residential Earthquake Risk Disclosure Statement",
+   "SFLS - If your brokerage does not require this form, please email us confirming this",
+   "NHD Statement",
+   "LA AVID",
+   "LPD",
+   "Trust Advisory",
+   "WCMD",
+   "Earthquake Booklet Receipt",
+   "MCA",
+   "SBSA"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "135-137 N Vendome St Purchase Contract.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "135 N Vendome St, Los Angeles, CA 90026",
+    "forms": [
+     {
+      "code": "BCO",
+      "name": "Buyer Counter Offer",
+      "revision": "6/26",
+      "signed": "10/23/2026",
+      "seller": "Corey K Nelson"
+     },
+     {
+      "code": "SCO",
+      "name": "Seller Counter Offer",
+      "revision": "6/26",
+      "signed": "10/20/2026",
+      "seller": "Revocable Trust of Corey K Nelson"
+     },
+     {
+      "code": "ADM",
+      "name": "Addendum",
+      "revision": "6/25",
+      "signed": "10/20/2026",
+      "seller": "Revocable Trust of Corey K Nelson"
+     },
+     {
+      "code": "AD",
+      "name": "Disclosure Regarding Real Estate Agency Relationship",
+      "revision": "12/24",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "RPA",
+      "name": "California Residential Purchase Agreement and Joint Escrow Instructions",
+      "revision": "6/26",
+      "signed": "10/23/2026",
+      "seller": "Revocable Trust of Corey K Nelson dated December 16, 2019; Corey K Nelson, Trustee"
+     },
+     {
+      "code": "FHDA",
+      "name": "Fair Housing and Discrimination Advisory",
+      "revision": "12/24",
+      "signed": "10/23/2026",
+      "seller": "Corey K Nelson"
+     },
+     {
+      "code": "BHIA",
+      "name": "Buyer Homeowners' Insurance Advisory",
+      "revision": "6/24",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "WFA",
+      "name": "Wire Fraud and Electronic Funds Transfer Advisory",
+      "revision": "6/25",
+      "signed": "10/23/2026",
+      "seller": "Corey K Nelson"
+     },
+     {
+      "code": "BIA",
+      "name": "Buyer's Investigation Advisory",
+      "revision": "6/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "TOPA",
+      "name": "Tenant Occupied Property Addendum",
+      "revision": "6/26",
+      "signed": "10/23/2026",
+      "seller": "Corey K Nelson"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [],
+    "keyAnswers": {
+     "spq_7e": "na",
+     "hoa_any_no": "na",
+     "fire_clearance": "na",
+     "fire_clearance_item": "",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "135-137 N Vendome St Purchase Contract.pdf: image-classified 0/32pp [none]"
+    ],
+    "reviewedPages": {}
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "TDS",
+   "SPQ"
+  ],
+  "notInEmail": [
+   "previous sale",
+   "Counter Offer",
+   "RPA"
+  ],
+  "glance": []
+ }
+}

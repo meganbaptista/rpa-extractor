@@ -1,0 +1,359 @@
+{
+ "deal": "9828 Easton Dr",
+ "rule": "Edelyn 2026-12-02: SPQ Yes answers explained in ADM 1; 8A and TDS C7 to check; no SFLS note",
+ "date": "2026-12-02",
+ "source": "stored job j_1a2387eb48f260c7",
+ "address": "9828 Easton Dr, Beverly Hills, CA 90210",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "NHD Statement",
+   "LA AVID",
+   "Earthquake Booklet Receipt"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "9828 Easton - disclosures.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "9828 Easton Drive, Beverly Hills, CA 90210",
+    "forms": [
+     {
+      "code": "DIA",
+      "name": "Disclosure Information Advisory (For Sellers)",
+      "revision": "12/25",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "ADM",
+      "name": "Addendum No. ONE (to TDS & SPQ)",
+      "revision": "6/25",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "FHDS",
+      "name": "Fire Hardening and Defensible Space Disclosure and Addendum",
+      "revision": "6/25",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "DSDT",
+      "name": "Defensible Space Decision Tree",
+      "revision": "6/22",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum for Pre-1978 Housing Sales, Leases, or Rentals",
+      "revision": "6/26",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "WFDA",
+      "name": "Wildfire Disaster Advisory",
+      "revision": "12/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "WHSD",
+      "name": "Water Heater and Smoke Alarm Statement of Compliance",
+      "revision": "12/23",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "CB-GLA",
+      "name": "Coldwell Banker Realty Contract Addendum and Other Greater Los Angeles Area Disclosures",
+      "revision": "5/25",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "ABA",
+      "name": "Coldwell Banker Realty Affiliated Business Arrangement Disclosure Statement",
+      "revision": "1/26",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     },
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "12/1/2026",
+      "seller": "Benjamin R. Bruno"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "SPQ",
+      "item": "7A",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "SPQ",
+      "item": "7C",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "7C (ongoing or recurring maintenance) is marked Yes, but neither the item 7 line nor Addendum No. ONE describes any recurring maintenance service",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "SPQ",
+      "item": "7D",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "7D (painting within the past 12 months) is marked Yes, but neither the item 7 line nor Addendum No. ONE describes any painting",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "SPQ",
+      "item": "10A",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "SPQ",
+      "item": "13E",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "SPQ",
+      "item": "8A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "Addendum No. ONE discloses a 2023 roof leak and water damage to the guest bathroom flooring, both since repaired, and 8A includes past defects that have been repaired.",
+      "other_form": "",
+      "document": "Addendum No. ONE",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "TDS",
+      "item": "C7",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "Addendum No. ONE discloses a 2017 landslide on the rear hillside of the Property.",
+      "other_form": "",
+      "document": "Addendum No. ONE",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "FHDS",
+      "item": "Section 3",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "",
+      "should_be": "",
+      "reason": "Only page 1 of the FHDS is in the package, so Section 3 is not completed; please mark Section 3A, select a Section 3C option, and resend the complete FHDS.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     },
+     {
+      "form": "FHDS",
+      "item": "Section 3",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "Section 3A of the FHDS states the Property IS subject to a local vegetation management ordinance, but no local ordinance option in Section 3C (3C(2), 3C(3) or 3C(4)) is selected; please select the applicable Section 3C option consistent with 3A and resend the FHDS.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2,
+      "from_scan": true
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "yes",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "no"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "9828 Easton - disclosures.pdf: image-classified 12/46pp [4,5,7,8,9,10,11,12,13,14,19,23] +mapped Q&A forms [6,17,18,20] [scanned: 4,5,6,7,8,9,10,11,12,13,14,17,18,19,20,23]"
+    ],
+    "reviewedPages": {
+     "9828 Easton - disclosures.pdf": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      23
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "NHD Statement",
+   "LA AVID",
+   "Earthquake Booklet Receipt"
+  ],
+  "notInEmail": [
+   "SPQ 7A",
+   "SPQ 7C",
+   "SPQ 7D",
+   "SPQ 10A",
+   "SPQ 13E",
+   "SFLS",
+   "SPQ 8A",
+   "TDS C7"
+  ],
+  "glance": [
+   "SPQ 7A",
+   "SPQ 7C",
+   "SPQ 10A",
+   "SPQ 13E",
+   "SPQ 8A: Addendum No. ONE discloses",
+   "TDS C7: Addendum No. ONE discloses"
+  ],
+  "notInGlance": [
+   "SFLS"
+  ]
+ }
+}

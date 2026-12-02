@@ -1,0 +1,285 @@
+{
+ "deal": "8301 Rayford Dr",
+ "rule": "Megan 2026-11-24 (8301 Rayford): a SPQ 7F 'See attached' the review could not find goes to the check list, never the email; plus 15408 Sutton (11-24): a checked TDS box missing its own detail (220V with no location) is still asked",
+ "date": "2026-11-23",
+ "source": "stored job j_1a2095e01b26f2dd",
+ "address": "8301 Rayford Dr, Los Angeles, CA 90045",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "NHD Statement",
+   "LA AVID",
+   "RCSD-S LLC - Yes, please verify RPA sec. 34 for Entity section to be filled out"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "Disc Pkg.pdf"
+   },
+   {
+    "n": 1,
+    "name": "Licensing ADM.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": true,
+     "skipPages": []
+    },
+    {
+     "n": 1,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "8301 Rayford Dr, Los Angeles, CA 90045",
+    "forms": [
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "11/13/2026",
+      "seller": "Sweet Street Residential LLC (signed by Polly Watts)"
+     },
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "11/13/2026",
+      "seller": "Sweet Street Residential LLC (signed by Polly Watts)"
+     },
+     {
+      "code": "RERDS",
+      "name": "Residential Earthquake Risk Disclosure Statement (2020 Edition)",
+      "revision": "",
+      "signed": "11/13/2026",
+      "seller": "Sweet Street Residential LLC (signed by Polly Watts)"
+     },
+     {
+      "code": "IMPROVEMENTS",
+      "name": "List of Improvements and Permits (Cal. Civ. Code § 1102.6h)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "WHSD",
+      "name": "Water Heater and Smoke Alarm Statement of Compliance",
+      "revision": "12/23",
+      "signed": "11/16/2026",
+      "seller": "Sweet Street Residential LLC (signed by Polly Watts)"
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "11/16/2026",
+      "seller": "Sweet Street Residential LLC (signed by Polly Watts)"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "11/16/2026",
+      "seller": "Sweet Street Residential LLC (signed by Polly Watts)"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "11/16/2026",
+      "seller": "Sweet Street Residential LLC (signed by Polly Watts)"
+     },
+     {
+      "code": "SPT",
+      "name": "Notice of Your \"Supplemental\" Property Tax Bill",
+      "revision": "6/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+      "revision": "6/26",
+      "signed": "11/16/2026",
+      "seller": "Sweet Street Residential LLC (signed by Polly Watts)"
+     },
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "11/16/2026",
+      "seller": "Sweet Street Residential LLC (signed by Polly Watts)"
+     },
+     {
+      "code": "ADM",
+      "name": "Addendum No. 1 (seller entity member holds CA real estate license)",
+      "revision": "6/25",
+      "signed": "11/16/2026",
+      "seller": "Sweet Street Residential LLC (signed by Polly Watts)"
+     },
+     {
+      "code": "FAAA",
+      "name": "Fair Appraisal Act Addendum",
+      "revision": "6/22",
+      "signed": "11/16/2026",
+      "seller": "Sweet Street Residential LLC (signed by Polly Watts)"
+     },
+     {
+      "code": "BOOKLET RECEIPT",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Consumer Information Acknowledgement - Homeowner's Combined Information Guides)",
+      "revision": "",
+      "signed": "11/16/2026",
+      "seller": "Polly Watts"
+     },
+     {
+      "code": "HERS RECEIPT",
+      "name": "What Is Your Home Energy Rating? Booklet Receipt (CEC-400-2009-008-BR-REV1)",
+      "revision": "",
+      "signed": "11/16/2026",
+      "seller": "Polly Watts"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "SPQ",
+      "item": "7F(1)",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The explanation reads '7F1. See attached', but no attachment is in the package listing the improvements, the contractor names and contact information, or the permits, and 19B is not checked.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "II A 220 Volt Wiring",
+      "issue": "detail_incomplete",
+      "discrepancy_type": "",
+      "marked": "present",
+      "should_be": "",
+      "reason": "the location is left blank",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "Section III",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "",
+      "should_be": "",
+      "reason": "The TDS is present but Section III (the listing agent's Inspection Disclosure) has none of its three boxes checked; please have the listing agent complete Section III (check the AVID box, 'notes no items for disclosure', or 'notes the following items') and resend the TDS.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7F",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The 7F follow-up (improvements by a contractor) is marked Yes, but the explanation only says 'See attached' and no attachment is in the package; the list of improvements, contractor names and contact information, and permit copies are missing.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "II A Sprinklers",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "the seller indicates on SPQ 13B that the property has operational automatic sprinklers",
+      "other_form": "SPQ",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "yes",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "Disc Pkg.pdf: text-driven 13/158pp [1,2,3,4,5,7,8,9,12,15,16,18,19] (earthquake guide booklet pp106-143: 11 page(s) not reviewed, its blank statement skipped because a separate copy is in this delivery) +scan-classified 1/1 scanned pp [11] [scanned: 11]",
+     "Licensing ADM.pdf: all 1pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "Disc Pkg.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      15,
+      16,
+      18,
+      19
+     ],
+     "Licensing ADM.pdf": [
+      1
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "220 Volt"
+  ],
+  "notInEmail": [
+   "SPQ 7F"
+  ],
+  "glance": [
+   "SPQ 7F(1)",
+   "SPQ 7F:"
+  ]
+ }
+}

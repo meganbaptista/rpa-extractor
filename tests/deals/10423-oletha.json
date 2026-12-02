@@ -1,0 +1,712 @@
+{
+ "deal": "10423 Oletha Ln",
+ "rule": "Megan 2026-10-22: SPQ 19B (additional-comments box) is never chased when the addenda are there; TDS 'see overflow paragraph' items with no overflow found go to a check, not the agent",
+ "date": "2026-10-22",
+ "source": "stored job j_1a1618bacc46d3b0",
+ "address": "10423 Oletha Ln, Los Angeles, CA 90077",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "NHD Statement"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "disclosures.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "10423 Oletha Ln, Los Angeles, CA 90077",
+    "forms": [
+     {
+      "code": "AVID",
+      "name": "Agent Visual Inspection Disclosure",
+      "revision": "6/24",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "TOA",
+      "name": "Text Overflow Addendum",
+      "revision": "6/23",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "WCPA",
+      "name": "Water-Conserving Plumbing Fixtures Addendum (Compass)",
+      "revision": "5/18",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "LAD",
+      "name": "Local Area Disclosures - Greater Los Angeles and Surrounding Areas (Compass)",
+      "revision": "9/25",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "ABAD",
+      "name": "Affiliated Business Arrangement Disclosure Statement (Compass, SoCal)",
+      "revision": "10/26",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "FHDS",
+      "name": "Fire Hardening and Defensible Space Disclosure and Addendum",
+      "revision": "6/25",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "DSDT",
+      "name": "Defensible Space Decision Tree",
+      "revision": "6/22",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "WFDA",
+      "name": "Wildfire Disaster Advisory",
+      "revision": "12/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "PTR Advisory",
+      "name": "Buyer Preliminary Title Report (PTR) Advisory (Compass)",
+      "revision": "6/22",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "CWRA",
+      "name": "California Water Restrictions, Shortages and Conservation Advisory (Compass)",
+      "revision": "6/22",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "EHA",
+      "name": "Environmental Hazards Advisory, Acknowledgement, and Agreement (Compass)",
+      "revision": "11/19",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "Booklet Receipt",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Receipt for Links to Booklets)",
+      "revision": "5/26",
+      "signed": "10/21/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "RFA",
+      "name": "Referral Fee Agreement",
+      "revision": "12/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "LBP Report",
+      "name": "Lead-Based Paint Testing Report (3West Environmental)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "9/29/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "9/29/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "RERDS",
+      "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety)",
+      "revision": "",
+      "signed": "9/29/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+      "revision": "6/26",
+      "signed": "9/29/2026",
+      "seller": "Andrew Fields"
+     },
+     {
+      "code": "BUO",
+      "name": "Back-Up Offer Addendum",
+      "revision": "6/25",
+      "signed": "10/16/2026",
+      "seller": "Andrew Fields"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "TDS",
+      "item": "B",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Foundation, Walls/Fences, Electrical Systems and Plumbing are checked, and the explanation line says 'See overflow paragraph 1', but the package has no TDS overflow addendum.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C1",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The explanation line says 'See overflow paragraph 2', but the package has no TDS overflow addendum.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C2",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The explanation line says 'See overflow paragraph 2', but the package has no TDS overflow addendum.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C3",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The explanation line says 'See overflow paragraph 2', but the package has no TDS overflow addendum.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C7",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The explanation line says 'See overflow paragraph 2', but the package has no TDS overflow addendum.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C11",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The seller marks SPQ 16A (neighborhood noise or nuisance) Yes and discloses three nearby properties under construction.",
+      "other_form": "SPQ",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "II A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The seller lists a fireplace in the Living Room, but the SPQ explanation states the fireplace gas line was capped and removed, and the AVID notes the fireplace is non-functioning.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "13E",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The seller's 13B(2) explanation states the landscaper fixed leaks in the sprinkler lines and that the drip lines toward Dellwood Lane are damaged.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "15E",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The seller marks TDS C3 (encroachments, easements or similar matters) Yes, and the SPQ 12C explanation states the neighbor's driveway is built onto the Property.",
+      "other_form": "TDS",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "17G",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The seller marks FHDS Section 3A that the Property IS subject to a local vegetation management ordinance.",
+      "other_form": "FHDS",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "19B",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "Explanation addenda are attached to the SPQ, so the additional comments box should be checked.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 through No. 5 attached to the SPQ",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "New roof, please see inspection reports and invoices",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1",
+      "source": "",
+      "addendum_item": "7. A",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7C",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Yearly hydrojetting of main plumbing line, last completed 12/2/25 by LA Hydro-Jet & Rooter Services, INC",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1",
+      "source": "",
+      "addendum_item": "7. C",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7D",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Exterior: Re-stuccoing and painting of driveway retaining walls, front garden retaining wall",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1",
+      "source": "",
+      "addendum_item": "7. D",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7F",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "New roof, please see invoices and permits for Superstar Roofing; New primary bathroom, please see invoices and permits for Juda builders",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 2",
+      "source": "",
+      "addendum_item": "7. F (1)",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7F(1)",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "New roof, please see invoices and permits for Superstar Roofing; New primary bathroom, please see invoices and permits for Juda builders",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 2",
+      "source": "",
+      "addendum_item": "7. F (1)",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Property Item Defects: Electrical, Appliances, Plumbing, Piping, Retaining Walls, Doors, Crawl spaces, Attic, Foundation, Fireplace, Chimney, Roof",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 2 and No. 3",
+      "source": "",
+      "addendum_item": "8. A",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "10A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Primary guest bathroom shower was leaking into foundation due to a faulty repair done by previous owners",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 3",
+      "source": "",
+      "addendum_item": "10. A",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "10B",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Mold found in exterior water heater enclosure on inspection, remediated by CenDecon 5/25",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 3",
+      "source": "",
+      "addendum_item": "10. B",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "11A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Previous owners had pet (small dog from our understanding). We have a Labrador retriever.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 3",
+      "source": "",
+      "addendum_item": "11. A",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "11B",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Evidence of rats found on inspection in attic and crawl space, as well as evidence of termites",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 3 and No. 4",
+      "source": "",
+      "addendum_item": "11. B",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "11C",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Damage to interior primary bathroom floor due to termites, planks replaced 6/25",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 4",
+      "source": "",
+      "addendum_item": "11. C",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "11D",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Rodent Remediation 6/25 by Prime Termite; Termite extermination 6/25 by Prime Termite",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 4",
+      "source": "",
+      "addendum_item": "11. D",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "12A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "upon survey there is some overlapping of lot lines at the periphery of the property. We did not conduct our own survey.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 4",
+      "source": "",
+      "addendum_item": "12. A",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "12B",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Previous owners disclosed that neighbors had used property as access point to Dellwood Lane to attend preschool.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 4",
+      "source": "",
+      "addendum_item": "12. B",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "12C",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "They have some of their driveway built onto ours, and we presumably have a small amount of theirs at the boundary line.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 4",
+      "source": "",
+      "addendum_item": "12. C",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "13B(2)",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "it is unclear if the line extending up the hillside was capped fully",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 5",
+      "source": "",
+      "addendum_item": "13. B (2)",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "16A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "There are three properties currently under construction on the street",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 5",
+      "source": "",
+      "addendum_item": "16. A",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "16B",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "there was an issue with the work on the paper street being completed by the owners of 10417",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 5",
+      "source": "",
+      "addendum_item": "16. B",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C2",
+      "issue": "explanation_misplaced",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "15. D: Retaining wall in driveway and towards uphill house in shared in common to my knowledge, but more investigation would be needed.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "yes",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "yes"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "disclosures.pdf: text-driven 24/90pp [7,31,32,33,53,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89] +scan-classified 0/6 scanned pp [none]"
+    ],
+    "reviewedPages": {
+     "disclosures.pdf": [
+      7,
+      31,
+      32,
+      33,
+      53,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "email": [],
+  "notInEmail": [
+   "19B",
+   "TDS B:",
+   "TDS C1:",
+   "TDS C3:",
+   "TDS C7:"
+  ],
+  "glance": [
+   "TDS B",
+   "TDS C7"
+  ]
+ }
+}

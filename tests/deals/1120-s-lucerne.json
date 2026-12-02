@@ -1,0 +1,699 @@
+{
+ "deal": "1120-1122 S Lucerne Blvd",
+ "rule": "Megan 2026-11-05 (1120 S Lucerne): a year built of this year or later is not trusted; SPQ 7E Yes goes to the check list, never a 'change to No' ask (dealContext yearBuilt 2026 from the deal)",
+ "date": "2026-11-05",
+ "source": "stored job j_1a1addfb0b31b0e5",
+ "address": "1120-1122 S Lucerne Blvd, Los Angeles, CA 90019",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "25 - SPQ - need Buyer .pdf"
+   },
+   {
+    "n": 1,
+    "name": "22_-_SFLS - Need Buyer.pdf"
+   },
+   {
+    "n": 2,
+    "name": "24 - TDS -  - need Buyer .pdf"
+   },
+   {
+    "n": 3,
+    "name": "25 - Seller Supplemental Disclosure 1 - Need Buyer.pdf"
+   },
+   {
+    "n": 4,
+    "name": "00 - CATC Privacy Policy - Unsigned.pdf"
+   },
+   {
+    "n": 5,
+    "name": "25 - TDS ADM2 - need Buyer.pdf"
+   },
+   {
+    "n": 6,
+    "name": "29_-_LPD - Need Buyer.pdf"
+   },
+   {
+    "n": 7,
+    "name": "28 - Listing AVID  - need Buyer  .pdf"
+   },
+   {
+    "n": 8,
+    "name": "26_-_EQ_Hazard - Need Buyer.pdf"
+   },
+   {
+    "n": 9,
+    "name": "30_-_SBSA - Need Buyer.pdf"
+   },
+   {
+    "n": 10,
+    "name": "32_-_WCMD - Need Buyer.pdf"
+   },
+   {
+    "n": 11,
+    "name": "34 - WFDA - Need Buyer.pdf"
+   },
+   {
+    "n": 12,
+    "name": "33_-_MCA - Need Buyer.pdf"
+   },
+   {
+    "n": 13,
+    "name": "35_-_Compass_Receipt_for_Links_to_Booklets - Need Buyerpdf.pdf"
+   },
+   {
+    "n": 14,
+    "name": "35_-_Hazard_Receipt - need Buyer.pdf"
+   },
+   {
+    "n": 15,
+    "name": "36 - NSF - unsigned.pdf"
+   },
+   {
+    "n": 16,
+    "name": "42_-_Compass_-_Greater_LA - Need Buyer.pdf"
+   },
+   {
+    "n": 17,
+    "name": "42_-_Compass_Affiliated_Business_2026_SO_CAL - Need Buyer.pdf"
+   },
+   {
+    "n": 18,
+    "name": "42_-_Compass_Advisory_Regarding_Completing_Documents_Electronically_-_unsigned.pdf"
+   },
+   {
+    "n": 19,
+    "name": "42_-_Compass_Artificial_Intelligence_Advisory_-_needs Buyer.pdf"
+   },
+   {
+    "n": 20,
+    "name": "42_-_Compass_Buyer_Preliminary_Title_Report_Advisory - Needs Buyer.pdf"
+   },
+   {
+    "n": 21,
+    "name": "42_-_Compass_Environmental_Hazards_Advisory_-_needs_buyer.pdf"
+   },
+   {
+    "n": 22,
+    "name": "42_-_Compass_California_Water_Restrictions - Need Buyer.pdf"
+   },
+   {
+    "n": 23,
+    "name": "42_-_Mudslide_and_Debris_Flow_Disclosure_and_Advisory - needs Buyer.pdf"
+   },
+   {
+    "n": 24,
+    "name": "47 - NHD Report.pdf"
+   },
+   {
+    "n": 25,
+    "name": "05_-_DIA.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 1,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 2,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 3,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 4,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 5,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 6,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 7,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 8,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 9,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ],
+   [
+    {
+     "n": 10,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 11,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 12,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 13,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 14,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 15,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 16,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 17,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 18,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 19,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ],
+   [
+    {
+     "n": 20,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 21,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 22,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 23,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 24,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 25,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "1120-1122 S Lucerne Blvd, Los Angeles, CA 90019",
+    "forms": [
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "11/2/2026",
+      "seller": "Canyon West LLC"
+     },
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "11/5/2026",
+      "seller": "Canyon West LLC"
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "11/5/2026",
+      "seller": "Canyon West LLC"
+     },
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+      "revision": "6/26",
+      "signed": "11/2/2026",
+      "seller": "Canyon West LLC"
+     },
+     {
+      "code": "AVID",
+      "name": "Agent Visual Inspection Disclosure",
+      "revision": "6/24",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "ADM",
+      "name": "Addendum No. 2 (TDS and SPQ)",
+      "revision": "6/25",
+      "signed": "11/5/2026",
+      "seller": "Canyon West LLC"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "11/2/2026",
+      "seller": "Canyon West LLC"
+     },
+     {
+      "code": "EQ",
+      "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety, 2020 Edition)",
+      "revision": "",
+      "signed": "11/2/2026",
+      "seller": "Canyon West LLC"
+     },
+     {
+      "code": "SSDA",
+      "name": "Seller Supplemental Disclosure Addendum No. 1",
+      "revision": "",
+      "signed": "11/5/2026",
+      "seller": "Canyon West LLC"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "TDS",
+      "item": "C5",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "an explanation is provided, so this should be marked Yes; the C5 explanation in Addendum No. 2 references Buyer's reported installation/code-compliance concerns.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C8",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "Earthquake Risk Disclosure",
+      "item": "3a",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "Item 3a is marked Don't Know, but Addendum No. 1 Item 7 references the existing seismic retrofit with cripple-wall bracing.",
+      "other_form": "",
+      "document": "Seller Supplemental Disclosure Addendum No. 1, Item 7",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "yes",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "25 - SPQ - need Buyer .pdf: all 5pp (classifier bypassed)",
+     "22_-_SFLS - Need Buyer.pdf: all 1pp (classifier bypassed)",
+     "24 - TDS -  - need Buyer .pdf: all 3pp (classifier bypassed)",
+     "25 - Seller Supplemental Disclosure 1 - Need Buyer.pdf: all 2pp (classifier bypassed)",
+     "00 - CATC Privacy Policy - Unsigned.pdf: all 1pp (classifier bypassed)",
+     "25 - TDS ADM2 - need Buyer.pdf: all 1pp (classifier bypassed)",
+     "29_-_LPD - Need Buyer.pdf: all 2pp (classifier bypassed)",
+     "28 - Listing AVID  - need Buyer  .pdf: all 3pp (classifier bypassed)",
+     "26_-_EQ_Hazard - Need Buyer.pdf: all 1pp (classifier bypassed)",
+     "30_-_SBSA - Need Buyer.pdf: text-driven 0/15pp [none]"
+    ],
+    "reviewedPages": {
+     "25 - SPQ - need Buyer .pdf": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "22_-_SFLS - Need Buyer.pdf": [
+      1
+     ],
+     "24 - TDS -  - need Buyer .pdf": [
+      1,
+      2,
+      3
+     ],
+     "25 - Seller Supplemental Disclosure 1 - Need Buyer.pdf": [
+      1,
+      2
+     ],
+     "00 - CATC Privacy Policy - Unsigned.pdf": [
+      1
+     ],
+     "25 - TDS ADM2 - need Buyer.pdf": [
+      1
+     ],
+     "29_-_LPD - Need Buyer.pdf": [
+      1,
+      2
+     ],
+     "28 - Listing AVID  - need Buyer  .pdf": [
+      1,
+      2,
+      3
+     ],
+     "26_-_EQ_Hazard - Need Buyer.pdf": [
+      1
+     ]
+    }
+   },
+   "identify:1": {
+    "propertyAddress": "1120 S Lucerne Blvd, Los Angeles, CA 90019",
+    "forms": [
+     {
+      "code": "LAD",
+      "name": "Local Area Disclosures – Greater Los Angeles and Surrounding Areas (Compass)",
+      "revision": "9/25",
+      "signed": "11/2/2026",
+      "seller": ""
+     },
+     {
+      "code": "ESA",
+      "name": "Advisory Regarding Completing Documents Electronically (Compass)",
+      "revision": "10/15",
+      "signed": "11/2/2026",
+      "seller": ""
+     },
+     {
+      "code": "EHB Receipt",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Homeowner's Guide to Environmental Hazards and Earthquake Safety, Federal Lead booklet, Toxic Mold Update and Home Energy Rating booklet receipt)",
+      "revision": "9/10",
+      "signed": "11/2/2026",
+      "seller": "Canyon West LLC"
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "11/2/2026",
+      "seller": "Canyon West LLC"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "11/2/2026",
+      "seller": "Canyon West LLC"
+     },
+     {
+      "code": "AI Advisory",
+      "name": "Artificial Intelligence (AI) Advisory (Compass)",
+      "revision": "8/26",
+      "signed": "11/2/2026",
+      "seller": ""
+     },
+     {
+      "code": "Booklet Links Receipt",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt – Compass Receipt for Links to Booklets (Residential Environmental Hazards, Lead, Earthquake Safety, Home Energy Rating)",
+      "revision": "",
+      "signed": "11/2/2026",
+      "seller": ""
+     },
+     {
+      "code": "WFDA",
+      "name": "Wildfire Disaster Advisory",
+      "revision": "6/22",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "ABA",
+      "name": "Affiliated Business Arrangement Disclosure Statement (Compass, SoCal)",
+      "revision": "1/26",
+      "signed": "11/2/2026",
+      "seller": ""
+     },
+     {
+      "code": "NSF",
+      "name": "Use of Non-Standard Forms Advisory",
+      "revision": "6/22",
+      "signed": "",
+      "seller": ""
+     }
+    ],
+    "dropped": []
+   },
+   "review:1": {
+    "responseFlags": [],
+    "keyAnswers": {
+     "spq_7e": "na",
+     "hoa_any_no": "na",
+     "fire_clearance": "na",
+     "fire_clearance_item": "",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "32_-_WCMD - Need Buyer.pdf: all 1pp (classifier bypassed)",
+     "34 - WFDA - Need Buyer.pdf: all 2pp (classifier bypassed)",
+     "33_-_MCA - Need Buyer.pdf: all 2pp (classifier bypassed)",
+     "35_-_Compass_Receipt_for_Links_to_Booklets - Need Buyerpdf.pdf: all 1pp (classifier bypassed)",
+     "35_-_Hazard_Receipt - need Buyer.pdf: all 1pp (classifier bypassed)",
+     "36 - NSF - unsigned.pdf: all 1pp (classifier bypassed)",
+     "42_-_Compass_-_Greater_LA - Need Buyer.pdf: all 5pp (classifier bypassed)",
+     "42_-_Compass_Affiliated_Business_2026_SO_CAL - Need Buyer.pdf: all 2pp (classifier bypassed)",
+     "42_-_Compass_Advisory_Regarding_Completing_Documents_Electronically_-_unsigned.pdf: all 1pp (classifier bypassed)",
+     "42_-_Compass_Artificial_Intelligence_Advisory_-_needs Buyer.pdf: all 1pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "32_-_WCMD - Need Buyer.pdf": [
+      1
+     ],
+     "34 - WFDA - Need Buyer.pdf": [
+      1,
+      2
+     ],
+     "33_-_MCA - Need Buyer.pdf": [
+      1,
+      2
+     ],
+     "35_-_Compass_Receipt_for_Links_to_Booklets - Need Buyerpdf.pdf": [
+      1
+     ],
+     "35_-_Hazard_Receipt - need Buyer.pdf": [
+      1
+     ],
+     "36 - NSF - unsigned.pdf": [
+      1
+     ],
+     "42_-_Compass_-_Greater_LA - Need Buyer.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "42_-_Compass_Affiliated_Business_2026_SO_CAL - Need Buyer.pdf": [
+      1,
+      2
+     ],
+     "42_-_Compass_Advisory_Regarding_Completing_Documents_Electronically_-_unsigned.pdf": [
+      1
+     ],
+     "42_-_Compass_Artificial_Intelligence_Advisory_-_needs Buyer.pdf": [
+      1
+     ]
+    }
+   },
+   "identify:2": {
+    "propertyAddress": "1120 S Lucerne Blvd, Los Angeles, CA 90019",
+    "forms": [
+     {
+      "code": "NHD",
+      "name": "Natural Hazard Disclosure Report (MyNHD, incl. Environmental Report)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "NHD Receipt",
+      "name": "Natural Hazard Disclosure Statement - Signature/Acknowledgment Page (MyNHD)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "DIA",
+      "name": "Disclosure Information Advisory (For Sellers)",
+      "revision": "12/25",
+      "signed": "11/2/2026",
+      "seller": "Canyon West LLC"
+     },
+     {
+      "code": "PTR Advisory",
+      "name": "Compass Buyer Preliminary Title Report (PTR) Advisory",
+      "revision": "6/22",
+      "signed": "11/2/2026",
+      "seller": ""
+     },
+     {
+      "code": "Water Advisory",
+      "name": "Compass California Water Restrictions, Shortages and Conservation Advisory",
+      "revision": "6/22",
+      "signed": "11/2/2026",
+      "seller": ""
+     },
+     {
+      "code": "EHA",
+      "name": "Compass Environmental Hazards Advisory, Acknowledgement and Agreement",
+      "revision": "4/17",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "Mudslide Advisory",
+      "name": "Compass Mudslide and Debris Flow Disclosure and Advisory",
+      "revision": "8/19",
+      "signed": "11/2/2026",
+      "seller": ""
+     }
+    ],
+    "dropped": []
+   },
+   "review:2": {
+    "responseFlags": [],
+    "keyAnswers": {
+     "spq_7e": "na",
+     "hoa_any_no": "na",
+     "fire_clearance": "na",
+     "fire_clearance_item": "",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "42_-_Compass_Buyer_Preliminary_Title_Report_Advisory - Needs Buyer.pdf: all 1pp (classifier bypassed)",
+     "42_-_Compass_Environmental_Hazards_Advisory_-_needs_buyer.pdf: all 1pp (classifier bypassed)",
+     "42_-_Compass_California_Water_Restrictions - Need Buyer.pdf: all 1pp (classifier bypassed)",
+     "42_-_Mudslide_and_Debris_Flow_Disclosure_and_Advisory - needs Buyer.pdf: all 2pp (classifier bypassed)",
+     "47 - NHD Report.pdf: text-driven 2/31pp [2,10]",
+     "05_-_DIA.pdf: all 3pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "42_-_Compass_Buyer_Preliminary_Title_Report_Advisory - Needs Buyer.pdf": [
+      1
+     ],
+     "42_-_Compass_Environmental_Hazards_Advisory_-_needs_buyer.pdf": [
+      1
+     ],
+     "42_-_Compass_California_Water_Restrictions - Need Buyer.pdf": [
+      1
+     ],
+     "42_-_Mudslide_and_Debris_Flow_Disclosure_and_Advisory - needs Buyer.pdf": [
+      1,
+      2
+     ],
+     "47 - NHD Report.pdf": [
+      2,
+      10
+     ],
+     "05_-_DIA.pdf": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  }
+ },
+ "dealContext": {
+  "yearBuilt": 2026,
+  "hasHoa": null,
+  "highFireHazard": null
+ },
+ "expect": {
+  "email": [
+   "TDS C5"
+  ],
+  "notInEmail": [
+   "SPQ 7E",
+   "7E:"
+  ],
+  "glance": [
+   "SPQ 7E",
+   "year built 2026"
+  ]
+ }
+}

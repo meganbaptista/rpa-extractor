@@ -1,0 +1,218 @@
+{
+  "deal": "3175 Sunburst Pl",
+  "rule": "NOT TESTABLE OFFLINE: its rules are PDF/page-pick (e-sign stamps background.js:2430, mapped Q&A safety net 2508, intake-steps.js:294) and the stored review is the pre-fix one with no TDS/SPQ flags, so the SPQ 15D explained-only-on-TDS rule (background.js:3275) is not exercised",
+  "date": "2026-11-24",
+  "source": "stored job j_1a20e5d0b53fda20",
+  "address": "3175 Sunburst Pl, Thousand Oaks, CA 91360",
+  "senderName": "",
+  "auditList": "TDS\nSPQ\nAVID",
+  "reconciled": {
+    "overall": "outstanding",
+    "present": [],
+    "still_needed": [
+      "NHD Statement"
+    ],
+    "verify": [],
+    "not_applicable": [],
+    "summary": ""
+  },
+  "stored": {
+    "docs": [
+      {
+        "n": 0,
+        "name": "Sunburst_Disclosures_F.pdf"
+      }
+    ],
+    "plan": [
+      [
+        {
+          "n": 0,
+          "skipBooklet": false,
+          "skipPages": []
+        }
+      ]
+    ],
+    "outs": {
+      "identify:0": {
+        "propertyAddress": "3175 Sunburst Pl., Thousand Oaks, CA 91360",
+        "forms": [
+          {
+            "code": "TA",
+            "name": "Trust Advisory",
+            "revision": "6/25",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT"
+          },
+          {
+            "code": "FHDS",
+            "name": "Fire Hardening and Defensible Space Disclosure and Addendum",
+            "revision": "6/25",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT"
+          },
+          {
+            "code": "DSDT",
+            "name": "Defensible Space Decision Tree",
+            "revision": "6/22",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "WFDA",
+            "name": "Wildfire Disaster Advisory",
+            "revision": "12/25",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "SFLS",
+            "name": "Square Footage and Lot Size Advisory and Disclosure",
+            "revision": "12/24",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT"
+          },
+          {
+            "code": "DIA",
+            "name": "Disclosure Information Advisory (For Sellers)",
+            "revision": "12/25",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT"
+          },
+          {
+            "code": "SBSA",
+            "name": "Statewide Buyer and Seller Advisory",
+            "revision": "6/26",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT"
+          },
+          {
+            "code": "MCA",
+            "name": "Market Conditions Advisory",
+            "revision": "6/24",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT"
+          },
+          {
+            "code": "RCSD-S",
+            "name": "Representative Capacity Signature Disclosure (For Seller Representatives)",
+            "revision": "6/23",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT; Cynthia Tingey, Trustee of the Bypass Trust and Survivor Trust under the Charles L. Tingey and Cynthia Tingey Living Trust dated July 15, 2004"
+          },
+          {
+            "code": "EHEQ-RECEIPT",
+            "name": "Earthquake/Environmental Hazards Booklet Receipt (Homeowner's Guide to Environmental Hazards and Earthquake Safety, Lead, Toxic Mold and Home Energy Rating booklets)",
+            "revision": "9/10",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT"
+          },
+          {
+            "code": "WHSD",
+            "name": "Water Heater and Smoke Alarm Statement of Compliance",
+            "revision": "12/23",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT"
+          },
+          {
+            "code": "WCMD",
+            "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+            "revision": "6/24",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT"
+          },
+          {
+            "code": "AVID",
+            "name": "Agent Visual Inspection Disclosure",
+            "revision": "6/24",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "SPQ",
+            "name": "Seller Property Questionnaire",
+            "revision": "6/26",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT"
+          },
+          {
+            "code": "TDS",
+            "name": "Real Estate Transfer Disclosure Statement",
+            "revision": "6/24",
+            "signed": "11/23/2026",
+            "seller": "Cynthia Tingey Bypass TR, Cynthia Tingey Surv TT"
+          },
+          {
+            "code": "VCFD 121",
+            "name": "Ventura County Fire Protection District Defensible Space Compliance Report",
+            "revision": "5/25",
+            "signed": "",
+            "seller": ""
+          },
+          {
+            "code": "TOLP-ADD",
+            "name": "The ONE Luxury Properties Company Addendum",
+            "revision": "2/25",
+            "signed": "11/23/2026",
+            "seller": ""
+          },
+          {
+            "code": "ABD",
+            "name": "Affiliated Business Disclosure (The ONE Luxury Properties)",
+            "revision": "2/26",
+            "signed": "11/23/2026",
+            "seller": ""
+          },
+          {
+            "code": "MOLD",
+            "name": "Mold Disclosure & Advisory (The ONE Luxury Properties)",
+            "revision": "9/24",
+            "signed": "11/23/2026",
+            "seller": ""
+          }
+        ],
+        "dropped": []
+      },
+      "review:0": {
+        "responseFlags": [
+          {
+            "form": "FHDS",
+            "item": "Section 3",
+            "issue": "verify_mismatch",
+            "discrepancy_type": "",
+            "marked": "",
+            "should_be": "",
+            "reason": "Section 3A is marked that the Property IS subject to a local vegetation management ordinance, but no Section 3C responsibility option is selected; please select the applicable Section 3C option (2), (3), (4), (5) or (6) and resend the FHDS.",
+            "other_form": "",
+            "document": "",
+            "source": "",
+            "addendum_item": "",
+            "pass_count": 2,
+            "pass_total": 2
+          }
+        ],
+        "keyAnswers": {
+          "spq_7e": "na",
+          "hoa_any_no": "na",
+          "fire_clearance": "na",
+          "fire_clearance_item": "",
+          "fhds": "no"
+        },
+        "dropped": [],
+        "incomplete": false,
+        "selections": [
+          "Sunburst_Disclosures_F.pdf: text-driven 5/49pp [3,4,9,32,33]"
+        ],
+        "reviewedPages": {
+          "Sunburst_Disclosures_F.pdf": [
+            3,
+            4,
+            9,
+            32,
+            33
+          ]
+        }
+      }
+    }
+  },
+  "expect": {}
+}

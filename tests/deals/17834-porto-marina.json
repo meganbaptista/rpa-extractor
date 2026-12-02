@@ -1,0 +1,84 @@
+{
+ "deal": "17834 Porto Marina Way",
+ "rule": "17834 Porto Marina 2026-11-23: an unopened share link puts a warning first (set in load/finish deliver, not reachable from the harness); invariant: the reconciled still-needed forms are requested",
+ "date": "2026-11-24",
+ "source": "stored job j_1a20a9456802fce1",
+ "address": "17834 Porto Marina Way, Los Angeles, CA 90272",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "VLQ - Seller Vacant Land Questionnaire",
+   "SFLS - If your brokerage does not require this form, please email us confirming this",
+   "MCA - Market Conditions Advisory",
+   "SBSA - Statewide Buyer and Seller Advisory"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "_AC_needs execution.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "17834 Porto Marina Way, Los Angeles, CA 90272",
+    "forms": [
+     {
+      "code": "AC",
+      "name": "Confirmation of Real Estate Agency Relationships",
+      "revision": "6/26",
+      "signed": "11/22/2026",
+      "seller": "DP PORTO MARINA LLC"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [],
+    "keyAnswers": {
+     "spq_7e": "na",
+     "hoa_any_no": "na",
+     "fire_clearance": "na",
+     "fire_clearance_item": "",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "_AC_needs execution.pdf: all 1pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "_AC_needs execution.pdf": [
+      1
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "VLQ",
+   "SFLS",
+   "MCA",
+   "SBSA"
+  ],
+  "notInEmail": [],
+  "glance": []
+ }
+}

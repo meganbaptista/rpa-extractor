@@ -1,0 +1,520 @@
+{
+ "deal": "4145 Creciente Dr",
+ "rule": "4145 Creciente 2026-11-23: signature links (Agent Support Directory) are not disclosures (link parsing, not testable from a stored review); invariant: real HOA evidence (TDS C13 names the association) still drives SPQ 6G/14A asks, the counter-case to the Via Viento BHAA rule",
+ "date": "2026-11-23",
+ "source": "stored job j_1a1fb9e61c766d7b",
+ "address": "4145 Creciente Dr, Santa Barbara, CA 93110",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "NHD Statement",
+   "LA AVID"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "Please_Sign_4145_Creciente_Dr.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "4145 Creciente Drive, Santa Barbara, CA 93110",
+    "forms": [
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+      "revision": "6/26",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "WFDA",
+      "name": "Wildfire Disaster Advisory",
+      "revision": "12/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "ABA",
+      "name": "Affiliated Business Arrangement Disclosure Statement (Compass)",
+      "revision": "10/26",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "PTR Advisory",
+      "name": "Buyer Preliminary Title Report (PTR) Advisory (Compass)",
+      "revision": "6/22",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "Water Advisory",
+      "name": "California Water Restrictions, Shortages and Conservation Advisory (Compass)",
+      "revision": "6/22",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "EHA",
+      "name": "Environmental Hazards Advisory, Acknowledgement, and Agreement (Compass)",
+      "revision": "11/19",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "LAD",
+      "name": "Local Area Disclosures - South Santa Barbara County (Compass)",
+      "revision": "9/26",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "Mudslide Advisory",
+      "name": "Mudslide and Debris Flow Disclosure and Advisory (Compass)",
+      "revision": "8/19",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "Booklet Receipt",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Compass Receipt for Links to Booklets)",
+      "revision": "5/26",
+      "signed": "11/9/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "Belongings Acknowledgment",
+      "name": "Seller or Tenant Acknowledgment of Obligation to Secure and Protect Personal Belongings (Compass)",
+      "revision": "12/18",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "CCPA",
+      "name": "California Consumer Privacy Act Advisory",
+      "revision": "6/26",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "DIA",
+      "name": "Disclosure Information Advisory (For Sellers)",
+      "revision": "12/25",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "SA",
+      "name": "Seller's Advisory",
+      "revision": "6/26",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "BCA",
+      "name": "Broker Compensation Advisory",
+      "revision": "6/25",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "11/20/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     },
+     {
+      "code": "Earthquake Disclosure",
+      "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety, 2020 Edition), with Addendum",
+      "revision": "",
+      "signed": "11/9/2026",
+      "seller": "Michael Behrman, Sonia Behrman"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "TDS",
+      "item": "C12",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the seller discloses on TDS C13 that the property is governed by the Hoe Ranch Association, which has CC&Rs",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C14",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the property is in an HOA (Hoe Ranch Association per TDS C13)",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "C15",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "",
+      "reason": "on SPQ 19A the seller discloses a sea wall violation found against the previous owner and is not sure it was ever cleared",
+      "other_form": "SPQ 19A",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "6G",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the property is in an HOA (Hoe Ranch Association per TDS C13)",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "6L",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "",
+      "reason": "the seller marks 19A Yes for a material fact not otherwise disclosed (a sea wall violation that may not have been cleared)",
+      "other_form": "SPQ 19A",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the seller discloses on the item 8 line that a new AC was installed two months ago",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7B",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the seller discloses solar panels on the roof (SPQ 8B and TDS Section II), which is a renewable energy improvement",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8B",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "8B is marked Yes for a solar power system but the C.A.R. Form SOLAR that the form requires is not in the package; please provide the completed SOLAR form",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "11D",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the seller explains under 11B that mitigation was done for subterranean termites this year",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "13B",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "",
+      "reason": "on TDS Section II the seller checks Sprinklers as present on the property",
+      "other_form": "TDS",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "the property is in an HOA (Hoe Ranch Association per TDS C13), so Section 14 is applicable",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14B",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "the property is in an HOA (Hoe Ranch Association per TDS C13)",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14C",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "the property is in an HOA (Hoe Ranch Association per TDS C13)",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14D",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "the property is in an HOA (Hoe Ranch Association per TDS C13), which has CC&Rs",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14E",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "the property is in an HOA, so 14E must be answered; the seller wrote Section not applicable",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "14F",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "the property is in an HOA (Hoe Ranch Association per TDS C13)",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "19A",
+      "issue": "explanation_misplaced",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "19. B: Previous owner was found to have put up a small sea wall at the bottom of the beach stairs.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "19B",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "19B is checked indicating an attached addendum with additional comments, but no such addendum is in the package; please provide it or uncheck 19B",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8C",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the TDS Section II checklist shows a Septic Tank on the property",
+      "other_form": "TDS",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "no",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "Please_Sign_4145_Creciente_Dr.pdf: text-driven 14/58pp [1,2,20,21,49,50,51,52,53,54,55,56,57,58]"
+    ],
+    "reviewedPages": {
+     "Please_Sign_4145_Creciente_Dr.pdf": [
+      1,
+      2,
+      20,
+      21,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "SPQ 6G",
+   "SPQ 14A",
+   "TDS C12"
+  ],
+  "notInEmail": [],
+  "glance": []
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "deal": "931 Chautauqua Blvd",
+ "rule": "Megan 2026-10-09: wet-signed TDS/SPQ scan + typed sheet; TDS C9 Yes nothing explains (both reads) is asked; SPQ 6A/6B/6K unanswered (both reads) are asked, one-read blank to the check list; sheet-explained items share one spot-check line",
+ "date": "2026-10-09",
+ "source": "fixture built from the rule comments at netlify/functions/disclosure-intake-check-background.js:3255-3271, :4199, :4672, :2696 (no stored review)",
+ "address": "931 Chautauqua Blvd, Pacific Palisades, CA 90272",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "10/5/2026",
+   "seller": "Chautauqua Seller"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/24",
+   "signed": "10/5/2026",
+   "seller": "Chautauqua Seller"
+  },
+  {
+   "code": "",
+   "name": "Seller's explanation sheet",
+   "revision": "",
+   "signed": "10/5/2026",
+   "seller": "Chautauqua Seller"
+  }
+ ],
+ "flags": [
+  {
+   "form": "TDS",
+   "item": "C9",
+   "issue": "yes_no_explanation",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "C9 (major damage) is marked Yes, but the seller's sheet explains Lines 1, 4 & 5 and 11 only; nothing explains C9",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": true
+  },
+  {
+   "form": "SPQ",
+   "item": "6A",
+   "issue": "unanswered",
+   "discrepancy_type": "",
+   "marked": "blank",
+   "should_be": "",
+   "reason": "6A has no mark in either the Yes or No box",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": true
+  },
+  {
+   "form": "SPQ",
+   "item": "6B",
+   "issue": "unanswered",
+   "discrepancy_type": "",
+   "marked": "blank",
+   "should_be": "",
+   "reason": "6B has no mark in either the Yes or No box",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": true
+  },
+  {
+   "form": "SPQ",
+   "item": "6K",
+   "issue": "unanswered",
+   "discrepancy_type": "",
+   "marked": "blank",
+   "should_be": "",
+   "reason": "6K has no mark in either the Yes or No box",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": true
+  },
+  {
+   "form": "SPQ",
+   "item": "11A",
+   "issue": "unanswered",
+   "discrepancy_type": "",
+   "marked": "blank",
+   "should_be": "",
+   "reason": "11A has no mark in either the Yes or No box",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 1,
+   "pass_total": 2,
+   "from_scan": true
+  },
+  {
+   "form": "TDS",
+   "item": "C1",
+   "issue": "explanation_on_addendum",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "Line 1: the seller describes the shared driveway easement",
+   "other_form": "",
+   "document": "Seller's explanation sheet (Paragraph C, Lines 1, 4 & 5 and 11)",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": true
+  },
+  {
+   "form": "TDS",
+   "item": "C1",
+   "issue": "yes_no_explanation",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "C1 is marked Yes but no explanation is provided",
+   "other_form": "",
+   "document": "",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 1,
+   "pass_total": 2,
+   "from_scan": true
+  },
+  {
+   "form": "TDS",
+   "item": "C4",
+   "issue": "explanation_on_addendum",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "Line 4: room addition in 1998",
+   "other_form": "",
+   "document": "Seller's explanation sheet (Paragraph C, Lines 1, 4 & 5 and 11)",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": true
+  },
+  {
+   "form": "TDS",
+   "item": "C5",
+   "issue": "explanation_on_addendum",
+   "discrepancy_type": "",
+   "marked": "Yes",
+   "should_be": "",
+   "reason": "Line 5: the 1998 addition was permitted",
+   "other_form": "",
+   "document": "Seller's explanation sheet (Paragraph C, Lines 1, 4 & 5 and 11)",
+   "source": "",
+   "addendum_item": "",
+   "pass_count": 2,
+   "pass_total": 2,
+   "from_scan": true
+  }
+ ],
+ "reconciled": {
+  "overall": "complete",
+  "present": [],
+  "still_needed": [],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "email": [
+   "TDS C9",
+   "SPQ 6A",
+   "SPQ 6B",
+   "SPQ 6K"
+  ],
+  "notInEmail": [
+   "TDS C1",
+   "TDS C4",
+   "TDS C5",
+   "SPQ 11A"
+  ],
+  "glance": [
+   "SPQ 11A"
+  ],
+  "held": [
+   "TDS C1, TDS C4, TDS C5: answered on Seller's explanation sheet"
+  ]
+ }
+}
