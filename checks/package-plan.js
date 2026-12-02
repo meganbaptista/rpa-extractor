@@ -199,5 +199,22 @@ ok('no guide label says "other documents"', [dn, w, s].some((x) => x.guide.some(
   ok('...and goes out as "City Report"', plan.attachments.some((a) => a.name === 'City Report' && a.src.pages && a.src.pages.join() === '4,5'), true);
 }
 
+// 231 S Orchard Dr (Edelyn, 2026-12-02): the SFLS keeps its attached pages, and Burbank's retrofit disclosure is in the package.
+{
+  const plan = P.planPackage({
+    address: '231 S Orchard Dr, Burbank, CA 91506',
+    files: [
+      { n: 0, name: 'SellerDisclosures_Orchard.pdf', pages: 8, forms: [{ name: 'REAL ESTATE TRANSFER DISCLOSURE STATEMENT', code: 'TDS', pages: [1, 2, 3] }, { name: 'SQUARE FOOTAGE AND LOT SIZE DISCLOSURE', code: 'SFLS', pages: [4, 5, 6, 7, 8] }] },
+      { n: 1, name: 'OrchardRetrofit.pdf', pages: 3, forms: [{ name: '', code: '', pages: [1] }, { name: 'RETROFIT UPON RESALE CERTIFICATE OF COMPLIANCE', code: '', pages: [2] }, { name: 'Summary of the City of Burbank Retrofit Upon Resale Ordinance', code: '', pages: [3] }] },
+    ],
+    extras: [],
+    dropIns: {},
+  });
+  const sfls = plan.units.find((u) => u.kind === 'SFLS');
+  ok('the SFLS keeps its 4 attached pages', sfls && sfls.pages.join(), '4,5,6,7,8');
+  ok('the retrofit disclosure is in the package, not a seller report', plan.units.filter((u) => u.section != null && u.src && u.src.n === 1).every((u) => u.kind === 'CITY_DISCLOSURE') && plan.units.some((u) => u.src && u.src.n === 1), true);
+  ok('no seller report made of them', plan.attachments.some((a) => /Seller Report/.test(a.name)), false);
+}
+
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nall package-plan checks pass');
 process.exit(failed ? 1 : 0);

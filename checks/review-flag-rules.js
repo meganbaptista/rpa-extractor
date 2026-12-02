@@ -30,3 +30,15 @@ require('../netlify/functions/lib/agent-voice.js').writeAsks(one, { call: async 
     console.log('review-flag-rules: Earthquake statement never chased; the ADU header box in Megan\'s words')
   })
   .catch((e) => { console.error('FAIL', e.message); process.exitCode = 1 })
+
+// 231 S Orchard Dr (Edelyn, 2026-12-02): a "no explanation" only one read saw, with an overflow addendum in the package, goes to VERIFY.
+{
+  const R = require('../netlify/functions/disclosure-intake-check-background.js')._internal;
+  const flags = [{ form: 'TDS', item: 'II A Not in operating condition', issue: 'yes_no_explanation', pass_count: 1, pass_total: 2 }];
+  const { scanUnconfirmed } = R.routeUnconfirmedFlags(flags, { hasAddendum: true });
+  if (scanUnconfirmed.length !== 1 || flags[0].issue !== 'scan_unconfirmed') { console.error('FAIL one-read no-explanation with a TOA should go to VERIFY'); process.exit(1); }
+  const agreed = [{ form: 'TDS', item: 'C9', issue: 'yes_no_explanation', pass_count: 2, pass_total: 2 }];
+  R.routeUnconfirmedFlags(agreed, { hasAddendum: true });
+  if (agreed[0].issue !== 'yes_no_explanation') { console.error('FAIL an agreed no-explanation is still chased'); process.exit(1); }
+  console.log('review-flag-rules: a one-read "no explanation" with an addendum goes to VERIFY; an agreed one is still chased');
+}

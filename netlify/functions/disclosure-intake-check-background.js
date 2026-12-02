@@ -3192,7 +3192,7 @@ function relabelEarthquakeFlags(list) {
  * Two kinds of flag the review cannot stand behind, retagged in place for VERIFY.
  * See the comments at the call site in reconcileAndCallback.
  */
-function routeUnconfirmedFlags(allFlags) {
+function routeUnconfirmedFlags(allFlags, opts = {}) {
   const fhdsDefault = [];
   // Read off a SCAN: anything that depends on which box a pen mark sits in, or
   // on whether a page was seen at all. A blank written field (detail_incomplete,
@@ -3204,6 +3204,18 @@ function routeUnconfirmedFlags(allFlags) {
   for (const f of allFlags) {
     if (!f || f.issue === 'cited_attachment_unseen' || f.issue === 'explanation_on_addendum'
       || f.issue === 'duplicate_form_copy') continue;
+    /*
+      ONE READ SAID "NO EXPLANATION", THE OTHER DID NOT, AND THE PACKAGE HAS AN
+      OVERFLOW ADDENDUM (Edelyn, 231 S Orchard Dr, 2026-12-02: TDS II A asked
+      for, "Explanation in TOA"). A typed page too: the disagreement itself is
+      the doubt. To VERIFY, not to the listing agent.
+    */
+    if (opts.hasAddendum && f.issue === 'yes_no_explanation' && Number(f.pass_total) >= 2 && Number(f.pass_count) < Number(f.pass_total)) {
+      f.original_issue = f.issue;
+      f.issue = 'scan_unconfirmed';
+      scanUnconfirmed.push(f);
+      continue;
+    }
     const text = `${f.item || ''} ${f.reason || ''}`;
     // About 3B or 3C, saying nothing is chosen, and NOT claiming 3A is blank: an
     // unmarked 3A (IS / IS NOT) is a real defect and keeps its chase.
@@ -4680,7 +4692,23 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   // valid form (20371 Bluffside: 3A "is NOT", nothing else checked = 3C(1), the
   // correct pairing). The review does not know that, and telling it would mean
   // more prompt text, which has displaced a real rule before. So: VERIFY.
-  const { fhdsDefault, scanUnconfirmed } = routeUnconfirmedFlags(allFlags);
+  /*
+    ONE QUESTION, ONE LINE (231 S Orchard Dr, 2026-12-02: "TDS II A" and "TDS
+    II A Not in operating condition", the same Yes asked twice; Edelyn: "Not
+    sure which part was marked Yes"). A flag whose item is the start of a
+    longer item's, same form and issue, is that one: the longer is kept.
+  */
+  {
+    const norm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ')
+    for (let i = allFlags.length - 1; i >= 0; i--) {
+      const f = allFlags[i]
+      if (!f || !f.item) continue
+      const longer = allFlags.some((g) => g && g !== f && norm(g.form) === norm(f.form) && g.issue === f.issue
+        && norm(g.item).length > norm(f.item).length && norm(g.item).startsWith(`${norm(f.item)} `))
+      if (longer) allFlags.splice(i, 1)
+    }
+  }
+  const { fhdsDefault, scanUnconfirmed } = routeUnconfirmedFlags(allFlags, { hasAddendum: presentCodes.has('TOA') || presentCodes.has('ADM') || presentCodes.has('APD') });
   /**
    * 17F/17G (BRUSH CLEARANCE) ON A CONDO IS NEVER CHASED, whatever the review
    * compares it with. 5733 E Stillwater Ave #2 (2026-10-23): "SPQ 17G is marked

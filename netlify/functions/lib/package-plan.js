@@ -66,6 +66,13 @@ const RX = {
   prelim: /prelim(?:inary)?\b.*\b(?:title|report)|clta preliminary|\bptr\b/i,
   wildfireReport: /wildfire (?:risk |disclosure )?report|fire risk report/i,
   /*
+    A CITY'S OWN RESALE DISCLOSURE: Burbank's Retrofit Upon Resale certificate
+    and ordinance summary (Edelyn, 231 S Orchard Dr, 2026-12-02: "Burbank disc
+    added to seller reports"). In the package with the local forms, never a
+    seller report. (A 9A city report is still its own attachment: cityReport.)
+  */
+  cityDisclosure: /retrofit|upon resale|resale (?:ordinance|certificate|inspection program)|point[- ]of[- ]sale (?:ordinance|certificate|requirements)/i,
+  /*
     THE CITY'S OWN REPORT: LA's 9A ("Report of Residential Property Records"),
     a city's resale / pre-sale report or certificate. Its own attachment,
     never inside the disclosures (Edelyn, 4050 Hayvenhurst, 2026-12-01: "9A to
@@ -135,6 +142,7 @@ function classify(unit) {
   // the seller's paperwork), and so is the C.A.R. acknowledgment that the
   // seller or tenant secures their belongings.
   if (!code && (/\badvisory\b/i.test(name) || /acknowledg\w*\s+of\s+obligation|secure and protect personal belongings/i.test(name)) && !RX.homeInspection.test(name)) return { section: SECTION.ADVISORIES, order: 1, kind: 'ADVISORY' };
+  if (!code && RX.cityDisclosure.test(name)) return { section: SECTION.FORMS, kind: 'CITY_DISCLOSURE' };
   if (!code && RX.report.test(name)) return { section: SECTION.REPORTS, kind: 'REPORT' };
   // A form with no C.A.R. code still says what it is (26012 Lucerne): an
   // "... Advisory" goes with the advisories, a "... Disclosure (Notice)" with
@@ -389,7 +397,9 @@ function planPackage(input) {
         if (RX.bookletReceipt.test(t)) u.name = "Booklet receipt (Homeowner's Guide)";
         else if (/business arrangement disclosure/i.test(t)) u.name = 'Affiliated Business Arrangement Disclosure Statement';
       }
-      const c = classify(u);
+      let c = classify(u);
+      // A file that IS a city's resale disclosure ("OrchardRetrofit.pdf"): its untitled pages go with it, not to the seller reports.
+      if (RX.cityDisclosure.test(file.name || '') && !RX.cityReport.test(file.name || '') && (c.kind === 'UNKNOWN' || c.kind === 'REPORT')) c = { section: SECTION.FORMS, kind: 'CITY_DISCLOSURE' };
       const openFx = c.leave ? null : u.pages.map((p) => fxOpen.get(`${file.n}:${p}`)).find(Boolean);
       if (openFx) out.warnings.push(`${u.name || u.code} (${file.name} p${span(u.pages)}) is a purchase-agreement document still open on your list: kept in the package for the buyer's signature (not confirmed fully signed); once fully signed, file it as "${openFx}"`);
       const label = u.booklets && u.booklets.length > 1 ? `state booklets: ${u.booklets.join('; ')}` : (u.name || u.code || '(untitled)');
@@ -423,7 +433,8 @@ function planPackage(input) {
       // TDS/SPQ chain, are their attachments (86 Dornoch p14-15: foundation
       // drawings after the SPQ's overflow addendum). A run that is really a
       // separate report was already merged into it above (Stillwater).
-      const pastSeller = c.kind === 'UNKNOWN' && u.split && /past its/.test(u.split) && prev && prev.section === SECTION.SELLER;
+      // ...and so are the pages past an SFLS (231 S Orchard Dr, 2026-12-02: "SFLS attachment added to seller reports").
+      const pastSeller = c.kind === 'UNKNOWN' && u.split && /past its/.test(u.split) && prev && (prev.section === SECTION.SELLER || prev.kind === 'SFLS' || prev.code === 'SFLS');
       if ((c.kind === 'ADDENDUM' || c.kind === 'MLS_PROFILE' || pastSeller || (c.kind === 'UNKNOWN' && u.split && prev && prev.kind === 'REPORT')) && prev) {
         // Overflow / addenda / the SFLS's backing printouts / the tail of a report stay with what they follow.
         prev.pages.push(...u.pages);
