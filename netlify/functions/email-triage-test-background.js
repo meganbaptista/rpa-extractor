@@ -1,0 +1,90 @@
+// netlify/functions/email-triage-test-background.js
+//
+// A TEST DRAFT OF THE NEW EMAIL (lib/email-triage), from a past delivery's
+// stored audit, written by the live writer (Megan, 2026-12-02: "show me ... a
+// test draft before you finish"; "use megan@meganbaptista.com for all test
+// drafts").
+//
+//   POST or GET /.netlify/functions/email-triage-test-background?job=<jobId>&nonce=<the job's nonce>
+//
+// Re-runs only the job's FINISH step, as a trial: nothing is sent, the real
+// job's records are untouched (its finish outputs are written under test/ keys
+// instead), no callback, no label, no Keeva post. The one draft it makes is
+// addressed ONLY to TEST_RECIPIENT, subject "[TEST]". Locked by the job's own
+// nonce, which only the job's stored record holds.
+
+const rt = require('./lib/intake-runtime');
+const J = require('./lib/intake-job');
+const steps = require('./lib/intake-steps');
+const gmail = require('./lib/gmail');
+const signature = require('./lib/signature');
+const strips = require('./lib/page-strips');
+const { canonicalAddress } = require('./lib/address');
+const intake = require('./disclosure-intake-check-background');
+
+const TEST_RECIPIENT = 'megan@meganbaptista.com';
+
+/** The job's store, with its finish outputs (effects, payload) redirected to test/ keys. */
+function testStore(store) {
+  const redirect = (key) => (/^out\/[^/]+\/(finish-effects|payload)$/.test(key) ? `test/${key}` : key);
+  return new Proxy(store, {
+    get(target, prop) {
+      if (prop === 'get') return (key, opts) => target.get(redirect(key), opts);
+      if (prop === 'setJSON') return (key, value) => {
+        const k = redirect(key);
+        if (!k.startsWith('test/') && /^out\//.test(key)) throw new Error(`test run refused to write the real job's ${key}`);
+        return target.setJSON(k, value);
+      };
+      if (prop === 'set' || prop === 'delete') return () => { throw new Error('test run never changes the real job'); };
+      const v = target[prop];
+      return typeof v === 'function' ? v.bind(target) : v;
+    },
+  });
+}
+
+/** Gmail, but every draft goes only to the test address and nothing is labelled. */
+const testGmail = {
+  ...gmail,
+  createDraft: (d) => gmail.createDraft({ ...d, to: TEST_RECIPIENT, subject: `[TEST] ${String(d.subject || '').replace(/^\[TRIAL\]\s*/, '')}`, threadId: '', inReplyTo: '' }),
+  createDraftRaw: () => { throw new Error('test run only makes one plain draft'); },
+  labelId: async () => null,
+  modifyMessage: async () => undefined,
+};
+
+exports.handler = async (event) => {
+  const q = event.queryStringParameters || {};
+  const jobId = String(q.job || '').trim();
+  const nonce = String(q.nonce || '').trim();
+  rt.connect(event);
+  const store = rt.jobStore();
+  const job = jobId ? await store.get(`job/${jobId}`, { type: 'json', consistency: 'strong' }).catch(() => null) : null;
+  if (!job || !nonce || job.nonce !== nonce) {
+    console.warn(`[email-triage-test] refused: ${job ? 'wrong nonce' : 'no such job'} (${jobId})`);
+    return { statusCode: 403 };
+  }
+  // A clean slate each time: the previous test's effects go, so a new draft is made.
+  await store.delete(`test/out/${jobId}/finish-effects`).catch(() => undefined);
+  const ctx = {
+    store: testStore(store),
+    job: { ...job, mode: 'shadow' },
+    step: 'finish',
+    attempt: 1,
+    core: intake.core,
+    strips,
+    gmail: testGmail,
+    signature,
+    alert: async (key, text) => console.log(`[email-triage-test] (alert not sent) ${key}: ${String(text).slice(0, 200)}`),
+    // Read only: a trial never updates the deal's received forms.
+    stateStore: (() => { const s = rt.blobs(intake.core.STATE_STORE); return { get: (k, o) => s.get(k, o), setJSON: async () => undefined }; })(),
+    callbackUrl: '',
+    canonicalAddress,
+    log: (m) => console.log(`[email-triage-test] ${jobId}: ${m}`),
+  };
+  try {
+    await steps.run('finish', ctx);
+    console.log(`[email-triage-test] ${jobId}: test draft made for ${TEST_RECIPIENT}`);
+  } catch (err) {
+    console.error(`[email-triage-test] ${jobId}: failed: ${err.message}`);
+  }
+  return { statusCode: 202 };
+};

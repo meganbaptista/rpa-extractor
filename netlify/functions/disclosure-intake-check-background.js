@@ -996,6 +996,7 @@ function findOutdatedForms(received, versions) {
 // recursive walk live in lib/unzip.js and are shared with compliance-check.
 // ----------------------------------------------------------------------------
 const { onePerQuestion, writeAsks } = require('./lib/agent-voice');
+const { composeEmail, SIGN_OFF: EMAIL_SIGN_OFF } = require('./lib/email-triage');
 const { PDF_MAGIC, looksZip, hasCentralDirectory, collectPdfs, summarizeCollect } = require('./lib/unzip');
 
 // Filenames we never want to send to the model (big non-disclosure reports +
@@ -3520,22 +3521,7 @@ const isSolarDateVsRecord = (f) => !!f && /^solar$/i.test(String(f.form || '').t
   && f.issue === 'answer_contradicts_package' && RX_RECORD.test(`${f.reason || ''} ${f.document || ''}`) && RX_DATEISH.test(String(f.reason || ''));
 const isMeteringTierWording = (f) => !!f && /^solar$/i.test(String(f.form || '').trim())
   && /^3\s*B\s*\(?2\)?\s*\(?A\)?$/i.test(String(f.item || '').trim());
-/*
-  THE BUYER-SIDE EMAIL STAYS GENTLE (Megan, 2026-12-02, 231 S Orchard Dr: the
-  sent email "in general is PSYCHOTIC"; her rule since 2026-10-23, "don't look
-  like a psycho TC"). Never sent to the listing agent, only to CHECK BEFORE
-  SENDING: asking the seller to describe their solar system in more detail
-  (the solar questionnaire's own answers stand; only a blank is asked for),
-  and reading a document, the MLS or the solar paperwork against an answer.
-  Two of the seller's own answers that disagree (SPQ 13E vs 6L) are still asked.
-*/
-const isSolarDetailAsk = (f) => !!f && /^solar\b/i.test(String(f.form || '').trim()) && f.issue !== 'unanswered';
-const isRecordsVsAnswer = (f) => !!f && (f.issue === 'answer_contradicts_package' || f.issue === 'verify_mismatch' || f.issue === 'detail_incomplete' || f.issue === 'explanation_unclear')
-  && (Boolean(String(f.document || '').trim())
-    || /\b(solar|mls|ppa|change order|permit|records?|earthquake risk disclosure|in the package)\b/i.test(`${f.other_form || ''} ${f.reason || ''}`));
 const WILSON_CUTS = [
-  [isSolarDetailAsk, 'a request for more detail on the solar questionnaire'],
-  [isRecordsVsAnswer, 'a document, the MLS or the solar paperwork read against an answer'],
   [is7ACoveredBy7B, 'work that 7B (energy or water efficiency) already covers'],
   [isSolarDateVsRecord, 'a seller estimate of the solar system\'s age or install date vs a permit record'],
   [isMeteringTierWording, 'the seller\'s wording of the net metering tier'],
@@ -5040,42 +5026,37 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     in code. null = the writer's answer failed its check, so the plain lines
     below are used instead.
   */
-  const voiced = followupCount && flags.length && !opts.plainLines
-    ? await writeAsks(flags, { model: MODEL, address }).catch(() => null)
-    : null;
-  if (followupCount) {
-    chaseEmailBody =
-      `Hi${greetName(senderName)},\n\n` +
-      'Thanks so much for sending these over! I went through everything and just have a few things:\n' +
-      (stillNeeded.length
-        ? '\nStill need:\n' + stillNeeded.map((x) => `- ${x}`).join('\n') + '\n'
-        : '') +
-      (outdated.length
-        ? '\nCould we get the current version of these?\n' + outdated.map((o) => `- ${o.name} (we have ${o.received}, current is ${o.current})`).join('\n') + '\n'
-        : '') +
-      (historical.length
-        ? '\nSome of the documents sent appear to be from a previous sale of this property, so we have set '
-          + 'those aside. Please send the current seller\'s versions of anything listed above.\n'
-        : '') +
-      (voiced && voiced.length
-        ? '\nA few answers to take another look at:\n' + voiced.map((l) => `- ${l}`).join('\n') + '\n'
-        : (reviseFlags.length
-          ? '\nA few answers to take another look at:\n' + groupReviseLines(reviseFlags).map((l) => `- ${l}`).join('\n') + '\n'
-          : '') +
-        (confirmFlags.length
-          ? '\nAnd a couple of things to confirm:\n' + confirmFlags.map((f) => `- ${confirmLine(f)}`).join('\n') + '\n'
-          : '')) +
-      '\nJust let me know if any of these don\'t apply.\n\n' +
-      `Thanks!\n${signer}`;
+  /*
+    THE EMAIL, TRIAGED, GROUPED AND WRITTEN IN HER VOICE (lib/email-triage,
+    Megan 2026-12-02, after 231 S Orchard Dr). Only the must-asks go in, under
+    at most 5 bold topics with a checklist under each; the rest is held back
+    and listed, with what needs a human glance, in the red box above the draft.
+    The audit above is untouched.
+  */
+  const composed = await composeEmail({
+    flags,
+    verify,
+    stillNeeded,
+    outdated,
+    firstName: String(greetName(senderName) || '').trim(),
+    call: opts.plainLines ? null : callClaudeShared,
+    model: MODEL,
+    note: address,
+  });
+  if (composed.topics.length) {
+    let body = composed.bodyText;
+    // A prior sale's paperwork set aside: one plain sentence before her sign-off.
+    if (historical.length) {
+      body = body.replace(EMAIL_SIGN_OFF, "Some of the documents sent look like they are from a previous sale of this property, so we set those aside. Please send the current seller's versions.\n\n" + EMAIL_SIGN_OFF);
+    }
+    chaseEmailBody = `${body}\n\n${signer}`;
   } else {
-    // Nothing to chase: no missing docs (TO REQUEST FROM LISTING SIDE is "(none)"), no responses
-    // to revise/confirm, nothing outdated. Give the draft a short confirmation instead of leaving
-    // it blank, so an empty body is never ambiguous — the draft itself confirms nothing is needed.
+    // Nothing to ask: a short confirmation, so an empty body is never ambiguous.
     chaseEmailBody = 'Thank you! This is received.';
   }
   // Backstop for Megan's no-em-dash rule across the whole email body.
   chaseEmailBody = stripDashes(chaseEmailBody);
-  const checkBox = checkBeforeSending(verify, stripDashes);
+  const checkBox = { text: composed.boxText, html: composed.boxHtml };
 
   // A dropped document is SILENT data loss: the 413 backstop discards the biggest doc to
   // make the request fit, and that is almost always the disclosure package itself. Every
@@ -5157,7 +5138,11 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     // arrives as one unbroken paragraph. Map THIS into the Gmail draft with Body Type = html.
     // Empty (not an empty <p>) when there is nothing to chase, so the Zap's followup_count check
     // still behaves.
-    chase_email_body_html: chaseEmailBody ? checkBox.html + commentToHtml(chaseEmailBody) : '',
+    chase_email_body_html: chaseEmailBody ? checkBox.html + (composed.topics.length ? `${composed.bodyHtml}\n<p style="margin:0 0 8px 0">${signer}</p>` : commentToHtml(chaseEmailBody)) : '',
+    // What was held back and what needs a human glance, kept with the deal (never deleted).
+    held_back_lines: composed.heldLines.join('\n'),
+    needs_glance_lines: composed.glanceLines.join('\n'),
+    email_summary: [composed.summary.head, ...composed.summary.flags].join(' '),
     result: { present, still_needed: stillNeeded, prepared_by_us: preparedByUs, confirmed: confirmedReadings, verify, not_applicable: na, response_flags: flags, outdated_versions: outdated, historical: historical.map(vintageLabel) },
   };
 
@@ -5173,7 +5158,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 // convention. Netlify only reads exports.handler, so this is inert in production -
 // and the vintage bands decide whether a disclosure counts at all, which is not a
 // thing to leave provable only by deploying and emailing a package at it.
-module.exports._internal = { isSolarDetailAsk, isRecordsVsAnswer, c8WithoutItsSubject, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
+module.exports._internal = { c8WithoutItsSubject, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
 
 // The audit, for the job pipeline (lib/intake-job.js + disclosure-intake-job-*).
 // Same functions the handler below uses, so the two paths cannot drift.

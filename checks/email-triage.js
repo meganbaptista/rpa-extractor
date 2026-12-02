@@ -1,0 +1,91 @@
+// checks/email-triage.js
+//
+// THE EMAIL TO THE LISTING SIDE, TRIAGED (lib/email-triage; Megan 2026-12-02,
+// after 231 S Orchard Dr). Built from the shape of Orchard's real findings
+// (placeholder detail text): what is asked, what is held back, what needs a
+// human glance, the 5-topic limit, and the writer's checks.
+//   node checks/email-triage.js
+
+const assert = require('assert');
+const T = require('../netlify/functions/lib/email-triage');
+
+const flags = [
+  { form: 'TDS', item: 'Additional units', issue: 'answer_contradicts_package', reason: 'the property has a detached ADU with its own meters and permit (SPQ 8E)', fixed_line: 'SPQ Top of page (above section 1): box to be checked since there are additional dwelling units.' },
+  { form: 'SPQ', item: 'Additional units', issue: 'answer_contradicts_package', reason: 'the property has a detached ADU with its own meters and permit (SPQ 8E)', fixed_line: 'SPQ Top of page (above section 1): box to be checked since there are additional dwelling units.' },
+  { form: 'SPQ', item: '5B', issue: 'answer_contradicts_package', reason: 'the solar change order and permit plans are in the package', document: 'the LA Solar Group Change Order' },
+  { form: 'SPQ', item: '7E', issue: 'answer_contradicts_package', reason: 'the year built is 2022', document: 'the Residential Earthquake Risk Disclosure Statement' },
+  { form: 'SPQ', item: '8B', issue: 'explanation_unclear', reason: '8B says no payments are owed, while the SOLAR questionnaire lists a PPA with $619 monthly payments' },
+  { form: 'SPQ', item: '13B(2)', issue: 'explanation_unclear', reason: 'the explanation about drip irrigation and sprinklers does not identify which' },
+  { form: 'SPQ', item: '13E', issue: 'answer_contradicts_package', reason: 'the seller discloses in SPQ 6L that the backyard water feature pump is broken' },
+  { form: 'SOLAR', item: '3B(2)', issue: 'unanswered', reason: 'the net energy metering Yes/No box is left blank' },
+  { form: 'SOLAR', item: '3H', issue: 'yes_no_explanation', reason: 'the system details are not provided', pass_count: 2, pass_total: 2 },
+  { form: 'SOLAR', item: '5A', issue: 'answer_contradicts_package', reason: 'the MLS states the system is owned, while the seller indicates a PPA', pass_count: 1, pass_total: 2 },
+  { form: 'SOLAR', item: '5C', issue: 'answer_contradicts_package', other_form: 'SPQ addendum (8B)', reason: 'the SPQ addendum says no payments are owed, while 5C lists $619 a month' },
+  { form: 'SOLAR', item: '5D', issue: 'unanswered', reason: 'whether payment amounts vary is left blank' },
+];
+const verify = [
+  { item: 'TDS II A', note: 'only one read missed an explanation, and an overflow addendum is in the package. Check it there before requesting.' },
+  { item: 'SOLAR 3E', note: 'Obligations under the PPA; see paragraph 5. Only one read flagged it; check the PPA before requesting.' },
+  { item: 'NHD seller signature', note: 'no seller signature date could be read. Check the signature line before requesting anything.' },
+  { item: 'SFLS', note: 'Square footage differs between tax records (2,057) and MLS (3,727). Confirm the SFLS addresses this.' },
+  { kind: 'addendum', form: 'SPQ', sub: '7A', sheet: 'Text Overflow Addendum No. 1 (SPQ)' },
+  { kind: 'addendum', form: 'SPQ', sub: '7B', sheet: 'Text Overflow Addendum No. 1 (SPQ)' },
+];
+
+const t = T.triage({ flags, verify });
+const names = t.topics.map((x) => x.name);
+assert.deepStrictEqual(names.slice().sort(), ['ADU', 'Repairs', 'Solar'].sort(), `topics: ${names.join(', ')}`);
+const solar = t.topics.find((x) => x.name === 'Solar').items.map((f) => `${f.form} ${f.item}`);
+for (const r of ['SPQ 5B', 'SPQ 8B', 'SOLAR 3B(2)', 'SOLAR 3H', 'SOLAR 5C', 'SOLAR 5D']) assert.ok(solar.includes(r), `Solar asks ${r}`);
+assert.ok(!solar.includes('SOLAR 5A'), 'the MLS mismatch is held back');
+assert.ok(t.held.some((h) => /SOLAR 5A/.test(h.item) && /MLS/.test(h.why)), 'SOLAR 5A held: an MLS mismatch');
+assert.ok(t.held.some((h) => /13B\(2\)/.test(h.item)), 'SPQ 13B(2) held: minor wording');
+assert.ok(!JSON.stringify(t).includes('"7E"'), 'SPQ 7E vs the earthquake statement is never asked or listed');
+assert.deepStrictEqual(t.glance.map((g) => g.item).sort(), ['NHD seller signature', 'SFLS', 'SOLAR 3E', 'TDS II A'].sort(), 'check/confirm items are "Needs a human glance"');
+assert.ok(t.held.some((h) => /SPQ 7A, SPQ 7B/.test(h.item) && /spot-check/.test(h.why)), 'addendum explanations: one held line');
+assert.strictEqual(t.trimmed, false);
+
+// More than 5 topics: the top 5 go, the rest are held and the summary says so.
+const many = T.triage({ flags: ['TDS', 'SPQ', 'AVID', 'FHDS', 'WCMD', 'WHSD', 'LPD'].map((form, i) => ({ form, item: `${i + 1}A`, issue: 'unanswered', reason: 'left blank' })) });
+assert.strictEqual(many.topics.length, 5);
+assert.strictEqual(many.trimmed, true);
+assert.ok(many.held.filter((h) => /5-topic limit/.test(h.why)).length === 2);
+assert.ok(T.summaryOf({ ...many, written: true }).flags.some((f) => /TRIMMED TO 5 TOPICS/.test(f)));
+
+// The writer's checks.
+const good = `Hi Alex,
+
+Thanks so much for sending these over! I went through everything and have a few things for the seller:
+
+**ADU**
+- TDS and SPQ, top of page 1 (above section 1): the additional dwelling units box should be checked, since the property has a permitted ADU.
+
+**Solar**
+- SPQ 8B says nothing is owed, but SOLAR 5C lists $619 a month under the PPA, so the seller should correct whichever one is off.
+- SOLAR 3B(2): the net energy metering box was left blank.
+- SOLAR 5D: the box for whether payments vary is blank.
+- SOLAR 3H: the system details still need to be filled in.
+- SPQ 5B is marked No, but the solar change order is in the package, so it looks like it should be Yes.
+
+**Backyard pump**
+- SPQ 13E is marked No while 6L mentions the broken pump, so 13E should be Yes with a quick note.
+
+${T.SIGN_OFF}`;
+assert.strictEqual(T.checkBody(good, t.topics), '', 'a good body passes');
+assert.ok(/audit/.test(T.checkBody(good.replace('I went through everything', 'The audit found'), t.topics)), 'never mentions an audit');
+assert.ok(/not mentioned/.test(T.checkBody(good.replace('SOLAR 5D: ', ''), t.topics)), 'every finding is named');
+assert.ok(/headings/.test(T.checkBody(good.replace('**ADU**\n', ''), t.topics)), 'one heading per topic');
+assert.ok(/sign-off/.test(T.checkBody(good.replace(T.SIGN_OFF, 'Thanks!'), t.topics)), 'her sign-off');
+
+(async () => {
+  const ok = await T.composeEmail({ flags, verify, firstName: 'Alex', call: async () => good, note: 'check' });
+  assert.strictEqual(ok.written, true);
+  assert.ok(/3 topics and 7 checklist items in this email, \d+ items held back\./.test(ok.summary.head), ok.summary.head);
+  assert.ok(/Needs a human glance/.test(ok.boxText) && /Held back/.test(ok.boxText), 'summary lists both');
+  assert.ok(/<strong>Solar<\/strong>/.test(ok.bodyHtml) && /<li/.test(ok.bodyHtml), 'bold headings and bullets in HTML');
+  const bad = await T.composeEmail({ flags, verify, firstName: 'Alex', call: async () => 'Here is the audit result.', note: 'check' });
+  assert.strictEqual(bad.written, false, 'a failed writer is never used');
+  assert.ok(/WORDING COULD NOT BE WRITTEN/.test(bad.boxText), 'and the summary says so');
+  assert.ok(/\*\*Solar\*\*/.test(bad.bodyText) && !/Could you update it to Yes/.test(bad.bodyText), 'the plain body is still grouped');
+  console.log('email-triage: Orchard asks 3 topics, holds the MLS and wording items, glances the checks, caps at 5, checks the wording');
+})().catch((e) => { console.error('FAIL', e.message); process.exit(1); });
