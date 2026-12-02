@@ -24,9 +24,14 @@ const intake = require('./disclosure-intake-check-background');
 
 const TEST_RECIPIENT = 'megan@meganbaptista.com';
 
-/** The job's store, with its finish outputs (effects, payload) redirected to test/ keys. */
-function testStore(store) {
-  const redirect = (key) => (/^out\/[^/]+\/(finish-effects|payload)$/.test(key) ? `test/${key}` : key);
+/**
+ * The job's store, with its finish outputs (effects, payload) redirected to
+ * test/ keys. With `freshReview`, the review outputs too: a new review is
+ * written under test/ and read back from there, the real one never touched.
+ */
+function testStore(store, freshReview = false) {
+  const outKey = freshReview ? /^out\/[^/]+\/(finish-effects|payload|review[:-]\d+)$/ : /^out\/[^/]+\/(finish-effects|payload)$/;
+  const redirect = (key) => (outKey.test(key) ? `test/${key}` : key);
   return new Proxy(store, {
     get(target, prop) {
       if (prop === 'get') return (key, opts) => target.get(redirect(key), opts);
@@ -78,11 +83,13 @@ exports.handler = async (event) => {
     await mark(`refused: ${job ? 'wrong nonce' : 'no such job'}`);
     return { statusCode: 403 };
   }
-  await mark('job found, re-running finish as a trial');
+  // review=1: the AI review runs again first (the current prompt, e.g. addenda read by meaning, 2026-12-02).
+  const freshReview = String(q.review || '') === '1';
+  await mark(`job found, re-running ${freshReview ? 'the review and ' : ''}finish as a trial`);
   // A clean slate each time: the previous test's effects go, so a new draft is made.
   await store.delete(`test/out/${jobId}/finish-effects`).catch(() => undefined);
   const ctx = {
-    store: testStore(store),
+    store: testStore(store, freshReview),
     job: { ...job, mode: 'shadow' },
     step: 'finish',
     attempt: 1,
@@ -98,6 +105,14 @@ exports.handler = async (event) => {
     log: (m) => console.log(`[email-triage-test] ${jobId}: ${m}`),
   };
   try {
+    if (freshReview) {
+      const plan = (await J.getOut(store, jobId, 'plan')) || [];
+      for (let i = 0; i < plan.length; i++) {
+        await mark(`reviewing batch ${i + 1} of ${plan.length}`);
+        await steps.run(`review:${i}`, { ...ctx, step: `review:${i}` });
+      }
+      await mark('review done');
+    }
     await steps.run('finish', ctx);
     await mark(`done: test draft made for ${TEST_RECIPIENT}`);
   } catch (err) {
