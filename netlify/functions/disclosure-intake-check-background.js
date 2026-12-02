@@ -3520,7 +3520,22 @@ const isSolarDateVsRecord = (f) => !!f && /^solar$/i.test(String(f.form || '').t
   && f.issue === 'answer_contradicts_package' && RX_RECORD.test(`${f.reason || ''} ${f.document || ''}`) && RX_DATEISH.test(String(f.reason || ''));
 const isMeteringTierWording = (f) => !!f && /^solar$/i.test(String(f.form || '').trim())
   && /^3\s*B\s*\(?2\)?\s*\(?A\)?$/i.test(String(f.item || '').trim());
+/*
+  THE BUYER-SIDE EMAIL STAYS GENTLE (Megan, 2026-12-02, 231 S Orchard Dr: the
+  sent email "in general is PSYCHOTIC"; her rule since 2026-10-23, "don't look
+  like a psycho TC"). Never sent to the listing agent, only to CHECK BEFORE
+  SENDING: asking the seller to describe their solar system in more detail
+  (the solar questionnaire's own answers stand; only a blank is asked for),
+  and reading a document, the MLS or the solar paperwork against an answer.
+  Two of the seller's own answers that disagree (SPQ 13E vs 6L) are still asked.
+*/
+const isSolarDetailAsk = (f) => !!f && /^solar\b/i.test(String(f.form || '').trim()) && f.issue !== 'unanswered';
+const isRecordsVsAnswer = (f) => !!f && (f.issue === 'answer_contradicts_package' || f.issue === 'verify_mismatch' || f.issue === 'detail_incomplete' || f.issue === 'explanation_unclear')
+  && (Boolean(String(f.document || '').trim())
+    || /\b(solar|mls|ppa|change order|permit|records?|earthquake risk disclosure|in the package)\b/i.test(`${f.other_form || ''} ${f.reason || ''}`));
 const WILSON_CUTS = [
+  [isSolarDetailAsk, 'a request for more detail on the solar questionnaire'],
+  [isRecordsVsAnswer, 'a document, the MLS or the solar paperwork read against an answer'],
   [is7ACoveredBy7B, 'work that 7B (energy or water efficiency) already covers'],
   [isSolarDateVsRecord, 'a seller estimate of the solar system\'s age or install date vs a permit record'],
   [isMeteringTierWording, 'the seller\'s wording of the net metering tier'],
@@ -5158,7 +5173,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 // convention. Netlify only reads exports.handler, so this is inert in production -
 // and the vintage bands decide whether a disclosure counts at all, which is not a
 // thing to leave provable only by deploying and emailing a package at it.
-module.exports._internal = { c8WithoutItsSubject, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
+module.exports._internal = { isSolarDetailAsk, isRecordsVsAnswer, c8WithoutItsSubject, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
 
 // The audit, for the job pipeline (lib/intake-job.js + disclosure-intake-job-*).
 // Same functions the handler below uses, so the two paths cannot drift.

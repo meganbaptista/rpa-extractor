@@ -321,7 +321,8 @@ async function review(ctx, i) {
 const isHeaderAduBox = (f) => {
   const item = String((f && f.item) || '');
   const why = String((f && f.reason) || '');
-  return /additional dwelling unit|\badus?\b\s*box/i.test(item) || (/\badus?\b|additional dwelling/i.test(item + ' ' + why) && /header box/i.test(why));
+  // "Additional units" too (231 S Orchard Dr, 2026-12-02: "TDS Additional units, and SPQ Additional units are marked blank").
+  return /additional (?:dwelling )?units?\b|\badus?\b\s*box/i.test(item) || (/\badus?\b|additional dwelling/i.test(item + ' ' + why) && /header box/i.test(why));
 };
 
 function aduHeaderBox(f) {

@@ -42,3 +42,27 @@ require('../netlify/functions/lib/agent-voice.js').writeAsks(one, { call: async 
   if (agreed[0].issue !== 'yes_no_explanation') { console.error('FAIL an agreed no-explanation is still chased'); process.exit(1); }
   console.log('review-flag-rules: a one-read "no explanation" with an addendum goes to VERIFY; an agreed one is still chased');
 }
+
+// 231 S Orchard Dr (Megan, 2026-12-02: "this response in general is PSYCHOTIC"): what stays out of the buyer-side email.
+{
+  const R = require('../netlify/functions/disclosure-intake-check-background.js')._internal;
+  const S = require('../netlify/functions/lib/intake-steps.js');
+  const cut = (f) => R.isSolarDetailAsk(f) || R.isRecordsVsAnswer(f);
+  const out = [
+    { form: 'SPQ', item: '5B', issue: 'answer_contradicts_package', reason: 'the LA Solar Group Change Order dated 12/22/2021 is in the package' },
+    { form: 'SPQ', item: '7E', issue: 'answer_contradicts_package', reason: 'the Residential Earthquake Risk Disclosure Statement is in the package' },
+    { form: 'SPQ', item: '8B', issue: 'answer_contradicts_package', other_form: 'SOLAR', reason: 'the SOLAR questionnaire states the system is under a PPA with $619 monthly payments' },
+    { form: 'SOLAR', item: '3E', issue: 'explanation_unclear', reason: 'the transfer fee is not described' },
+    { form: 'SOLAR', item: '3H', issue: 'detail_incomplete', reason: 'number of panels not provided' },
+    { form: 'SOLAR', item: '5A', issue: 'answer_contradicts_package', reason: 'MLS indicates otherwise' },
+  ];
+  const kept = [
+    { form: 'SPQ', item: '13E', issue: 'answer_contradicts_package', other_form: 'SPQ', reason: 'the seller discloses in SPQ 6L that the backyard water feature pump is broken' },
+    { form: 'SOLAR', item: '3B(2)', issue: 'unanswered', reason: 'left unanswered' },
+    { form: 'TDS', item: 'C9', issue: 'yes_no_explanation', reason: 'marked Yes with no explanation' },
+  ];
+  for (const f of out) if (!cut(f)) { console.error('FAIL should stay out of the agent email:', f.form, f.item); process.exit(1); }
+  for (const f of kept) if (cut(f)) { console.error('FAIL should still be asked:', f.form, f.item); process.exit(1); }
+  if (!S.isHeaderAduBox({ item: 'TDS Additional units', reason: 'marked blank' })) { console.error('FAIL "Additional units" is the ADU header box'); process.exit(1); }
+  console.log('review-flag-rules: the buyer-side email leaves out solar detail and records-vs-answer asks (Orchard)');
+}
