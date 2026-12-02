@@ -52,16 +52,21 @@ const testGmail = {
 };
 
 exports.handler = async (event) => {
-  const q = event.queryStringParameters || {};
+  // The job and its nonce from the address or the request body, whichever came.
+  let body = {};
+  try { body = event.body ? JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, 'base64').toString('utf8') : event.body) : {}; } catch { body = {}; }
+  const q = { ...(event.queryStringParameters || {}), ...body };
   const jobId = String(q.job || '').trim();
   const nonce = String(q.nonce || '').trim();
+  console.log(`[email-triage-test] started: job ${jobId || '(none)'}, nonce ${nonce ? 'given' : 'missing'}`);
   rt.connect(event);
   const store = rt.jobStore();
   const job = jobId ? await store.get(`job/${jobId}`, { type: 'json', consistency: 'strong' }).catch(() => null) : null;
   if (!job || !nonce || job.nonce !== nonce) {
-    console.warn(`[email-triage-test] refused: ${job ? 'wrong nonce' : 'no such job'} (${jobId})`);
+    console.log(`[email-triage-test] refused: ${job ? 'wrong nonce' : 'no such job'} (${jobId})`);
     return { statusCode: 403 };
   }
+  console.log(`[email-triage-test] ${jobId}: job found, re-running finish as a trial`);
   // A clean slate each time: the previous test's effects go, so a new draft is made.
   await store.delete(`test/out/${jobId}/finish-effects`).catch(() => undefined);
   const ctx = {
@@ -84,7 +89,7 @@ exports.handler = async (event) => {
     await steps.run('finish', ctx);
     console.log(`[email-triage-test] ${jobId}: test draft made for ${TEST_RECIPIENT}`);
   } catch (err) {
-    console.error(`[email-triage-test] ${jobId}: failed: ${err.message}`);
+    console.log(`[email-triage-test] ${jobId}: FAILED: ${err && err.stack ? err.stack.split('\n').slice(0, 4).join(' | ') : err}`);
   }
   return { statusCode: 202 };
 };
