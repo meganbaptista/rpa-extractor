@@ -1,3 +1,17 @@
+# Standing rules for the disclosure audit and email drafter
+(Megan, 2026-12-03. These come first and override anything below that disagrees.)
+
+1. NEVER write code around a specific deal. No property addresses, street names, client names, agent names, escrow numbers or deal nicknames (e.g. Easton, Townsend, Stone Canyon, Cypresswood, Hammel) in any code outside tests/. If a deal exposed a problem, write the general rule for the situation, in terms of what is on the forms (e.g. "form says Yes, addendum lists no recurring maintenance"), not the deal.
+2. The deal's own audit decides what is asked, held back or flagged. The drafter only puts the audit's decisions into Megan's voice. The drafter must never add, drop, reorder by its own judgment, or change the meaning of an item. It follows the audit exactly.
+3. Every fix needs a regression test in tests/deals/ built from stored deal data. Test files may name deals. Code may not.
+4. Before changing anything, find whether a general rule already covers the case. Prefer fixing the general rule over adding a new exception.
+5. Never use real email addresses in code, tests or fixtures. Test and digest emails go only to megan@meganbaptista.com. Never send an audit draft automatically.
+6. Before saying a change is done: run npm run test:audit, show the full PASS/FAIL list, and say plainly what changed and what did not.
+7. If a request seems to need a deal-specific exception, stop and ask Megan instead of adding it.
+8. Carry over every earlier rule when rebuilding a part of the code (the SFLS red-notes rule was lost once on a rebuild).
+
+How rule 1 is enforced: `tests/deal-text.js` (run by `npm run test:audit`, or alone with `node tests/deal-text.js`) scans every code file outside tests/, checks/, node_modules, .netlify and local/ for a street number followed by a street name, and for the deal, street and people names in `tests/deal-names.json`. It is a RATCHET: the run fails only when the count goes UP from `tests/deal-text-baseline.json` (264 on 2026-12-03); lower that count in the same change as any cleanup, never raise it. When a deal gets a test, add its street name (and any nickname or person) to `tests/deal-names.json`.
+
 # RPA Extractor — Handoff for Claude Code
 
 ## 00. THE AUDIT'S REGRESSION TESTS MUST ALL PASS (Megan, 2026-12-02)

@@ -133,5 +133,11 @@ async function runOne(file) {
     for (const x of fails) realLog(`        - ${x}`);
   }
   realLog(`\n${files.length - failed - gaps} of ${files.length} deals pass.${gaps ? ` ${gaps} pinned deal correction(s) Keeva does not match yet (GAP).` : ''}`);
-  process.exit(failed ? 1 : 0);
+  // NO NEW DEAL IN THE CODE (CLAUDE.md standing rule 1): a ratchet on tests/deal-text-baseline.json.
+  const { scan, ratchet } = require('./deal-text');
+  const dealText = scan();
+  const dealCheck = ratchet(dealText);
+  realLog(`\n${dealCheck.line}`);
+  if (process.argv.includes('--verbose')) for (const h of dealText) realLog(`        - ${h.file}:${h.line} "${h.text}"${h.comment ? ' (comment)' : ''}`);
+  process.exit(failed || !dealCheck.ok ? 1 : 0);
 })();
