@@ -4358,12 +4358,19 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   }
 
   let listText = (auditList && String(auditList).trim()) || '';
-  if (!listText) listText = await fetchAuditListByAddress(address);
-  // No row on the sheet (a Keeva-only escrow, 5132 Townsend 2026-12-02): Keeva's own disclosure checklist.
+  /*
+    KEEVA'S COMPLIANCE LIST FIRST (Megan, 2026-12-02: "keeva has a full
+    compliance list"; Keeva is the source of truth since 12-01). Its open
+    disclosure rows, the ones already Complete or N/A left out; the Process
+    Street sheet only when Keeva has no deal at this address.
+  */
   if (!listText && typeof opts.auditListFallback === 'function') {
-    listText = await opts.auditListFallback(address).catch((err) => { console.warn(`[disclosure-intake] Keeva checklist unavailable for ${address}: ${err.message}`); return ''; });
-    if (listText) console.log(`[disclosure-intake] ${address}: no sheet row, using Keeva's disclosure checklist (${listText.split('\n').length} items)`);
+    const keeva = await opts.auditListFallback(address).catch((err) => { console.warn(`[disclosure-intake] Keeva checklist unavailable for ${address}: ${err.message}`); return null; });
+    if (keeva === '') listText = 'Nothing outstanding: every disclosure row is already Complete or N/A in Keeva.';
+    else if (keeva) listText = keeva;
+    if (keeva != null) console.log(`[disclosure-intake] ${address}: using Keeva's compliance list (${keeva ? keeva.split('\n').length : 0} open disclosure items)`);
   }
+  if (!listText) listText = await fetchAuditListByAddress(address);
   if (!listText) throw new Error(`No audit list for "${address}" — pass auditList in the body, or add a matching row to the AUDIT_LIST_CSV_URL sheet.`);
   // Tests (tests/run.js) pass the stored reconcile answer instead of asking the model again.
   const result = opts.reconciled ? JSON.parse(JSON.stringify(opts.reconciled)) : await reconcile(listText, currentForms);
