@@ -89,7 +89,9 @@ function recordFromPayload(job, payload) {
       written: !/WORDING COULD NOT BE WRITTEN/.test(payload.chase_email_body || ''),
       glance: lines(payload.needs_glance_lines), held: lines(payload.held_back_lines), auto: lines(payload.auto_resolved_lines),
     },
-    createdAt: job.updatedAt || job.createdAt,
+    // When the email step finished (the draft's moment), not when the job last changed: Townsend's reply at 5:55 PM
+    // came before the job's final update and was read as "no reply yet" (2026-12-03).
+    createdAt: (job.steps && job.steps.finish && job.steps.finish.finishedAt) || job.createdAt,
   });
 }
 

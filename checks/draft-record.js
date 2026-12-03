@@ -27,4 +27,11 @@ assert.deepStrictEqual(of('DELETED'), ['SPQ 7B|must ask', 'SPQ 7D|must ask'], 'M
 assert.deepStrictEqual(of('ADDED'), ['FHDS 2C(11)|held back', 'FHDS 2C(12)|held back', 'FHDS 2C(4)|held back', 'FHDS 2C(5)|held back', 'FHDS 2C(6)|held back', 'FHDS 3C(2)|glance', 'unmatched|not in the draft'].sort(), 'she added the FHDS blanks (held), 3C(2) (glance) and the illegible pages (unmatched)');
 assert.strictEqual(res.summary.unchanged, 9, 'the other nine went out as drafted');
 assert.ok(res.corrections.every((c) => c.status === 'pending'), 'every correction waits for Megan');
+// 9828 Easton shapes (2026-12-03): a missing form written as a sentence is the same ask; "the signed receipt" is a form, not a signature item.
+{
+  const draft = 'Hi there!\n\n**Still need**\n- Please send over the NHD Statement when you have it.\n- The LA AVID is still outstanding.\n- We also need the signed Earthquake Booklet Receipt.\n\n**SPQ**\n- SPQ 7C: marked Yes.\n';
+  const sent = 'Hi there,\n\nStill need\n- Please send over the NHD Statement when you have it.\n- The LA AVID is still outstanding.\n- We also need the signed Earthquake Booklet Receipt.\n\nSPQ\n- SPQ 8A is marked No but the addendum discloses leaks.\n';
+  const e = R.compare(R.buildRecord({ jobId: 'e', address: 'x', body: draft, composed: { written: true, glance: [{ item: 'SPQ 8A', why: 'addendum discloses' }], held: [], auto: [] } }), sent);
+  assert.deepStrictEqual(e.corrections.map((c) => `${c.type} ${c.code} ${c.bucket}`).sort(), ['ADDED SPQ 8A glance', 'DELETED SPQ 7C must ask']);
+}
 console.log('draft-record: Townsend draft vs sent: 2 deleted, 7 added, 9 unchanged; every correction pending');

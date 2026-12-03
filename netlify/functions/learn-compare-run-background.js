@@ -28,7 +28,8 @@ exports.handler = async (event) => {
   const save = (result) => store.setJSON(`learn/run/${jobId}`, { at: Date.now(), ...result }).catch(() => undefined);
   try {
     let record = await store.get(`learn/draft/${jobId}`, { type: 'json', consistency: 'strong' }).catch(() => null);
-    if (!record) {
+    // A record built from a stored run is rebuilt each time (the parsing improves; a live draft's record is kept as made).
+    if (!record || record.backfilled) {
       const payload = await J.getOut(store, jobId, 'payload');
       if (!payload) { await save({ status: 'no stored payload' }); return { statusCode: 202 }; }
       record = recordFromPayload(job, payload);

@@ -60,8 +60,26 @@ function codesIn(line, headingForm = '', whole = false) {
   for (const m of lead.matchAll(/\b(\d{1,2}[A-Z](?:\(\d+\))?)(?![A-Za-z])/g)) if (!run || !m[1].startsWith(run[1])) add(m[1].replace(/\s+/g, ''));
   for (const m of lead.matchAll(/\b([A-C]\d{1,2})\b/g)) add(m[1]);
   if (/\bAPN\b|parcel number/i.test(lead)) add('APN');
-  if (/\bsignature\b|\bsign(?:ed)?\b/i.test(lead) && !out.size) add('SELLER SIGNATURE');
+  // A signature item names a signature line ("seller signature", "not signed", "sign and date"), not "the signed receipt" (9828 Easton).
+  if (/\bsignature\b|\bnot\s+(?:been\s+)?signed\b|\bsign and date\b/i.test(lead) && !out.size) add('SELLER SIGNATURE');
   return [...out];
+}
+
+/*
+  THE FORM A "STILL OUTSTANDING" BULLET ASKS FOR, as a sentence or a name
+  (9828 Easton: "Please send over the NHD Statement when you have it." and
+  "NHD Statement" are the same ask): the words of the form, filler dropped.
+*/
+function formName(text) {
+  return norm(text)
+    .replace(/\s*\([^)]*\)\s*$/, '')
+    .replace(/^(?:please\s+)?(?:send(?:\s+over)?|we\s+(?:also\s+)?(?:still\s+)?(?:need|are\s+missing)|please\s+include|could\s+you\s+send)\s+(?:the\s+)?/i, '')
+    .replace(/^the\s+/i, '')
+    .replace(/\s+(?:is|are)\s+still\s+(?:outstanding|missing|needed)\b.*$/i, '')
+    .replace(/\s+(?:when you have it|as well|too)\b.*$/i, '')
+    .replace(/[.!?]+$/, '')
+    .toUpperCase()
+    .trim();
 }
 
 const HEADING = /^\s*(?:\*\*([^*]+)\*\*|([A-Za-z][A-Za-z &/()-]{1,40}):?)\s*$/;
@@ -83,7 +101,7 @@ function parseEmail(text) {
     if (BULLET.test(line)) {
       const t = norm(line.replace(BULLET, ''));
       let codes = codesIn(t, topicForm);
-      if (!codes.length && /outstanding|missing|still need|forms?/i.test(topic)) codes = [`FORM:${t.replace(/\s*\([^)]*\)\s*$/, '').toUpperCase()}`];
+      if (!codes.length && /outstanding|missing|still need|forms?/i.test(topic)) codes = [`FORM:${formName(t)}`];
       bullets.push({ text: t, topic, codes });
       continue;
     }
@@ -167,6 +185,7 @@ function compare(record, sentText) {
   sent.forEach((s, i) => {
     if (used.has(i)) return;
     if (!s.codes.length) { out.push({ code: 'unmatched', type: 'ADDED', draftText: '', sentText: s.text, bucket: 'not in the draft' }); return; }
+    if (s.codes.every((c) => c.startsWith('FORM:')) && record.bullets.some((b) => similarity(b.text, s.text) >= 0.6)) return;
     for (const code of s.codes) {
       if (record.bullets.some((b) => b.codes.some((c) => sameCode(c, code)))) continue;
       out.push({ code, type: 'ADDED', draftText: '', sentText: s.text, bucket: bucketOf(code) });
