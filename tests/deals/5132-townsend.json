@@ -1,6 +1,6 @@
 {
  "deal": "5132 Townsend Ave",
- "rule": "Megan 2026-12-02: rule 1, a 'See attached' with no attachment in the package is never emailed (SPQ 7A, 7B, 7C), counted as attachments not in the package; Keeva-only deal, list from Keeva; blank FHDS 2C answers and a missing TDS page 3 are asked, never held (Megan: 'it also missed these blank responses')",
+ "rule": "Megan 2026-12-02 (her sent email): NHD Statement, Trust Advisory, 220V, Section I, TDS signature, SPQ 6D, 13B(2), APN and the FHDS 2C blanks asked; SPQ 7B not asked; TDS Section III (page 3 is there) not asked. Rule 1 keeps 7A/7B/7C out (she kept 7C and removed 7D: both recorded in tests/corrections, pending a second deal).",
  "date": "2026-12-03",
  "source": "stored job j_1a23965a07b11dfb_r2",
  "address": "5132 N Townsend Ave, Los Angeles, CA 90041",
@@ -584,14 +584,13 @@
    "Trust Advisory",
    "220 Volt",
    "SPQ 6D",
-   "FHDS Section 2",
-   "TDS Section III"
+   "FHDS Section 2"
   ],
   "notInEmail": [
    "SPQ 7A",
    "SPQ 7B",
-   "SPQ 7C",
-   "See attached"
+   "See attached",
+   "TDS Section III"
   ],
   "auto": [
    "SPQ 7A",

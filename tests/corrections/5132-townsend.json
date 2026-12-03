@@ -1,0 +1,18 @@
+{
+ "deal": "5132 Townsend Ave",
+ "date": "2026-12-02",
+ "job": "j_1a23965a07b11dfb_r2",
+ "source": "Megan's sent email vs the audit's draft (screenshot she shared)",
+ "changes": [
+  { "kind": "reworded", "what": "greeting", "draft": "Hi there! Thank you so much for sending these over.", "sent": "Hi Veronica, / Thank you so much for sending these over. (no exclamation points)", "note": "the draft had no name because the email was forwarded from her own address; conflicts with her 12-02 voice spec ('Hi Jeremy!')" },
+  { "kind": "reworded", "what": "headings", "draft": "TDS", "sent": "TDS:" },
+  { "kind": "reworded", "what": "Trust Advisory", "draft": "Trust Advisory", "sent": "Trust Advisory (attached)", "note": "a form we prepare is attached rather than requested" },
+  { "kind": "removed", "what": "SPQ 7B", "rule": "see attached, nothing attached (rule 1)" },
+  { "kind": "kept", "what": "SPQ 7C", "rule": "see attached, nothing attached (rule 1)", "note": "CONFLICTS with approved rule 1 (never emailed)" },
+  { "kind": "removed", "what": "SPQ 7D", "rule": "painting box not clearly checked (scan)" },
+  { "kind": "added", "what": "FHDS 2C (4)-(6), (11), (12): missing responses", "note": "the review found it; the triage held it; fixed 2026-12-02 (blank answers always asked)" },
+  { "kind": "added", "what": "FHDS 3C(2): checkmark to be removed (no local ordinance)", "note": "was in Needs a human glance (scanned page); she asked it" },
+  { "kind": "removed", "what": "TDS Section III / page 3 missing", "note": "page 3 is in the package; the review was wrong" },
+  { "kind": "added", "what": "TDS addendum pages 11 and 13 illegible", "note": "not caught by the audit" }
+ ]
+}

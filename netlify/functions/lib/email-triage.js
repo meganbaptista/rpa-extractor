@@ -71,13 +71,14 @@ function bucketOf(f) {
   // A seller form left unsigned is always asked, whatever the review called it (2506 Westminster: "the TDS and its addendum are not signed" was held as minor; tests/deals).
   if (/\b(not|never)\s+(been\s+)?(signed|dated|initialed)\b|\bunsigned\b|\bsignature\b[^.;]{0,30}\b(missing|blank|absent)\b/i.test(txt(f))) return ['must', ''];
   /*
-    BLANK ANSWERS AND MISSING PAGES ARE ALWAYS ASKED, whatever the review called
-    them (5132 Townsend, 2026-12-02: FHDS 2C(4), (5), (6) "left blank; please
-    answer" and TDS page 3 "not in the package" were held as "a small
-    discrepancy"; Megan: "it also missed these blank responses").
+    BLANK ANSWERS ARE ALWAYS ASKED, whatever the review called them (5132
+    Townsend, 2026-12-02: FHDS 2C(4), (5), (6) "left blank; please answer" was
+    held as "a small discrepancy"; Megan: "it also missed these blank
+    responses", and she sent "2C (4) - (6), (11), (12): missing responses").
+    NOT "page N is missing": the same review said TDS page 3 was not in the
+    package while reading its signature lines, and Megan did not ask it.
   */
   if (/\b(left blank|are blank|is blank|not answered|unanswered|neither (the )?yes nor (the )?no|no (box|answer) is (checked|marked))\b/i.test(txt(f))) return ['must', ''];
-  if (/\bonly (?:[A-Z]{2,5} )?pages? [\d ,and]+ of \d+\b|\bpages? \d+(?: of \d+)? (?:is|are) missing\b|\bpage \d+ (?:is )?not in the package\b/i.test(txt(f))) return ['must', ''];
   if (f.issue === 'unanswered' || f.issue === 'yes_no_explanation' || f.issue === 'answer_contradicts_package'
     || f.issue === 'explanation_misplaced' || f.issue === 'seller_signature_missing' || f.issue === 'entity_signer'
     || MATERIAL.test(txt(f))) return ['must', ''];
