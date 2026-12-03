@@ -90,7 +90,8 @@ exports.handler = async (event) => {
   await store.delete(`test/out/${jobId}/finish-effects`).catch(() => undefined);
   const ctx = {
     store: testStore(store, freshReview),
-    job: { ...job, mode: 'shadow' },
+    // createdAt = now, so the trial box's "finished in about N min" times this test, not the original job (it read 89 min, 2026-12-02).
+    job: { ...job, mode: 'shadow', createdAt: Date.now() },
     step: 'finish',
     attempt: 1,
     core: intake.core,

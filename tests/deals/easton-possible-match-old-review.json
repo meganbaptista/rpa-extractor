@@ -1,6 +1,6 @@
 {
- "deal": "9828 Easton Dr (review before 12-02)",
- "rule": "Edelyn 2026-12-02 ('Explanations provided in ADM1'): a stored review with no review_version and an addendum in the package: every Yes-no-explanation is a glance ('check ... explains it'), never the email",
+ "deal": "Legacy review (stored before 12-02)",
+ "rule": "A review stored before addenda were read by meaning (no review_version), with an addendum in the package: TDS/SPQ Yes-no-explanation goes to the glance list, never the email (only matters when an old review is re-finished)",
  "date": "2026-12-02",
  "source": "fixture built from the rule comment at netlify/functions/disclosure-intake-check-background.js:4761-4778 (no stored review)",
  "address": "9828 Easton Dr, Beverly Hills, CA 90210",

@@ -1482,7 +1482,11 @@ const ANSWER_REVIEW_PROMPT =
   'explanation on the form and no numbered entry (b2), read every addendum by MEANING and look for a sentence ' +
   'that plausibly explains that Yes. If you find one, raise "issue":"explanation_possible_match", set "document" ' +
   'to the addendum\'s title as printed, and set "quote" to that sentence copied WORD FOR WORD (at most about 25 ' +
-  'words, trimmed but never reworded). This is a POSSIBLE match for a person to confirm, never settled: do not ' +
+  'words, trimmed but never reworded). When the sentence is a LEAD-IN to a list or lettered sub-items ' +
+  '("Seller has also completed the following improvements during ownership:" then a. through e.), quote the ' +
+  'lead-in AND the sub-item(s) that cover this Yes, joined as written ("...during ownership: c. New water heater ' +
+  'installed 2022"); never quote the lead-in alone and never end a quote at a colon. ' +
+  'This is a POSSIBLE match for a person to confirm, never settled: do not ' +
   'treat the question as answered. NEVER invent, paraphrase or tidy a quote; if you cannot read the sentence ' +
   'exactly, do not quote it. Raise "yes_no_explanation" ONLY when no sentence in ANY addendum or explanations page ' +
   'plausibly covers that Yes;\n' +
@@ -4754,7 +4758,10 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     const quote = String(f.quote || '').trim().replace(/^["'\u2018\u201c]+|["'\u2019\u201d]+$/g, '');
     verify.push({
       item: [f.form, f.item].filter(Boolean).join(' ') || 'this item',
-      short: quote ? `${doc} says '${quote}'. Confirm it covers this.` : `${doc} may explain it. Confirm it covers this.`,
+      // A lead-in quoted alone (ends at a colon) is not shown as the match: the list under it is what to read (Megan, 2026-12-02, Easton 7A).
+      short: !quote ? `${doc} may explain it. Confirm it covers this.`
+        : /:\s*$/.test(quote) ? `${doc} has a list that may cover this ("${quote.replace(/:\s*$/, '')}"). Read the items under it and confirm it covers this.`
+          : `${doc} says '${quote}'${/[.!?]$/.test(quote) ? '' : '.'} Confirm it covers this.`,
       note: `a possible match on ${doc}, NOT settled and NOT put in the email. Confirm it covers this Yes before sending; `
         + 'if it does not, ask the seller for an explanation.' + (quote ? ` It says: "${quote}"` : ''),
     });

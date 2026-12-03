@@ -111,7 +111,7 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [] } = {
     const note = String(v.short || v.note || '').trim();
     // The first sentence, never cut after "No." ("Addendum No. ONE" left "SPQ 8A: Addendum No.", 9828 Easton, 2026-12-02).
     // A possible addendum match keeps its whole line, Megan's wording: <doc> says '<quote>'. Confirm it covers this. (2026-12-02)
-    const whole = /Confirm it covers this\.?$/.test(note);
+    const whole = /confirm it covers this\.?$/i.test(note);
     const first = whole ? note : note.split(/(?<!\b(?:No|Nos|Sec|St|Dr|Ave|approx|e\.g|i\.e|vs)\.)(?<=[.!?])\s+(?=[A-Z])/)[0] || note;
     const cap = whole ? 320 : 200;
     const line = { item: String(v.item || 'Item').trim(), why: first.length > cap ? `${first.slice(0, cap - 3).trim()}...` : first };

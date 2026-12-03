@@ -16,7 +16,9 @@ const path = require('path');
 const { getStore } = require('@netlify/blobs');
 const J = require('../netlify/functions/lib/intake-job');
 
-const [jobId, fileName, deal, rule] = process.argv.slice(2);
+// --test: take the review and payload a test run wrote (test/out/...), e.g. after email-triage-test with review=1.
+const fromTest = process.argv.includes('--test');
+const [jobId, fileName, deal, rule] = process.argv.slice(2).filter((a) => a !== '--test');
 if (!jobId || !fileName) {
   console.log('usage: netlify dev:exec -- node tests/snapshot-job.js <jobId> <file-name> "<deal>" "<rule>"');
   process.exit(1);
@@ -29,7 +31,8 @@ const lines = (s) => String(s || '').split('\n').map((l) => l.trim()).filter(Boo
   const store = getStore({ name: J.STORE_NAME, siteID: process.env.SITE_ID || process.env.NETLIFY_SITE_ID, token: process.env.NETLIFY_BLOBS_TOKEN });
   const job = await store.get(`job/${jobId}`, { type: 'json' });
   if (!job) throw new Error(`no job ${jobId}`);
-  const get = (k) => J.getOut(store, jobId, k);
+  const testKey = (k) => fromTest && /^(review:\d+|payload)$/.test(k);
+  const get = (k) => (testKey(k) ? store.get(`test/out/${jobId}/${k.replace(/:/g, '-')}`, { type: 'json', consistency: 'strong' }) : J.getOut(store, jobId, k));
   const plan = (await get('plan')) || [];
   const outs = {};
   for (let i = 0; i < plan.length; i++) {
@@ -46,7 +49,7 @@ const lines = (s) => String(s || '').split('\n').map((l) => l.trim()).filter(Boo
     deal: deal || job.address || jobId,
     rule: rule || '',
     date: new Date(job.createdAt || Date.now()).toISOString().slice(0, 10),
-    source: `stored job ${jobId}`,
+    source: `stored job ${jobId}${fromTest ? ' (review from a test run with the current prompt)' : ''}`,
     address: payload.property_address || job.address || '',
     senderName: '',
     auditList: 'TDS\nSPQ\nAVID',
