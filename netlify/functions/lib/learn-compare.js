@@ -29,7 +29,23 @@ async function sentReply(gmail, record) {
   const ours = msgs.filter((m) => Number(m.internalDate) > Number(record.createdAt || 0)
     && String((m.headers && m.headers.from) || '').toLowerCase().includes(domain)
     && !(m.labelIds || []).includes('DRAFT'));
-  return ours.length ? { at: Number(ours[0].internalDate), text: ours[0].newestText || ours[0].bodyText || '' } : null;
+  if (ours.length) return { at: Number(ours[0].internalDate), text: ours[0].newestText || ours[0].bodyText || '', where: 'same thread' };
+  /*
+    NOT IN THAT THREAD: the email the job read may be a forward (5132 Townsend,
+    2026-12-03: Megan forwarded the listing side's email to herself to run it,
+    then replied in the original thread). Her Sent mail within 7 days naming the
+    house number and street, the first one after the draft.
+  */
+  const m = String(record.address || '').match(/^\s*(\d+)\s+(?:(?:N|S|E|W|North|South|East|West)\.?\s+)?([A-Za-z]+)/);
+  if (!m || !gmail.listMessages || !gmail.getMessage) return null;
+  const after = Math.floor(Number(record.createdAt || 0) / 1000);
+  const before = after + 7 * 86400;
+  const hits = await gmail.listMessages({ q: `in:sent "${m[1]}" "${m[2]}" after:${after} before:${before}`, maxPages: 1, pageSize: 10 });
+  const full = [];
+  for (const h of hits) full.push(await gmail.getMessage(h.id));
+  const first = full.filter((x) => Number(x.internalDate) > Number(record.createdAt || 0) && !(x.labelIds || []).includes('DRAFT'))
+    .sort((a, b) => Number(a.internalDate) - Number(b.internalDate))[0];
+  return first ? { at: Number(first.internalDate), text: first.newestText || first.bodyText || '', where: 'another thread' } : null;
 }
 
 /**
@@ -43,7 +59,7 @@ async function compareOne({ store, gmail, record, now = Date.now() }) {
     return { status, corrections: [], summary: null, slack: SLACK_NOTE };
   }
   const res = R.compare(record, reply.text);
-  const out = { status: 'compared', sentAt: reply.at, corrections: res.corrections, all: res.all, summary: res.summary, writer: record.writer, slack: SLACK_NOTE };
+  const out = { status: 'compared', sentAt: reply.at, foundIn: reply.where, corrections: res.corrections, all: res.all, summary: res.summary, writer: record.writer, slack: SLACK_NOTE };
   await store.setJSON(`learn/correction/${record.jobId}`, { deal: record.address, jobId: record.jobId, comparedAt: now, ...out });
   return out;
 }

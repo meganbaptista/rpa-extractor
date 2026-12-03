@@ -82,7 +82,8 @@ function formName(text) {
     .trim();
 }
 
-const HEADING = /^\s*(?:\*\*([^*]+)\*\*|([A-Za-z][A-Za-z &/()-]{1,40}):?)\s*$/;
+// "**Still need**" (markdown), "*Still need*" / "_Still need_" (Gmail's plain text of a bold line), or a short line ("TDS:").
+const HEADING = /^\s*(?:\*{1,2}([^*]+)\*{1,2}|_([^_]+)_|([A-Za-z][A-Za-z &/()-]{1,40}):?)\s*$/;
 const BULLET = /^\s*(?:[-*•●]|\d+[.)])\s+/;
 
 /**
@@ -106,8 +107,9 @@ function parseEmail(text) {
       continue;
     }
     const h = line.match(HEADING);
-    if (h && !/^(hi|hello|thanks|thank you|megan)\b/i.test(norm(h[1] || h[2]))) {
-      topic = norm(h[1] || h[2]).replace(/:$/, '');
+    const ht = h ? norm(h[1] || h[2] || h[3]) : '';
+    if (h && !/^(hi|hello|thanks|thank you|megan)\b/i.test(ht)) {
+      topic = ht.replace(/:$/, '');
       topicForm = ((topic.match(FORM_RX) || [])[1] || '').toUpperCase();
     }
   }
@@ -175,7 +177,11 @@ function compare(record, sentText) {
   for (const b of record.bullets) {
     const codes = b.codes.length ? b.codes : [`TEXT:${lc(b.text).slice(0, 40)}`];
     for (const code of codes) {
-      const hit = sent.findIndex((s, i) => s.codes.some((c) => sameCode(c, code)) && (!used.has(i) || s.codes.length > 1));
+      let hit = sent.findIndex((s, i) => s.codes.some((c) => sameCode(c, code)) && (!used.has(i) || s.codes.length > 1));
+      // The same line with no code read on one side (a heading the parser missed): matched by its wording.
+      // Never between two real item codes: 7B and 7C read alike ("See attached") but are different questions.
+      const looseOk = (codes) => !codes.length || codes.every((c) => c.startsWith('FORM:') || c.startsWith('TEXT:'));
+      if (hit < 0 && looseOk([code])) hit = sent.findIndex((s, i) => !used.has(i) && looseOk(s.codes) && similarity(b.text, s.text) >= 0.6);
       if (hit < 0) { out.push({ code, type: 'DELETED', draftText: b.text, sentText: '', bucket: b.bucket }); continue; }
       used.add(hit);
       const sim = similarity(b.text, sent[hit].text);
