@@ -254,11 +254,29 @@ function applyAvidRule(result, received) {
 const RX_NHD_STATEMENT_ITEM = /\bnhd\s*(?:statement|stmt|stmnt)\b|natural\s*hazards?\s*disclosure\s*statement/i;
 const RX_NHD_STATEMENT_FORM = /\bnhd\s*(?:receipt|statement|stmt|stmnt)\b|natural\s*hazards?\s*disclosure\s*statement/i;
 
+/*
+  A BLANK SIGNATURE PAGE IS NOT THE STATEMENT (Megan, 2026-12-03). A vendor's NHD
+  report carries its own signature page; when no seller has signed it (no
+  signature date and no seller name read on any copy), the statement has not
+  been delivered, so "NHD Statement" is asked for ("NHD Statement signed"),
+  never counted as received. A copy with something on its seller line still
+  satisfies it, as before: a date the reader missed is a check, not a chase.
+*/
+const nhdCopySigned = (f) => Boolean(String((f && f.signed) || '').trim() || String((f && f.seller) || '').trim());
+
 function applyNhdStatementRule(result, received) {
-  const has = (received || []).some((f) => RX_NHD_STATEMENT_FORM.test(`${(f && f.code) || ''} ${(f && f.name) || ''}`));
-  if (!result || !has) return { applied: false };
+  const copies = (received || []).filter((f) => RX_NHD_STATEMENT_FORM.test(`${(f && f.code) || ''} ${(f && f.name) || ''}`));
+  if (!result || !copies.length) return { applied: false };
   const still = Array.isArray(result.still_needed) ? result.still_needed : [];
   const present = Array.isArray(result.present) ? result.present : [];
+  if (!copies.some(nhdCopySigned)) {
+    // Only blank copies: the item goes back to still needed, whatever reconcile said.
+    const items = [...present, ...still].filter((i) => RX_NHD_STATEMENT_ITEM.test(String(i)));
+    if (!items.length) return { applied: false };
+    result.present = present.filter((i) => !items.includes(i));
+    result.still_needed = [...still.filter((i) => !items.includes(i)), ...new Set(items)];
+    return { applied: true, unsigned: true, requested: [...new Set(items.map(String))] };
+  }
   const satisfied = still.filter((i) => RX_NHD_STATEMENT_ITEM.test(String(i)));
   if (!satisfied.length) return { applied: false };
   result.still_needed = still.filter((i) => !satisfied.includes(i));
@@ -1429,7 +1447,7 @@ const ANSWER_REVIEW_PROMPT =
   'disaster assistance conditioned upon ... flood insurance" applies ONLY when the explanation describes FEDERAL ' +
   'FLOOD disaster assistance; for any other relief, insurance or settlement it is correctly blank. SPQ 11D\'s "If so, ' +
   'when and by whom" line is detail, not a Yes/No, and is covered when the item 11 explanation describes the ' +
-  'treatment. (Megan, 12273 Donald Reed.) ' +
+  'treatment. ' +
   'Do NOT flag a conditional sub-item when its parent is No or blank, since ' +
   'it correctly stays blank;\n' +
   '(b) ANY sub-item marked YES whose OWN explanation is BLANK, ILLEGIBLE, or TOO VAGUE to understand (issue ' +
@@ -1528,7 +1546,7 @@ const ANSWER_REVIEW_PROMPT =
   '14B (HOA has authority), 14C (common area), 14D (CC&R\'s or other deed restrictions/obligations), and 14F ' +
   '(CC&R\'s or HOA committee with authority over improvements); and TDS Section C common-interest/HOA items (e.g. ' +
   'C12, C13, C14). When the property is NOT in an HOA or common interest development, Section 14 is "(IF ' +
-  'APPLICABLE)" and leaving all of 14A-14F blank is CORRECT: never flag them unanswered (Megan, 1747 Haynes). ' +
+  'APPLICABLE)" and leaving all of 14A-14F blank is CORRECT: never flag them unanswered. ' +
   'An HOA that has authority necessarily has governing documents, so a No on 14D or 14F while 14B ' +
   'or 14C is Yes is contradictory. Name the exact sub-item in each flag and state it should be YES because the ' +
   'property is in an HOA. Being correctly marked Yes does NOT exempt these section-14 / HOA items from the ' +
@@ -4397,7 +4415,8 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   }
 
   const nhdInfo = applyNhdStatementRule(result, currentForms);
-  if (nhdInfo.applied) console.log(`[disclosure-intake] NHD statement satisfied by the received NHD signature page: ${nhdInfo.satisfied.join(', ')}`);
+  if (nhdInfo.applied && nhdInfo.unsigned) console.log(`[disclosure-intake] NHD statement requested: the only NHD signature page has no seller signature (${nhdInfo.requested.join(', ')})`);
+  else if (nhdInfo.applied) console.log(`[disclosure-intake] NHD statement satisfied by the received NHD signature page: ${nhdInfo.satisfied.join(', ')}`);
 
   const eqInfo = applyEarthquakeReportRule(result, currentForms);
   if (eqInfo.applied) {
@@ -4985,7 +5004,10 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   const chasedSignature = new Set(flags
     .filter((f) => /signature/i.test(`${f.item || ''} ${f.issue || ''}`))
     .map((f) => formFamily({ code: f.form, name: f.form })));
-  const unsigned = unsignedSellerForms(currentForms).filter((f) => !chasedSignature.has(formFamily(f)));
+  // An NHD already asked for (applyNhdStatementRule: its signature page is blank) is not checked again.
+  const nhdAsked = Boolean(nhdInfo && nhdInfo.unsigned);
+  const unsigned = unsignedSellerForms(currentForms).filter((f) => !chasedSignature.has(formFamily(f))
+    && !(nhdAsked && /\bnhd\b|natural\s*hazard/i.test(`${f.code || ''} ${f.name || ''}`)));
   for (const f of unsigned) {
     const label = f.code ? `${f.code}${f.name ? ` (${f.name})` : ''}` : (f.name || 'a seller form');
     if (sellerSignatureChase()) {
@@ -4996,8 +5018,8 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     } else {
       verify.push({
         item: `${f.code || f.name || 'Seller form'} seller signature`,
-        note: `no seller signature date could be read on ${label}. It may be unsigned (the 10323 Dunkirk `
-          + 'earthquake statement had only the typed name), or signed with a date the reader missed. '
+        note: `no seller signature date could be read on ${label}. It may be unsigned (an earthquake `
+          + 'statement can carry only the typed name), or signed with a date the reader missed. '
           + 'Check the signature line before requesting anything',
       });
     }

@@ -71,6 +71,13 @@ function bucketOf(f) {
   // A seller form left unsigned is always asked, whatever the review called it (2506 Westminster: "the TDS and its addendum are not signed" was held as minor; tests/deals).
   if (/\b(not|never)\s+(been\s+)?(signed|dated|initialed)\b|\bunsigned\b|\bsignature\b[^.;]{0,30}\b(missing|blank|absent)\b/i.test(txt(f))) return ['must', ''];
   /*
+    A BOX LEFT BLANK WITH A POINTER WRITTEN IN ITS PLACE ("See explanation
+    below", "see attached") is answered by that explanation, not blank (Megan,
+    2026-12-03: a SOLAR 4A with "See explanation below" was removed from her
+    email). Held, so it still shows in the red box.
+  */
+  if (f.issue === 'unanswered' && /\bsee\s+(?:the\s+)?(?:explanation|below|above|attached|addendum)\b/i.test(String(f.reason || ''))) return ['hold', 'the seller wrote where the answer is instead of checking a box'];
+  /*
     BLANK ANSWERS ARE ALWAYS ASKED, whatever the review called them (5132
     Townsend, 2026-12-02: FHDS 2C(4), (5), (6) "left blank; please answer" was
     held as "a small discrepancy"; Megan: "it also missed these blank

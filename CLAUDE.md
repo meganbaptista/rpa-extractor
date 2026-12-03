@@ -10,7 +10,7 @@
 7. If a request seems to need a deal-specific exception, stop and ask Megan instead of adding it.
 8. Carry over every earlier rule when rebuilding a part of the code (the SFLS red-notes rule was lost once on a rebuild).
 
-How rule 1 is enforced: `tests/deal-text.js` (run by `npm run test:audit`, or alone with `node tests/deal-text.js`) scans every code file outside tests/, checks/, node_modules, .netlify and local/ for a street number followed by a street name, and for the deal, street and people names in `tests/deal-names.json`. It is a RATCHET: the run fails only when the count goes UP from `tests/deal-text-baseline.json` (264 on 2026-12-03); lower that count in the same change as any cleanup, never raise it. When a deal gets a test, add its street name (and any nickname or person) to `tests/deal-names.json`.
+How rule 1 is enforced: `tests/deal-text.js` (run by `npm run test:audit`, or alone with `node tests/deal-text.js`) scans every code file outside tests/, checks/, node_modules, .netlify and local/ for a street number followed by a street name, and for the deal, street and people names in `tests/deal-names.json`. It is a RATCHET: the run fails only when the count goes UP from `tests/deal-text-baseline.json` (264 on 2026-12-03, 252 after the prompt names came out); lower that count in the same change as any cleanup, never raise it. When a deal gets a test, add its street name (and any nickname or person) to `tests/deal-names.json`.
 
 # RPA Extractor — Handoff for Claude Code
 

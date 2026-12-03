@@ -16,10 +16,14 @@
 // never substrings — so a legitimate value that merely contains one of these
 // words is left untouched. Any fully angle-bracketed token (<...>) is always
 // scrubbed: those are never a real RPA value and always break HTML rendering.
+// The made-up example addresses in the field descriptions (rpa-fields.js) all sit in
+// "Exampleville": a value naming that town is the example echoed back, never a real
+// address (the 2026-06-23 example-leak lesson), so it is scrubbed too.
+const ECHOED_EXAMPLE_RE = /\bExampleville\b/i;
 const PLACEHOLDER_RE = /^\s*(?:<[^>]*>|unknown|n\/a|n\.a\.?|tbd|tba|see\s+addendum|not\s+found|not\s+available|unreadable|illegible)\s*$/i;
 
 function isPlaceholder(value) {
-  return typeof value === 'string' && PLACEHOLDER_RE.test(value);
+  return typeof value === 'string' && (PLACEHOLDER_RE.test(value) || ECHOED_EXAMPLE_RE.test(value));
 }
 
 // Mutate `fields` in place: any string value that is a placeholder sentinel
@@ -36,4 +40,4 @@ function scrubPlaceholders(fields) {
   return scrubbed;
 }
 
-module.exports = { PLACEHOLDER_RE, isPlaceholder, scrubPlaceholders };
+module.exports = { PLACEHOLDER_RE, ECHOED_EXAMPLE_RE, isPlaceholder, scrubPlaceholders };

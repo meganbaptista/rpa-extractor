@@ -1,5 +1,5 @@
 {
   "_about": "THE RATCHET (Megan, 2026-12-03): the deal-text check fails only when mentions of a deal, street or person outside tests/ go UP from this count. Lower it in the same change as any cleanup; never raise it.",
-  "count": 264,
+  "count": 252,
   "set": "2026-12-03"
 }
