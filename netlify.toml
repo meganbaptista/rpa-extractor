@@ -37,7 +37,8 @@
 [functions."learn-compare"]
   schedule = "0 15 * * *"
 
-# The weekly review (2026-12-03): Monday 8am Pacific (16:00 UTC in winter, 7am
-# in summer time), made as a Gmail DRAFT to megan@meganbaptista.com only. Never sends.
+# The weekly review (2026-12-03): Wednesday 8am Pacific (16:00 UTC in winter, 7am
+# in summer time; Megan: "maybe do wednesdays"), made as a Gmail DRAFT to
+# megan@meganbaptista.com only. Never sends.
 [functions."learn-digest"]
-  schedule = "0 16 * * 1"
+  schedule = "0 16 * * 3"

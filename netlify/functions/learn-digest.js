@@ -1,6 +1,6 @@
 // netlify/functions/learn-digest.js
 //
-// PART 3, WEEKLY (Monday 8am Pacific, netlify.toml): the review, made as a
+// PART 3, WEEKLY (Wednesday 8am Pacific, netlify.toml): the review, made as a
 // Gmail DRAFT addressed to megan@meganbaptista.com only. Never sends.
 
 const rt = require('./lib/intake-runtime');
