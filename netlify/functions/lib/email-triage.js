@@ -36,6 +36,17 @@ const MAX_TOPICS = 5;
 const SIGN_OFF = 'Thanks so much, I really appreciate it!';
 const LEAD_IN = "Just a few things we're still missing:";
 const MISSING = 'Still outstanding';
+/*
+  ADDENDUM NAMES AS A PERSON WRITES THEM (Megan, 2026-12-02: "I don't like
+  writing 'Addendum No. ONE' because no human writes like that"): "Addendum
+  No. ONE (to TDS & SPQ)" -> "Addendum 1", "ADDENDUM No. 2" -> "Addendum 2".
+*/
+const WORD_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+function humanAddendum(text) {
+  return String(text || '')
+    .replace(/\baddendum\s+(?:no\.?|number|#)\s*([a-z]+|\d+)\b(\s*\((?:to|for)\s[^)]*\))?/gi, (m, n) => `Addendum ${WORD_NUM[String(n).toLowerCase()] || n}`)
+    .replace(/\bADDENDUM\b/g, 'Addendum');
+}
 /** Her opener: "Hi Jeremy! Thank you so much for sending these over. Just a few things we're still missing:" */
 const openerFor = (firstName) => `Hi${firstName ? ` ${firstName}` : ' there'}! Thank you so much for sending these over. ${LEAD_IN}`;
 
@@ -125,7 +136,8 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [] } = {
     const whole = /confirm it covers this\.?$/i.test(note);
     const first = whole ? note : note.split(/(?<!\b(?:No|Nos|Sec|St|Dr|Ave|approx|e\.g|i\.e|vs)\.)(?<=[.!?])\s+(?=[A-Z])/)[0] || note;
     const cap = whole ? 320 : 200;
-    const line = { item: String(v.item || 'Item').trim(), why: first.length > cap ? `${first.slice(0, cap - 3).trim()}...` : first };
+    const shown = humanAddendum(first);
+    const line = { item: String(v.item || 'Item').trim(), why: shown.length > cap ? `${shown.slice(0, cap - 3).trim()}...` : shown };
     if (GLANCE.test(note)) glance.push(line);
     else held.push(line);
   }
@@ -193,6 +205,7 @@ RULES
   in the bullets. No emojis.
 - Never write: "need" (any form: needs, needed), "kindly", "per the form", "please have the seller", legal
   wording, "Could you update it to Yes?" more than once.
+- Name an addendum the way a person would: "Addendum 1" or "the addendum", never "Addendum No. ONE".
 - No dashes inside sentences.
 - Never mention AI, automation, an audit, a review, a system or a checklist.
 - A finding with "use_wording" is written with that meaning, in one short bullet.`;
@@ -212,6 +225,7 @@ function checkBody(body, topics) {
   const voice = text.match(BANNED_VOICE);
   if (voice) return `uses "${voice[0]}", which is not her voice`;
   if (EMOJI.test(text)) return 'uses an emoji';
+  if (/\baddendum\s+no\.?\s*[a-z0-9]/i.test(text)) return 'writes "Addendum No." instead of "Addendum 1"';
   if ((text.match(/!/g) || []).length > 2) return 'more than two exclamation points';
   if (!/^Hi\b[^\n]*!/.test(text.trim())) return 'does not open with her warm greeting';
   if (!text.trim().endsWith(SIGN_OFF)) return 'does not end with her sign-off';
@@ -236,9 +250,9 @@ function briefOf(topics) {
     findings: t.items.map((f) => ({
       ref: ref(f) || f.form,
       issue: f.issue,
-      detail: String(f.reason || '').trim(),
+      detail: humanAddendum(String(f.reason || '').trim()),
       ...(f.other_form ? { other_form: f.other_form } : {}),
-      ...(f.document ? { document: f.document } : {}),
+      ...(f.document ? { document: humanAddendum(f.document) } : {}),
       ...(f.fixed_line ? { use_wording: f.fixed_line.replace(/^SPQ Top of page/i, 'TDS and SPQ, top of page 1') } : {}),
     })),
   }));
@@ -274,7 +288,7 @@ function plainBody(firstName, topics) {
       const said = item ? String(f.reason || '').trim().replace(new RegExp(`^(?:${String(f.form || '').trim()}\\s+)?${item}\\b[\\s:,-]*`, 'i'), '') : String(f.reason || '').trim();
       // "SPQ 7C (ongoing maintenance) is marked Yes..." reads as a sentence; anything else is "SPQ 7C: ...".
       const join = /^(\(|is\b|are\b|was\b|has\b)/i.test(said) ? ' ' : ': ';
-      lines.push(`- ${f.fixed_line ? f.fixed_line : `${r}${join}${softWords(said).replace(/\.$/, '')}. Could you check with the seller?`}`);
+      lines.push(`- ${f.fixed_line ? f.fixed_line : `${r}${join}${humanAddendum(softWords(said)).replace(/\.$/, '')}. Could you check with the seller?`}`);
     }
     lines.push('');
   }
@@ -385,4 +399,4 @@ async function composeEmail({ flags, verify, stillNeeded, outdated, firstName, c
   };
 }
 
-module.exports = { triage, bucketOf, topicOf, checkBody, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, softWords, openerFor, MAX_TOPICS, SIGN_OFF, LEAD_IN, MISSING };
+module.exports = { humanAddendum, triage, bucketOf, topicOf, checkBody, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, softWords, openerFor, MAX_TOPICS, SIGN_OFF, LEAD_IN, MISSING };

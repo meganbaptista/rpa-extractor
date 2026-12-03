@@ -86,6 +86,9 @@ assert.ok(/emoji/.test(T.checkBody(good.replace('quick note?', 'quick note? \u{1
 for (const bad of ['kindly', 'per the form', 'please have the seller', 'need', 'needed']) {
   assert.ok(/not her voice/.test(T.checkBody(good.replace('Could the seller fill that in?', `Could the seller ${bad} fill that in?`), t.topics)), `never "${bad}"`);
 }
+assert.strictEqual(T.humanAddendum('neither the item 7 line nor Addendum No. ONE (to TDS & SPQ) describes it'), 'neither the item 7 line nor Addendum 1 describes it');
+assert.strictEqual(T.humanAddendum('ADDENDUM No. 2'), 'Addendum 2');
+assert.ok(/Addendum No/.test(T.checkBody(good.replace('Could the seller fill that in?', 'Addendum No. ONE does not say. Could the seller fill that in?'), t.topics)), 'never "Addendum No. ONE"');
 assert.strictEqual(T.softWords('the system details still need to be filled in'), 'the system details still should be filled in');
 assert.ok(!/\bneed/i.test(T.plainBody('Jeremy', [{ name: T.MISSING, items: [{ form: 'NHD Statement', issue: 'missing_form' }] }, { name: 'SPQ', items: [{ form: 'SPQ', item: '7C', issue: 'yes_no_explanation', reason: '7C needs an explanation' }] }])), 'the plain body never says need');
 assert.ok(/^Hi Jeremy! Thank you so much for sending these over\./.test(T.plainBody('Jeremy', [])), 'the plain body opens warm');

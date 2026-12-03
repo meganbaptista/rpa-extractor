@@ -1,6 +1,6 @@
 {
  "deal": "9828 Easton Dr (possible match)",
- "rule": "Megan 2026-12-02: a Yes the review matched to an addendum sentence goes to Needs a human glance with the sentence word for word ('Confirm it covers this'), never the email; the other read's 'no explanation' for it is dropped; a Yes with no match is asked",
+ "rule": "Megan 2026-12-02: a Yes the review matched to an addendum sentence goes to Needs a human glance with the sentence word for word ('Confirm it covers this'), never the email; the other read's 'no explanation' for it is dropped; a Yes with no match is asked [addenda written \"Addendum 1\", Megan 2026-12-02]",
  "date": "2026-12-02",
  "source": "fixture built from the rule comment at netlify/functions/disclosure-intake-check-background.js:4738-4760 (no stored review)",
  "address": "9828 Easton Dr, Beverly Hills, CA 90210",
@@ -113,16 +113,18 @@
   ],
   "notInEmail": [
    "SPQ 7A",
-   "SPQ 10A"
+   "SPQ 10A",
+   "Addendum No."
   ],
   "glance": [
-   "SPQ 7A: Addendum No. ONE says 'Roof leaked in 2023",
+   "SPQ 7A: Addendum 1 says 'Roof leaked in 2023",
    "Confirm it covers this",
-   "SPQ 10A: Addendum No. ONE says 'Water came into the garage"
+   "SPQ 10A: Addendum 1 says 'Water came into the garage"
   ],
   "notInGlance": [
    "SPQ 7A: marked Yes but no explanation",
-   "SPQ 7D"
+   "SPQ 7D",
+   "Addendum No."
   ]
  }
 }

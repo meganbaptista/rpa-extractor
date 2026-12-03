@@ -1,6 +1,6 @@
 {
  "deal": "9828 Easton Dr",
- "rule": "Edelyn + Megan 2026-12-02: SPQ 7A, 10A, 13E are explained on ADM 1 (glance with the quote); ADM 1 has no recurring maintenance or painting, so SPQ 7C and 7D are seller questions; SPQ 8A and TDS C7 to check; a lead-in is never quoted alone; no SFLS note",
+ "rule": "Edelyn + Megan 2026-12-02: SPQ 7A, 10A, 13E are explained on ADM 1 (glance with the quote); ADM 1 has no recurring maintenance or painting, so SPQ 7C and 7D are seller questions; SPQ 8A and TDS C7 to check; a lead-in is never quoted alone; no SFLS note [addenda written \"Addendum 1\", Megan 2026-12-02]",
  "date": "2026-12-02",
  "source": "stored job j_1a2387eb48f260c7 (review from a test run with the current prompt)",
  "address": "9828 Easton Dr, Beverly Hills, CA 90210",
@@ -378,19 +378,21 @@
    "SPQ 13E",
    "SPQ 8A",
    "TDS C7",
-   "SFLS"
+   "SFLS",
+   "Addendum No."
   ],
   "glance": [
-   "SPQ 10A: Addendum No. ONE says 'In 2023, a minor roof leak occurred.' Confirm it covers this.",
-   "SPQ 13E: Addendum No. ONE says",
-   "SPQ 7A: Addendum No. ONE has a list that may cover this (\"Seller has also completed the following improvements during ownership\"). Read the items under it and confirm it covers this.",
+   "SPQ 10A: Addendum 1 says 'In 2023, a minor roof leak occurred.' Confirm it covers this.",
+   "SPQ 13E: Addendum 1 says",
+   "SPQ 7A: Addendum 1 has a list that may cover this (\"Seller has also completed the following improvements during ownership\"). Read the items under it and confirm it covers this.",
    "SPQ 8A",
    "TDS C7"
   ],
   "notInGlance": [
    "SFLS",
    "during ownership:'",
-   "occurred.'."
+   "occurred.'.",
+   "Addendum No."
   ]
  }
 }

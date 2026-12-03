@@ -1,6 +1,6 @@
 {
  "deal": "Legacy review (stored before 12-02)",
- "rule": "A review stored before addenda were read by meaning (no review_version), with an addendum in the package: TDS/SPQ Yes-no-explanation goes to the glance list, never the email (only matters when an old review is re-finished)",
+ "rule": "A review stored before addenda were read by meaning (no review_version), with an addendum in the package: TDS/SPQ Yes-no-explanation goes to the glance list, never the email (only matters when an old review is re-finished) [addenda written \"Addendum 1\", Megan 2026-12-02]",
  "date": "2026-12-02",
  "source": "fixture built from the rule comment at netlify/functions/disclosure-intake-check-background.js:4761-4778 (no stored review)",
  "address": "9828 Easton Dr, Beverly Hills, CA 90210",
@@ -89,16 +89,20 @@
   "notInEmail": [
    "SPQ 7A",
    "SPQ 10A",
-   "SPQ 7D"
+   "SPQ 7D",
+   "Addendum No."
   ],
   "glance": [
-   "SPQ 7A: check Addendum No. ONE",
-   "SPQ 10A: check Addendum No. ONE",
-   "SPQ 7D: check Addendum No. ONE",
+   "SPQ 7A: check Addendum 1",
+   "SPQ 10A: check Addendum 1",
+   "SPQ 7D: check Addendum 1",
    "explains it before asking"
   ],
   "email": [
    "Thank you! This is received."
+  ],
+  "notInGlance": [
+   "Addendum No."
   ]
  }
 }
