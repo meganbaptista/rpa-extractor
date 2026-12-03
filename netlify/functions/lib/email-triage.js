@@ -70,6 +70,14 @@ function bucketOf(f) {
   if ((f.issue === 'explanation_unclear' || f.issue === 'detail_incomplete') && !MATERIAL.test(txt(f))) return ['auto', 'an explanation is there; it just could say more: never asked'];
   // A seller form left unsigned is always asked, whatever the review called it (2506 Westminster: "the TDS and its addendum are not signed" was held as minor; tests/deals).
   if (/\b(not|never)\s+(been\s+)?(signed|dated|initialed)\b|\bunsigned\b|\bsignature\b[^.;]{0,30}\b(missing|blank|absent)\b/i.test(txt(f))) return ['must', ''];
+  /*
+    BLANK ANSWERS AND MISSING PAGES ARE ALWAYS ASKED, whatever the review called
+    them (5132 Townsend, 2026-12-02: FHDS 2C(4), (5), (6) "left blank; please
+    answer" and TDS page 3 "not in the package" were held as "a small
+    discrepancy"; Megan: "it also missed these blank responses").
+  */
+  if (/\b(left blank|are blank|is blank|not answered|unanswered|neither (the )?yes nor (the )?no|no (box|answer) is (checked|marked))\b/i.test(txt(f))) return ['must', ''];
+  if (/\bonly (?:[A-Z]{2,5} )?pages? [\d ,and]+ of \d+\b|\bpages? \d+(?: of \d+)? (?:is|are) missing\b|\bpage \d+ (?:is )?not in the package\b/i.test(txt(f))) return ['must', ''];
   if (f.issue === 'unanswered' || f.issue === 'yes_no_explanation' || f.issue === 'answer_contradicts_package'
     || f.issue === 'explanation_misplaced' || f.issue === 'seller_signature_missing' || f.issue === 'entity_signer'
     || MATERIAL.test(txt(f))) return ['must', ''];
@@ -243,7 +251,15 @@ function checkBody(body, topics) {
   for (const t of topics) {
     for (const f of t.items) {
       // A fixed-wording ask (the ADU header box) is named by what it is about, not by its item label.
-      const r = f.fixed_line ? (/dwelling unit/i.test(f.fixed_line) ? 'dwelling unit' : '') : (f.issue === 'missing_form' || f.issue === 'outdated') ? String(f.form) : String(f.item || '');
+      /*
+        THE ITEM'S CODE, NOT ITS WHOLE LABEL (5132 Townsend, 2026-12-02: the
+        writer failed twice and the plain wording went out, because "TDS II A
+        220 Volt Wiring" and "seller signature" were looked for word for word).
+        "II A", "6D", "13B(2)", "Section I", "APN"; a signature item by "sign".
+      */
+      const item = String(f.item || '').trim();
+      const code = (item.match(/^(section\s+[ivx]+\b|[ivx]+\s*[a-z]\b|\d+[a-z]?(?:\(\d+\))?|[a-z]\d+)/i) || [])[0] || item.split(/\s+/)[0] || '';
+      const r = f.fixed_line ? (/dwelling unit/i.test(f.fixed_line) ? 'dwelling unit' : '') : (f.issue === 'missing_form' || f.issue === 'outdated') ? String(f.form) : /signature/i.test(item) ? 'sign' : code;
       const needle = r.replace(/\s+/g, '').toUpperCase();
       if (needle && !text.replace(/\s+/g, '').toUpperCase().includes(needle)) return `"${ref(f) || f.form}" is not mentioned`;
     }
@@ -297,7 +313,11 @@ function plainBody(firstName, topics) {
       const said = item ? String(f.reason || '').trim().replace(new RegExp(`^(?:${String(f.form || '').trim()}\\s+)?${item}\\b[\\s:,-]*`, 'i'), '') : String(f.reason || '').trim();
       // "SPQ 7C (ongoing maintenance) is marked Yes..." reads as a sentence; anything else is "SPQ 7C: ...".
       const join = /^(\(|is\b|are\b|was\b|has\b)/i.test(said) ? ' ' : ': ';
-      lines.push(`- ${f.fixed_line ? f.fixed_line : `${r}${join}${humanAddendum(softWords(said)).replace(/\.$/, '')}. Could you check with the seller?`}`);
+      // Already an ask: "could/would ..." ends with "?", "please ..." with "."; otherwise her friendly ask is added.
+      const question = /\b(could|would)\b[^.]*$/i.test(said);
+      const request = !question && /\bplease\b[^.]*$/i.test(said);
+      const end = question ? '?' : request ? '.' : '. Could you check with the seller?';
+      lines.push(`- ${f.fixed_line ? f.fixed_line : `${r}${join}${humanAddendum(softWords(said)).replace(/[.;?]\s*$/, '')}${end}`}`);
     }
     lines.push('');
   }

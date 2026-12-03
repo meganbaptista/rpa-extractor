@@ -3754,7 +3754,8 @@ const RX_SECTION_ITEM = /^\s*(?:section|paragraph)\b/i;
 const RX_CITES_ATTACHMENT = /\b(?:attach(?:ed|ment|ments)|addendum|addenda|exhibit|supplement|renovations?\s+list|improvements?\s+list|separate\s+(?:sheet|page|list))\b/i;
 // "no attachment is in the package", "permit copies are missing" (8301 Rayford, 2026-11-24): a SEE ATTACHED the
 // review could not find goes to VERIFY, never the email (Megan: "you kept flagging it as missing but it wasn't").
-const RX_ASSERTS_ABSENT = /\bnot\s+(?:in\b|included|attached|present|enclosed|found|part\s+of)|\b(?:is|are)\s+missing\b|\bwas\s+not\s+(?:included|attached|provided|sent)\b|\bcannot\s+be\s+found\b|\bnowhere\s+in\b|\bno\s+(?:attachment|attached\s+\w+|list|addendum|sheet)\b[^.;]{0,40}\b(?:is|was|in|found|included|provided)\b/i;
+const RX_ASSERTS_ABSENT = /\bnot\s+(?:in\b|included|attached|present|enclosed|found|part\s+of)|\b(?:is|are)\s+missing\b|\bwas\s+not\s+(?:included|attached|provided|sent)\b|\bcannot\s+be\s+found\b|\bnowhere\s+in\b|\bno\s+(?:attachment|attached\s+\w+|list|addendum|sheet)\b[^.;]{0,100}\b(?:is|was|in|found|included|provided)\b/i;
+// ({0,100}: 5132 Townsend 2026-12-02, "no attachment describing the energy or water efficiency work is in the package" ran past 40.)
 
 // "NO C.A.R. FORM SOLAR IS INCLUDED" WHEN IT IS (2643 34th St, 2026-11-02:
 // SPQ 8B chased for a SOLAR form that was in the package, and the same review
