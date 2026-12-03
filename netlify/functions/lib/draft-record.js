@@ -96,16 +96,21 @@ function parseEmail(text) {
   let topic = '';
   let topicForm = '';
   const bullets = [];
+  let last = null;
   for (const raw of lines) {
     const line = raw.replace(/ /g, ' ');
-    if (!line.trim()) continue;
+    if (!line.trim()) { last = null; continue; }
+    // A wrapped bullet: Gmail's plain text breaks long lines and indents the rest (5132 Townsend's sent reply read as "reworded").
+    if (last && !BULLET.test(line) && /^\s+\S/.test(line)) { last.text = norm(`${last.text} ${line}`); continue; }
     if (BULLET.test(line)) {
       const t = norm(line.replace(BULLET, ''));
       let codes = codesIn(t, topicForm);
       if (!codes.length && /outstanding|missing|still need|forms?/i.test(topic)) codes = [`FORM:${formName(t)}`];
-      bullets.push({ text: t, topic, codes });
+      last = { text: t, topic, codes };
+      bullets.push(last);
       continue;
     }
+    last = null;
     const h = line.match(HEADING);
     const ht = h ? norm(h[1] || h[2] || h[3]) : '';
     if (h && !/^(hi|hello|thanks|thank you|megan)\b/i.test(ht)) {

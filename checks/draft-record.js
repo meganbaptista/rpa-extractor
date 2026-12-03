@@ -41,4 +41,11 @@ assert.ok(res.corrections.every((c) => c.status === 'pending'), 'every correctio
   const e = R.compare(R.buildRecord({ jobId: 'e2', address: 'x', body: draft, composed: { written: true, glance: [], held: [], auto: [] } }), sent);
   assert.strictEqual(e.corrections.length, 0, 'nothing changed');
 }
+// A long bullet wrapped by Gmail's plain text is one bullet, unchanged when the words are the same.
+{
+  const draft = 'Hi!\n\n**SPQ**\n- SPQ 6D: neither the Yes nor the No box is checked for whether the Property is in or adjacent to an industrial use zone. Could you check with the seller?\n';
+  const sent = 'Hi,\n\n*SPQ:*\n\n   - SPQ 6D: neither the Yes nor the No box is checked for whether the\n   Property is in or adjacent to an industrial use zone. Could you check with\n   the seller?\n';
+  const e = R.compare(R.buildRecord({ jobId: 'w', address: 'x', body: draft, composed: { written: true, glance: [], held: [], auto: [] } }), sent);
+  assert.strictEqual(e.summary.unchanged, 1, 'a wrapped bullet is unchanged');
+}
 console.log('draft-record: Townsend draft vs sent: 2 deleted, 7 added, 9 unchanged; every correction pending');
