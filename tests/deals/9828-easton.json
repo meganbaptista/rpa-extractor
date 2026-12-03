@@ -1,6 +1,6 @@
 {
  "deal": "9828 Easton Dr",
- "rule": "Edelyn + Megan 2026-12-02: SPQ 7A, 10A, 13E are explained on ADM 1 (glance with the quote); ADM 1 has no recurring maintenance or painting, so SPQ 7C and 7D are seller questions; SPQ 8A and TDS C7 to check; a lead-in is never quoted alone; no SFLS note [addenda written \"Addendum 1\", Megan 2026-12-02]",
+ "rule": "Edelyn + Megan 2026-12-02: SPQ 7A, 10A, 13E are explained on ADM 1 (glance with the quote); ADM 1 has no recurring maintenance or painting, so SPQ 7C and 7D are seller questions; SPQ 8A and TDS C7 to check; a lead-in is never quoted alone; no SFLS note [addenda written \"Addendum 1\", Megan 2026-12-02]; rule 8 narrowed: FHDS 3A IS subject with no 3C option is a real finding, never auto-resolved (Megan 2026-12-02)",
  "date": "2026-12-02",
  "source": "stored job j_1a2387eb48f260c7 (review from a test run with the current prompt)",
  "address": "9828 Easton Dr, Beverly Hills, CA 90210",
@@ -393,6 +393,9 @@
    "during ownership:'",
    "occurred.'.",
    "Addendum No."
+  ],
+  "shown": [
+   "FHDS Section 3: Section 3A"
   ]
  }
 }

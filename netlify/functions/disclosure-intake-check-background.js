@@ -3243,7 +3243,10 @@ function routeUnconfirmedFlags(allFlags, opts = {}) {
     const nothingChosen = /\b(no|not|none|nothing)\b[^.;]{0,50}\b(select|check|mark|chos|complet)/i.test(text);
     const blank3A = /\b3\s*\(?a\b[^.;]{0,40}\b(not|no|un)\w*\s*(marked|checked|selected|answered|completed)/i.test(text)
       || /\b3\s*\(?a\b[^.;]{0,20}\b(blank|empty)/i.test(text);
-    if (/fhds/i.test(String(f.form || '')) && about3BC && nothingChosen && !blank3A) {
+    // Rule 8, narrowed (Megan, 2026-12-02): when 3A says the property IS subject to a local ordinance and no 3C
+    // option is chosen, that is a real finding (9828 Easton), never the 3B(1)/3C(1) default.
+    const isSubject3A = /\b3\s*\(?a\b[^.;]{0,80}\bis\s+subject\b|\bproperty\s+is\s+subject\b|\bIS subject\b/i.test(text) && !/\bis\s+not\s+subject\b/i.test(text);
+    if (/fhds/i.test(String(f.form || '')) && about3BC && nothingChosen && !blank3A && !isSubject3A) {
       f.original_issue = f.issue;
       f.issue = 'fhds_default_option';
       fhdsDefault.push(f);
@@ -4356,6 +4359,11 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 
   let listText = (auditList && String(auditList).trim()) || '';
   if (!listText) listText = await fetchAuditListByAddress(address);
+  // No row on the sheet (a Keeva-only escrow, 5132 Townsend 2026-12-02): Keeva's own disclosure checklist.
+  if (!listText && typeof opts.auditListFallback === 'function') {
+    listText = await opts.auditListFallback(address).catch((err) => { console.warn(`[disclosure-intake] Keeva checklist unavailable for ${address}: ${err.message}`); return ''; });
+    if (listText) console.log(`[disclosure-intake] ${address}: no sheet row, using Keeva's disclosure checklist (${listText.split('\n').length} items)`);
+  }
   if (!listText) throw new Error(`No audit list for "${address}" — pass auditList in the body, or add a matching row to the AUDIT_LIST_CSV_URL sheet.`);
   // Tests (tests/run.js) pass the stored reconcile answer instead of asking the model again.
   const result = opts.reconciled ? JSON.parse(JSON.stringify(opts.reconciled)) : await reconcile(listText, currentForms);
@@ -4802,6 +4810,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     f.original_issue = f.issue;
     f.issue = 'not_worth_chasing';
     verify.push({
+      auto: `a date, age or wording difference against a record (${cut[1]}): never asked`,
       item: [f.form, f.item].filter(Boolean).join(' '),
       short: `${String(f.reason || '').trim()} (${cut[1]}; not sent)`,
       note: `this is ${cut[1]}, which Megan does not chase with the agent, so it was NOT put in the email. `
@@ -4812,6 +4821,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     f.original_issue = f.issue;
     f.issue = 'condo_brush_exempt';
     verify.push({
+      auto: 'condo brush clearance: the association clears it, never asked',
       item: [f.form, f.item].filter(Boolean).join(' '),
       short: `${String(f.reason || '').trim()} (a condo: the association clears the brush, so No is normally right; not sent)`,
       note: 'this is a unit-numbered (condo) address, where brush clearance belongs to the association and a No on '
@@ -4833,6 +4843,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     f.original_issue = f.issue;
     f.issue = 'upkeep_not_problem';
     verify.push({
+      auto: 'the addendum describes maintenance or an upgrade, not a problem: held',
       item: [f.form, f.item].filter(Boolean).join(' ') || 'this item',
       short: `${String(f.reason || '').trim()} (probably maintenance or an upgrade, not a problem; not sent)`,
       note: 'the package mentions work on this, but it reads as routine maintenance, an upgrade or a '
@@ -4846,6 +4857,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   }
   for (const f of fhdsDefault) {
     verify.push({
+      auto: 'FHDS Section 3 with nothing chosen in 3B or 3C: 3B(1) and 3C(1) apply, never asked',
       item: [f.form, f.item].filter(Boolean).join(' ') || 'FHDS Section 3',
       short: `${String(f.reason || '').trim()} (often valid: 3B(1) and 3C(1) apply when nothing is checked)`,
       note: 'on the FHDS, 3B(1) and 3C(1) have no checkbox and apply when nothing else in 3B / 3C is '
@@ -4892,6 +4904,21 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   const followUps = allFlags.filter(isBlankFollowUpOnly);
   if (followUps.length) console.log(`[disclosure-intake] dropped ${followUps.length} "unanswered" flag(s) about a blank follow-up line under a marked question`);
   // One line per question (agent-voice onePerQuestion, 533 Lincoln: SPQ 5B was asked twice, the lead report three times).
+  /*
+    AUTO-RESOLVED, RECORDED (Megan's approved rules, 2026-12-02, on trial): what
+    the rules below drop is never shown in the red box, only counted, and kept
+    with the reason in the saved record (payload auto_resolved_lines).
+  */
+  const autoNotes = [];
+  const note = (f, why) => autoNotes.push({ item: [f.form, f.item].filter(Boolean).join(' ') || 'item', why });
+  for (const f of allFlags) {
+    if (!f) continue;
+    if (wantsDetailOnly(f)) note(f, 'an explanation is there; it just does not say which, when or who: never asked');
+    else if (isBlankFollowUpOnly(f)) note(f, 'only a blank follow-up line under a marked question: never asked');
+    else if (isMirrorDefectMismatch(f)) note(f, 'two forms only touch the same topic: never asked');
+    else if (isSpq19B(f)) note(f, 'SPQ 19B only says an addendum is attached: never asked');
+    else if (isFactOnlyYes(f)) note(f, 'a Yes that states a fact, not a problem: never asked');
+  }
   const flags = onePerQuestion(sortFlags(relabelEarthquakeFlags(allFlags).filter((f) => !wantsDetailOnly(f) && !isFactOnlyYes(f) && !isMirrorDefectMismatch(f) && !isSpq19B(f) && !isBlankFollowUpOnly(f)
     && f.issue !== 'explanation_on_addendum'
     && f.issue !== 'duplicate_form_copy'
@@ -4908,6 +4935,8 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   for (const f of unseenAttachment) {
     const ref = [f.form, f.item].filter(Boolean).join(' ') || 'this item';
     verify.push({
+      // Rule 1: never emailed, counted in the red box as "N attachments not in the package".
+      auto: 'attachment',
       item: ref,
       note: 'the answer cites an attachment that was not among the pages reviewed, which is normal '
         + 'because only the seller-answer pages are rendered. Confirm it is in the package before '
@@ -5118,6 +5147,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   const composed = await composeEmail({
     flags,
     verify,
+    autoNotes,
     stillNeeded,
     outdated,
     firstName: String(greetName(senderName) || '').trim(),
@@ -5224,6 +5254,12 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     // What was held back and what needs a human glance, kept with the deal (never deleted).
     held_back_lines: composed.heldLines.join('\n'),
     needs_glance_lines: composed.glanceLines.join('\n'),
+    // What the approved rules settled without a person (Megan, 2026-12-02, on trial), with the reason: the saved record.
+    auto_resolved_lines: composed.autoLines.join('\n'),
+    auto_resolved_count: composed.auto.length,
+    attachments_not_in_package: composed.attachments,
+    // Items that need a human decision (Needs a human glance): tracked per run (step 4).
+    human_decision_count: composed.glance.length,
     email_summary: [composed.summary.head, ...composed.summary.flags].join(' '),
     result: { present, still_needed: stillNeeded, prepared_by_us: preparedByUs, confirmed: confirmedReadings, verify, not_applicable: na, response_flags: flags, outdated_versions: outdated, historical: historical.map(vintageLabel) },
   };

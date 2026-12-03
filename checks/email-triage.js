@@ -38,8 +38,10 @@ assert.deepStrictEqual(names.slice().sort(), ['ADU', 'Repairs', 'Solar'].sort(),
 const solar = t.topics.find((x) => x.name === 'Solar').items.map((f) => `${f.form} ${f.item}`);
 for (const r of ['SPQ 5B', 'SPQ 8B', 'SOLAR 3B(2)', 'SOLAR 3H', 'SOLAR 5C', 'SOLAR 5D']) assert.ok(solar.includes(r), `Solar asks ${r}`);
 assert.ok(!solar.includes('SOLAR 5A'), 'the MLS mismatch is held back');
-assert.ok(t.held.some((h) => /SOLAR 5A/.test(h.item) && /MLS/.test(h.why)), 'SOLAR 5A held: an MLS mismatch');
-assert.ok(t.held.some((h) => /13B\(2\)/.test(h.item)), 'SPQ 13B(2) held: minor wording');
+// Approved rules (Megan, 2026-12-02, on trial): resolved without a person, recorded, never in the red box.
+assert.ok(t.auto.some((h) => /SOLAR 5A/.test(h.item) && /MLS/.test(h.why)), 'SOLAR 5A auto-resolved: an MLS mismatch');
+assert.ok(t.auto.some((h) => /13B\(2\)/.test(h.item)), 'SPQ 13B(2) auto-resolved: could say more');
+assert.ok(/auto-resolved/.test(T.summaryOf({ ...t, written: true }).flags.join(' ')), 'the red box shows the auto-resolved count');
 assert.ok(!JSON.stringify(t).includes('"7E"'), 'SPQ 7E vs the earthquake statement is never asked or listed');
 assert.deepStrictEqual(t.glance.map((g) => g.item).sort(), ['NHD seller signature', 'SOLAR 3E', 'TDS II A'].sort(), 'check/confirm items are "Needs a human glance"; never the SFLS note (Megan 2026-10-12)');
 // "Addendum No. ONE" is not the end of a sentence (9828 Easton, 2026-12-02: the line read "SPQ 8A: Addendum No.").
@@ -47,7 +49,7 @@ assert.deepStrictEqual(t.glance.map((g) => g.item).sort(), ['NHD seller signatur
   const e = T.triage({ verify: [{ item: 'SPQ 8A', short: 'Addendum No. ONE discloses a 2023 roof leak (scanned page, look at the mark)' }] });
   assert.ok(/discloses a 2023 roof leak/.test(e.glance[0].why), 'kept past "No."');
 }
-assert.ok(t.held.some((h) => /SPQ 7A, SPQ 7B/.test(h.item) && /spot-check/.test(h.why)), 'addendum explanations: one held line');
+assert.ok(t.auto.some((h) => /SPQ 7A, SPQ 7B/.test(h.item) && /explained on/.test(h.why)), 'rule 4: numbered addendum explanations, one auto-resolved line');
 assert.strictEqual(t.trimmed, false);
 
 // More than 5 topics: the top 5 go, the rest are held and the summary says so.
@@ -97,7 +99,7 @@ assert.ok(/^Hi Jeremy! Thank you so much for sending these over\./.test(T.plainB
   const ok = await T.composeEmail({ flags, verify, firstName: 'Alex', call: async () => good, note: 'check' });
   assert.strictEqual(ok.written, true);
   assert.ok(/3 topics and 7 checklist items in this email, \d+ items held back\./.test(ok.summary.head), ok.summary.head);
-  assert.ok(/Needs a human glance/.test(ok.boxText) && /Held back/.test(ok.boxText), 'summary lists both');
+  assert.ok(/Needs a human glance/.test(ok.boxText) && /auto-resolved/.test(ok.boxText), 'summary lists the glance items and the auto-resolved count');
   assert.ok(/<strong>Solar<\/strong>/.test(ok.bodyHtml) && /<li/.test(ok.bodyHtml), 'bold headings and bullets in HTML');
   const bad = await T.composeEmail({ flags, verify, firstName: 'Alex', call: async () => 'Here is the audit result.', note: 'check' });
   assert.strictEqual(bad.written, false, 'a failed writer is never used');

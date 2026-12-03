@@ -1,6 +1,6 @@
 {
  "deal": "3499 Beverly Glen Blvd",
- "rule": "2026-09-14: the signed earthquake statement (named with its booklet in parentheses) satisfies 'Earthquake Hazard Report 1960'; the vendor NHD report's blank FHDS template is not chased when the signed FHDS is complete in another document; a cited attachment the review could not see is not 'missing'",
+ "rule": "2026-09-14: the signed earthquake statement (named with its booklet in parentheses) satisfies 'Earthquake Hazard Report 1960'; the vendor NHD report's blank FHDS template is not chased when the signed FHDS is complete in another document; a cited attachment the review could not see is not 'missing' [auto-resolved under Megan's approved rules, 2026-12-02, on trial]",
  "date": "2026-09-14",
  "source": "fixture built from the rule comments at netlify/functions/disclosure-intake-check-background.js:230, :3699, :3733 (no stored review)",
  "address": "3499 Beverly Glen Blvd, Sherman Oaks, CA 91423",
@@ -164,11 +164,13 @@
   ],
   "glance": [
    "FHDS Section 2",
-   "FHDS Section 3",
-   "SPQ 7A"
+   "FHDS Section 3"
   ],
   "email": [
    "Thank you! This is received."
+  ],
+  "auto": [
+   "SPQ 7A"
   ]
  }
 }

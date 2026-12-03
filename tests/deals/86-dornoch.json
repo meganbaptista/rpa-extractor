@@ -1,6 +1,6 @@
 {
  "deal": "86 Dornoch Way",
- "rule": "Megan 2026-10-26: SPQ 17G brush ask is ONE confirm question (needs the high-fire deal context, not in this snapshot); invariant checked: items explained on the Text Overflow Addendum are spot-checked, never chased",
+ "rule": "Megan 2026-10-26: SPQ 17G brush ask is ONE confirm question (needs the high-fire deal context, not in this snapshot); invariant checked: items explained on the Text Overflow Addendum are spot-checked, never chased [auto-resolved under Megan's approved rules, 2026-12-02, on trial]",
  "date": "2026-10-26",
  "source": "stored job j_1a179781b1fb2611",
  "address": "86 Dornoch Way, Coto de Caza, CA 92679",
@@ -571,8 +571,8 @@
    "SPQ 14"
   ],
   "glance": [],
-  "held": [
-   "answered on Text Overflow Addendum"
+  "auto": [
+   "explained on Text Overflow Addendum"
   ]
  }
 }

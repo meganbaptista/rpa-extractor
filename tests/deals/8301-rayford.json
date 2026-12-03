@@ -1,6 +1,6 @@
 {
  "deal": "8301 Rayford Dr",
- "rule": "Megan 2026-11-24 (8301 Rayford): a SPQ 7F 'See attached' the review could not find goes to the check list, never the email; plus 15408 Sutton (11-24): a checked TDS box missing its own detail (220V with no location) is still asked",
+ "rule": "Megan 2026-11-24 (8301 Rayford): a SPQ 7F 'See attached' the review could not find goes to the check list, never the email; plus 15408 Sutton (11-24): a checked TDS box missing its own detail (220V with no location) is still asked [auto-resolved under Megan's approved rules, 2026-12-02, on trial]",
  "date": "2026-11-23",
  "source": "stored job j_1a2095e01b26f2dd",
  "address": "8301 Rayford Dr, Los Angeles, CA 90045",
@@ -70,7 +70,7 @@
      },
      {
       "code": "IMPROVEMENTS",
-      "name": "List of Improvements and Permits (Cal. Civ. Code § 1102.6h)",
+      "name": "List of Improvements and Permits (Cal. Civ. Code \u00a7 1102.6h)",
       "revision": "",
       "signed": "",
       "seller": ""
@@ -277,9 +277,8 @@
   "notInEmail": [
    "SPQ 7F"
   ],
-  "glance": [
-   "SPQ 7F(1)",
-   "SPQ 7F:"
+  "auto": [
+   "SPQ 7F"
   ]
  }
 }

@@ -65,4 +65,21 @@ async function keevaSide(store, address) {
   return ['buyer', 'seller', 'dual'].includes(data.side) ? data.side : null;
 }
 
-module.exports = { auditSummary, postToKeeva, keevaSide };
+/*
+  THE DISCLOSURE CHECKLIST, ASKED OF KEEVA (Megan, 2026-12-02, 5132 Townsend):
+  a Keeva-only escrow has no row on the Process Street audit-list sheet, so the
+  audit stopped with "No audit list". Keeva's deal-side answers with the deal's
+  own disclosure checklist (?list=1), same key. '' when Keeva has no deal there.
+*/
+async function keevaAuditList(store, address) {
+  const conf = store ? await store.get('meta/keeva-audit', { type: 'json' }).catch(() => null) : null;
+  const key = ((conf && conf.key) || process.env.KEEVA_AUDIT_KEY || '').trim();
+  if (!key || !address) return '';
+  const base = ((conf && conf.url) || process.env.KEEVA_AUDIT_URL || KEEVA_URL).trim().replace(/audit-result\/?$/, 'deal-side');
+  const res = await fetch(`${base}?address=${encodeURIComponent(address)}&list=1`, { headers: { 'x-keeva-audit-key': key } });
+  if (!res.ok) throw new Error(`Keeva answered ${res.status}`);
+  const data = await res.json().catch(() => ({}));
+  return String(data.auditList || '').trim();
+}
+
+module.exports = { auditSummary, postToKeeva, keevaSide, keevaAuditList };

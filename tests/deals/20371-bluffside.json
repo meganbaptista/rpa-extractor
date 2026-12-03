@@ -1,6 +1,6 @@
 {
  "deal": "20371 Bluffside",
- "rule": "Megan 2026-10-02/10-09: scanned wet-signed SPQ/TDS/FHDS; which-box marks go to the check list, an agreed Yes-no-explanation (SPQ 6G) is asked, FHDS 3C nothing-checked is valid 3C(1), greet Amy [greeting format per Megan 2026-12-02: \"Hi Jeremy!\" / \"Hi there!\"]",
+ "rule": "Megan 2026-10-02/10-09: scanned wet-signed SPQ/TDS/FHDS; which-box marks go to the check list, an agreed Yes-no-explanation (SPQ 6G) is asked, FHDS 3C nothing-checked is valid 3C(1), greet Amy [greeting format per Megan 2026-12-02: \"Hi Jeremy!\" / \"Hi there!\"] [auto-resolved under Megan's approved rules, 2026-12-02, on trial]",
  "date": "2026-10-09",
  "source": "fixture built from the rule comments at netlify/functions/disclosure-intake-check-background.js:2421, :3255-3271, :4187, :4300, :4712 (no stored review)",
  "address": "20371 Bluffside Cir, Huntington Beach, CA 92646",
@@ -117,8 +117,8 @@
    "TDS Section III",
    "scanned page, look at the mark"
   ],
-  "held": [
-   "FHDS 3C"
+  "auto": [
+   "FHDS"
   ]
  }
 }

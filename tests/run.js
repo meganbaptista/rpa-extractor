@@ -106,10 +106,15 @@ async function runOne(file) {
     for (const s of e.glance || []) if (!glance.includes(s.toLowerCase())) fails.push(`"Needs a human glance" should list "${s}"`);
     for (const s of e.notInGlance || []) if (glance.includes(s.toLowerCase())) fails.push(`"Needs a human glance" must NOT list "${s}"`);
     for (const s of e.held || []) if (!held.includes(s.toLowerCase())) fails.push(`"Held back" should list "${s}"`);
+    // Approved rules (2026-12-02): auto-resolved items are recorded, never shown; "shown" = in the email OR the glance list.
+    const auto = String(payload.auto_resolved_lines || '').toLowerCase();
+    for (const s of e.auto || []) if (!auto.includes(s.toLowerCase())) fails.push(`"auto-resolved" should record "${s}"`);
+    for (const s of e.auto || []) if (glance.includes(s.toLowerCase()) || held.includes(s.toLowerCase())) fails.push(`"${s}" is auto-resolved, so it must NOT be in the red box`);
+    for (const s of e.shown || []) if (!body.includes(s.toLowerCase()) && !glance.includes(s.toLowerCase())) fails.push(`"${s}" must be shown (in the email or Needs a human glance), not auto-resolved`);
     // Nothing to ask: the reply is only the thank-you, with no bulleted asks.
     if (e.noEmail === true && /^\s*-\s+/m.test(emailBody(payload))) fails.push('there should be nothing to ask in the email');
     if (process.argv.includes('--show')) {
-      realLog(`\n----- ${t.deal} -----\n${emailBody(payload)}\nGLANCE:\n${payload.needs_glance_lines || '(none)'}\nHELD:\n${payload.held_back_lines || '(none)'}`);
+      realLog(`\n----- ${t.deal} -----\n${emailBody(payload)}\nGLANCE:\n${payload.needs_glance_lines || '(none)'}\nHELD:\n${payload.held_back_lines || '(none)'}\nAUTO-RESOLVED:\n${payload.auto_resolved_lines || '(none)'}`);
     }
   }
   return { t, fails };

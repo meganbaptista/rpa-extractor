@@ -550,6 +550,8 @@ async function finish(ctx) {
     {
       skipClaim: true,
       deliver,
+      // No row on the audit-list sheet (Keeva-only escrows): ask Keeva for the deal's disclosure checklist.
+      auditListFallback: (addr) => require('./keeva-audit').keevaAuditList(store, addr),
       extraPayload: {
         intake_job_id: job.id,
         page_accounting_text: acctText,

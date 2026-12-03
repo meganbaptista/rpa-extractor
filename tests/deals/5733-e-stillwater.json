@@ -1,6 +1,6 @@
 {
  "deal": "5733 E Stillwater Ave #2",
- "rule": "Megan 2026-10-23: SPQ 17G brush clearance on a condo is never chased (the association clears the brush); a 'TDS B' vs SPQ 8A defect mismatch is not chased",
+ "rule": "Megan 2026-10-23: SPQ 17G brush clearance on a condo is never chased (the association clears the brush); a 'TDS B' vs SPQ 8A defect mismatch is not chased [auto-resolved under Megan's approved rules, 2026-12-02, on trial]",
  "date": "2026-10-23",
  "source": "stored job j_1a168fee42d9adac",
  "address": "5733 E Stillwater Ave #2, Orange, CA 92869",
@@ -544,7 +544,7 @@
    "TDS B"
   ],
   "glance": [],
-  "held": [
+  "auto": [
    "SPQ 17G"
   ]
  }

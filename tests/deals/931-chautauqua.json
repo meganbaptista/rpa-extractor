@@ -1,6 +1,6 @@
 {
  "deal": "931 Chautauqua Blvd",
- "rule": "Megan 2026-10-09: wet-signed TDS/SPQ scan + typed sheet; TDS C9 Yes nothing explains (both reads) is asked; SPQ 6A/6B/6K unanswered (both reads) are asked, one-read blank to the check list; sheet-explained items share one spot-check line",
+ "rule": "Megan 2026-10-09: wet-signed TDS/SPQ scan + typed sheet; TDS C9 Yes nothing explains (both reads) is asked; SPQ 6A/6B/6K unanswered (both reads) are asked, one-read blank to the check list; sheet-explained items share one spot-check line [auto-resolved under Megan's approved rules, 2026-12-02, on trial]",
  "date": "2026-10-09",
  "source": "fixture built from the rule comments at netlify/functions/disclosure-intake-check-background.js:3255-3271, :4199, :4672, :2696 (no stored review)",
  "address": "931 Chautauqua Blvd, Pacific Palisades, CA 90272",
@@ -197,8 +197,8 @@
   "glance": [
    "SPQ 11A"
   ],
-  "held": [
-   "TDS C1, TDS C4, TDS C5: answered on Seller's explanation sheet"
+  "auto": [
+   "TDS C1, TDS C4, TDS C5: explained on"
   ]
  }
 }

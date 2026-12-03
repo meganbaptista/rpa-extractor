@@ -1,6 +1,6 @@
 {
  "deal": "2506 Westminster Ave",
- "rule": "Megan 2026-10-21/22: upkeep (monthly MOXI pest control, sprinklers redone, pool equipment replaced) is not a problem, so SPQ 11D/13E are held for her, never chased; the blank booklet/vendor earthquake statement is never chased; a seller form left unsigned is always asked (found by the tests 2026-12-02)",
+ "rule": "Megan 2026-10-21/22: upkeep (monthly MOXI pest control, sprinklers redone, pool equipment replaced) is not a problem, so SPQ 11D/13E are held for her, never chased; the blank booklet/vendor earthquake statement is never chased; a seller form left unsigned is always asked (found by the tests 2026-12-02) [auto-resolved under Megan's approved rules, 2026-12-02, on trial]",
  "date": "2026-10-21",
  "source": "stored job j_1a160dd8cc5628e9",
  "address": "2506 Westminster Ave, Costa Mesa, CA 92627",
@@ -1043,7 +1043,7 @@
    "braced"
   ],
   "glance": [],
-  "held": [
+  "auto": [
    "SPQ 11D",
    "SPQ 13E"
   ]

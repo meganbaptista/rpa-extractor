@@ -1,6 +1,6 @@
 {
  "deal": "2647 E Wilson Ave",
- "rule": "Megan 2026-10-23 ('don't want to look like a psycho TC'): SPQ 7A for work 7B covers, SOLAR age/install date vs a permit record, and the net metering tier wording are never chased (held); no 'update it to Yes' when Yes is not the fix",
+ "rule": "Megan 2026-10-23 ('don't want to look like a psycho TC'): SPQ 7A for work 7B covers, SOLAR age/install date vs a permit record, and the net metering tier wording are never chased (held); no 'update it to Yes' when Yes is not the fix [auto-resolved under Megan's approved rules, 2026-12-02, on trial]",
  "date": "2026-10-23",
  "source": "stored job j_1a1666404af3e8fb",
  "address": "2647 E Wilson Ave, Orange, CA 92867",
@@ -403,10 +403,10 @@
    "update it to Yes"
   ],
   "glance": [],
-  "held": [
+  "auto": [
    "SPQ 7A",
    "SOLAR 1C",
-   "SOLAR 3B(2)(A)"
+   "SOLAR 3B(2)"
   ]
  }
 }

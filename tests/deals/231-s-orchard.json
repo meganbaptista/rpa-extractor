@@ -1,770 +1,770 @@
 {
-  "deal": "231 S Orchard Dr",
-  "rule": "Megan+Edelyn 2026-12-02 (email-triage spec): SPQ 5B, SOLAR 3H, SPQ 13E asked; MLS mismatch held; PPA-pointing SOLAR 3E/F/G not asked; TDS II A explained on TOA goes to glance as ONE line; ADU header box as one fixed line",
-  "date": "2026-12-02",
-  "source": "stored job j_1a234327c853e3b7",
-  "address": "231 S Orchard Dr, Burbank, CA 91506",
-  "senderName": "",
-  "auditList": "TDS\nSPQ\nAVID",
-  "reconciled": {
-    "overall": "outstanding",
-    "present": [],
-    "still_needed": [],
-    "verify": [],
-    "not_applicable": [],
-    "summary": ""
-  },
-  "stored": {
-    "docs": [
-      {
-        "n": 0,
-        "name": "SellerDisclosures_Orchard.pdf"
-      },
-      {
-        "n": 1,
-        "name": "2 - LA Solar Change Order (signed 12-22-2021).pdf"
-      },
-      {
-        "n": 2,
-        "name": "LA Solar PPA - Elliott Wang - signed 12-22-2021.pdf"
-      },
-      {
-        "n": 3,
-        "name": "4 - BWP Solar Interconnection Agreement (Sept 2021).pdf"
-      },
-      {
-        "n": 4,
-        "name": "Solar Plans.pdf"
-      },
-      {
-        "n": 5,
-        "name": "OrchardRetrofit.pdf"
-      },
-      {
-        "n": 6,
-        "name": "DIA_Disclosure_Information_Advisory.pdf"
-      }
-    ],
-    "plan": [
-      [
-        {
-          "n": 0,
-          "skipBooklet": false,
-          "skipPages": []
-        },
-        {
-          "n": 1,
-          "skipBooklet": false,
-          "skipPages": []
-        },
-        {
-          "n": 2,
-          "skipBooklet": false,
-          "skipPages": []
-        },
-        {
-          "n": 3,
-          "skipBooklet": false,
-          "skipPages": []
-        },
-        {
-          "n": 4,
-          "skipBooklet": false,
-          "skipPages": []
-        },
-        {
-          "n": 5,
-          "skipBooklet": false,
-          "skipPages": []
-        }
-      ],
-      [
-        {
-          "n": 6,
-          "skipBooklet": false,
-          "skipPages": []
-        }
-      ]
-    ],
-    "outs": {
-      "identify:0": {
-        "propertyAddress": "231 S Orchard Drive, Burbank, CA 91506",
-        "forms": [
-          {
-            "code": "TDS",
-            "name": "Real Estate Transfer Disclosure Statement",
-            "revision": "6/24",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "TOA",
-            "name": "Text Overflow Addendum",
-            "revision": "6/23",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "SPQ",
-            "name": "Seller Property Questionnaire",
-            "revision": "6/26",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "ERDS",
-            "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety, 2020 Edition)",
-            "revision": "",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "SOLAR",
-            "name": "Solar Advisory and Questionnaire",
-            "revision": "12/25",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "AVID",
-            "name": "Agent Visual Inspection Disclosure",
-            "revision": "6/24",
-            "signed": "",
-            "seller": ""
-          },
-          {
-            "code": "ADM",
-            "name": "Addendum",
-            "revision": "6/25",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "MCA",
-            "name": "Market Conditions Advisory",
-            "revision": "6/24",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "SBSA",
-            "name": "Statewide Buyer and Seller Advisory",
-            "revision": "6/26",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "SFLS",
-            "name": "Square Footage and Lot Size Advisory and Disclosure",
-            "revision": "12/24",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "WCMD",
-            "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
-            "revision": "6/24",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "WFDA",
-            "name": "Wildfire Disaster Advisory",
-            "revision": "12/25",
-            "signed": "",
-            "seller": ""
-          },
-          {
-            "code": "NHD Receipt",
-            "name": "Statutory Natural Hazard Disclosure Statement and Acknowledgment of Receipt (JCP-LGS)",
-            "revision": "",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "NHD",
-            "name": "Natural Hazard Disclosure Report - Property Disclosure Summary (JCP-LGS / First American)",
-            "revision": "",
-            "signed": "",
-            "seller": ""
-          },
-          {
-            "code": "EHEB Receipt",
-            "name": "Earthquake/Environmental Hazards Booklet Receipt (Homeowner's Guide to Environmental Hazards and Earthquake Safety, Lead, Mold and HERS booklets)",
-            "revision": "9/10",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "BAOR-ADD",
-            "name": "Burbank Association of Realtors Addendum to Residential Purchase Agreement (City of Burbank)",
-            "revision": "3/15",
-            "signed": "12/1/2026",
-            "seller": "Elliott D Wang and Diana Y Liu"
-          },
-          {
-            "code": "ABAD",
-            "name": "Affiliated Business Arrangement Disclosure Statement (Equity Union Real Estate)",
-            "revision": "9/23",
-            "signed": "12/1/2026",
-            "seller": ""
-          },
-          {
-            "code": "MOLD",
-            "name": "Mold Disclosure (Equity Union Real Estate)",
-            "revision": "2/26",
-            "signed": "12/1/2026",
-            "seller": ""
-          },
-          {
-            "code": "SFVLAD",
-            "name": "San Fernando Valley Local Area Disclosure and Advisory (Southland Regional Association of REALTORS)",
-            "revision": "6/26",
-            "signed": "12/1/2026",
-            "seller": "Elliott D. Wang, Diana Y. Liu"
-          },
-          {
-            "code": "BWP-RUR",
-            "name": "City of Burbank Retrofit Upon Resale Certificate of Compliance",
-            "revision": "12/22",
-            "signed": "",
-            "seller": "Wang / Liu"
-          }
-        ],
-        "dropped": []
-      },
-      "review:0": {
-        "responseFlags": [
-          {
-            "form": "TDS",
-            "item": "Additional units",
-            "issue": "answer_contradicts_package",
-            "discrepancy_type": "incorrect",
-            "marked": "blank",
-            "should_be": "Yes",
-            "reason": "The property has a detached ADU with its own meters and permit (SPQ 8E), so the box stating the property has additional dwelling units should be checked.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "Additional units",
-            "issue": "answer_contradicts_package",
-            "discrepancy_type": "incorrect",
-            "marked": "blank",
-            "should_be": "Yes",
-            "reason": "The property has a detached ADU with its own meters and permit (SPQ 8E), so the box stating the property has additional dwelling units should be checked.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "TDS",
-            "item": "II A Not in operating condition",
-            "issue": "yes_no_explanation",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "5B",
-            "issue": "answer_contradicts_package",
-            "discrepancy_type": "document",
-            "marked": "No",
-            "should_be": "Yes",
-            "reason": "Documents about improvements prepared during the seller's ownership are in the package, including the solar change order, permit plans and the ADU permit.",
-            "other_form": "",
-            "document": "the LA Solar Group Change Order dated 12/22/2021",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "7A",
-            "issue": "explanation_on_addendum",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "We tore down the previous house completely and built a brand new one. The build took from 2018 till August 2022.",
-            "other_form": "",
-            "document": "Text Overflow Addendum No. 1 (SPQ)",
-            "source": "",
-            "addendum_item": "7. A",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "7A",
-            "issue": "verify_mismatch",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "The SPQ addendum for 7A refers to an attached image (Image 11-25-26 at 2.24 PM.jpeg) that is not included in the package; please provide it.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "7B",
-            "issue": "explanation_on_addendum",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "Added solar panels, Powerwalls, drip irrigation instead of sprinklers, water efficient fixtures.",
-            "other_form": "",
-            "document": "Text Overflow Addendum No. 1 (SPQ)",
-            "source": "",
-            "addendum_item": "7. B",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "7C",
-            "issue": "explanation_on_addendum",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "We have a twice-a-month gardener and work with Brooks Pest Control",
-            "other_form": "",
-            "document": "Text Overflow Addendum No. 1 (SPQ)",
-            "source": "",
-            "addendum_item": "7. C",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "7D",
-            "issue": "explanation_on_addendum",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "We had a good portion of the interior walls repainted before listing the house for sale",
-            "other_form": "",
-            "document": "Text Overflow Addendum No. 1 (SPQ)",
-            "source": "",
-            "addendum_item": "7. D",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "7E",
-            "issue": "answer_contradicts_package",
-            "discrepancy_type": "document",
-            "marked": "Yes",
-            "should_be": "No",
-            "reason": "The seller states the previous house was completely torn down and the new home was completed in August 2022, and the year built is listed as 2022.",
-            "other_form": "",
-            "document": "the Residential Earthquake Risk Disclosure Statement",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "8A",
-            "issue": "explanation_on_addendum",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "Appliances: As mentioned before, the wine cellar cooling unit occasionally shows an E2 error code",
-            "other_form": "",
-            "document": "Text Overflow Addendum No. 1 (SPQ)",
-            "source": "",
-            "addendum_item": "8. A",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "8B",
-            "issue": "explanation_on_addendum",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "Solar panels (and Tesla Powerwalls) were installed by LA Solar Group.",
-            "other_form": "",
-            "document": "Text Overflow Addendum No. 1 (SPQ)",
-            "source": "",
-            "addendum_item": "8. B",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "8E",
-            "issue": "explanation_on_addendum",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "The ADU has its own water, gas, and electricity meter",
-            "other_form": "",
-            "document": "Text Overflow Addendum No. 1 (SPQ)",
-            "source": "",
-            "addendum_item": "8. E (1)",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "8E(1)",
-            "issue": "explanation_on_addendum",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "The ADU has its own water, gas, and electricity meter",
-            "other_form": "",
-            "document": "Text Overflow Addendum No. 1 (SPQ)",
-            "source": "",
-            "addendum_item": "8. E (1)",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "8E(2)",
-            "issue": "explanation_on_addendum",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "Permit number: PL1906172",
-            "other_form": "",
-            "document": "Text Overflow Addendum No. 1 (SPQ)",
-            "source": "",
-            "addendum_item": "8. E (2)",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "13B(2)",
-            "issue": "explanation_unclear",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "The explanation 'The irrigation system we have throughout the property is drip irrigation, not sprinkler. But the house has sprinklers' does not identify which areas are not covered by the sprinkler system.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "13E",
-            "issue": "answer_contradicts_package",
-            "discrepancy_type": "incorrect",
-            "marked": "No",
-            "should_be": "Yes",
-            "reason": "The seller discloses in SPQ 6L and the TDS addendum that the backyard water feature pump is broken.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SOLAR",
-            "item": "3B(2)",
-            "issue": "unanswered",
-            "discrepancy_type": "",
-            "marked": "blank",
-            "should_be": "",
-            "reason": "3B is marked Yes, but the net energy metering Yes/No box is left blank.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SOLAR",
-            "item": "3E",
-            "issue": "yes_no_explanation",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "The transfer fee is not described; the only explanation, 'Obligations under the PPA; see paragraph 5', does not identify a fee.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "SOLAR",
-            "item": "3F",
-            "issue": "yes_no_explanation",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "The maintenance agreement is not described; the only explanation, 'Obligations under the PPA; see paragraph 5', does not address it.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "SOLAR",
-            "item": "3G",
-            "issue": "yes_no_explanation",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "The warranty is not described; the only explanation, 'Obligations under the PPA; see paragraph 5', does not address it.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "SOLAR",
-            "item": "3H",
-            "issue": "yes_no_explanation",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "The system details (number of panels, kilowatt size, inverter type) are not provided.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SOLAR",
-            "item": "5A",
-            "issue": "answer_contradicts_package",
-            "discrepancy_type": "transaction",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "The MLS states the solar system is fully owned, while the seller indicates it is subject to a Power Purchase Agreement with LA Solar Group.",
-            "other_form": "",
-            "document": "",
-            "source": "MLS",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "SOLAR",
-            "item": "5C",
-            "issue": "answer_contradicts_package",
-            "discrepancy_type": "inconsistent",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "The SPQ addendum states the financing company (Powerfund Solar) told the seller no payments are owed, while 5C lists monthly payments of $619.",
-            "other_form": "SPQ addendum (8B)",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "SOLAR",
-            "item": "5D",
-            "issue": "unanswered",
-            "discrepancy_type": "",
-            "marked": "blank",
-            "should_be": "",
-            "reason": "The Yes/No box on whether payment amounts vary is left blank. Only '26 months remaining' is written, which also conflicts with the 2032 expiration in 5B.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 2,
-            "pass_total": 2
-          },
-          {
-            "form": "SPQ",
-            "item": "8B",
-            "issue": "explanation_unclear",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "The 8B explanation states the seller does not owe any payments on the solar system, while the SOLAR questionnaire states the system is under a PPA with $619 monthly payments and 26 months remaining.",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          },
-          {
-            "form": "TDS",
-            "item": "II A",
-            "issue": "yes_no_explanation",
-            "discrepancy_type": "",
-            "marked": "Yes",
-            "should_be": "",
-            "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
-            "other_form": "",
-            "document": "",
-            "source": "",
-            "addendum_item": "",
-            "pass_count": 1,
-            "pass_total": 2
-          }
-        ],
-        "keyAnswers": {
-          "spq_7e": "yes",
-          "hoa_any_no": "yes",
-          "fire_clearance": "no",
-          "fire_clearance_item": "17G",
-          "fhds": "na"
-        },
-        "dropped": [],
-        "incomplete": false,
-        "selections": [
-          "SellerDisclosures_Orchard.pdf: text-driven 16/61pp [1,2,3,4,5,6,7,8,9,10,11,12,14,15,37,42] +scan-classified 0/1 scanned pp [none] +mapped Q&A forms [38,39,40,41] [scanned: 41]",
-          "2 - LA Solar Change Order (signed 12-22-2021).pdf: all 1pp (classifier bypassed)",
-          "LA Solar PPA - Elliott Wang - signed 12-22-2021.pdf: text-driven 0/27pp [none]",
-          "4 - BWP Solar Interconnection Agreement (Sept 2021).pdf: all 11pp (classifier bypassed)",
-          "Solar Plans.pdf: text-driven 0/21pp [none]",
-          "OrchardRetrofit.pdf: all 3pp (classifier bypassed)"
-        ],
-        "reviewedPages": {
-          "SellerDisclosures_Orchard.pdf": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            14,
-            15,
-            37,
-            38,
-            39,
-            40,
-            41,
-            42
-          ],
-          "2 - LA Solar Change Order (signed 12-22-2021).pdf": [
-            1
-          ],
-          "4 - BWP Solar Interconnection Agreement (Sept 2021).pdf": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
-          ],
-          "OrchardRetrofit.pdf": [
-            1,
-            2,
-            3
-          ]
-        }
-      },
-      "identify:1": {
-        "propertyAddress": "231 S Orchard",
-        "forms": [
-          {
-            "code": "DIA",
-            "name": "Disclosure Information Advisory (For Sellers)",
-            "revision": "12/25",
-            "signed": "8/9/2026",
-            "seller": "Elliott D Wang, Diana Y Liu"
-          }
-        ],
-        "dropped": []
-      },
-      "review:1": {
-        "responseFlags": [],
-        "keyAnswers": {
-          "spq_7e": "na",
-          "hoa_any_no": "na",
-          "fire_clearance": "na",
-          "fire_clearance_item": "",
-          "fhds": "na"
-        },
-        "dropped": [],
-        "incomplete": false,
-        "selections": [
-          "DIA_Disclosure_Information_Advisory.pdf: all 3pp (classifier bypassed)"
-        ],
-        "reviewedPages": {
-          "DIA_Disclosure_Information_Advisory.pdf": [
-            1,
-            2,
-            3
-          ]
-        }
-      }
+ "deal": "231 S Orchard Dr",
+ "rule": "Megan+Edelyn 2026-12-02 (email-triage spec): SPQ 5B, SOLAR 3H, SPQ 13E asked; MLS mismatch held; PPA-pointing SOLAR 3E/F/G not asked; TDS II A explained on TOA goes to glance as ONE line; ADU header box as one fixed line [auto-resolved under Megan's approved rules, 2026-12-02, on trial]",
+ "date": "2026-12-02",
+ "source": "stored job j_1a234327c853e3b7",
+ "address": "231 S Orchard Dr, Burbank, CA 91506",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "SellerDisclosures_Orchard.pdf"
+   },
+   {
+    "n": 1,
+    "name": "2 - LA Solar Change Order (signed 12-22-2021).pdf"
+   },
+   {
+    "n": 2,
+    "name": "LA Solar PPA - Elliott Wang - signed 12-22-2021.pdf"
+   },
+   {
+    "n": 3,
+    "name": "4 - BWP Solar Interconnection Agreement (Sept 2021).pdf"
+   },
+   {
+    "n": 4,
+    "name": "Solar Plans.pdf"
+   },
+   {
+    "n": 5,
+    "name": "OrchardRetrofit.pdf"
+   },
+   {
+    "n": 6,
+    "name": "DIA_Disclosure_Information_Advisory.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 1,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 2,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 3,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 4,
+     "skipBooklet": false,
+     "skipPages": []
+    },
+    {
+     "n": 5,
+     "skipBooklet": false,
+     "skipPages": []
     }
-  },
-  "expect": {
-    "email": [
-      "SPQ 5B",
-      "SOLAR 3H",
-      "SPQ 13E",
-      "box to be checked since there are additional dwelling units"
+   ],
+   [
+    {
+     "n": 6,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "231 S Orchard Drive, Burbank, CA 91506",
+    "forms": [
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "TOA",
+      "name": "Text Overflow Addendum",
+      "revision": "6/23",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "ERDS",
+      "name": "Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety, 2020 Edition)",
+      "revision": "",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "SOLAR",
+      "name": "Solar Advisory and Questionnaire",
+      "revision": "12/25",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "AVID",
+      "name": "Agent Visual Inspection Disclosure",
+      "revision": "6/24",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "ADM",
+      "name": "Addendum",
+      "revision": "6/25",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "WFDA",
+      "name": "Wildfire Disaster Advisory",
+      "revision": "12/25",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "NHD Receipt",
+      "name": "Statutory Natural Hazard Disclosure Statement and Acknowledgment of Receipt (JCP-LGS)",
+      "revision": "",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "NHD",
+      "name": "Natural Hazard Disclosure Report - Property Disclosure Summary (JCP-LGS / First American)",
+      "revision": "",
+      "signed": "",
+      "seller": ""
+     },
+     {
+      "code": "EHEB Receipt",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Homeowner's Guide to Environmental Hazards and Earthquake Safety, Lead, Mold and HERS booklets)",
+      "revision": "9/10",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "BAOR-ADD",
+      "name": "Burbank Association of Realtors Addendum to Residential Purchase Agreement (City of Burbank)",
+      "revision": "3/15",
+      "signed": "12/1/2026",
+      "seller": "Elliott D Wang and Diana Y Liu"
+     },
+     {
+      "code": "ABAD",
+      "name": "Affiliated Business Arrangement Disclosure Statement (Equity Union Real Estate)",
+      "revision": "9/23",
+      "signed": "12/1/2026",
+      "seller": ""
+     },
+     {
+      "code": "MOLD",
+      "name": "Mold Disclosure (Equity Union Real Estate)",
+      "revision": "2/26",
+      "signed": "12/1/2026",
+      "seller": ""
+     },
+     {
+      "code": "SFVLAD",
+      "name": "San Fernando Valley Local Area Disclosure and Advisory (Southland Regional Association of REALTORS)",
+      "revision": "6/26",
+      "signed": "12/1/2026",
+      "seller": "Elliott D. Wang, Diana Y. Liu"
+     },
+     {
+      "code": "BWP-RUR",
+      "name": "City of Burbank Retrofit Upon Resale Certificate of Compliance",
+      "revision": "12/22",
+      "signed": "",
+      "seller": "Wang / Liu"
+     }
     ],
-    "notInEmail": [
-      "TDS II A",
-      "SOLAR 5A",
-      "MLS",
-      "SOLAR 3E",
-      "SOLAR 3F",
-      "SOLAR 3G",
-      "additional dwelling units.\n- SPQ Top of page"
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "TDS",
+      "item": "Additional units",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "The property has a detached ADU with its own meters and permit (SPQ 8E), so the box stating the property has additional dwelling units should be checked.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "Additional units",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "blank",
+      "should_be": "Yes",
+      "reason": "The property has a detached ADU with its own meters and permit (SPQ 8E), so the box stating the property has additional dwelling units should be checked.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "II A Not in operating condition",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "5B",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "Documents about improvements prepared during the seller's ownership are in the package, including the solar change order, permit plans and the ADU permit.",
+      "other_form": "",
+      "document": "the LA Solar Group Change Order dated 12/22/2021",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "We tore down the previous house completely and built a brand new one. The build took from 2018 till August 2022.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "7. A",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7A",
+      "issue": "verify_mismatch",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The SPQ addendum for 7A refers to an attached image (Image 11-25-26 at 2.24 PM.jpeg) that is not included in the package; please provide it.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7B",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Added solar panels, Powerwalls, drip irrigation instead of sprinklers, water efficient fixtures.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "7. B",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7C",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "We have a twice-a-month gardener and work with Brooks Pest Control",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "7. C",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7D",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "We had a good portion of the interior walls repainted before listing the house for sale",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "7. D",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "7E",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "document",
+      "marked": "Yes",
+      "should_be": "No",
+      "reason": "The seller states the previous house was completely torn down and the new home was completed in August 2022, and the year built is listed as 2022.",
+      "other_form": "",
+      "document": "the Residential Earthquake Risk Disclosure Statement",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8A",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Appliances: As mentioned before, the wine cellar cooling unit occasionally shows an E2 error code",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "8. A",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8B",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Solar panels (and Tesla Powerwalls) were installed by LA Solar Group.",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "8. B",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8E",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The ADU has its own water, gas, and electricity meter",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "8. E (1)",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8E(1)",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The ADU has its own water, gas, and electricity meter",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "8. E (1)",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8E(2)",
+      "issue": "explanation_on_addendum",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "Permit number: PL1906172",
+      "other_form": "",
+      "document": "Text Overflow Addendum No. 1 (SPQ)",
+      "source": "",
+      "addendum_item": "8. E (2)",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "13B(2)",
+      "issue": "explanation_unclear",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The explanation 'The irrigation system we have throughout the property is drip irrigation, not sprinkler. But the house has sprinklers' does not identify which areas are not covered by the sprinkler system.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "13E",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "incorrect",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "The seller discloses in SPQ 6L and the TDS addendum that the backyard water feature pump is broken.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "3B(2)",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "3B is marked Yes, but the net energy metering Yes/No box is left blank.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "3E",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The transfer fee is not described; the only explanation, 'Obligations under the PPA; see paragraph 5', does not identify a fee.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "3F",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The maintenance agreement is not described; the only explanation, 'Obligations under the PPA; see paragraph 5', does not address it.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "3G",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The warranty is not described; the only explanation, 'Obligations under the PPA; see paragraph 5', does not address it.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "3H",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The system details (number of panels, kilowatt size, inverter type) are not provided.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "5A",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "transaction",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The MLS states the solar system is fully owned, while the seller indicates it is subject to a Power Purchase Agreement with LA Solar Group.",
+      "other_form": "",
+      "document": "",
+      "source": "MLS",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "5C",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The SPQ addendum states the financing company (Powerfund Solar) told the seller no payments are owed, while 5C lists monthly payments of $619.",
+      "other_form": "SPQ addendum (8B)",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "SOLAR",
+      "item": "5D",
+      "issue": "unanswered",
+      "discrepancy_type": "",
+      "marked": "blank",
+      "should_be": "",
+      "reason": "The Yes/No box on whether payment amounts vary is left blank. Only '26 months remaining' is written, which also conflicts with the 2032 expiration in 5B.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 2,
+      "pass_total": 2
+     },
+     {
+      "form": "SPQ",
+      "item": "8B",
+      "issue": "explanation_unclear",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "The 8B explanation states the seller does not owe any payments on the solar system, while the SOLAR questionnaire states the system is under a PPA with $619 monthly payments and 26 months remaining.",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     },
+     {
+      "form": "TDS",
+      "item": "II A",
+      "issue": "yes_no_explanation",
+      "discrepancy_type": "",
+      "marked": "Yes",
+      "should_be": "",
+      "reason": "marked Yes but no explanation is provided, on the form or on the separate explanations sheet",
+      "other_form": "",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "pass_count": 1,
+      "pass_total": 2
+     }
     ],
-    "glance": [
-      "TDS II A Not in operating condition"
+    "keyAnswers": {
+     "spq_7e": "yes",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "SellerDisclosures_Orchard.pdf: text-driven 16/61pp [1,2,3,4,5,6,7,8,9,10,11,12,14,15,37,42] +scan-classified 0/1 scanned pp [none] +mapped Q&A forms [38,39,40,41] [scanned: 41]",
+     "2 - LA Solar Change Order (signed 12-22-2021).pdf: all 1pp (classifier bypassed)",
+     "LA Solar PPA - Elliott Wang - signed 12-22-2021.pdf: text-driven 0/27pp [none]",
+     "4 - BWP Solar Interconnection Agreement (Sept 2021).pdf: all 11pp (classifier bypassed)",
+     "Solar Plans.pdf: text-driven 0/21pp [none]",
+     "OrchardRetrofit.pdf: all 3pp (classifier bypassed)"
     ],
-    "notInGlance": [
-      "TDS II A:"
+    "reviewedPages": {
+     "SellerDisclosures_Orchard.pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+     ],
+     "2 - LA Solar Change Order (signed 12-22-2021).pdf": [
+      1
+     ],
+     "4 - BWP Solar Interconnection Agreement (Sept 2021).pdf": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "OrchardRetrofit.pdf": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "identify:1": {
+    "propertyAddress": "231 S Orchard",
+    "forms": [
+     {
+      "code": "DIA",
+      "name": "Disclosure Information Advisory (For Sellers)",
+      "revision": "12/25",
+      "signed": "8/9/2026",
+      "seller": "Elliott D Wang, Diana Y Liu"
+     }
     ],
-    "held": [
-      "SOLAR 5A: an MLS mismatch"
-    ]
+    "dropped": []
+   },
+   "review:1": {
+    "responseFlags": [],
+    "keyAnswers": {
+     "spq_7e": "na",
+     "hoa_any_no": "na",
+     "fire_clearance": "na",
+     "fire_clearance_item": "",
+     "fhds": "na"
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "DIA_Disclosure_Information_Advisory.pdf: all 3pp (classifier bypassed)"
+    ],
+    "reviewedPages": {
+     "DIA_Disclosure_Information_Advisory.pdf": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
   }
+ },
+ "expect": {
+  "email": [
+   "SPQ 5B",
+   "SOLAR 3H",
+   "SPQ 13E",
+   "box to be checked since there are additional dwelling units"
+  ],
+  "notInEmail": [
+   "TDS II A",
+   "SOLAR 5A",
+   "MLS",
+   "SOLAR 3E",
+   "SOLAR 3F",
+   "SOLAR 3G",
+   "additional dwelling units.\n- SPQ Top of page"
+  ],
+  "glance": [
+   "TDS II A Not in operating condition"
+  ],
+  "notInGlance": [
+   "TDS II A:"
+  ],
+  "auto": [
+   "SOLAR 5A: an MLS mismatch"
+  ]
+ }
 }

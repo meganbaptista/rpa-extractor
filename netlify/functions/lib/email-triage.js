@@ -62,12 +62,12 @@ const ref = (f) => [f && f.form, f && f.item].filter(Boolean).join(' ').trim();
 function bucketOf(f) {
   if (!f) return ['hold', ''];
   if (f.fixed_line) return ['must', ''];
-  if (MLS.test(txt(f)) && !/\b(SPQ|TDS)\b/.test(String(f.other_form || ''))) return ['hold', 'an MLS mismatch'];
+  if (MLS.test(txt(f)) && !/\b(SPQ|TDS)\b/.test(String(f.other_form || ''))) return ['auto', 'an MLS mismatch: never asked'];
   if (f.issue === 'yes_no_explanation' && POINTED_ELSEWHERE.test(String(f.reason || '')) && Number(f.pass_count || 0) < Number(f.pass_total || 0))
     return ['hold', 'the seller answered it by pointing to another document'];
   // A checked box with its own detail left blank is asked (Megan, 15408 Sutton / 8301 Rayford, 2026-11-24: "220V with no location"; tests/deals).
   if (f.issue === 'detail_incomplete' && /\b(left\s+)?blank\b|\bnot\s+(filled|given|stated|provided)\b|\bno\s+location\b/i.test(txt(f))) return ['must', ''];
-  if ((f.issue === 'explanation_unclear' || f.issue === 'detail_incomplete') && !MATERIAL.test(txt(f))) return ['hold', 'minor wording in an explanation, no buyer impact'];
+  if ((f.issue === 'explanation_unclear' || f.issue === 'detail_incomplete') && !MATERIAL.test(txt(f))) return ['auto', 'an explanation is there; it just could say more: never asked'];
   // A seller form left unsigned is always asked, whatever the review called it (2506 Westminster: "the TDS and its addendum are not signed" was held as minor; tests/deals).
   if (/\b(not|never)\s+(been\s+)?(signed|dated|initialed)\b|\bunsigned\b|\bsignature\b[^.;]{0,30}\b(missing|blank|absent)\b/i.test(txt(f))) return ['must', ''];
   if (f.issue === 'unanswered' || f.issue === 'yes_no_explanation' || f.issue === 'answer_contradicts_package'
@@ -102,9 +102,12 @@ function rankOf(name, items) {
  * held back and what needs a glance. `flags` are the findings the audit would
  * have sent; `verify` what it already routed to the check list.
  */
-function triage({ flags = [], verify = [], stillNeeded = [], outdated = [] } = {}) {
+function triage({ flags = [], verify = [], stillNeeded = [], outdated = [], autoNotes = [] } = {}) {
   const held = [];
   const glance = [];
+  // Approved rules (Megan, 2026-12-02, on trial): resolved without a person, counted in the red box, kept in the saved record.
+  const auto = [...autoNotes];
+  let attachments = 0;
   const must = [];
   const seen = new Set();
   for (const f of flags) {
@@ -117,6 +120,7 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [] } = {
     seen.add(key);
     const [b, why] = bucketOf(f);
     if (b === 'must') must.push(f);
+    else if (b === 'auto') auto.push({ item: ref(f) || 'Item', why });
     else held.push({ item: ref(f) || 'Item', why });
   }
   // What the audit already routed to the check list: a glance when it asks a person to check, else held.
@@ -125,6 +129,10 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [] } = {
     if (!v) continue;
     // NOT THE SFLS square-footage note (Megan, 2026-10-12: "we can take off the SFLS red notes"; the old box skipped it, the rewrite forgot, 9828 Easton 2026-12-02).
     if (/^\s*sfls\b|square\s+footage/i.test(String(v.item || ''))) continue;
+    if (v.auto) {
+      if (v.auto === 'attachment') { attachments++; auto.push({ item: String(v.item || 'Item').trim(), why: 'cites an attachment that is not in the package: never asked' }); } else auto.push({ item: String(v.item || 'Item').trim(), why: v.auto });
+      continue;
+    }
     if (v.kind === 'addendum') {
       const sheet = String(v.sheet || "the seller's explanations sheet").replace(/\s*\([^()]*\)\s*\)?$/, '').trim();
       sheets.set(sheet, [...(sheets.get(sheet) || []), [v.form, v.sub].filter(Boolean).join(' ')]);
@@ -141,7 +149,8 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [] } = {
     if (GLANCE.test(note)) glance.push(line);
     else held.push(line);
   }
-  for (const [sheet, refs] of sheets) held.push({ item: [...new Set(refs)].join(', '), why: `answered on ${sheet} (spot-check only)` });
+  // Rule 4: explained on a numbered addendum entry, never asked; recorded, not shown.
+  for (const [sheet, refs] of sheets) auto.push({ item: [...new Set(refs)].join(', '), why: `explained on ${humanAddendum(sheet)}: never asked` });
 
   const groups = new Map();
   if (stillNeeded.length) groups.set(MISSING, stillNeeded.map((name) => ({ form: name, item: '', issue: 'missing_form', reason: `${name} is still outstanding` })));
@@ -157,7 +166,7 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [] } = {
     for (const t of topics.slice(MAX_TOPICS)) for (const f of t.items) held.push({ item: ref(f) || t.name, why: `past the ${MAX_TOPICS}-topic limit for one email` });
     topics = topics.slice(0, MAX_TOPICS);
   }
-  return { topics, held, glance, trimmed };
+  return { topics, held, glance, trimmed, auto, attachments };
 }
 
 const STYLE = `You write the body of an email from Megan, a California transaction coordinator, to the listing
@@ -328,11 +337,15 @@ async function writeBody({ topics, firstName = '', call, model, note = '' }) {
 }
 
 /** The summary she reads above the draft (and deletes before sending). */
-function summaryOf({ topics, held, glance, trimmed, written, bullets }) {
+function summaryOf({ topics, held, glance, trimmed, written, bullets, auto = [], attachments = 0 }) {
   // The checklist items as they read in the email (two forms fixed by one bullet count once).
   const items = Number.isFinite(bullets) ? bullets : topics.reduce((n, t) => n + t.items.length, 0);
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const head = `${topics.length} topic${topics.length === 1 ? '' : 's'} and ${items} checklist item${items === 1 ? '' : 's'} in this email, ${held.length + glance.length} item${held.length + glance.length === 1 ? '' : 's'} held back.`;
   const flags = [
+    // Shown on every draft (Megan, 2026-12-02): what the approved rules settled without a person.
+    `${plural(auto.length, 'item', 'items')} auto-resolved (details in the saved record).`,
+    attachments ? `${plural(attachments, 'attachment', 'attachments')} referred to in the forms ${attachments === 1 ? 'is' : 'are'} not in the package.` : '',
     trimmed ? `TRIMMED TO ${MAX_TOPICS} TOPICS: the rest are in the held-back list.` : '',
     written ? '' : 'THE WORDING COULD NOT BE WRITTEN: the bullets below are plain; edit them before sending.',
   ].filter(Boolean);
@@ -380,8 +393,8 @@ function bodyHtml(body) {
 }
 
 /** Everything the email step needs: the summary box and the body, text and HTML, and the held lists for the deal. */
-async function composeEmail({ flags, verify, stillNeeded, outdated, firstName, call, model, note }) {
-  const t = triage({ flags, verify, stillNeeded, outdated });
+async function composeEmail({ flags, verify, stillNeeded, outdated, autoNotes = [], firstName, call, model, note }) {
+  const t = triage({ flags, verify, stillNeeded, outdated, autoNotes });
   const { body, written } = await writeBody({ topics: t.topics, firstName, call, model, note });
   const bullets = String(body || '').split('\n').filter((l) => /^\s*-\s+/.test(l)).length;
   const s = summaryOf({ ...t, written, bullets });
@@ -396,6 +409,7 @@ async function composeEmail({ flags, verify, stillNeeded, outdated, firstName, c
     bodyHtml: bodyHtml(body),
     heldLines: t.held.map((h) => `${h.item}: ${h.why}`),
     glanceLines: t.glance.map((h) => `${h.item}: ${h.why}`),
+    autoLines: t.auto.map((h) => `${h.item}: ${h.why}`),
   };
 }
 
