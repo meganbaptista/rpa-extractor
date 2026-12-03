@@ -42,9 +42,13 @@ async function pendingCorrections(store) {
 function group(corrections) {
   const groups = new Map();
   for (const c of corrections) {
-    const key = `${c.type}|${c.code}|${c.bucket}|${c.backfilled ? 'rebuilt' : 'live'}`;
-    if (!groups.has(key)) groups.set(key, { type: c.type, code: c.code, bucket: c.bucket, backfilled: !!c.backfilled, items: [] });
-    groups.get(key).items.push(c);
+    // Codes added in ONE sent bullet ("2C (4) - (6), (11), (12): missing responses") are one line.
+    const sameLine = c.type === 'ADDED' && c.code !== 'unmatched' && corrections.some((o) => o !== c && o.type === 'ADDED' && o.jobId === c.jobId && o.sentText === c.sentText);
+    const key = sameLine ? `ADDEDLINE|${c.jobId}|${c.sentText}` : `${c.type}|${c.code}|${c.bucket}|${c.backfilled ? 'rebuilt' : 'live'}`;
+    if (!groups.has(key)) groups.set(key, { type: c.type, code: c.code, codes: [], bucket: c.bucket, backfilled: !!c.backfilled, items: [] });
+    const g = groups.get(key);
+    g.items.push(c);
+    if (!g.codes.includes(c.code)) g.codes.push(c.code);
   }
   return [...groups.values()];
 }
@@ -52,8 +56,10 @@ function group(corrections) {
 /** The plain-words line for a group. */
 function sentence(g) {
   const first = g.items[0];
-  const deals = g.items.length > 1 ? ` (${g.items.length} deals)` : ` (${first.deal})`;
-  const code = g.code === 'unmatched' ? 'a line with no question number' : g.code.replace(/^FORM:/, '').replace(/\b\w/g, (m) => m).trim();
+  const dealCount = new Set(g.items.map((i) => i.jobId)).size;
+  const deals = dealCount > 1 ? ` (${dealCount} deals)` : ` (${first.deal})`;
+  const codes = (g.codes && g.codes.length ? g.codes : [g.code]).map((c) => c.replace(/^FORM:/, ''));
+  const code = g.code === 'unmatched' ? 'a line with no question number' : codes.length > 1 ? `${codes[0]}, ${codes.slice(1).map((c) => c.replace(/^[A-Z-]+ /, '')).join(', ')}` : codes[0];
   if (g.type === 'DELETED') {
     return {
       text: `Deleted before sending: ${code}${deals}. Keeva asked it because it was a ${first.bucket} item: "${short(first.draftText)}". Should Keeva stop asking this in cases like this?`,
@@ -94,7 +100,8 @@ async function decisionTable(store, J) {
   const firstHalf = last.slice(0, Math.floor(last.length / 2));
   const secondHalf = last.slice(Math.floor(last.length / 2));
   const avg = (r) => (r.length ? r.reduce((s, x) => s + x.n, 0) / r.length : 0);
-  const trend = last.length >= 4 && avg(secondHalf) >= avg(firstHalf)
+  // A trend needs at least 6 deals to mean anything.
+  const trend = last.length >= 6 && avg(secondHalf) >= avg(firstHalf)
     ? `The number of items needing a human decision is not going down: the last ${secondHalf.length} deals average ${avg(secondHalf).toFixed(1)}, the ${firstHalf.length} before them ${avg(firstHalf).toFixed(1)}.`
     : '';
   return { rows: last, trend };
@@ -113,8 +120,10 @@ async function buildDigest({ store, J, base, now = Date.now(), preview = false }
     let links = '';
     if (s.approve && !g.backfilled) {
       const ids = g.items.map((c) => c.id);
-      const a = await sign(store, { ids, decision: 'approve' });
-      const r = await sign(store, { ids, decision: 'reject' });
+      // The page the link opens shows this label; the token carries no deal address or names.
+      const label = `${g.type === 'DELETED' ? 'Deleted before sending' : 'Added before sending'}: ${(g.codes || [g.code]).map((c) => c.replace(/^FORM:/, '')).join(', ')}.`;
+      const a = await sign(store, { ids, decision: 'approve', type: g.type, label });
+      const r = await sign(store, { ids, decision: 'reject', type: g.type, label });
       links = `<br><a href="${base}/.netlify/functions/learn-decide?t=${encodeURIComponent(a)}">${esc(s.approve)}</a> &nbsp;|&nbsp; <a href="${base}/.netlify/functions/learn-decide?t=${encodeURIComponent(r)}">${esc(s.reject)}</a>`;
     } else if (s.approve && g.backfilled) {
       links = `<br><span style="color:#888">${esc(REBUILT)}: shown for your information, no rule can be made from it.${preview ? ` (Choices when approvable: "${esc(s.approve)}" | "${esc(s.reject)}")` : ''}</span>`;
@@ -127,7 +136,10 @@ async function buildDigest({ store, J, base, now = Date.now(), preview = false }
     parts.push(`<table style="border-collapse:collapse;font-size:13px">${table.rows.map((r) => `<tr><td style="padding:2px 12px 2px 0">${esc(new Date(r.at).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric' }))}</td><td style="padding:2px 12px 2px 0">${esc(r.deal.split(',')[0])}</td><td style="padding:2px 12px 2px 0;text-align:right">${r.n}</td><td style="padding:2px 0">${r.writer === 'backup' ? 'backup wording' : 'writer'}</td></tr>`).join('')}</table>`);
     if (table.trend) parts.push(`<p style="margin:8px 0 0 0;color:#b45309">${esc(table.trend)}</p>`);
   }
-  return { subject: `Keeva weekly review: ${groups.length} change${groups.length === 1 ? '' : 's'} to decide (${date})`, html: parts.join('\n'), groups, table };
+  const decidable = groups.filter((g) => !g.backfilled && (g.type === 'DELETED' || g.type === 'ADDED')).length;
+  const info = groups.length - decidable;
+  const subject = `Keeva weekly review: ${decidable} change${decidable === 1 ? '' : 's'} to decide${info ? `, ${info} for your information` : ''} (${date})`;
+  return { subject, html: parts.join('\n'), groups, table, decidable };
 }
 
 /** Make the digest a DRAFT to Megan's test address. Never sends. */

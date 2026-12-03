@@ -1,35 +1,82 @@
 // netlify/functions/learn-decide.js
 //
-// ONE TAP FROM THE WEEKLY REVIEW (Megan, 2026-12-02/03).
-//   GET /.netlify/functions/learn-decide?t=<signed token>
-// The token (lib/learn-token) carries only correction ids, the decision and an
-// expiry. Records the decision under learn/decision/<id> and shows a short page.
-// A Reject on a deleted question also queues a regression test that locks the
-// question in (written into the repo by `npm run export:learned`); an Approve
-// queues the learned rule the same way (Part 4). Nothing changes in the audit
-// until those files are committed and pushed.
+// THE WEEKLY REVIEW'S LINKS (Megan, 2026-12-02/03).
+//   GET  /.netlify/functions/learn-decide?t=<signed token>
+//        a confirmation page: what the change is, the CURRENT decision (if any),
+//        and two buttons. Opening the page records NOTHING, so an email link
+//        scanner that follows every link cannot decide anything.
+//   POST /.netlify/functions/learn-decide   t=<token>&decision=approve|reject
+//        only a button press records (or changes) the decision. It can be
+//        changed as often as she likes until the link expires.
+// The token (lib/learn-token) carries only correction ids, the suggested
+// decision, a short label of what the change is, and an expiry.
+// A Reject on a deleted question queues a regression test that locks the
+// question in (`npm run export:learned`); an Approve queues the learned rule
+// (Part 4). Nothing changes in the audit until those files are pushed.
 
 const rt = require('./lib/intake-runtime');
 const { verify } = require('./lib/learn-token');
 
-const page = (title, body) => ({
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const html = (title, inner) => ({
   statusCode: 200,
-  headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
-  body: `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><body style="font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:520px;margin:48px auto;padding:0 20px;color:#222"><h2 style="font-weight:600">${title}</h2><p>${body}</p></body>`,
+  headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
+  body: `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>`
+    + '<body style="font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 20px;color:#222;line-height:1.45">'
+    + `<h2 style="font-weight:600;margin:0 0 12px 0">${esc(title)}</h2>${inner}</body>`,
 });
+const expired = () => html('This link has expired', '<p>Nothing was recorded. The next weekly review will have a fresh link.</p>');
+
+const WORDS = {
+  approve: { DELETED: 'Approve: Keeva should stop asking this in cases like this', ADDED: 'Approve: Keeva should ask this in cases like this' },
+  reject: { DELETED: 'Reject: Edelyn was wrong, keep asking', ADDED: 'Reject: leave it as it is' },
+};
+
+async function current(store, ids) {
+  const all = await Promise.all(ids.map((id) => store.get(`learn/decision/${id}`, { type: 'json', consistency: 'strong' }).catch(() => null)));
+  const known = all.filter(Boolean);
+  return known.length ? known[known.length - 1] : null;
+}
+
+function form(token, data, now) {
+  const type = data.type === 'ADDED' ? 'ADDED' : 'DELETED';
+  const button = (decision, primary) => `<button name="decision" value="${decision}" style="display:block;width:100%;margin:0 0 10px 0;padding:12px 14px;font-size:15px;border-radius:8px;cursor:pointer;${primary ? 'background:#1f6f5c;color:#fff;border:1px solid #1f6f5c' : 'background:#fff;color:#222;border:1px solid #bbb'}">${esc(WORDS[decision][type])}</button>`;
+  const state = now
+    ? `<p style="padding:8px 12px;background:#f3f4f6;border-radius:6px">Current decision: <strong>${now.decision === 'approve' ? 'Approved' : 'Rejected'}</strong> on ${esc(new Date(now.at).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. You can change it until this link expires.</p>`
+    : '<p style="padding:8px 12px;background:#f3f4f6;border-radius:6px">No decision yet.</p>';
+  return `<p>${esc(data.label || 'A change between Keeva\'s draft and what was sent.')}</p>${state}`
+    + `<form method="post" action="/.netlify/functions/learn-decide"><input type="hidden" name="t" value="${esc(token)}">`
+    + `${button('approve', data.decision === 'approve')}${button('reject', data.decision === 'reject')}</form>`
+    + `<p style="color:#888;font-size:13px">This link works until ${esc(new Date(data.exp).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric' }))}.</p>`;
+}
 
 exports.handler = async (event) => {
   rt.connect(event);
   const store = rt.jobStore();
-  const data = await verify(store, (event.queryStringParameters || {}).t);
-  if (!data || !Array.isArray(data.ids) || !['approve', 'reject'].includes(data.decision)) {
-    return page('This link has expired', 'Nothing was recorded. The next weekly review will have a fresh link.');
+  if (event.httpMethod === 'POST') {
+    const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : (event.body || '');
+    const f = Object.fromEntries(new URLSearchParams(raw));
+    const data = await verify(store, f.t);
+    if (!data || !Array.isArray(data.ids) || !['approve', 'reject'].includes(f.decision)) return expired();
+    const at = new Date().toISOString();
+    for (const id of data.ids) {
+      const before = await store.get(`learn/decision/${id}`, { type: 'json', consistency: 'strong' }).catch(() => null);
+      const changed = before && before.decision !== f.decision;
+      await store.setJSON(`learn/decision/${id}`, {
+        id, decision: f.decision, at,
+        // A changed decision is exported again; a test or rule already written for the old one is reported for removal.
+        exported: before && !changed ? !!before.exported : false,
+        previous: changed ? { decision: before.decision, at: before.at, file: before.file || '' } : (before && before.previous) || null,
+        history: [...((before && before.history) || []), { decision: f.decision, at }],
+      });
+    }
+    const words = WORDS[f.decision][data.type === 'ADDED' ? 'ADDED' : 'DELETED'];
+    return html(f.decision === 'approve' ? 'Approved' : 'Rejected',
+      `<p>Recorded: <strong>${esc(words)}</strong>.</p><p>${f.decision === 'approve' ? 'It becomes a rule once the rule and its test are exported and pushed.' : 'Keeva keeps doing this, and a test will lock it in once it is exported and pushed.'}</p>`
+      + `<p><a href="/.netlify/functions/learn-decide?t=${encodeURIComponent(f.t)}">Change this decision</a></p>`);
   }
-  const at = new Date().toISOString();
-  for (const id of data.ids) {
-    await store.setJSON(`learn/decision/${id}`, { id, decision: data.decision, at, exported: false });
-  }
-  return data.decision === 'approve'
-    ? page('Approved', 'Recorded. It becomes a rule once the new rule and its test are exported and pushed.')
-    : page('Rejected', 'Recorded. Keeva keeps doing this, and a test will lock it in once it is exported and pushed.');
+  const token = (event.queryStringParameters || {}).t;
+  const data = await verify(store, token);
+  if (!data || !Array.isArray(data.ids)) return expired();
+  return html('Confirm your decision', form(token, data, await current(store, data.ids)));
 };

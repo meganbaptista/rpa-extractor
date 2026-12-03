@@ -38,6 +38,11 @@ const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').re
     const c = byId.get(d.id);
     if (!c) { console.log(`skip ${d.id}: its correction is gone`); continue; }
     if (c.backfilled) { console.log(`skip ${c.deal} ${c.code}: rebuilt from a stored run, never exported`); continue; }
+    // A decision she changed: the file written for the old one goes (she commits the removal).
+    if (d.previous && d.previous.file && fs.existsSync(path.join(__dirname, 'deals', d.previous.file))) {
+      fs.unlinkSync(path.join(__dirname, 'deals', d.previous.file));
+      console.log(`removed tests/deals/${d.previous.file}: the decision was changed to ${d.decision}`);
+    }
     if (d.decision === 'approve') { console.log(`approved: ${c.deal} ${c.type} ${c.code} (the rule is Part 4, learned-rules.json)`); continue; }
     // A reject: lock today's handling in with a test from the deal's stored review.
     const job = await store.get(`job/${c.jobId}`, { type: 'json' });
