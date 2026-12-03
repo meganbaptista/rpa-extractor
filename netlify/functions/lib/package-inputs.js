@@ -66,4 +66,23 @@ function parseCompliance(docText) {
   };
 }
 
-module.exports = { parseCompliance, sections, contractItem };
+/*
+  THE SAME THREE THINGS FROM KEEVA'S COMPLIANCE TAB (Megan, 2026-12-03: "its
+  literally IN KEEVA"). Keeva's labels start with the form code like the Doc's
+  lines, so they read the same way. Every PURCHASE DOCS row is a contract item
+  (open or not: a contract form is never disclosure-package content).
+*/
+function fromKeeva(k) {
+  const disclosures = (k && k.disclosures) || [];
+  return {
+    platform: '',
+    brokerage: String((k && k.brokerage) || '').trim(),
+    wantedCodes: [...new Set(disclosures.map(codeOf).filter(Boolean))],
+    // Keeva writes the side first ("BA AAA", "LA ABA"): the form code is what follows it.
+    contractItems: ((k && k.purchase) || []).map((l) => contractItem(String(l).replace(/^(?:LA|BA)\s+(?=[A-Z]{2,})/, ''))).filter(Boolean),
+    disclosureLines: disclosures,
+    source: 'Keeva',
+  };
+}
+
+module.exports = { parseCompliance, sections, contractItem, fromKeeva, codeOf };

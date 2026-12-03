@@ -1,0 +1,1033 @@
+{
+ "deal": "2803 Cardiff Ave",
+ "address": "2803 Cardiff Ave, Los Angeles, CA 90034",
+ "source": "stored job j_1a23d86f3a732970_r1",
+ "files": [
+  {
+   "n": 0,
+   "name": "2803 Cardiff FE RPA package.pdf",
+   "pages": 83,
+   "forms": [
+    {
+     "name": "SELLER COUNTER OFFER No. 3",
+     "code": "SCO",
+     "pages": [
+      1,
+      2
+     ],
+     "notes": []
+    },
+    {
+     "name": "TEXT OVERFLOW ADDENDUM No. 1",
+     "code": "TOA",
+     "pages": [
+      3
+     ],
+     "notes": []
+    },
+    {
+     "name": "COMPLETED NEW CONSTRUCTION - PURCHASE ADDENDUM",
+     "code": "CNC-PA",
+     "pages": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "notes": [
+      "span is 7 page(s) but the document says 2"
+     ]
+    },
+    {
+     "name": "Disclosure Statement \u2013 Virtuo Concierge Service",
+     "code": "",
+     "pages": [
+      11
+     ],
+     "notes": []
+    },
+    {
+     "name": "LIMITED WARRANTY AGREEMENT",
+     "code": "",
+     "pages": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+     ],
+     "notes": []
+    },
+    {
+     "name": "SOLAR ENERGY SYSTEM DISCLOSURE",
+     "code": "",
+     "pages": [
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "notes": []
+    },
+    {
+     "name": "BUYER COUNTER OFFER No. 2",
+     "code": "BCO",
+     "pages": [
+      40,
+      41
+     ],
+     "notes": []
+    },
+    {
+     "name": "ADDENDUM No. 1",
+     "code": "ADM",
+     "pages": [
+      42
+     ],
+     "notes": []
+    },
+    {
+     "name": "ADDENDUM No. 2",
+     "code": "ADM",
+     "pages": [
+      43
+     ],
+     "notes": []
+    },
+    {
+     "name": "SELLER COUNTER OFFER No. 2",
+     "code": "SCO",
+     "pages": [
+      44,
+      45
+     ],
+     "notes": []
+    },
+    {
+     "name": "BUYER COUNTER OFFER No. 1",
+     "code": "BCO",
+     "pages": [
+      46,
+      47
+     ],
+     "notes": []
+    },
+    {
+     "name": "SELLER COUNTER OFFER No. 1",
+     "code": "SCO",
+     "pages": [
+      48,
+      49
+     ],
+     "notes": []
+    },
+    {
+     "name": "TEXT OVERFLOW ADDENDUM No. 1",
+     "code": "TOA",
+     "pages": [
+      50
+     ],
+     "notes": []
+    },
+    {
+     "name": "TEXT OVERFLOW ADDENDUM No. 2",
+     "code": "TOA",
+     "pages": [
+      51
+     ],
+     "notes": []
+    },
+    {
+     "name": "DISCLOSURE REGARDING REAL ESTATE AGENCY RELATIONSHIP",
+     "code": "AD",
+     "pages": [
+      52,
+      53
+     ],
+     "notes": []
+    },
+    {
+     "name": "CALIFORNIA RESIDENTIAL PURCHASE AGREEMENT AND JOINT ESCROW INSTRUCTIONS",
+     "code": "RPA",
+     "pages": [
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+     ],
+     "notes": []
+    },
+    {
+     "name": "FAIR HOUSING AND DISCRIMINATION ADVISORY",
+     "code": "FHDA",
+     "pages": [
+      71,
+      72
+     ],
+     "notes": []
+    },
+    {
+     "name": "BUYER HOMEOWNERS' INSURANCE ADVISORY",
+     "code": "BHIA",
+     "pages": [
+      73
+     ],
+     "notes": []
+    },
+    {
+     "name": "WIRE FRAUD AND ELECTRONIC FUNDS TRANSFER ADVISORY",
+     "code": "WFA",
+     "pages": [
+      74
+     ],
+     "notes": []
+    },
+    {
+     "name": "BUYER'S INVESTIGATION ADVISORY",
+     "code": "BIA",
+     "pages": [
+      75,
+      76
+     ],
+     "notes": []
+    },
+    {
+     "name": "ADDENDUM No. 1",
+     "code": "ADM",
+     "pages": [
+      77
+     ],
+     "notes": []
+    },
+    {
+     "name": "ADDITIONAL AGENT ACKNOWLEDGEMENT",
+     "code": "AAA",
+     "pages": [
+      78
+     ],
+     "notes": []
+    },
+    {
+     "name": "COMPLETED NEW CONSTRUCTION - PURCHASE ADDENDUM",
+     "code": "CNC-PA",
+     "pages": [
+      79,
+      80
+     ],
+     "notes": []
+    },
+    {
+     "name": "ADDENDUM No. 1",
+     "code": "ADM",
+     "pages": [
+      81,
+      82,
+      83
+     ],
+     "notes": [
+      "span is 3 page(s) but the document says 1"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "name": "2803 Cardiff Disclosures.pdf",
+   "pages": 190,
+   "forms": [
+    {
+     "name": "",
+     "code": "",
+     "pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "notes": [
+      "no title and no C.A.R. code printed on its pages"
+     ]
+    },
+    {
+     "name": "REAL ESTATE TRANSFER DISCLOSURE STATEMENT",
+     "code": "TDS",
+     "pages": [
+      18,
+      19,
+      20
+     ],
+     "notes": []
+    },
+    {
+     "name": "SELLER PROPERTY QUESTIONNAIRE",
+     "code": "SPQ",
+     "pages": [
+      21,
+      22,
+      23,
+      24,
+      25
+     ],
+     "notes": []
+    },
+    {
+     "name": "SOLAR ADVISORY AND QUESTIONNAIRE",
+     "code": "SOLAR",
+     "pages": [
+      26,
+      27,
+      28,
+      29
+     ],
+     "notes": [
+      "span is 4 page(s) but the document says 3"
+     ]
+    },
+    {
+     "name": "SELLER'S AFFIDAVIT OF NONFOREIGN STATUS (FIRPTA)",
+     "code": "AS",
+     "pages": [
+      30,
+      31
+     ],
+     "notes": []
+    },
+    {
+     "name": "SQUARE FOOTAGE AND LOT SIZE ADVISORY AND DISCLOSURE",
+     "code": "SFLS",
+     "pages": [
+      32
+     ],
+     "notes": []
+    },
+    {
+     "name": "WATER-CONSERVING PLUMBING FIXTURES AND CARBON MONOXIDE DETECTOR ADVISORY",
+     "code": "WCMD",
+     "pages": [
+      33
+     ],
+     "notes": []
+    },
+    {
+     "name": "WATER HEATER AND SMOKE ALARM STATEMENT OF COMPLIANCE",
+     "code": "WHSD",
+     "pages": [
+      34
+     ],
+     "notes": []
+    },
+    {
+     "name": "MARKET CONDITIONS ADVISORY",
+     "code": "MCA",
+     "pages": [
+      35,
+      36
+     ],
+     "notes": []
+    },
+    {
+     "name": "STATEWIDE BUYER AND SELLER ADVISORY",
+     "code": "SBSA",
+     "pages": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+     ],
+     "notes": []
+    },
+    {
+     "name": "RECEIPT FOR REPORTS",
+     "code": "RFR",
+     "pages": [
+      52,
+      53
+     ],
+     "notes": []
+    },
+    {
+     "name": "PROPERTY DISCLOSURE STATEMENT GEOTECHNICAL COMPLIANCE",
+     "code": "",
+     "pages": [
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104
+     ],
+     "notes": []
+    },
+    {
+     "name": "ATC Hazards by Location",
+     "code": "",
+     "pages": [
+      105,
+      106,
+      107,
+      108
+     ],
+     "notes": []
+    },
+    {
+     "name": "Methane Investigation Report \u2013 2803 S. Cardiff Ave., Los Angeles, CA 90034 \u2013 Job #J4637",
+     "code": "",
+     "pages": [
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117
+     ],
+     "notes": [
+      "span is 9 page(s) but the document says 5",
+      "no title and no C.A.R. code printed on its pages"
+     ]
+    },
+    {
+     "name": "FORM 1 (CONTINUED) - CERTIFICATE OF COMPLIANCE FOR METHANE TEST DATA",
+     "code": "",
+     "pages": [
+      118
+     ],
+     "notes": []
+    },
+    {
+     "name": "Table 1B - MITIGATION REQUIREMENTS FOR METHANE BUFFER ZONE",
+     "code": "",
+     "pages": [
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126
+     ],
+     "notes": []
+    },
+    {
+     "name": "REAL ESTATE TRANSFER DISCLOSURE STATEMENT",
+     "code": "TDS",
+     "pages": [
+      127,
+      128
+     ],
+     "notes": [
+      "a titled page starts at page 129, but this document declared 3 pages and only got 2",
+      "span is 2 page(s) but the document says 3",
+      "span is 2 page(s) but its last page is numbered 3"
+     ]
+    },
+    {
+     "name": "NATURAL HAZARD DISCLOSURE STATEMENT",
+     "code": "",
+     "pages": [
+      129
+     ],
+     "notes": [
+      "starts inside TDS's declared span of 3 page(s)"
+     ]
+    },
+    {
+     "name": "NATURAL HAZARD DISCLOSURE REPORT SUMMARY",
+     "code": "",
+     "pages": [
+      130
+     ],
+     "notes": []
+    },
+    {
+     "name": "EXPLANATIONS AND NOTICES",
+     "code": "",
+     "pages": [
+      131,
+      132,
+      133,
+      134
+     ],
+     "notes": []
+    },
+    {
+     "name": "NOTICE REGARDING GAS AND HAZARDOUS LIQUID TRANSMISSION PIPELINES",
+     "code": "",
+     "pages": [
+      135
+     ],
+     "notes": []
+    },
+    {
+     "name": "CITY/COUNTY HAZARD DISCLOSURE EXPLANATIONS",
+     "code": "",
+     "pages": [
+      136
+     ],
+     "notes": []
+    },
+    {
+     "name": "CITY/COUNTY HAZARD DISCLOSURE EXPLANATIONS (CONTINUED)",
+     "code": "",
+     "pages": [
+      137
+     ],
+     "notes": []
+    },
+    {
+     "name": "MELLO-ROOS COMMUNITY FACILITIES DISTRICT(S)",
+     "code": "",
+     "pages": [
+      138
+     ],
+     "notes": []
+    },
+    {
+     "name": "1915 BOND ACT ASSESSMENT DISTRICT(S)",
+     "code": "",
+     "pages": [
+      139
+     ],
+     "notes": []
+    },
+    {
+     "name": "BREAKDOWN OF THE 2024-2025 PROPERTY TAX BILL",
+     "code": "",
+     "pages": [
+      140,
+      141
+     ],
+     "notes": []
+    },
+    {
+     "name": "NOTICE OF SUPPLEMENTAL PROPERTY TAX BILL",
+     "code": "",
+     "pages": [
+      142,
+      143
+     ],
+     "notes": []
+    },
+    {
+     "name": "NOTICE OF DATABASE DISCLOSURE",
+     "code": "",
+     "pages": [
+      144
+     ],
+     "notes": []
+    },
+    {
+     "name": "NOTICE OF CALIFORNIA'S 2013 ENERGY EFFICIENCY STANDARDS",
+     "code": "",
+     "pages": [
+      145
+     ],
+     "notes": []
+    },
+    {
+     "name": "MOLD ADDENDUM",
+     "code": "",
+     "pages": [
+      146
+     ],
+     "notes": []
+    },
+    {
+     "name": "NOTICE OF NATURALLY OCCURRING ASBESTOS",
+     "code": "",
+     "pages": [
+      147
+     ],
+     "notes": []
+    },
+    {
+     "name": "ENVIRONMENTAL REPORT",
+     "code": "",
+     "pages": [
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154
+     ],
+     "notes": []
+    },
+    {
+     "name": "TERMS AND CONDITIONS",
+     "code": "",
+     "pages": [
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190
+     ],
+     "notes": []
+    }
+   ]
+  }
+ ],
+ "flags": {
+  "duplicates": [],
+  "wrongProperty": [],
+  "tails": [],
+  "fx": [],
+  "firstText": {
+   "0:1": "SELLER COUNTER OFFER No. May not be used as a multiple counter offer. (C.A.R. Form SCO, Revised 6/26) Date This is a counter offer to the Purchase Agreement, OR Buyer Counter Offer No. , Other (\u201cOffer\u201d), dated , on property known as (\u201cPrope",
+   "0:2": "5. ACCEPTANCE: I/WE accept the above Seller Counter Offer (If checked SUBJECT TO THE ATTACHED BUYER COUNTER OFFER No. ) and acknowledge receipt of a Copy. Buyer Date Buyer Date 6. LATE ACCEPTANCE: If the date of Buyer's signature in paragra",
+   "0:3": "TEXT OVERFLOW ADDENDUM No. (C.A.R. Form TOA, Revised 6/23) This addendum is given in connection with the property known as (\u201cProperty\u201d), in which is referred to as (\u201cBuyer/Tenant\u201d) and is referred to as (\u201cSeller/Housing Provider\u201d). The fore",
+   "0:4": "COMPLETED NEW CONSTRUCTION - PURCHASE ADDENDUM Use when selling a newly constructed completed home (C.A.R. Form CNC-PA, Reviewed 6/25) This is an addendum (\u201cAddendum\u201d) to the Purchase Agreement and Joint Escrow Instructions (\u201cAgreement\u201d) da",
+   "0:5": "Property Address: Date: B. Seller's obligations are subject to Chapter 2 of Title 7 of Part 2 of Division 2 of the California Civil Code commencing with \u00a7 896, unless Seller elects to offer an enhanced protection agreement (\u201cEPA\u201d) in place ",
+   "0:6": "BUYER INITIALS: / Page 1 of 5 SELLER INITIALS: / ADDENDUM (California) This Addendum (this \u201cAddendum\u201d) is dated as of ______________________and amends that certain New Construction Residential Purchase Agreement and Joint Escrow Instruction",
+   "0:7": "BUYER INITIALS: / Page 2 of 5 SELLER INITIALS: / merchantability or fitness for any particular purpose. 7. Staged Property. Buyer hereby acknowledges and agrees that the Property being purchased from Seller has been/may be/is being used as ",
+   "0:8": "BUYER INITIALS: / Page 3 of 5 SELLER INITIALS: / convenience to a potential buyer and are not meant to be exact. The purchase price is not based on square footage. Buyer also understands and acknowledges that certain promotional materials u",
+   "0:9": "BUYER INITIALS: / Page 4 of 5 SELLER INITIALS: / partners, shareholders, employees, representatives, officers, managers, directors, agents, trustees, beneficiaries, or affiliated or related entities of Seller have any personal liability und",
+   "0:10": "BUYER INITIALS: / Page 5 of 5 SELLER INITIALS: / Address: City/State/Zip: Telephone: Email: NOTE: BUYER'S CONTACT INFORMATION, INCLUDING EMAIL ADDRESS, IS REQUIRED FOR CREATION OF A HOMEOWNER'S PORTAL FOR BUYER IN ORDER TO PROVIDE REGISTRAT",
+   "0:11": "Disclosure Statement \u2013 Virtuo Concierge Service We want you and all of our customers to be completely satisfied with their new home purchase. Our commitment to you and our customers extends beyond the purchasing your new home, and we would ",
+   "0:12": "1 LIMITED WARRANTY AGREEMENT THIS LIMITED WARRANTY CONTAINS SELF-EXECUTING BINDING ARBITRATION AND JUDICIAL REFERENCE PROCEDURES THAT ARE ENFORCEABLE BY AND AGAINST HOMEOWNER AND SELLER. HOMEOWNER ACKNOWLEDGES THAT THIS LIMITED WARRANTY WAS",
+   "0:13": "2 1.4 JUDICIAL REFERENCE. IN IN THE EVENT THE ARBITRATION PROVISION IN THE WARRANTY IS HELD NOT TO APPLY OR IS HELD INVALID, VOID OR UNENFORCEABLE IN ITS ENTIRETY FOR ANY REASON, ALL DISPUTES SHALL BE RESOLVED BY GENERAL JUDICIAL REFERENCE ",
+   "0:14": "3 (G) Home Construction Agreement. The term \u201cHome Construction Agreement\u201d means the Build On Your Homesite Construction Agreement, also known as the Buildout Purchase Agreement, for the construction of a Residence under the Build on Your Ho",
+   "0:15": "4 use or occupation of the improvement; or (4) One year after termination or cessation of work on the improvement. (P) Warranty Commencement Date. The term \u201cWarranty Commencement Date\u201d means the date title is transferred to the first Homeow",
+   "0:16": "5 necessary, caulking, maintenance of mechanical systems, preservation of grading around the Residence and cleaning of drainage systems to allow for proper drainage of water away from the Residence. You are responsible for all Construction ",
+   "0:17": "6 (C) Responsibility to Provide Notice \u2013 Mitigation of Damages. If you believe your Residence has a Construction Defect covered by the Warranty, you must give us timely notice in the manner described in Section 5. We are not responsible for",
+   "0:18": "7 Unless any visible surface defects are listed on your inspection report, you must identify in writing all remaining visible surface defects during the Orientation and Final Walk- through. Any visible surface defects not identified in writ",
+   "0:19": "8 caused by or constitutes a Construction Defect that exists during the applicable Warranty Period. (C) Fit and Finish Components Damaged by Other Defects. The Fit and Finish warranty shall not apply to damage to such Fit and Finish Compone",
+   "0:20": "9 underground water table that were not reasonably predictable by us, high winds (including, but not limited to, gale force winds, hurricanes, tropical storms and tornadoes), and any other unseasonal, abnormal, extreme or excessive type of ",
+   "0:21": "10 3.2 Products. (A) Definition. The term \u201cconsumer products\u201d means all appliances, pieces of equipment, or other items that are a consumer product for the purposes of the Magnuson- Moss Warranty Act (15 U.S.C. \u00a7 2301 et seq.). The term inc",
+   "0:22": "11 (A) EXAMPLES OF DISCLAIMED WARRANTIES. EXAMPLES OF WARRANTIES THAT ARE WAIVED AND DISCLAIMED BY YOU INCLUDE, BUT ARE NOT LIMITED TO, STATUTORY WARRANTIES, IMPLIED WARRANTY OF QUALITY OR FITNESS FOR USE FOR A PARTICULAR PURPOSE, A WARRANT",
+   "0:23": "12 (C) Step 3 - Our Response. After investigating, we will inform you whether there is a Construction Defect covered under the Warranty. If there is a covered Construction Defect, we will respond as provided in Section 2.2 of the Warranty. ",
+   "0:24": "13 6. RESOLVING DISPUTES. 6.1 Overview. Our preferred method of resolving any claims is to address them directly with you. If you and we, however, are unable to resolve a claim, we believe it is best to have an efficient way to have the Dis",
+   "0:25": "14 is located. If the arbitrator makes no award or division of such arbitration fees and costs, the parties shall divide them equally with each party bearing an equal share of such fees and costs of the arbitration, to the extent permitted ",
+   "0:26": "15 (A) The general referee must be a neutral and impartial retired judge with substantial experience in real estate development and residential construction matters. Any dispute regarding the selection of the referee shall be resolved by th",
+   "0:27": "16 (G) The exclusive venue for all general reference proceedings shall be in the County where the Residence is located. (H) If any provision of this paragraph shall be determined to be unenforceable or to have been waived, the remaining pro",
+   "0:28": "17 8. GENERAL INFORMATION. 8.1 No Warranty Extension. Investigations, repairs, replacements and other actions taken by us with respect to your Residence will not extend the Warranty Period or any other limitations period within which you mu",
+   "0:29": "18 EXHIBIT \u201cA\u201d STANDARDS State of California CIVIL CODE Section 896 896. In any action seeking recovery of damages arising out of, or related to deficiencies in, the residential construction, design, specifications, surveying, planning, sup",
+   "0:30": "19 unintended water to pass into the structure or to pass beyond, around, or through the designed or actual moisture barriers of the system, including any internal barriers located within the system itself. For purposes of this paragraph, \u201c",
+   "0:31": "20 (2) Fireplaces, chimneys, chimney structures, and chimney termination caps shall be constructed and installed in such a way so as not to cause an unreasonable risk of fire outside the fireplace enclosure or chimney. (3) Electrical and me",
+   "0:32": "21 construction. If there is no applicable code, ordinance, or regulation, this paragraph does not apply. However, no action shall be brought pursuant to this paragraph more than one year from the original occupancy of the adjacent unit. (7",
+   "0:33": "22 out of that person\u2019s performance or furnishing of services or materials referred to in this title, except that a cross-complaint for indemnity may be filed pursuant to subdivision (b) of Section 428.10 of the Code of Civil Procedure in a",
+   "0:34": "23 EXHIBIT \u201cB\u201d HOMEOWNER WARRANTY TRANSFER FORM The undersigned, are now the owners (\u201cSubsequent Homeowners\u201d) of the Residence located at ________________________________, ______________________, that is covered by the Limited Warranty prov",
+   "0:35": "1 of 5 Buyer's Initials Buyer's Initials SOLAR ENERGY SYSTEM DISCLOSURE This Solar Energy System Disclosure (the \"Solar Disclosure\") is attached to and forms a part of the Purchase Agreement and Escrow Instructions between Buyer(s) and Sell",
+   "0:36": "2 of 5 Buyer's Initials Buyer's Initials 4.2. Seller\u2019s Limited Warranty. The System is not covered under the Seller Warranty described in the Agreement (\u201cSeller Warranty\u201d). Buyer acknowledges and agrees that any Solar Provider Warranty prov",
+   "0:37": "3 of 5 Buyer's Initials Buyer's Initials and the solar provider, (b) additional delays in starting up the System by Solar Provider. In addition, there are certain steps that Buyer must take such as setting up electric service to the Residen",
+   "0:38": "4 of 5 Buyer's Initials Buyer's Initials 8.1. Information from the State of California. The following information is from California Code of Regulations Title 20, Section 2702: \u201cTable 1: Estimated Annual kWh Generation and Dollar Savings of",
+   "0:39": "5 of 5 Buyer's Initials Buyer's Initials Except as modified in this Solar Disclosure, all remaining provisions of the Agreement remain unchanged and in full force and effect. BUYER(s): By: Date: By: Date: Anil Prasad Enid Prasad December 2,",
+   "0:40": "BUYER COUNTER OFFER No. (C.A.R. Form BCO, Revised 6/26) Date This is a counter offer to the Seller Counter Offer No. , OR Seller Multiple Counter Offer No. , Other (\u201cOffer\u201d), dated , on property known as (\u201cProperty\u201d), between (\u201cBuyer\u201d) and ",
+   "0:41": "5. LATE ACCEPTANCE: If the date of Seller's signature in paragraph 4 is after the expiration specified in paragraph 2A, Seller's acceptance is only binding if Buyer agrees to the late acceptance by signing below and Delivering a Copy before",
+   "0:42": "ADDENDUM No. (C.A.R. Form ADM, Revised 6/25) The following terms and conditions are hereby incorporated in and made a part of the Purchase agreement, OR Residential Lease or Month-to-Month Rental Agreement, Other , dated , on property known",
+   "0:43": "ADDENDUM No. (C.A.R. Form ADM, Revised 6/25) The following terms and conditions are hereby incorporated in and made a part of the Purchase agreement, OR Residential Lease or Month-to-Month Rental Agreement, Other , dated , on property known",
+   "0:44": "\u0004\u0005\u0006\u0006\u0005\u0007 \b \u0005\u0007 \u0005\u0007 \u000e\u000f \u0010\u0011\u0012 \u0013\u000e\u0014 \u0015\u0016 \u0017\u0018\u0016\u0019 \u0011\u0018 \u0011 \u001a\u0017\u001b\u0014\u001c\u001d\u001b\u0016 \u001e\u000e\u0017\u0013\u0014\u0016\u001f \u000e \u0016\u001f\u000f !\b\u000f\"\u000f\u0007\u000f \u000e\u001f\u001a \u0004\b # \u0007\u0016$\u001c\u0018\u0016\u0019 %&'%( \u0004\u0005\u0006\u0007 \b \u0005 \u000e\u000f\u0006\u0007\u0010 \u0011\u0011\u0007\u0010 \u0006 \u0006 \u0007 \u0012\u000e\u0010 \u0005 \u0007 \u0013\u0014\u0010\u0007\u0007\u0015\u0007\u000f\u0006\u0016 \u0017\u0018 \u0003\u0019\u000e\u001a\u0007\u0010 \u001b \u000e\u000f\u0006\u0007\u0010 \u0017\u0011\u0011\u0007\u0010 \u001c \u001d \u0016 \u0003\u0017\u0006 \u0007\u0010 \u0003\u001e\u001f\u0017\u0011\u0011\u0007\u0010 !\u0016 \"\u0005\u0006\u0007\" \u0016 \u000f #\u0010 #\u0007\u0010\u0006\u001a $\u000f %\u000f \u0005 \u0003\u001e\u001f\u0012\u0010 #\u0007\u0010\u0006\u001a !\u0016 &\u0007\u0006%\u0007\u0007\u000f \u0003\u001e\u001f",
+   "0:45": ":\u000f \"\b\b\u00050 \" \b\u0005* +&3\u0005 \u0005 \u0007#\u0006 \u0006 \u0007 \u0005& *\u0007 '\u0007((\u0007\u0010 \u001b \u000e\u000f\u0006\u0007\u0010 \u0017\u0011\u0011\u0007\u0010 !+ \u001e8\u0016\u001e?\u0016\u0019 \u0004 /@\u0005\b 6\u0005 \" \"\b6\u0005- / 4\u0005\u0007 \b \u0005\u0007 \u0005\u0007 \u000e\u000f ( \u0005\u000f\" \u0005 $\u000f %(\u0007\"\u0014\u0007 \u0010\u0007 \u0007 #\u0006 \u0011 \u0005 \u001b #\u001a\u001d \u0019\u000e\u001a\u0007\u0010 \u0003\u0004\u0005\u0006\u0007 \u0019\u000e\u001a\u0007\u0010 \u0003\u0004\u0005\u0006\u0007 %\u000f \u0006\" \u0005 \"\b\b\u00050 \" \b\u0005* /\u0011 \u0006 \u0007 \"\u0005\u0006\u0007 \u0011 \u0019\u000e\u001a\u0007\u0010= \u0014\u000f\u0005\u0006\u000e\u0010\u0007 \u000f \u001d\u0011\u001f\u00112\u001f\u0011\u001d8 : \u0005\u0011\u0006\u0007\u0010 \u0006 \u0007 \u00070# ",
+   "0:46": "BUYER COUNTER OFFER No. (C.A.R. Form BCO, Revised 6/26) Date This is a counter offer to the Seller Counter Offer No. , OR Seller Multiple Counter Offer No. , Other (\u201cOffer\u201d), dated , on property known as (\u201cProperty\u201d), between (\u201cBuyer\u201d) and ",
+   "0:47": "5. LATE ACCEPTANCE: If the date of Seller's signature in paragraph 4 is after the expiration specified in paragraph 2A, Seller's acceptance is only binding if Buyer agrees to the late acceptance by signing below and Delivering a Copy before",
+   "0:48": "SELLER COUNTER OFFER No. May not be used as a multiple counter offer. (C.A.R. Form SCO, Revised 6/26) Date This is a counter offer to the Purchase Agreement, OR Buyer Counter Offer No. , Other (\u201cOffer\u201d), dated , on property known as (\u201cPrope",
+   "0:49": "5. ACCEPTANCE: I/WE accept the above Seller Counter Offer (If checked SUBJECT TO THE ATTACHED BUYER COUNTER OFFER No. ) and acknowledge receipt of a Copy. Buyer Date Buyer Date 6. LATE ACCEPTANCE: If the date of Buyer's signature in paragra",
+   "0:50": "TEXT OVERFLOW ADDENDUM No. (C.A.R. Form TOA, Revised 6/23) This addendum is given in connection with the property known as (\u201cProperty\u201d), in which is referred to as (\u201cBuyer/Tenant\u201d) and is referred to as (\u201cSeller/Housing Provider\u201d). The fore",
+   "0:51": "TEXT OVERFLOW ADDENDUM No. (C.A.R. Form TOA, Revised 6/23) This addendum is given in connection with the property known as (\u201cProperty\u201d), in which is referred to as (\u201cBuyer/Tenant\u201d) and is referred to as (\u201cSeller/Housing Provider\u201d). The fore",
+   "0:52": "DISCLOSURE REGARDING REAL ESTATE AGENCY RELATIONSHIP (As required by the Civil Code) (C.A.R. Form AD, Revised 12/24) (If checked) This form is being provided in connection with a transaction for a leasehold interest exceeding one year as pe",
+   "0:53": "CIVIL \u00a7\u00a7 2079.13 - 2079.24 (2079.16 APPEARS ON THE FRONT) 2079.13. As used in this section and \u00a7\u00a7 2079.7 and 2079.14 to 2079.24, inclusive, the following terms have the following meanings: (a) \u201cAgent\u201d means a person acting under provisions ",
+   "0:54": "CALIFORNIA RESIDENTIAL PURCHASE AGREEMENT AND JOINT ESCROW INSTRUCTIONS (C.A.R. FORM RPA, Revised 6/26) Date Prepared: 1. OFFER: A. THIS IS AN OFFER FROM (\u201cBuyer\u201d). B. THE PROPERTY to be acquired is , situated in (City), (County), Californi",
+   "0:55": "Property Address: Date: G SELLER PAYMENT TO COVER BUYER EXPENSES AND COSTS G(1) 5E Seller Credit to Buyer $ For closing costs G(2) Other Seller Credits/Payments (does not include buyer broker compensation) $ For: . $ For: . G(3) 18A Seller ",
+   "0:56": "Property Address: Date: P Items Included and Excluded P(1) 9 Items Included - All items specified in Paragraph 9B are included and the following, if checked and existing: Stove(s), oven(s), stove/oven combo(s); Refrigerator(s); Wine Refrige",
+   "0:57": "Property Address: Date: 4. PROPERTY ADDENDA AND ADVISORIES: (check all that apply) A. PROPERTY TYPE ADDENDA: This Agreement is subject to the terms contained in the Addenda checked below: Tenant Occupied Property Addendum (C.A.R. Form TOPA)",
+   "0:58": "Property Address: Date: 7. CLOSING AND POSSESSION: A. OCCUPANCY: If Buyer intends to occupy as a primary or secondary residence (see paragraph 3E(3)), and unless Otherwise Agreed, such as in C.A.R. Form TOPA: (i) the unit Buyer intends to o",
+   "0:59": "Property Address: Date: C. INVESTIGATION OF PROPERTY: This Agreement is, as specified in paragraph 3L(3), contingent upon Buyer's acceptance of the condition of, and any other matter affecting, the Property. See paragraph 12. D. INSURANCE: ",
+   "0:60": "Property Address: Date: (6) LEASED OR LIENED ITEMS AND SYSTEMS: Seller, within the time specified in paragraph 3N(1), shall (i) disclose to Buyer if any item or system specified in paragraph 3P or 9B or otherwise included in the sale is lea",
+   "0:61": "Property Address: Date: (3) Seller shall, within the time specified in paragraph 3N(1), provide \u201cSupplemental Disclosures\u201d as follows: (i) unless exempt from the obligation to provide a TDS, complete a Seller Property Questionnaire (C.A.R. ",
+   "0:62": "Property Address: Date: L. NATURAL AND ENVIRONMENTAL HAZARDS: Seller shall, within the time specified in paragraph 3N(1), if required by Law: (i) Deliver to Buyer the earthquake guide and environmental hazards booklet, and for all residenti",
+   "0:63": "Property Address: Date: 13. TITLE AND VESTING: A. PRELIMINARY REPORT: Buyer shall, within the time specified in paragraph 3N(1), be provided a current Preliminary Report by the person responsible for paying for the title report in paragraph",
+   "0:64": "Property Address: Date: D. BUYER RIGHT TO CANCEL: (must be done in writing and signed by Buyer) (1) BUYER RIGHT TO CANCEL; SELLER CONTINGENCIES: If, by the time specified in this Agreement, Seller does not Deliver to Buyer a removal of the ",
+   "0:65": "Property Address: Date: 18. BROKERS AND AGENTS: A. COMPENSATION: (1) Broker Compensation: Seller or Buyer, or both, as applicable, agree to pay compensation to Broker as specified in a separate written agreement between Broker and that Sell",
+   "0:66": "Property Address: Date: (2) COMPENSATION DISCLOSURE: Escrow Holder shall provide to Buyer a closing statement or other written documentation disclosing the amount of compensation paid to Buyer's Broker. Escrow Holder shall provide to Seller",
+   "0:67": "Property Address: Date: I. Counting Days is done as follows unless Otherwise Agreed: (1) The first Day after an event is the first full calendar date following the event, and ending at 11:59 pm. For example, if a Notice to Buyer to Perform ",
+   "0:68": "Property Address: Date: 29. LIQUIDATED DAMAGES (By initialing in the space below, you are agreeing to Liquidated Damages): If Buyer fails to complete this purchase because of Buyer's default, Seller shall retain, as liquidated damages, the ",
+   "0:69": "Property Address: Date: 32. OFFER A. EXPIRATION OF OFFER: This offer shall be deemed revoked and the deposit, if any, shall be returned to Buyer unless by the date and time specified in paragraph 3C, the offer is Signed by Seller and a Copy",
+   "0:70": "Property Address: Date: REAL ESTATE BROKERS SECTION 1. Real Estate Agents are not parties to the Agreement between Buyer and Seller. 2. Agency relationships are confirmed as stated in paragraph 2. 3. Presentation of Offer: Pursuant to the N",
+   "0:71": "FAIR HOUSING AND DISCRIMINATION ADVISORY (C.A.R. Form FHDA, Revised 12/24) 1. EQUAL ACCESS TO HOUSING FOR ALL: All housing in California is available to all persons. Discrimination as noted below is prohibited by law. Resources are availabl",
+   "0:72": "E. Inquiring about protected characteristics (such as asking tenant applicants if they are married, or prospective purchasers if they have children or are planning to start a family); F. Using criminal history information before otherwise a",
+   "0:73": "BUYER HOMEOWNERS' INSURANCE ADVISORY (C.A.R. Form BHIA, 6/24) 1. IMPORTANCE OF OBTAINING PROPERTY INSURANCE: If the property you are purchasing is destroyed or damaged due to natural disaster or accident or some other event, insurance may b",
+   "0:74": "WIRE FRAUD AND ELECTRONIC FUNDS TRANSFER ADVISORY (C.A.R. Form WFA, Reviewed 6/25) WIRE FRAUD AND ELECTRONIC FUNDS TRANSFERS ADVISORY: The ability to communicate and conduct business electronically is a convenience and reality in nearly all",
+   "0:75": "BUYER'S INVESTIGATION ADVISORY (C.A.R. Form BIA, Revised 6/25) 1. IMPORTANCE OF PROPERTY INVESTIGATION: Unless otherwise specified in the Agreement, the physical condition of the land and improvements being purchased is not guaranteed by ei",
+   "0:76": "N. NEIGHBORHOOD, AREA, SUBDIVISION CONDITIONS; PERSONAL FACTORS: Neighborhood or area conditions, including schools, law enforcement, crime statistics, registered felons or offenders, fire protection, other government services, availability",
+   "0:77": "ADDENDUM No. (C.A.R. Form ADM, Revised 6/25) The following terms and conditions are hereby incorporated in and made a part of the Purchase agreement, OR Residential Lease or Month-to-Month Rental Agreement, Other , dated , on property known",
+   "0:78": "ADDITIONAL AGENT ACKNOWLEDGEMENT (C.A.R. Form AAA, Revised 6/26) This is an addendum to the Purchase Agreement, OR Listing Agreement, Buyer Representation Agreement, Other (\"Agreement\"), dated , on property known as between (\"Buyer/Tenant/B",
+   "0:79": "COMPLETED NEW CONSTRUCTION - PURCHASE ADDENDUM Use when selling a newly constructed completed home (C.A.R. Form CNC-PA, Reviewed 6/25) This is an addendum (\u201cAddendum\u201d) to the Purchase Agreement and Joint Escrow Instructions (\u201cAgreement\u201d) da",
+   "0:80": "Property Address: Date: B. Seller's obligations are subject to Chapter 2 of Title 7 of Part 2 of Division 2 of the California Civil Code commencing with \u00a7 896, unless Seller elects to offer an enhanced protection agreement (\u201cEPA\u201d) in place ",
+   "0:81": "ADDENDUM No. (C.A.R. Form ADM, Revised 6/25) The following terms and conditions are hereby incorporated in and made a part of the Purchase agreement, OR Residential Lease or Month-to-Month Rental Agreement, Other , dated , on property known",
+   "0:82": "Certificate Of Completion Envelope Id: 7972B22F-1F6B-849F-825C-5F234DC4F1C3 Status: Completed Subject: SCO3 + Purchase Agreement - 2803 Cardiff Avenue Thomas James Homes - Custom Envelopes: Source Envelope: Document Pages: 81 Signatures: 5 ",
+   "0:83": "Agent Delivery Events Status Timestamp Intermediary Delivery Events Status Timestamp Certified Delivery Events Status Timestamp Carbon Copy Events Status Timestamp Anamarie Thomas athomas@tjh.com Security Level: Email, Account Authenticatio",
+   "1:1": "-1- BUYER DISCLOSURE ADDENDUM PROPERTY: __________ THIS IS A DOCUMENT WITH IMPORTANT IMPACTS ON BUYER'S HOME PURCHASE. BUYER MUST READ AND SIGN THIS DOCUMENT This Buyer Disclosure Addendum (\u201cAddendum\u201d) is attached and incorporated into that",
+   "1:2": "-2- 3. Buyer's Purchase Obligations. Buyer is advised that, upon Buyer's execution of the Contract, Buyer is legally obligated to purchase the Property and to undertake all acts necessary to consummate the purchase. Any action taken by Buye",
+   "1:3": "-3- 9. Criminal Activity. Seller makes no representations or warranties regarding any criminal activity in the vicinity of the Property. Buyer is encouraged to consult the local police department for information concerning such matters. App",
+   "1:4": "-4- 14. Right to Farm. The community may be located within one mile of real property currently used for agricultural purposes. Seller makes no warranties or representations, express or implied, regarding any properties that are used for agr",
+   "1:5": "-5- on the roads and highways), traffic congestion, traffic accidents and collisions, petroleum hydrocarbons and other hazardous substances (e.g., from leaking trucks or trucks involved in accidents, etc.), invasion of privacy, visual bligh",
+   "1:6": "-6- 26. Market Conditions. Due to changing market conditions, Seller and its agents make no guarantee, representation, or warranty of any kind as to the current or future value of the Property or any future appreciation or depreciation in i",
+   "1:7": "-7- actual condition of the Property as built by Seller. Buyer's Property will not necessarily conform with any virtual display. Consultation with Buyer with respect to the specifications of the Property shall not be deemed a waiver of Sell",
+   "1:8": "-8- 38. Fees, Benefit Assessments, and Charges. The Property is subject to various fees, benefit assessments, and charges. Buyer is solely responsible for investigating this matter to Buyer's full and complete satisfaction prior to completi",
+   "1:9": "-9- not limited to, radon gas, electromagnetic fields from power lines and appliances, the presence of surface and underground utility facilities, and the possibility of air, water and soil pollution). Seller does not claim any expertise co",
+   "1:10": "-10- understands and agrees the Buyer must keep all such drainage devices free and clear of debris at all times. Seller will not install any subdrains in Buyer\u2019s backyard area. 49. Removal of Surface Waters. To facilitate the removal of sur",
+   "1:11": "-11- Underground Service Alert (USA), aka \"Dig Alert\", at \"811\", at least two (2) days before commencing such work so that the local utility companies may mark the locations of their underground lines. 54. Plot Plans. Buyer understands and ",
+   "1:12": "-12- 58. Water Quality Maintenance Obligations. Owners are required to maintain the community in a manner consistent with applicable water quality regulations and guidelines applicable to the community. 59. Smoke Detectors/Carbon Monoxide D",
+   "1:13": "-13- requirements were enacted. Because of the resulting restricted air-flow within homes, today's homes are typically subject to increased condensation levels. Buyer also understands and acknowledges that Buyer may experience high levels o",
+   "1:14": "-14- material tile or carpet is required, Buyer understands and agrees that a match with existing material cannot be guaranteed. 66. Grout/Tile Colors. Seller is not responsible for any tile color, or colored grout, either sanded, or non- s",
+   "1:15": "-15- to the elements. The failure to inspect and perform regular maintenance will void any warranty of the manufacturer and the installation contractor. 75. Roofs. Seller will not be responsible for roof damage or roof leaks which are the r",
+   "1:16": "-16- mineral deposits and proper drainage. If neglected, these items can cause substantial property damage. 83. Utility Connections/Electrical Panel or Breaker Limitations. Buyer understands that it is Buyer's responsibility upon close of e",
+   "1:17": "-17- Buyer hereby agrees to provide a copy of same to any individual or entity purchasing the Property from Buyer. Date: Buyer Date: Buyer",
+   "1:18": "REAL ESTATE TRANSFER DISCLOSURE STATEMENT (CALIFORNIA CIVIL CODE \u00a71102, ET SEQ.) (C.A.R. Form TDS, Revised 6/24) This property is a duplex, triplex, fourplex, or otherwise has additional dwelling units. A TDS is required for all units. This",
+   "1:19": "Property Address: Date: If this Property is a duplex, triplex, fourplex, or otherwise has additional dwelling units, this TDS is for unit # . B. Are you (Seller) aware of any significant defects/malfunctions in any of the following? Yes/ No",
+   "1:20": "Property Address: Date: If this Property is a duplex, triplex, fourplex, or otherwise has additional dwelling units, this TDS is for unit # . III. AGENT'S INSPECTION DISCLOSURE (To be completed only if the Seller is represented by an agent ",
+   "1:21": "SELLER PROPERTY QUESTIONNAIRE (C.A.R. Form SPQ, Revised 6/26) This form is not a substitute for the Real Estate Transfer Disclosure Statement (TDS). It is used by the Seller to provide additional information when a TDS is completed. If Sell",
+   "1:22": "Property Address: If this Property is a duplex, triplex, fourplex, or otherwise has additional dwelling units this SPQ is for unit # . C. The release of an illegal controlled substance on or beneath the Property ............................",
+   "1:23": "Property Address: If this Property is a duplex, triplex, fourplex, or otherwise has additional dwelling units this SPQ is for unit # . B. Receiving domestic water storage tank assistance pursuant to \u00a7 13194 of the Water Code or whether the ",
+   "1:24": "Property Address: If this Property is a duplex, triplex, fourplex, or otherwise has additional dwelling units this SPQ is for unit # . (1) If Yes to F, any improvements made on or to the Property inconsistent with any declaration of restric",
+   "1:25": "Property Address: If this Property is a duplex, triplex, fourplex, or otherwise has additional dwelling units this SPQ is for unit # . E. Whether the Property is tenant occupied ..............................................................",
+   "1:26": "SOLAR ADVISORY AND QUESTIONNAIRE (C.A.R. Form SOLAR, Revised 12/25) ADVISORY 1. SOLAR OWNERSHIP: Solar power systems may be owned outright, owned with financing, owned with a lien or security interest on the real property, or leased. Many p",
+   "1:27": "Property Address: Date: 5. SOLAR EVALUATION, RECOMMENDATIONS, AND LEGAL ADVICE: Real estate brokers and their agents are not qualified to evaluate the terms, conditions, and any security interests in a solar power system. They are also not ",
+   "1:28": "Property Address: Date: D. Whether any portion of the system is installed anywhere other than the roof?......................................................... Yes No (1) If Yes to 3D, where is the system located? (2) If No to 3D, how is t",
+   "1:30": "SELLER'S AFFIDAVIT OF NONFOREIGN STATUS (FIRPTA) (Use a separate form for each Transferor) (C.A.R. Form AS, Reviewed 6/25) 1. GENERAL INFORMATION REGARDING FIRPTA AND SELLER'S AFFIDAVIT OF NON-FOREIGN STATUS: Internal Revenue Code (\u201cIRC\u201d) \u00a7",
+   "1:31": "For further information on federal guidelines, see C.A.R. Legal Q & A \"Federal Withholding: The Foreign Investment in Real Property Tax Act,\" and/or IRS Publication 515 or 519. For further information on state guidelines, see C.A.R. Legal Q",
+   "1:32": "SQUARE FOOTAGE AND LOT SIZE ADVISORY AND DISCLOSURE (C.A.R. Form SFLS, Revised 12/24) Property Address: (\u201cProperty\u201d) 1. DIFFERENT SOURCES OF SQUARE FOOTAGE MEASUREMENTS: Measurements of structures vary from source to source and that data is",
+   "1:33": "WATER-CONSERVING PLUMBING FIXTURES AND CARBON MONOXIDE DETECTOR ADVISORY (C.A.R. Form WCMD, Revised 6/24) 1. WATER-CONSERVING PLUMBING FIXTURES A. INSTALLATION: (1) Requirements: California law (Civil Code \u00a7\u00a7 1101.4 and 1101.5) requires all",
+   "1:34": "WATER HEATER AND SMOKE ALARM STATEMENT OF COMPLIANCE (C.A.R. Form WHSD, Revised 12/23) Property Address: NOTE: For use only for REO sales with Exempt Seller Disclosure (ESD). A seller who is not required to provide one of the following stat",
+   "1:35": "MARKET CONDITIONS ADVISORY (C.A.R. Form MCA, Revised 6/24) 1. MARKET CONDITIONS: Real estate markets are cyclical and can change over time. It is impossible to predict future market conditions with accuracy. In a competitive or \u201chot\u201d real e",
+   "1:36": "(4) INSURANCE CONTINGENCY: If you cannot obtain insurance or disapprove of the cost, and you do not purchase the property, you may legally be in default under the contract and required to pay damages to, or forfeit your deposit to, the Sell",
+   "1:37": "STATEWIDE BUYER AND SELLER ADVISORY (This Form Does Not Replace Local Condition Disclosures. Additional Advisories or Disclosures May Be Attached) (C.A.R. Form SBSA, Revised 6/26) BUYER RIGHTS AND DUTIES: \u25cf The physical condition of the lan",
+   "1:38": "TABLE OF CONTENTS SBSA CATEGORIES AND ALPHABETICAL INDEX A B C D E F G Investigation of Physical Condition Property Use and Ownership Off-Site and Neighborhood Conditions Legal Requirements (Federal, State and Local) Contract Related Issues",
+   "1:39": "A2. ENVIRONMENTAL HAZARDS: Buyer and Seller are advised that the presence of certain kinds of organisms, toxins, and contaminants, including, but not limited to, mold (airborne, toxic, or otherwise), fungi, mildew, lead-based paint and othe",
+   "1:40": "limited to, flooding, and leaks in windows, pipes, and roofing. Seller is advised to disclose the existence of any such conditions of which he or she is aware. Buyer should carefully review all of Seller's disclosures for any indication tha",
+   "1:41": "A12. WELL AND WATER SYSTEM(S): Buyer and Seller are advised that the Property may be served by one or more water wells, springs, or private community or public water systems. Any of these private or public water systems may contain bacteria",
+   "1:42": "B2. BUILDING PERMITS, ZONING AND CODE COMPLIANCE: Buyer and Seller are advised that any structure on the Property, including the original structure and any addition, modification, remodel, or improvement, may have been built without permits",
+   "1:43": "in a planned unit development or other common interest subdivision, Buyer and Seller are advised to determine if the individual unit is covered by the Homeowner's Association Insurance and the type of insurance coverage that Buyer may purch",
+   "1:44": "costs to do so, and the consequences of terminating a tenancy unlawfully. Even if property that is currently vacant was previously tenant occupied, the termination of that previous tenancy may affect a buyer's rights such as the legal use o",
+   "1:45": "balls, resulting in personal injury or destruction to property. Golfers may attempt to trespass on adjacent property to retrieve golf balls even though the project restrictions may expressly prohibit such retrieval. (ii) Noise and lighting ",
+   "1:46": "C7. SEA LEVEL RISE/COASTAL PROPERTIES: Sea level rise has the potential to affect coastal residents, recreation, and development. Coastal communities may or may not have addressed the potential impact. The following is a non-exclusive list ",
+   "1:47": "D6. FLOOD HAZARDS: Buyer and Seller are advised that if the Property is located within a Special Flood Hazard Area, as designated by the Federal Emergency Management Agency (FEMA), or an area of Potential Flooding pursuant to California Gov",
+   "1:48": "another separately signed or initialed agreement (see C.A.R. Form DID). However, if the Property contains from 1 to 4 units, one of which a buyer intends to occupy, California Civil Code Section 1675 limits the amount of the deposit subject",
+   "1:49": "F. Other Factors Affecting Property F1. COMMUNITY ENHANCEMENT AND PRIVATE TRANSFER FEES: Buyer and Seller are advised that some areas or communities may have enhancement fees or user-type fees, or private transfer taxes and fees, over and a",
+   "1:50": "F5. MARKETING; INTERNET ADVERTISING; INTERNET BLOGS; SOCIAL MEDIA: Buyer and Seller are advised that Broker may employ a \u201cstaging\u201d company to assist in the presentation of the Property. The furnishings and decorations in the staging are gen",
+   "1:51": "G. Local Disclosures and Advisories LOCAL ADVISORIES OR DISCLOSURES (IF CHECKED): The following disclosures or advisories are attached: A. B. C. D. Buyer and Seller are encouraged to read all 15 pages of this Advisory carefully. By signing ",
+   "1:52": "RECEIPT FOR REPORTS No. (C.A.R. Form RFR, Revised 12/25) In accordance with the terms and conditions of the Purchase Agreement OR Other dated , on property known as (\u201cProperty\u201d), between (\u201cBuyer\u201d) and (\u201cSeller\u201d). 1. REPORTS BEING PROVIDED: ",
+   "1:53": "5. LIST OF REPORTS FROM PREVIOUS TRANSACTIONS OR OTHERWISE IN SELLER'S POSSESSION: Seller either obtained the following Reports from a previous transaction or otherwise had the Reports in their possession. Unless otherwise disclosed or note",
+   "1:54": "PROPERTY DISCLOSURE STATEMENT GEOTECHNICAL COMPLIANCE PROPERTY: This Property Disclosure Statement \u2013 Geotechnical Compliance is attached and incorporated into that certain construction agreement or Residential Purchase Agreement, as the cas",
+   "1:55": "www.CreativeGeotechnical.com 14428 Hamlin Street, Suite 300, Van Nuys, CA 91401, O. 818 923 5800 PRELIMINARY GEOTECHNICAL ENGINEERING INVESTIGATION Proposed 2-Story Single Family Residence and 1-Story Detached ADU Tract: 14212, Lot: 42 2803",
+   "1:56": "PRELIMINARY GEOTECHNICAL ENGINEERING INVESTIGATION TABLE OF CONTENTS INTRODUCTION...............................................................................................................................................................",
+   "1:57": "APPENDICES APPENDIX I SITE INFORMATION LOCATION MAP GROUNDWATER MAP USGS FAULT MAP SEISMIC HAZARD MAP PLOT MAP FIELD EXPLORATION EXPLORATIONS 1 THROUGH 2 APPENDIX II LABORATORY TEST RESULTS LABORATORY RECAPITULATION - TABLE 1 LABORATORY REC",
+   "1:58": "October 8, 2024 Page 1 Project 240731 INTRODUCTION This report presents the results of a Preliminary Geotechnical Engineering Investigation on a portion of the subject property. The purpose of this investigation has been to ascertain the su",
+   "1:59": "October 8, 2024 Page 2 Project 240731 column foundations. The proposed development is depicted on the enclosed Plot Map. Grading for the proposed residence and ADU will consist of conventional cut and fill methods. Final plans have not been",
+   "1:60": "October 8, 2024 Page 3 Project 240731 maximum depth of (12) feet. Down-hole observation of the earth materials exposed in the explorations was performed by the project engineer where subsurface conditions were deemed to be safe. All explora",
+   "1:61": "October 8, 2024 Page 4 Project 240731 to remove, may be subject to sloughing and caving. Therefore difficulty may be encountered maintaining an open excavation. Fine grained materials such as clays and silts may increase in density with dep",
+   "1:62": "October 8, 2024 Page 5 Project 240731 Seismic Hazards Earthquake Faults The Alquist-Priolo Earthquake Fault Zoning (AP) Act was passed into law following the destructive February 9, 1971 San Fernando earthquake. The intent of the Act is to ",
+   "1:63": "October 8, 2024 Page 6 Project 240731 numerous close and scattered small earthquakes have occurred in historic time near and along the fault. The San Fernando fault (45) consists of five major en echelon strands at least 9.5 miles in length",
+   "1:64": "October 8, 2024 Page 7 Project 240731 small earthquakes have occurred north of the fault trace. It may be the source of the 1855 Los Angeles earthquake. The Raymond fault is an east-trending fault made up of other faults such as the Hollywo",
+   "1:65": "October 8, 2024 Page 8 Project 240731 The Simi fault (54) consists of a single strand that bifurcates at the western end. Generally, it strikes north 70-80 degrees east and dips 60 to 75 degrees north with a length of about 31-km. The Missi",
+   "1:66": "October 8, 2024 Page 9 Project 240731 Ground Rupture Ground rupture is the result of movement from an active fault. A fault is a fracture in the crust of the earth along which rocks on one side have moved relative to those on the other side",
+   "1:67": "October 8, 2024 Page 10 Project 240731 A detailed subsurface analysis can be performed to determine the liquefaction potential on the subject site and provide recommendations to mitigate the effects of liquefaction. A proposal for a detaile",
+   "1:68": "October 8, 2024 Page 11 Project 240731 building structures (floor slab and wall cracks) occurred with less than one (1) foot of lateral spread. The complexities of post-liquefaction behavior of soils noted above, coupled with the additional",
+   "1:69": "October 8, 2024 Page 12 Project 240731 The chemical test results should be distributed to the project design team for their interpretations pertaining to the corrosivity or reactivity of the construction materials (ferrous metals, and pipin",
+   "1:70": "October 8, 2024 Page 13 Project 240731 Irrigation An adequate irrigation system is required to sustain landscaping. Over-watering resulting in runoff and/or ground saturation must be avoided. Irrigation systems must be adjusted to account f",
+   "1:71": "October 8, 2024 Page 14 Project 240731 4. The fill soils shall consist of materials approved by the project Soils Engineer or his representative. These materials may be obtained from the excavation areas and any other approved sources, and ",
+   "1:72": "October 8, 2024 Page 15 Project 240731 lean concrete, or gravel. Whichever backfill material is selected, at least five feet (5') of approved manmade fill, placed at 90 percent relative compaction should cap the pool. Foundations It is reco",
+   "1:73": "October 8, 2024 Page 16 Project 240731 Expected Settlement Settlement and differential settlement can result in cracks in the exterior and interior finishes, flooring, etc. Controlling drainage around the structure as outlined in the DRAINA",
+   "1:74": "October 8, 2024 Page 17 Project 240731 Excavations Excavations ranging in vertical height up to (5) feet will be required for the recommended compacted fill. Conventional excavation equipment may be used to make these excavations. Excavatio",
+   "1:75": "October 8, 2024 Page 18 Project 240731 excavation. This is required to keep the excavations from becoming saturated. Saturation of the excavation may result in a relaxation of the soils which may result in failures. Water/runoff should be d",
+   "1:76": "October 8, 2024 Page 19 Project 240731 water/moisture can seep through or migrate beneath footings and pond beneath the residence. The larger the grade differential between the exterior and interior the more likely moisture can seep beneath",
+   "1:77": "October 8, 2024 Page 20 Project 240731 recommend that a qualified person/firm be engaged/consulted to evaluate the general and specific water and moisture vapor transmission paths and any impact on the proposed development. This person/firm",
+   "1:78": "October 8, 2024 Page 21 Project 240731 be limited to around the pipe and 6 inches above the pipe. Utilities bedded in sand can serve as conduits to bring subsurface water onto the site. It is recommended that a slurry seal be placed around ",
+   "1:79": "October 8, 2024 Page 22 Project 240731 Jobsite Safety Neither the processional activities of Creative Geotechnical, Inc., nor the presence of Creative Geotechnical, Inc. employees and subconsultants at a construction/project site, shall rel",
+   "1:80": "October 8, 2024 Page 23 Project 240731 LIMITATIONS General This report and the explorations are subject to the following conditions. Please read this section carefully; it limits our liability. The validity of our recommendations presented ",
+   "1:81": "October 8, 2024 Page 24 Project 240731 Fluctuations in groundwater level may occur due to variations in rainfall, temperature, irrigation, and other factors not evident at the measurements reported herein. Fluctuations also may occur across",
+   "1:82": "October 8, 2024 Page 25 Project 240731 We appreciate the opportunity of serving you on this project. If you have any questions concerning this report, please contact the undersigned. Respectfully submitted, CREATIVE GEOTECHNICAL, INC. Raymo",
+   "1:83": "October 8, 2024 Page 26 Project 240731 APPENDIX I SITE INFORMATION Location Map Groundwater Map USGS Fault Map Seismic Hazard Map Plot Map Field Exploration Exploration Logs 1 through 2",
+   "1:84": "October 8, 2024 Page 27 Project 240731 LOCATION MAP Reference: TOPO! Scale: As Shown",
+   "1:85": "October 8, 2024 Page 28 Project 240731 GROUNDWATER MAP Reference: State of California Seismic Hazard Report, Beverly Hills Quadrangle Scale: As Shown",
+   "1:86": "October 8, 2024 Page 29 Project 240731 USGS FAULT MAP Lisa Wald, U.S. Geologic Survey (modified from SCEC). Reference: U. S. G. S: active fault (red) and potentially active fault (green)",
+   "1:87": "October 8, 2024 Page 30 Project 240731 SEISMIC HAZARD MAP ` Reference: State of California, Seismic Hazard Map of the Beverly Hills Quadrangle Scale 1\u201d= ~600\u2019",
+   "1:88": "October 8, 2024 Page 31 Project 240731",
+   "1:89": "October 8, 2024 Page 32 Project 240731 Page Left Blank Intentionally",
+   "1:90": "October 8, 2024 Page 33 Project 240731 CreativeGeotechnical, Inc. Project #: 240731 Address: 2803 S. Cardiff Ave. Date of Excavation: 08.01.2024 Logger: RN Test Pit TP-1 DESCRIPTIONS Attitudes Bedding: (b) Joint: (j) Shear: (s) Fault: (f) 0",
+   "1:91": "October 8, 2024 Page 34 Project 240731 CreativeGeotechnical, Inc. Project #: 240731 Address: 2803 S. Cardiff Ave. Date of Excavation: 08.01.2024 Logger: RN Test Pit TP-2 DESCRIPTIONS Attitudes Bedding: (b) Joint: (j) Shear: (s) Fault: (f) 0",
+   "1:92": "October 8, 2024 Page 35 Project 240731 APPENDIX II LABORATORY TESTING Laboratory testing was performed on samples obtained as outlined in the Field Exploration section of this report. All samples were sent to the laboratory for examination,",
+   "1:93": "October 8, 2024 Page 36 Project 240731",
+   "1:94": "October 8, 2024 Page 37 Project 240731",
+   "1:95": "October 8, 2024 Page 38 Project 240731",
+   "1:96": "October 8, 2024 Page 39 Project 240731",
+   "1:97": "October 8, 2024 Page 40 Project 240731",
+   "1:98": "October 8, 2024 Page 41 Project 240731",
+   "1:99": "October 8, 2024 Page 42 Project 240731",
+   "1:100": "October 8, 2024 Page 43 Project 240731 APPENDIX III ANALYSES Bearing Capacity Lateral Design Seismic Evaluation",
+   "1:101": "October 8, 2024 Page 44 Project 240731",
+   "1:102": "October 8, 2024 Page 45 Project 240731",
+   "1:103": "October 8, 2024 Page 46 Project 240731",
+   "1:104": "October 8, 2024 Page 47 Project 240731",
+   "1:105": "October 8, 2024 Page 48 Project 240731",
+   "1:106": "October 8, 2024 Page 49 Project 240731",
+   "1:107": "October 8, 2024 Page 50 Project 240731",
+   "1:108": "October 8, 2024 Page 51 Project 240731 APPENDIX IV REFERENCES 1. Bowles, Joseph, E., Foundation Analysis and Design (McGraw-Hill, New York: 1988). 2. Monahan, Edward J., PE, Construction of and on Compacted Fills (Wiley & Sons, New York: 19",
+   "1:109": "Methane Investigation Report \u2013 2803 S. Cardiff Ave., Los Angeles, CA 90034 \u2013 Job #J4637 - Page 1 of 5 METHANE SPECIALISTS 5210 Lewis Road Suite 1 Agoura Hills, California 91301 TEL: 805.987.5356 FAX: 805.987.3968 methanespecialists.com Octo",
+   "1:110": "Methane Investigation Report \u2013 2803 S. Cardiff Ave., Los Angeles, CA 90034 \u2013 Job #J4637 - Page 2 of 5 The level of methane protection required depends upon the \u201cdesign methane concentration,\u201d which is defined in Division 71 as \u201cthe highest ",
+   "1:111": "Methane Investigation Report \u2013 2803 S. Cardiff Ave., Los Angeles, CA 90034 \u2013 Job #J4637 - Page 3 of 5 calibrated prior to the start of the survey each day. The unit is regularly calibrated against standard calibrant samples by trained Metha",
+   "1:112": "Methane Investigation Report \u2013 2803 S. Cardiff Ave., Los Angeles, CA 90034 \u2013 Job #J4637 - Page 4 of 5 Results of Shallow Gas Probe and Multiple Gas Probe Analysis The attached Form 1 shows the results of the shallow and the multiple depth d",
+   "1:113": "Methane Investigation Report \u2013 2803 S. Cardiff Ave., Los Angeles, CA 90034 \u2013 Job #J4637 - Page 5 of 5 Respectfully, Methane Specialists Timothy A. Tucker, Architect (C-19103) Attachments: Exhibit 1: Site Location Map Exhibit 2: Probe Locati",
+   "1:114": "Date: 10.04.2024 Job: 4637 Address: 2803 S. Cardiff Ave. , Los Angeles, CA 90034 Exhibit 1 - Site Location Map NavigateLA Map This map is a user generated static output from an Intranet mapping site and is for reference only. Data layers th",
+   "1:115": "Exhibit 2 - Probe Location Map LEGEND DP=DEEP PROBE SP=SHALLOW PROBE SP1 & DP1 SP2 & DP2 Date: 10.04.2024 Job: 4637 Address: 2803 S. Cardiff Ave., Los Angeles, CA 90034 2803 S. Cardiff Ave.",
+   "1:116": "TEMPORARY MULTI-STAGE GAS MONITORING PROBES FOR METHANE METHANE SPECIALISTS 5210 Lewis Road Suite 1 Agoura Hills, CA 91301 TEL: 805.987.5356 FAX: 805.987.3968 methanespecialists.com AIR TIGHT VALVE 2\" DIAMETER BORING (TYPICAL) FINISHED GRAD",
+   "1:117": "P/BC 2023-101 As a covered entity under Title II of the Americans with Disabilities Act, the City of Los Angeles does not discriminate on the basis of disability and, upon request, will provide reasonable accommodation to ensure equal acces",
+   "1:118": "2504DAB4-081C-4763-869E-49B4891BFF69 1 FORM 1 (CONTINUED) - CERTIFICATE OF COMPLIANCE FOR METHANE TEST DATA Part 2: Test Data - Shallow Soil Gas Test and Gas Probe Test Site Address: 2803 S.Cardiff ave Los Angeles,90034 Job # 4637 Descripti",
+   "1:119": "Exhibit 5",
+   "1:120": "City of Los Angeles Department of City Planning 9/6/2024 PARCEL PROFILE REPORT Address/Legal Information PIN Number 126B165 1047 Lot/Parcel Area (Calculated) 6,732.5 (sq ft) Thomas Brothers Grid PAGE 632 - GRID G6 Assessor Parcel No. (APN) ",
+   "1:121": "AB 2334: Very Low VMT Yes AB 2097: Reduced Parking Areas No Streetscape No Adaptive Reuse Incentive Area None Affordable Housing Linkage Fee Residential Market Area High Non-Residential Market Area High Transit Oriented Communities (TOC) No",
+   "1:122": "Santa Monica Mountains Zone No Biological Resource Potential None Mountain Lion Potential None Seismic Hazards Active Fault Near-Source Zone Nearest Fault (Distance in km) 0.230386128 Nearest Fault (Name) Newport - Inglewood Fault Zone (Ons",
+   "1:123": "Battallion 18 District / Fire Station 58 Red Flag Restricted Parking No This report is subject to the terms and conditions as set forth on the website. For more details, please refer to the terms and conditions at zimas.lacity.org (*) - APN",
+   "1:124": "CASE SUMMARIES Note: Information for case summaries is retrieved from the Planning Department's Plan Case Tracking System (PCTS) database. Case Number: CPC-2018-7546-CPU Required Action(s): CPU-COMMUNITY PLAN UPDATE Project Descriptions(s):",
+   "1:125": "Project Descriptions(s): THE COMMUNITY PLAN WILL IMPLEMENT CHANGES TO ZONING, AMENDMENTS TO LAND USE PLAN DESIGNATIONS AND ESTABLISH OVERLAY ZONES, AS APPROPRIATE. PLAN AMENDMENTS WILL POTENTIALLY CHANGE OR REFINE PLAN DESIGNATIONS, FOOTNOT",
+   "1:126": "ZIMAS PUBLIC Generalized Zoning 09/06/2024 City of Los Angeles Department of City Planning Address: 2803 S CARDIFF AVE Tract: TR 14212 Zoning: R1V2 APN: 4309022025 Block: None General Plan: Low Residential PIN #: 126B165 1047 Lot: 42 Arb: N",
+   "1:129": "NATURAL HAZARD DISCLOSURE STATEMENT Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 1 (Signature Page) \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com NOTICE: T",
+   "1:130": "VIEW MAPS Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 2 2 (Summary Page) \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com NATURAL HAZARD DISCLOSURE REPORT SU",
+   "1:131": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 3 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com EXPLANATIONS AND NOTICES SPECIAL FLOOD HAZARD AREAS SUBJECT PR",
+   "1:132": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 4 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com SEISMIC HAZARD ZONES SUBJECT PROPERTY IS X IS NOT LOCATED IN A",
+   "1:133": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 5 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com RIGHT TO FARM/IMPORTANT FARMLAND SUBJECT PROPERTY IS X IS NOT ",
+   "1:134": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 6 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com METHANE GAS AREA (MethaneGas) View Map SUBJECT PROPERTY X IS I",
+   "1:135": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 7 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com NOTICE REGARDING GAS AND HAZARDOUS LIQUID TRANSMISSION PIPELIN",
+   "1:136": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 8 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com CITY/COUNTY HAZARD DISCLOSURE EXPLANATIONS MyNHD provides info",
+   "1:137": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 9 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com CITY/COUNTY HAZARD DISCLOSURE EXPLANATIONS (CONTINUED) Expansi",
+   "1:138": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 10 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com _____ / _____ MELLO-ROOS COMMUNITY FACILITIES DISTRICT(S) SUB",
+   "1:139": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 11 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com _____ / _____ 1915 BOND ACT ASSESSMENT DISTRICT(S) SUBJECT PR",
+   "1:140": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 12 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com _____ / _____ BREAKDOWN OF THE 2024-2025 PROPERTY TAX BILL Th",
+   "1:141": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 13 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com _____ / _____ Subject Property: 2803 CARDIFF AVE LOS ANGELES,",
+   "1:142": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 14 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com NOTICE OF SUPPLEMENTAL PROPERTY TAX BILL In accordance with S",
+   "1:143": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 15 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com How to Determine the Existence of a Transfer Fee: If a Transf",
+   "1:144": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 16 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com NOTICE OF DATABASE DISCLOSURE Pursuant to Section 290.46 of t",
+   "1:145": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 17 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com NOTICE OF CALIFORNIA\u2019S 2013 ENERGY EFFICIENCY STANDARDS Publi",
+   "1:146": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 18 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com MOLD ADDENDUM All prospective home and condominium purchasers",
+   "1:147": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 19 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com NOTICE OF NATURALLY OCCURRING ASBESTOS Asbestos refers to nat",
+   "1:148": "VIEW ALL MAPS Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 20 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com ENVIRONMENTAL REPORT Report Summary Subject Pro",
+   "1:149": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 21 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com EPA FINAL SUPERFUND SITE (\u201cNPL\u201d) SUBJECT PROPERTY IS X IS NOT",
+   "1:150": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 22 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com THE RESOURCE CONSERVATION AND RECOVERY ACT (\u201cRCRA\u201d) SUBJECT P",
+   "1:151": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 23 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com PROJECT NAME PROGRAM TYPE STATUS DISTANCE (IN MILES) FROM SUB",
+   "1:152": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 24 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com SITE ID SITE NAME ADDRESS STATUS DISTANCE (IN MILES) FROM SUB",
+   "1:153": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 25 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com MAJOR NATURAL GAS PIPELINE SUBJECT PROPERTY X IS IS NOT locat",
+   "1:154": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 26 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com Notice of Noise Pollution Environmental sounds that impede da",
+   "1:155": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 27 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com TERMS AND CONDITIONS 1. This Natural Hazard Disclosure Report",
+   "1:156": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 28 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com 7. There may be other disclosures required by California law;",
+   "1:157": "Report Date: 7/24/2024 Report Number: 74793-101 Subject Property: 2803 CARDIFF AVE APN: 4309-022-025 Page Number: 29 \u00a9 2024 MyNHD, Inc. All Rights Reserved 800.814.2922 myNHD.com 12. This Report is intended to satisfy the disclosure obligat",
+   "1:188": "I found the booklet, The Homeowner's Guide to Environmental Hazards and Earthquake Safety(with gas shut-off valve update) which includes the Federal Lead booklet and Toxic Mold Update: Helpful Clearly written Too detailed Confusing Not deta",
+   "1:189": "Certificate Of Completion Envelope Id: 2BEC1743-F2D5-8ACB-838A-0CEB1CAEA6A5 Status: Completed Subject: Seller Disclosures for 2803 Cardiff Thomas James Homes - Custom Envelopes: Source Envelope: Document Pages: 192 Signatures: 18 Envelope O",
+   "1:190": "Envelope Summary Events Status Timestamps Envelope Sent Hashed/Encrypted 12/3/2026 10:58:46 AM Certified Delivered Security Checked 12/3/2026 11:05:19 AM Signing Complete Security Checked 12/3/2026 11:05:57 AM Completed Security Checked 12/"
+  }
+ },
+ "rule": "Megan 2026-12-03: the package held a 2024 TDS, the executed contract's addenda, its builder solar disclosure and contract pages (RPA, AD, advisories, both CNC-PAs); WCMD, MCA, SBSA (dropped as 'wrong property' off the agent's zipForm footer), the earthquake booklet receipt (inside the NHD report) and the 17-page buyer disclosure addendum were missing.",
+ "identifiedNote": "identify's pages (the plain facts) as verified on the pages 2026-12-03: the 2024 TDS is pages 127-128, the buyer disclosure addendum 1-17, the seller-signed booklet receipt 188. Replace with a real identify run once the plain facts are measured.",
+ "identified": {
+  "1": [
+   {
+    "code": "BDA",
+    "name": "Buyer Disclosure Addendum (Thomas James Homes)",
+    "signed": "",
+    "document": "2803 Cardiff Disclosures.pdf",
+    "pages": "1-17"
+   },
+   {
+    "code": "TDS",
+    "name": "Real Estate Transfer Disclosure Statement",
+    "signed": "12/3/2026",
+    "document": "2803 Cardiff Disclosures.pdf",
+    "pages": "18-20"
+   },
+   {
+    "code": "TDS",
+    "name": "Real Estate Transfer Disclosure Statement (historical, prior sale)",
+    "signed": "7/25/2024",
+    "document": "2803 Cardiff Disclosures.pdf",
+    "pages": "127-128"
+   },
+   {
+    "code": "EHB Receipt",
+    "name": "Earthquake/Environmental Hazards Booklet Receipt",
+    "signed": "12/3/2026",
+    "document": "2803 Cardiff Disclosures.pdf",
+    "pages": "188-188"
+   }
+  ]
+ },
+ "priorSale": {
+  "1": [
+   127,
+   128
+  ]
+ },
+ "expect": {
+  "in": [
+   "REAL ESTATE TRANSFER DISCLOSURE STATEMENT",
+   "SELLER PROPERTY QUESTIONNAIRE",
+   "SOLAR ADVISORY AND QUESTIONNAIRE",
+   "SQUARE FOOTAGE",
+   "WATER-CONSERVING PLUMBING",
+   "MARKET CONDITIONS ADVISORY",
+   "STATEWIDE BUYER AND SELLER ADVISORY",
+   "Booklet Receipt",
+   "Buyer Disclosure Addendum"
+  ],
+  "notInFrom": [
+   {
+    "file": 0,
+    "why": "any page of the executed contract file"
+   }
+  ],
+  "notIn": [
+   "CALIFORNIA RESIDENTIAL PURCHASE AGREEMENT",
+   "COMPLETED NEW CONSTRUCTION",
+   "DISCLOSURE REGARDING REAL ESTATE AGENCY",
+   "FAIR HOUSING",
+   "SOLAR ENERGY SYSTEM DISCLOSURE",
+   "ADDENDUM No. 1",
+   "TEXT OVERFLOW"
+  ],
+  "onceOnly": [
+   "REAL ESTATE TRANSFER DISCLOSURE STATEMENT"
+  ],
+  "leftOutWhy": [
+   "executed purchase contract",
+   "previous sale"
+  ]
+ }
+}

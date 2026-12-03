@@ -116,6 +116,8 @@ function classify(unit) {
   // The seller's own written disclosures ("Disclosures regarding 3345 Rubio
   // Crest Drive, Altadena (revised 10-26)") belong with the TDS and SPQ.
   if (!code && /^\s*(?:seller'?s?\s+)?(?:additional\s+)?disclosures?\s+(?:regarding|for|re:?)\b/i.test(name)) return { section: SECTION.SELLER, order: 2, kind: 'SELLER_WRITTEN' };
+  // A seller's (or builder's) own disclosure addendum, untitled on its pages and named by identify (2026-12-03): with the TDS and SPQ.
+  if (!code && /\bdisclosure\s+addendum\b/i.test(name)) return { section: SECTION.SELLER, order: 2, kind: 'SELLER_WRITTEN' };
   // The listing side's own property printout ("PROPERTY TAX RECORDS", 3345
   // Rubio) is their property profile: it sits with the SFLS, ours is not added.
   if (!code && /^\s*property\s+tax\s+records?\b/i.test(name)) return { section: SECTION.FORMS, kind: 'LISTING_PROFILE' };
@@ -154,9 +156,27 @@ function classify(unit) {
 }
 
 /** Whole files that are themselves a report to attach, leave out, or plan. */
+/*
+  THE EXECUTED CONTRACT, SENT WITH THE DISCLOSURES (Megan, 2026-12-03: the
+  listing side sent the fully executed RPA package beside the disclosures, and
+  its RPA, counters, addenda, advisories, both CNC-PAs and the builder's solar
+  disclosure all went into the buyer package). A file that holds the purchase
+  agreement and none of the seller's disclosure forms is the contract: none of
+  it goes in. A combined file (contract AND disclosures) is still planned form
+  by form, with the contract items from the compliance list.
+*/
+const SELLER_DISCLOSURE_CODES = new Set(['TDS', 'MHTDS', 'SPQ', 'CSPQ', 'VLQ', 'ESD', 'AVID', 'FHDS']);
+const isPurchaseAgreement = (f) => /^(RPA|RIPA|NCPA|VLPA|MHPA|CPA|RPA-CA)$/i.test(String((f && f.code) || '').trim())
+  || /residential purchase agreement|purchase agreement and joint escrow instructions/i.test(String((f && f.name) || ''));
+function isExecutedContractFile(file) {
+  const forms = file.forms || [];
+  return forms.some(isPurchaseAgreement) && !forms.some((f) => SELLER_DISCLOSURE_CODES.has(String(f.code || '').trim().toUpperCase()));
+}
+
 function classifyFile(file) {
   const name = String(file.name || '');
   const first = ((file.forms || [])[0] || {}).name || '';
+  if (isExecutedContractFile(file)) return { leave: 'the executed purchase contract (the purchase agreement with its counters, addenda and advisories): yours to file, never in the buyer package' };
   if (RX.nhdInvoice.test(name) && /nhd|natural hazard|disclosure source|mynhd|priority/i.test(name)) return { leave: 'NHD invoice (always left out)' };
   if (RX.prelim.test(name) || RX.prelim.test(first)) return { attach: 'Preliminary Title Report' };
   // A home warranty the seller ordered (2647 E Wilson: an order confirmation):
@@ -352,10 +372,47 @@ function planPackage(input) {
 
     // REPORT RUNS INSIDE THE FILE (747 Robinson St): the NHD report's and the
     // prelim's sections, attached separately as one file each, as a whole
+    /*
+      WHAT IDENTIFY READ, WHERE THE MAP COULD NOT (plain facts, 2026-12-03).
+      input.identified[n] = identify's forms with their pages (only when the
+      plain facts are on). A document the map left untitled takes identify's
+      name (a 17-page buyer disclosure addendum went out as "seller-provided
+      documents"), and a form the SELLER SIGNED inside a vendor report or other
+      untitled run is its own unit (the booklet receipt on page 60 of a 62-page
+      NHD report went out with the report). A unit with a C.A.R. code is never
+      split: the map's own form wins.
+    */
+    const pageList = (s) => { const m = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(String(s || '')); if (!m) return null; const a = Number(m[1]); const b = Number(m[2] || m[1]); return a >= 1 && b >= a && b - a <= 60 ? range(b - a + 1).map((k) => a + k - 1) : null; };
+    for (const f of ((input.identified || {})[file.n] || [])) {
+      const pg = pageList(f.pages);
+      if (!pg || !String(f.name || '').trim()) continue;
+      const signed = Boolean(String(f.signed || '').trim());
+      const idx = units.findIndex((u) => !u.code && pg.every((p) => u.pages.includes(p)));
+      if (idx < 0) continue;
+      const u = units[idx];
+      const untitled = !String(u.name || '').trim();
+      if (!untitled && !signed) continue;
+      if (u.pages.length === pg.length && !untitled) continue;
+      const before = u.pages.filter((p) => p < pg[0]);
+      const after = u.pages.filter((p) => p > pg[pg.length - 1]);
+      units.splice(idx, 1, ...[before.length ? { ...u, pages: before } : null, { name: f.name, code: '', pages: pg, identified: true, signedForm: signed }, after.length ? { ...u, pages: after } : null].filter(Boolean));
+    }
+    // A PREVIOUS SALE'S COPY never goes in (plain facts: identify's pages + its own signature date).
+    const prior = new Set(((input.priorSale || {})[file.n] || []).map(Number));
+    if (prior.size) {
+      for (let i = units.length - 1; i >= 0; i--) {
+        const u = units[i];
+        if (!u.pages.length || !u.pages.every((p) => prior.has(p))) continue;
+        out.leftOut.push({ what: `${file.name}, p${span(u.pages)} (${u.name || u.code || 'untitled'})`, why: "a previous sale's copy of the form (signed for an earlier sale): never in the package" });
+        account(file.n, u.pages, "left out (previous sale's copy)");
+        units.splice(i, 1);
+      }
+    }
+
     // NHD report or prelim file already is (classifyFile).
     for (const [as, strong, weak] of [['Natural Hazard Disclosure Report', RX.nhdSection, RX.nhdWeak], ['Preliminary Title Report', RX.prelimSection, RX.prelimWeak]]) {
       units.forEach((u) => {
-        if (u.code) return;
+        if (u.code || u.signedForm) return;
         const vendorPage = as.startsWith('Natural') && RX.nhdVendorPage.test(String(firstText[`${file.n}:${u.pages[0]}`] || ''));
         if (strong.test(u.name || '') || vendorPage) u.attachAs = as;
       });
@@ -363,7 +420,7 @@ function planPackage(input) {
       for (let pass = 0; pass < 2; pass++) {
         for (let i = 0; i < units.length; i++) {
           const u = units[i];
-          if (u.attachAs || u.code || !(weak.test(u.name || '') || (as.startsWith('Natural') && RX.nhdStatement.test(u.name || '')))) continue;
+          if (u.attachAs || u.code || u.signedForm || !(weak.test(u.name || '') || (as.startsWith('Natural') && RX.nhdStatement.test(u.name || '')))) continue;
           const touch = (v) => v && v.attachAs === as && (v.pages[0] === u.pages[u.pages.length - 1] + 1 || u.pages[0] === v.pages[v.pages.length - 1] + 1);
           if (touch(units[i - 1]) || touch(units[i + 1])) u.attachAs = as;
         }
@@ -728,4 +785,5 @@ function guideSections(units) {
 const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const span = (pages) => (pages.length === 1 ? `${pages[0]}` : `${pages[0]}-${pages[pages.length - 1]}`);
 
-module.exports = { planPackage, classify, classifyFile, sellerReportName, guideSections, SECTION };
+module.exports = {
+  isExecutedContractFile, planPackage, classify, classifyFile, sellerReportName, guideSections, SECTION };

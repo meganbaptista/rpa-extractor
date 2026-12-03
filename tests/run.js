@@ -133,11 +133,19 @@ async function runOne(file) {
     for (const x of fails) realLog(`        - ${x}`);
   }
   realLog(`\n${files.length - failed - gaps} of ${files.length} deals pass.${gaps ? ` ${gaps} pinned deal correction(s) Keeva does not match yet (GAP).` : ''}`);
+  // THE BUYER PACKAGE (tests/packages): the planner on each deal's real input.
+  const pkgs = require('./packages').runPackages(only);
+  for (const r of pkgs) {
+    realLog(`${r.fails.length ? 'FAIL' : 'PASS'}  package: ${r.t.deal}`);
+    for (const x of r.fails) realLog(`        - ${x}`);
+  }
+  const pkgFailed = pkgs.filter((r) => r.fails.length).length;
+  if (pkgs.length) realLog(`${pkgs.length - pkgFailed} of ${pkgs.length} packages pass.`);
   // NO NEW DEAL IN THE CODE (CLAUDE.md standing rule 1): a ratchet on tests/deal-text-baseline.json.
   const { scan, ratchet } = require('./deal-text');
   const dealText = scan();
   const dealCheck = ratchet(dealText);
   realLog(`\n${dealCheck.line}`);
   if (process.argv.includes('--verbose')) for (const h of dealText) realLog(`        - ${h.file}:${h.line} "${h.text}"${h.comment ? ' (comment)' : ''}`);
-  process.exit(failed || !dealCheck.ok ? 1 : 0);
+  process.exit(failed || pkgFailed || !dealCheck.ok ? 1 : 0);
 })();

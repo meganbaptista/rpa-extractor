@@ -69,6 +69,10 @@ exports.handler = async function (event) {
     return { statusCode: 200 };
   }
 
+  // THE PLAIN FACTS switch (2026-12-03): off unless meta/plain-facts says {"on":true}. Set on every step, so a reused container never carries another job's setting.
+  const facts = await store.get('meta/plain-facts', { type: 'json', consistency: 'strong' }).catch(() => null);
+  intake.core.setPlainFacts(Boolean(facts && facts.on));
+
   const ctx = {
     store,
     job,

@@ -86,4 +86,21 @@ async function keevaAuditList(store, address) {
   return { list: data.auditList.trim(), keevaOnly: /^kl_/.test(String(data.id)) };
 }
 
-module.exports = { auditSummary, postToKeeva, keevaSide, keevaAuditList };
+/**
+ * WHAT THE BUYER PACKAGE NEEDS, FROM KEEVA'S COMPLIANCE TAB (2026-12-03): every
+ * Disclosures and Purchase Docs row and our brokerage (Keeva's deal-side
+ * ?package=1). { inputs, keevaOnly } or null when Keeva has no answer.
+ */
+async function keevaPackageInputs(store, address) {
+  const conf = store ? await store.get('meta/keeva-audit', { type: 'json' }).catch(() => null) : null;
+  const key = ((conf && conf.key) || process.env.KEEVA_AUDIT_KEY || '').trim();
+  if (!key || !address) return null;
+  const base = ((conf && conf.url) || process.env.KEEVA_AUDIT_URL || KEEVA_URL).trim().replace(/audit-result\/?$/, 'deal-side');
+  const res = await fetch(`${base}?address=${encodeURIComponent(address)}&package=1`, { headers: { 'x-keeva-audit-key': key } });
+  if (!res.ok) throw new Error(`Keeva answered ${res.status}`);
+  const data = await res.json().catch(() => ({}));
+  if (!data.id || !data.packageInputs) return null;
+  return { inputs: require('./package-inputs').fromKeeva(data.packageInputs), keevaOnly: /^kl_/.test(String(data.id)) };
+}
+
+module.exports = { auditSummary, postToKeeva, keevaSide, keevaAuditList, keevaPackageInputs };

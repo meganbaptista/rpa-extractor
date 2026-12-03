@@ -264,6 +264,29 @@ const RX_NHD_STATEMENT_FORM = /\bnhd\s*(?:receipt|statement|stmt|stmnt)\b|natura
 */
 const nhdCopySigned = (f) => Boolean(String((f && f.signed) || '').trim() || String((f && f.seller) || '').trim());
 
+/*
+  TDS SECTION III DECIDES THE LISTING AGENT'S AVID (Megan, 2026-12-03: "yes
+  that is the rule for every deal"). The listing agent's inspection disclosure
+  is Section III itself when they checked "Agent notes no items for disclosure"
+  or wrote their own items; only "See attached AVID" promises an AVID. So with
+  "no_items" or "notes", an LA AVID line is not requested (not applicable, with
+  the reason). "avid" keeps it requested if it is missing; "none" keeps today's
+  behaviour (the email asks the agent to check a box).
+*/
+const RX_LA_AVID_ITEM = /\b(la|listing\s+agent'?s?)\s*avid\b|\bavid\s*-?\s*la\b/i;
+function applyTdsSectionIIIRule(result, keyAnswers) {
+  const box = String((keyAnswers && keyAnswers.tds_section_iii) || 'na').toLowerCase();
+  if (!result || !['no_items', 'notes'].includes(box)) return { applied: false };
+  const still = Array.isArray(result.still_needed) ? result.still_needed : [];
+  const retired = still.filter((i) => RX_LA_AVID_ITEM.test(String(i)));
+  if (!retired.length) return { applied: false };
+  result.still_needed = still.filter((i) => !retired.includes(i));
+  const why = box === 'no_items' ? 'TDS Section III: the listing agent noted no items for disclosure, so no AVID is coming'
+    : 'TDS Section III: the listing agent wrote their inspection items on the TDS, so no AVID is coming';
+  result.not_applicable = [...(Array.isArray(result.not_applicable) ? result.not_applicable : []), ...retired.map((item) => ({ item: String(item), note: why }))];
+  return { applied: true, box, retired: retired.map(String) };
+}
+
 function applyNhdStatementRule(result, received) {
   const copies = (received || []).filter((f) => RX_NHD_STATEMENT_FORM.test(`${(f && f.code) || ''} ${(f && f.name) || ''}`));
   if (!result || !copies.length) return { applied: false };
@@ -580,6 +603,29 @@ function vintageOf(form, nowMs, dealTokens) {
 // every dated copy in the batch is over HISTORICAL_AFTER_MONTHS old; the review
 // flags for it are that earlier sale's, never this one's. A batch that also
 // holds a current or undated copy of the code keeps its flags.
+/**
+ * A PREVIOUS SALE'S PAGES, by document (plain facts, 2026-12-03): every form
+ * identify reported with its pages whose own seller signature date makes it a
+ * prior sale's copy (vintageOf). Those pages are never reviewed, even when the
+ * current sale's copy of the same form is in the package too (a 2024 TDS next to
+ * this year's: its blanks were asked as if they were this seller's). A form with
+ * no pages reported changes nothing.
+ */
+function priorSalePages(forms, nowMs) {
+  const out = new Map();
+  for (const f of forms || []) {
+    const m = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(String((f && f.pages) || ''));
+    if (!m || !f.document) continue;
+    if (vintageOf(f, nowMs, null).band !== 'historical') continue;
+    const a = Number(m[1]); const b = Number(m[2] || m[1]);
+    if (!(a >= 1) || b < a || b - a > 60) continue;
+    const list = out.get(f.document) || [];
+    for (let n = a; n <= b; n++) list.push(n);
+    out.set(f.document, list);
+  }
+  return out;
+}
+
 function historicalFormCodes(forms, nowMs) {
   const old = new Set(), live = new Set();
   for (const f of forms || []) {
@@ -1710,7 +1756,37 @@ const ANSWER_REVIEW_PROMPT =
 /** The review prompt's version, stamped on each flag (2: addenda read by meaning, 2026-12-02). */
 const REVIEW_VERSION = 2;
 
-const EMPTY_KEY_ANSWERS = { spq_7e: 'na', hoa_any_no: 'na', fire_clearance: 'na', fire_clearance_item: '', fhds: 'na' };
+/*
+  THE PLAIN FACTS (Megan, 2026-12-03: "go ahead with the plain facts"). Three
+  things the review reports as plain facts so CODE can decide, instead of code
+  guessing from the wording of a note:
+    1. identify: the pages each form sits on, so a PREVIOUS sale's copy of a
+       form (judged by its own seller signature date) is never reviewed;
+    2. review key answer "tds_section_iii": which box TDS Section III has
+       checked, which decides whether a listing-agent AVID is coming;
+    3. review flag field "seller_wrote": what the seller wrote on a blank
+       question's lines, so a blank the seller explained is not chased.
+  OFF by default. On for real runs when the job store's meta/plain-facts says
+  {"on":true}; a trial (email-triage-test-background, facts=1) turns it on for
+  itself, so before and after can be compared on the same deploy.
+*/
+let PLAIN_FACTS = false;
+function setPlainFacts(on) { PLAIN_FACTS = Boolean(on); }
+const plainFactsOn = () => PLAIN_FACTS;
+const IDENTIFY_PAGES_ADDON = '\n\nALSO, for EACH form, return "document": the title of the document it is in (as given), and '
+  + '"pages": the first and last page number it occupies within that document, as "first-last" (e.g. "18-20", or "5-5" '
+  + 'for one page), counting from 1 at the start of each document. Two copies of the same form are two entries, each '
+  + 'with its own pages, signed date and seller.';
+const REVIEW_FACTS_ADDON = '\n\nALSO: (1) in "key_answers" add "tds_section_iii": which box is checked in Section III '
+  + '(Agent\'s Inspection Disclosure) of the TDS on these pages: "avid" (See attached Agent Visual Inspection Disclosure), '
+  + '"no_items" (Agent notes no items for disclosure), "notes" (Agent notes the following items, with items written), '
+  + '"none" (no box checked), or "na" if TDS page 3 is not among these pages. (2) On every "unanswered" flag add '
+  + '"seller_wrote": anything the seller wrote, word for word, on that question\'s own lines or on the line of the '
+  + 'question it follows from (its "If yes" line or parent question); "" if nothing is written.';
+const identifyPrompt = () => IDENTIFY_PROMPT + (PLAIN_FACTS ? IDENTIFY_PAGES_ADDON : '');
+const reviewPrompt = () => ANSWER_REVIEW_PROMPT + (PLAIN_FACTS ? REVIEW_FACTS_ADDON : '');
+
+const EMPTY_KEY_ANSWERS = { spq_7e: 'na', hoa_any_no: 'na', fire_clearance: 'na', fire_clearance_item: '', fhds: 'na', tds_section_iii: 'na' };
 
 // ----------------------------------------------------------------------------
 // IDENTIFY MEMOIZATION — the most expensive call in the pipeline, cached on content.
@@ -1743,7 +1819,7 @@ function identifyCacheKey(docs) {
   const h = crypto.createHash('sha256');
   h.update(IDENTIFY_CACHE_VERSION);
   h.update(MODEL);
-  h.update(IDENTIFY_PROMPT);
+  h.update(identifyPrompt());
   // Sorted, so the same packet keys the same regardless of document order (identifyForms
   // re-sorts by size internally, and upstream ordering is not guaranteed stable).
   const fingerprints = docs
@@ -1809,7 +1885,7 @@ async function identifyFormsUncached(docs) {
       source: { type: 'base64', media_type: 'application/pdf', data: d.base64 },
       title: d.name,
     }));
-    content.push({ type: 'text', text: IDENTIFY_PROMPT });
+    content.push({ type: 'text', text: identifyPrompt() });
     try {
       // Form-ID + revision + address only now (the answer review is a separate pass),
       // so the output is small. Keep a comfortable ceiling for adaptive thinking over a
@@ -1817,7 +1893,12 @@ async function identifyFormsUncached(docs) {
       const raw = await callClaude(content, 24000, docsNote('identify', working));
       const parsed = parseJson(raw);
       const forms = Array.isArray(parsed.forms) ? parsed.forms
-        .map((f) => ({ code: String(f.code || '').trim(), name: String(f.name || '').trim(), revision: String(f.revision || '').trim(), signed: String(f.signed || '').trim(), seller: String(f.seller || '').trim() }))
+        .map((f) => ({
+          code: String(f.code || '').trim(), name: String(f.name || '').trim(), revision: String(f.revision || '').trim(), signed: String(f.signed || '').trim(), seller: String(f.seller || '').trim(),
+          // Plain facts (PLAIN_FACTS): where the form sits, so a prior sale's copy is never reviewed.
+          ...(f.document ? { document: String(f.document).trim() } : {}),
+          ...(f.pages ? { pages: String(f.pages).trim() } : {}),
+        }))
         .filter((f) => f.code || f.name) : [];
       // What identify actually RETURNED. Without this the ledger records that a costly
       // call happened and nothing about its output, so a bad identification is invisible
@@ -2668,6 +2749,7 @@ function parseAnswerReview(raw, extraEntries = []) {
       source: String(r.source || '').trim(),
       addendum_item: String(r.addendum_item || '').trim(),
       quote: String(r.quote || '').trim(),
+      ...(r.seller_wrote ? { seller_wrote: String(r.seller_wrote).trim() } : {}),
       // Which review prompt raised it: 2 = addenda read by meaning (possible matches). Stored reviews from before have none.
       review_version: REVIEW_VERSION,
     }))
@@ -2686,6 +2768,7 @@ function parseAnswerReview(raw, extraEntries = []) {
     fire_clearance: String(ka.fire_clearance || 'na').toLowerCase().trim(),
     fire_clearance_item: String(ka.fire_clearance_item || '').trim(),
     fhds: String(ka.fhds || 'na').toLowerCase().trim(),
+    tds_section_iii: String(ka.tds_section_iii || 'na').toLowerCase().trim(),
   };
   return { responseFlags: validateAddendumFlags(responseFlags, [...addendumEntries, ...(extraEntries || [])]), keyAnswers, addendumEntries };
 }
@@ -2855,6 +2938,7 @@ function mergeKeyAnswers(acc, next) {
     if (next.fire_clearance_item) acc.fire_clearance_item = next.fire_clearance_item;
   }
   acc.fhds = mergeFhdsAnswer(acc.fhds, next.fhds);
+  if ((!acc.tds_section_iii || acc.tds_section_iii === 'na') && next.tds_section_iii && next.tds_section_iii !== 'na') acc.tds_section_iii = next.tds_section_iii;
   return acc;
 }
 
@@ -2961,7 +3045,7 @@ async function reviewAnswers(docs) {
             : ''),
       });
     }
-    content.push({ type: 'text', text: ANSWER_REVIEW_PROMPT });
+    content.push({ type: 'text', text: reviewPrompt() });
     // Record WHICH pages were reviewed, not just how many. classifyQAPages is a model
     // call and is NOT deterministic (same 46-page file, three runs, two different page
     // sets), so "11 page(s)" alone can't tell you afterwards whether the page carrying a
@@ -4098,6 +4182,7 @@ function mergeBatchResults(batches, outcomes) {
         if (r.keyAnswers.fire_clearance_item) keyAnswers.fire_clearance_item = r.keyAnswers.fire_clearance_item;
       }
       keyAnswers.fhds = mergeFhdsAnswer(keyAnswers.fhds, r.keyAnswers.fhds);
+      if ((!keyAnswers.tds_section_iii || keyAnswers.tds_section_iii === 'na') && r.keyAnswers.tds_section_iii && r.keyAnswers.tds_section_iii !== 'na') keyAnswers.tds_section_iii = r.keyAnswers.tds_section_iii;
     }
     if (!address && r.propertyAddress) address = r.propertyAddress;
     if (r.dropped && r.dropped.length) dropped = dropped.concat(r.dropped);
@@ -4413,6 +4498,9 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     console.log(`[disclosure-intake] LA AVID satisfied by a received AVID: ${avidInfo.satisfied.join(', ')}`
       + `${avidInfo.note ? ` (verify added: ${avidInfo.note})` : ''}`);
   }
+
+  const sectionIIIInfo = applyTdsSectionIIIRule(result, keyAnswers);
+  if (sectionIIIInfo.applied) console.log(`[disclosure-intake] LA AVID not requested: TDS Section III reads "${sectionIIIInfo.box}" (${sectionIIIInfo.retired.join(', ')})`);
 
   const nhdInfo = applyNhdStatementRule(result, currentForms);
   if (nhdInfo.applied && nhdInfo.unsigned) console.log(`[disclosure-intake] NHD statement requested: the only NHD signature page has no seller signature (${nhdInfo.requested.join(', ')})`);
@@ -5322,7 +5410,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 // convention. Netlify only reads exports.handler, so this is inert in production -
 // and the vintage bands decide whether a disclosure counts at all, which is not a
 // thing to leave provable only by deploying and emailing a package at it.
-module.exports._internal = { c8WithoutItsSubject, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
+module.exports._internal = { priorSalePages, applyTdsSectionIIIRule, c8WithoutItsSubject, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
 
 // The audit, for the job pipeline (lib/intake-job.js + disclosure-intake-job-*).
 // Same functions the handler below uses, so the two paths cannot drift.
@@ -5331,6 +5419,8 @@ module.exports.core = {
   loadDocuments, planBatches, identifyForms, reviewAnswers, combineIdentifyReview, historicalFormCodes,
   mergeBatchResults, reconcileAndCallback, sendCallback, pdfPageCount, mergeForms, renderPagesAsImages,
   pdfPageTexts, normalizeAddress, blobsConfig, STATE_STORE, CALLBACK_URL_ENV, EMPTY_KEY_ANSWERS,
+  // The plain facts (2026-12-03): the switch, and the prior-sale pages the review skips.
+  setPlainFacts, plainFactsOn, priorSalePages,
   // For Google Drive folder links (lib/drive-share.js): the same limits and name rules as a zip.
   isBlockedName, MAX_DOC_BYTES, MAX_UNZIP_TOTAL_BYTES,
 };
@@ -5394,7 +5484,7 @@ exports.handler = async function (event) {
       const slotKeys = [];
       let batchForms = [];
       let batchFlags = [];
-      const batchKeyAnswers = { spq_7e: 'na', hoa_any_no: 'na', fire_clearance: 'na', fire_clearance_item: '', fhds: 'na' };
+      const batchKeyAnswers = { ...EMPTY_KEY_ANSWERS };
       if (batchId) {
         const listing = await store.list({ prefix: `recv:${batchId}:` });
         for (const b of (listing.blobs || [])) {
@@ -5410,6 +5500,7 @@ exports.handler = async function (event) {
               if (item.keyAnswers.fire_clearance_item) batchKeyAnswers.fire_clearance_item = item.keyAnswers.fire_clearance_item;
             }
             batchKeyAnswers.fhds = mergeFhdsAnswer(batchKeyAnswers.fhds, item.keyAnswers.fhds);
+            if (batchKeyAnswers.tds_section_iii === 'na' && item.keyAnswers.tds_section_iii && item.keyAnswers.tds_section_iii !== 'na') batchKeyAnswers.tds_section_iii = item.keyAnswers.tds_section_iii;
           }
         }
       }

@@ -186,7 +186,17 @@ function findWrongProperty(sources, address) {
     const bad = [];
     let good = 0;
     for (const t of s.texts || []) {
-      const nums = [...String(t.text || '').matchAll(rx)].map((x) => x[1]);
+      /*
+        THE AGENT'S zipForm FILE LABEL IS NOT THE PROPERTY (Megan, 2026-12-03:
+        three advisories were left out as "wrong property" because the listing
+        agent's zipForm footer printed their own transaction name, a neighbouring
+        house number followed by " - <agent>"). On a page carrying the Lone Wolf /
+        zipForm stamp, an address followed by " - " is that label, never evidence.
+      */
+      const stamped = /produced with lone wolf|zipform/i.test(String(t.text || ''));
+      const nums = [...String(t.text || '').matchAll(rx)]
+        .filter((x) => !(stamped && /^\S*(?:\s+(?:st|street|ave|avenue|blvd|dr|drive|rd|road|ln|lane|way|pl|ct|ter|cir))?\.?\s+[-–](?:\s|$)/i.test(String(t.text).slice(x.index + x[0].length, x.index + x[0].length + 20))))
+        .map((x) => x[1]);
       if (!nums.length) continue;
       if (nums.includes(num)) { good++; continue; }
       bad.push({ num: t.num, other: nums[0] });

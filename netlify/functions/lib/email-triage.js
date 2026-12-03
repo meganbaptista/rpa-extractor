@@ -53,6 +53,8 @@ const openerFor = (firstName) => `Hi${firstName ? ` ${firstName}` : ' there'}! T
 const MATERIAL = /\b(permit\w*|unpermitted|lien\w*|payments?|owe[ds]?|owing|ppa|power purchase|leased?|financ\w*|defects?|broken|leak\w*|damage\w*|not (?:in )?(?:operating|working)|mold|crack\w*|foundation|roof)\b/i;
 const MLS = /\bmls\b/i;
 const POINTED_ELSEWHERE = /\b(see (?:paragraph|section|the ppa|attached|addendum)|refer(?:s|red)? to|per the (?:ppa|lease|agreement)|obligations under)\b/i;
+// What a seller writes when a question cannot be answered until after the sale (plain facts, seller_wrote).
+const NOT_YET = /\b(?:after|at|upon|until)\s+(?:the\s+)?(?:close\s+of\s+escrow|closing|close|coe)\b|\bnot\s+(?:yet\s+)?(?:connected|activated|installed|energized|in\s+service)\b|\bwill\s+(?:be\s+)?(?:activate|activated|connect|connected|install|installed)\b/i;
 const GLANCE = /\b(check|confirm|verify|look at|spot-?check|before requesting|make sure)\b/i;
 
 const txt = (f) => `${(f && f.form) || ''} ${(f && f.item) || ''} ${(f && f.reason) || ''} ${(f && f.other_form) || ''} ${(f && f.document) || ''}`;
@@ -77,6 +79,15 @@ function bucketOf(f) {
     email). Held, so it still shows in the red box.
   */
   if (f.issue === 'unanswered' && /\bsee\s+(?:the\s+)?(?:explanation|below|above|attached|addendum)\b/i.test(String(f.reason || ''))) return ['hold', 'the seller wrote where the answer is instead of checking a box'];
+  /*
+    A BLANK THE SELLER EXPLAINED CANNOT BE ANSWERED YET (plain facts, Megan
+    2026-12-03: a new home's solar net-metering question left blank under "After
+    Close of Escrow buyer will activate the system" - "fair that they left those
+    blank"). The review reports what the seller wrote (seller_wrote); when it
+    says the thing happens after close or is not connected/activated/installed
+    yet, the blank is held, never asked.
+  */
+  if (f.issue === 'unanswered' && NOT_YET.test(String(f.seller_wrote || ''))) return ['hold', 'the seller wrote why it cannot be answered yet'];
   /*
     BLANK ANSWERS ARE ALWAYS ASKED, whatever the review called them (5132
     Townsend, 2026-12-02: FHDS 2C(4), (5), (6) "left blank; please answer" was

@@ -29,8 +29,9 @@ const TEST_RECIPIENT = 'megan@meganbaptista.com';
  * test/ keys. With `freshReview`, the review outputs too: a new review is
  * written under test/ and read back from there, the real one never touched.
  */
-function testStore(store, freshReview = false) {
-  const outKey = freshReview ? /^out\/[^/]+\/(finish-effects|payload|review[:-]\d+)$/ : /^out\/[^/]+\/(finish-effects|payload)$/;
+function testStore(store, freshReview = false, withIdentify = false) {
+  // identify too only with the plain facts (it is re-run then); otherwise the job's own identify is read.
+  const outKey = freshReview ? (withIdentify ? /^out\/[^/]+\/(finish-effects|payload|review[:-]\d+|identify[:-]\d+)$/ : /^out\/[^/]+\/(finish-effects|payload|review[:-]\d+)$/) : /^out\/[^/]+\/(finish-effects|payload)$/;
   const redirect = (key) => (outKey.test(key) ? `test/${key}` : key);
   return new Proxy(store, {
     get(target, prop) {
@@ -84,12 +85,15 @@ exports.handler = async (event) => {
     return { statusCode: 403 };
   }
   // review=1: the AI review runs again first (the current prompt, e.g. addenda read by meaning, 2026-12-02).
-  const freshReview = String(q.review || '') === '1';
+  // facts=1 (2026-12-03): with the plain facts on (identify re-run for its pages, review facts), for this trial only.
+  const plainFacts = String(q.facts || '') === '1';
+  const freshReview = String(q.review || '') === '1' || plainFacts;
+  intake.core.setPlainFacts(plainFacts);
   await mark(`job found, re-running ${freshReview ? 'the review and ' : ''}finish as a trial`);
   // A clean slate each time: the previous test's effects go, so a new draft is made.
   await store.delete(`test/out/${jobId}/finish-effects`).catch(() => undefined);
   const ctx = {
-    store: testStore(store, freshReview),
+    store: testStore(store, freshReview, plainFacts),
     // createdAt = now, so the trial box's "finished in about N min" times this test, not the original job (it read 89 min, 2026-12-02).
     job: { ...job, mode: 'shadow', createdAt: Date.now() },
     step: 'finish',
@@ -109,6 +113,10 @@ exports.handler = async (event) => {
     if (freshReview) {
       const plan = (await J.getOut(store, jobId, 'plan')) || [];
       for (let i = 0; i < plan.length; i++) {
+        if (plainFacts) {
+          await mark(`identifying batch ${i + 1} of ${plan.length} (plain facts)`);
+          await steps.run(`identify:${i}`, { ...ctx, step: `identify:${i}` });
+        }
         await mark(`reviewing batch ${i + 1} of ${plan.length}`);
         await steps.run(`review:${i}`, { ...ctx, step: `review:${i}` });
       }

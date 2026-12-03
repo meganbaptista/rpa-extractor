@@ -81,9 +81,12 @@ async function buildForJob(ctx, deps = {}) {
   const side = await (deps.side || require('./deal-side').sideForDeal)(address, store);
   if (side !== 'buyer') return { skip: `not a buyer-side deal (${side || 'side unknown or dual'})` };
 
-  // Compliance Doc.
+  // The compliance list: KEEVA'S first on a Keeva-only deal (Megan, 2026-12-03:
+  // "its literally IN KEEVA"), her sheet's Doc otherwise, Keeva when the sheet has none.
   let inputs = { brokerage: '', wantedCodes: null, contractItems: [] };
-  try {
+  const keevaInputs = await (deps.keevaInputs || require('./keeva-audit').keevaPackageInputs)(store, address).catch((err) => { ctx.log(`Keeva compliance list not read: ${err.message}`); return null; });
+  if (keevaInputs && keevaInputs.keevaOnly) inputs = keevaInputs.inputs;
+  else try {
     // The address as her sheet row may write it: a duplex "4180 - 4182 ..."
     // uses the first number; "Valencia (Santa Clarita)" (26012 Lucerne) may be
     // either city.
@@ -95,6 +98,7 @@ async function buildForJob(ctx, deps = {}) {
     const doc = url ? await C.fetchDocText(url) : null;
     if (doc && doc.text) inputs = parseCompliance(doc.text);
   } catch (err) { ctx.log(`compliance Doc not read: ${err.message}`); }
+  if (!inputs.wantedCodes && keevaInputs) inputs = keevaInputs.inputs;
 
   // The listing side's delivery.
   const maps = (await J.getOut(store, job.id, 'map')) || {};
@@ -175,7 +179,26 @@ async function buildForJob(ctx, deps = {}) {
     firstText: A.firstTexts(sources),
   };
 
-  const plan = P.planPackage({ files, extras, dropIns: drop.dropIns, flags });
+  // THE PLAIN FACTS (2026-12-03): what identify read, with pages (only when they are on).
+  const identified = {};
+  const priorSale = {};
+  const lite = (await J.getOut(store, job.id, 'plan').catch(() => null)) || [];
+  for (let i = 0; i < lite.length; i++) {
+    const idr = await J.getOut(store, job.id, `identify:${i}`).catch(() => null);
+    const forms = ((idr && idr.forms) || []).filter((f) => f.document && f.pages);
+    for (const f of forms) {
+      const file = files.find((x) => x.name === f.document);
+      if (file) (identified[file.n] = identified[file.n] || []).push(f);
+    }
+    if (core.priorSalePages) {
+      for (const [doc, pages] of core.priorSalePages(forms, Date.now())) {
+        const file = files.find((x) => x.name === doc);
+        if (file) priorSale[file.n] = [...new Set([...(priorSale[file.n] || []), ...pages])];
+      }
+    }
+  }
+
+  const plan = P.planPackage({ files, extras, dropIns: drop.dropIns, flags, identified, priorSale });
   // Named like her deal folder ("4180 Sunnyslope Ave, ..." even when the audit
   // read the duplex as "4180 - 4182 ...").
   const built = await A.assemble(plan, assembleDeps, { address: deal.folder ? deal.folder.name : address });

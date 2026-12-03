@@ -300,6 +300,23 @@ async function review(ctx, i) {
     const must = [...new Set(forms.filter((f) => qa.has(String(f.code || '').toUpperCase())).flatMap((f) => f.pages || []))];
     if (must.length && docs[k]) docs[k]._mustPages = must;
   });
+  /*
+    A PREVIOUS SALE'S COPY IS NEVER REVIEWED (plain facts, 2026-12-03): identify
+    reported where each form sits; the pages of a copy whose own seller
+    signature date makes it a prior sale's are skipped, even when this sale's
+    copy of the same form is in the package (skip wins over must-review).
+  */
+  if (ctx.core.priorSalePages) {
+    const idr = await J.getOut(ctx.store, ctx.job.id, `identify:${i}`).catch(() => null);
+    const old = ctx.core.priorSalePages(idr && idr.forms, Date.now());
+    for (const d of docs) {
+      const pages = old.get(d.name);
+      if (!pages || !pages.length) continue;
+      d._skipPages = [...new Set([...(d._skipPages || []), ...pages])];
+      if (d._mustPages) d._mustPages = d._mustPages.filter((n) => !pages.includes(n));
+      ctx.log(`batch ${i + 1}: ${d.name} pages ${pages[0]}-${pages[pages.length - 1]} are a previous sale's copy: not reviewed`);
+    }
+  }
   const r = await ctx.core.reviewAnswers(docs);
   await J.putOut(ctx.store, ctx.job.id, `review:${i}`, r);
   ctx.log(`batch ${i + 1}: ${(r.responseFlags || []).length} answer flag(s)`);
