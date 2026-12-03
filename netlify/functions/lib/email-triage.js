@@ -434,4 +434,4 @@ async function composeEmail({ flags, verify, stillNeeded, outdated, autoNotes = 
   };
 }
 
-module.exports = { humanAddendum, triage, bucketOf, topicOf, checkBody, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, softWords, openerFor, MAX_TOPICS, SIGN_OFF, LEAD_IN, MISSING };
+module.exports = { MATERIAL, humanAddendum, triage, bucketOf, topicOf, checkBody, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, softWords, openerFor, MAX_TOPICS, SIGN_OFF, LEAD_IN, MISSING };
