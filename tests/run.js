@@ -123,12 +123,15 @@ async function runOne(file) {
 (async () => {
   if (!files.length) { realLog('No tests matched.'); process.exit(1); }
   let failed = 0;
+  let gaps = 0;
   for (const f of files) {
     const { t, fails } = await runOne(f);
-    if (fails.length) failed++;
-    realLog(`${fails.length ? 'FAIL' : 'PASS'}  ${t.deal}${t.rule ? `  (${t.rule})` : ''}`);
+    // A PINNED test (one deal's correction, tests/export-learned.js) Keeva does not match yet is a GAP, not a failure.
+    const gap = fails.length && t.pending === true;
+    if (gap) gaps++; else if (fails.length) failed++;
+    realLog(`${gap ? 'GAP ' : fails.length ? 'FAIL' : 'PASS'}  ${t.deal}${t.rule ? `  (${t.rule})` : ''}`);
     for (const x of fails) realLog(`        - ${x}`);
   }
-  realLog(`\n${files.length - failed} of ${files.length} deals pass.`);
+  realLog(`\n${files.length - failed - gaps} of ${files.length} deals pass.${gaps ? ` ${gaps} pinned deal correction(s) Keeva does not match yet (GAP).` : ''}`);
   process.exit(failed ? 1 : 0);
 })();

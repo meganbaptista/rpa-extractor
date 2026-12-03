@@ -27,19 +27,23 @@ const html = (title, inner) => ({
 });
 const expired = () => html('This link has expired', '<p>Nothing was recorded. The next weekly review will have a fresh link.</p>');
 
+// A whole rule (lib/learn-rules: the same situation on 3+ deals) is decided as one (Megan, 2026-12-03).
 const WORDS = {
-  approve: { DELETED: 'Approve: Keeva should stop asking this in cases like this', ADDED: 'Approve: Keeva should ask this in cases like this' },
-  reject: { DELETED: 'Reject: Edelyn was wrong, keep asking', ADDED: 'Reject: leave it as it is' },
+  approve: { RULE: 'Approve this rule', DELETED: 'Approve: Keeva should stop asking this in cases like this', ADDED: 'Approve: Keeva should ask this in cases like this' },
+  reject: { RULE: 'Reject this rule', DELETED: 'Reject: Edelyn was wrong, keep asking', ADDED: 'Reject: leave it as it is' },
 };
+const kindOf = (data) => (data.type === 'RULE' ? 'RULE' : data.type === 'ADDED' ? 'ADDED' : 'DELETED');
+const keyOf = (data) => (data.rule ? `learn/rule-decision/${encodeURIComponent(data.rule)}` : null);
 
-async function current(store, ids) {
-  const all = await Promise.all(ids.map((id) => store.get(`learn/decision/${id}`, { type: 'json', consistency: 'strong' }).catch(() => null)));
+async function current(store, data) {
+  if (keyOf(data)) return store.get(keyOf(data), { type: 'json', consistency: 'strong' }).catch(() => null);
+  const all = await Promise.all(data.ids.map((id) => store.get(`learn/decision/${id}`, { type: 'json', consistency: 'strong' }).catch(() => null)));
   const known = all.filter(Boolean);
   return known.length ? known[known.length - 1] : null;
 }
 
 function form(token, data, now) {
-  const type = data.type === 'ADDED' ? 'ADDED' : 'DELETED';
+  const type = kindOf(data);
   const button = (decision, primary) => `<button name="decision" value="${decision}" style="display:block;width:100%;margin:0 0 10px 0;padding:12px 14px;font-size:15px;border-radius:8px;cursor:pointer;${primary ? 'background:#1f6f5c;color:#fff;border:1px solid #1f6f5c' : 'background:#fff;color:#222;border:1px solid #bbb'}">${esc(WORDS[decision][type])}</button>`;
   const state = now
     ? `<p style="padding:8px 12px;background:#f3f4f6;border-radius:6px">Current decision: <strong>${now.decision === 'approve' ? 'Approved' : 'Rejected'}</strong> on ${esc(new Date(now.at).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. You can change it until this link expires.</p>`
@@ -59,7 +63,15 @@ exports.handler = async (event) => {
     const data = await verify(store, f.t);
     if (!data || !Array.isArray(data.ids) || !['approve', 'reject'].includes(f.decision)) return expired();
     const at = new Date().toISOString();
-    for (const id of data.ids) {
+    if (keyOf(data)) {
+      const before = await store.get(keyOf(data), { type: 'json', consistency: 'strong' }).catch(() => null);
+      await store.setJSON(keyOf(data), {
+        rule: data.rule, sentence: data.label, ids: data.ids, decision: f.decision, at,
+        exported: before && before.decision === f.decision ? !!before.exported : false,
+        history: [...((before && before.history) || []), { decision: f.decision, at }],
+      });
+    }
+    for (const id of keyOf(data) ? [] : data.ids) {
       const before = await store.get(`learn/decision/${id}`, { type: 'json', consistency: 'strong' }).catch(() => null);
       const changed = before && before.decision !== f.decision;
       await store.setJSON(`learn/decision/${id}`, {
@@ -70,13 +82,16 @@ exports.handler = async (event) => {
         history: [...((before && before.history) || []), { decision: f.decision, at }],
       });
     }
-    const words = WORDS[f.decision][data.type === 'ADDED' ? 'ADDED' : 'DELETED'];
+    const words = WORDS[f.decision][kindOf(data)];
+    const after = kindOf(data) === 'RULE'
+      ? (f.decision === 'approve' ? 'It becomes a rule once it and its test are exported and pushed.' : 'Keeva keeps doing what it does today; this rule will not be offered again.')
+      : (f.decision === 'approve' ? 'It becomes a rule once the rule and its test are exported and pushed.' : 'Keeva keeps doing this, and a test will lock it in once it is exported and pushed.');
     return html(f.decision === 'approve' ? 'Approved' : 'Rejected',
-      `<p>Recorded: <strong>${esc(words)}</strong>.</p><p>${f.decision === 'approve' ? 'It becomes a rule once the rule and its test are exported and pushed.' : 'Keeva keeps doing this, and a test will lock it in once it is exported and pushed.'}</p>`
+      `<p>Recorded: <strong>${esc(words)}</strong>.</p><p>${after}</p>`
       + `<p><a href="/.netlify/functions/learn-decide?t=${encodeURIComponent(f.t)}">Change this decision</a></p>`);
   }
   const token = (event.queryStringParameters || {}).t;
   const data = await verify(store, token);
   if (!data || !Array.isArray(data.ids)) return expired();
-  return html('Confirm your decision', form(token, data, await current(store, data.ids)));
+  return html('Confirm your decision', form(token, data, await current(store, data)));
 };

@@ -18,7 +18,10 @@ exports.handler = async (event) => {
   const week = data && data.view ? await store.get(`learn/weekly/${data.view}`, { type: 'json' }).catch(() => null) : null;
   const body = !week
     ? '<p>This link has expired.</p>'
-    : list('In the email', week.shown) + list('Waiting until next week', week.waiting) + list('For your information (not approvable)', week.forInformation)
+    : list('Rules in the email', week.candidates) + list('Rules waiting until next week', week.waiting)
+      + list('One-deal corrections (each kept as that deal\'s own test, never a rule)', week.oneDeal)
+      + list('Reading misses (Keeva did not read something that was there)', week.readingMisses)
+      + list('Rewordings', week.rewordings)
       + (week.perDeal && week.perDeal.length
         ? `<h3 style="margin:22px 0 6px 0;font-weight:600">Items needing a human decision, last 10 deals</h3><table style="border-collapse:collapse;font-size:14px">${week.perDeal.map((r) => `<tr><td style="padding:2px 14px 2px 0">${esc(new Date(r.at).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric' }))}</td><td style="padding:2px 14px 2px 0">${esc(String(r.deal).split(',')[0])}</td><td style="padding:2px 14px 2px 0;text-align:right">${r.n}</td><td>${r.writer === 'backup' ? 'backup wording' : 'writer'}</td></tr>`).join('')}</table>`
         : '')

@@ -132,16 +132,37 @@ function buildRecord({ jobId, address, threadId = '', draftId = '', body, compos
     const form = ((String(h.item || '').match(FORM_RX) || [])[1] || '').toUpperCase();
     return { item: h.item, why: h.why, detail: h.detail || '', codes: [...new Set([...codesIn(h.item), ...codesIn(`${h.item} ${h.why || ''} ${h.detail || ''}`, form, true)])] };
   };
+  // The deal's facts behind each emailed bullet (why it was asked), matched by item code.
+  const items = (composed && composed.items) || [];
+  const factsFor = (codes) => {
+    const hit = items.find((it) => codes.some((c) => codesIn(it.ref).some((k) => k === c || k.replace(/^[A-Z-]+ /, '') === c.replace(/^[A-Z-]+ /, ''))));
+    return hit ? { issue: hit.issue, scan: !!hit.scan, reads: hit.reads || '', document: hit.document || '', reason: hit.reason || '' } : null;
+  };
   return {
     jobId, address, threadId, draftId, createdAt,
     writer: composed && composed.written === false ? 'backup' : 'writer',
+    hasAddendum: !!(composed && composed.hasAddendum),
     body: bodyOnly(body).trim(),
-    bullets: parsed.bullets.map((b) => ({ ...b, bucket: 'must ask' })),
+    bullets: parsed.bullets.map((b) => ({ ...b, bucket: 'must ask', facts: factsFor(b.codes) })),
     glance: ((composed && composed.glance) || []).map(byRef),
     held: ((composed && composed.held) || []).map(byRef),
     auto: ((composed && composed.auto) || []).map(byRef),
     compared: null,
   };
+}
+
+/*
+  A READING MISS (Megan, 2026-12-03: "where Keeva simply failed to read
+  something on the page or addendum"): Keeva said something was absent (no
+  explanation, blank, not checked, not in the package) and the person removed
+  the ask, so it was there; or the person added something Keeva never flagged
+  at all. Saved, never a rule, never in the review.
+*/
+const ABSENCE = /\b(no explanation|not explained|nothing explain\w*|left blank|is blank|are blank|not (?:clearly )?(?:checked|marked|answered|provided|included|in the package)|neither (?:the )?yes nor|no attachment|missing|illegible|cannot be read|neither\b[^;\n]{0,90}\bnor\b[^;\n]{0,90}\b(?:describes?|mentions?|explains?|says?)|does(?:n't| not) (?:describe|mention|explain|address|say))\b/i;
+function kindOf(c, facts) {
+  if (c.type === 'DELETED' && ABSENCE.test(`${c.draftText} ${(facts && facts.reason) || ''}`)) return 'reading miss';
+  if (c.type === 'ADDED' && c.bucket === 'not in the draft') return 'reading miss';
+  return c.type === 'REWORDED' ? 'wording' : 'decision';
 }
 
 /** Rough word overlap, 0..1: "meaningfully different" is under 0.5. */
@@ -199,12 +220,18 @@ function compare(record, sentText) {
     if (s.codes.every((c) => c.startsWith('FORM:')) && record.bullets.some((b) => similarity(b.text, s.text) >= 0.6)) return;
     for (const code of s.codes) {
       if (record.bullets.some((b) => b.codes.some((c) => sameCode(c, code)))) continue;
-      out.push({ code, type: 'ADDED', draftText: '', sentText: s.text, bucket: bucketOf(code) });
+      const bucket = bucketOf(code);
+      const list = bucket === 'glance' ? record.glance : bucket === 'held back' ? record.held : bucket === 'auto-resolved' ? record.auto : [];
+      const why = ((list || []).find((h) => inList([h], code)) || {}).why || '';
+      out.push({ code, type: 'ADDED', draftText: '', sentText: s.text, bucket, why });
     }
   });
-  const corrections = out.filter((c) => c.type !== 'UNCHANGED').map((c) => ({ deal: record.address, jobId: record.jobId, ...c, status: 'pending' }));
+  const corrections = out.filter((c) => c.type !== 'UNCHANGED').map((c) => {
+    const facts = (record.bullets.find((b) => b.codes.includes(c.code)) || {}).facts || null;
+    return { deal: record.address, jobId: record.jobId, ...c, facts, hasAddendum: !!record.hasAddendum, kind: kindOf(c, facts), status: 'pending' };
+  });
   const count = (t) => out.filter((c) => c.type === t).length;
   return { corrections, all: out, summary: { unchanged: count('UNCHANGED'), reworded: count('REWORDED'), deleted: count('DELETED'), added: count('ADDED') } };
 }
 
-module.exports = { buildRecord, parseEmail, codesIn, compare, similarity, bodyOnly };
+module.exports = { buildRecord, parseEmail, codesIn, compare, similarity, bodyOnly, kindOf };

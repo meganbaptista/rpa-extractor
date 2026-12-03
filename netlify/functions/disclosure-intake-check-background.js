@@ -5275,7 +5275,12 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     auto_resolved_lines: composed.autoLines.join('\n'),
     auto_resolved_count: composed.auto.length,
     // For the draft record (lib/draft-record, 2026-12-02): where every item landed, kept with the draft so a sent reply can be compared later.
-    email_record: { written: composed.written, glance: composed.glance, held: composed.held, auto: composed.auto },
+    email_record: {
+      written: composed.written, glance: composed.glance, held: composed.held, auto: composed.auto,
+      // Why each emailed item was asked (the deal's facts), so the same situation can be recognized on other deals (2026-12-03).
+      items: composed.topics.flatMap((t) => t.items.map((f) => ({ ref: [f.form, f.item].filter(Boolean).join(' '), issue: f.issue || '', scan: !!f.from_scan, reads: f.pass_total ? `${f.pass_count}/${f.pass_total}` : '', document: f.document || '', reason: f.reason || '' }))),
+      hasAddendum: presentCodes.has('TOA') || presentCodes.has('ADM') || presentCodes.has('APD'),
+    },
     attachments_not_in_package: composed.attachments,
     // Items that need a human decision (Needs a human glance): tracked per run (step 4).
     human_decision_count: composed.glance.length,
