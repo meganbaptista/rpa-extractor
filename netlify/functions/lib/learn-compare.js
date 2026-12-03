@@ -59,6 +59,14 @@ async function compareOne({ store, gmail, record, now = Date.now() }) {
     return { status, corrections: [], summary: null, slack: SLACK_NOTE };
   }
   const res = R.compare(record, reply.text);
+  // Each correction gets a random-looking id for its review link (no real data in a URL), and says whether its
+  // record was rebuilt from a stored run: those are shown, never approvable (Megan, 2026-12-03).
+  const crypto = require('crypto');
+  for (const c of res.corrections) {
+    c.id = crypto.createHash('sha256').update(`${record.jobId}|${c.type}|${c.code}`).digest('base64url').slice(0, 16);
+    c.backfilled = !!record.backfilled;
+    c.writer = record.writer;
+  }
   const out = { status: 'compared', sentAt: reply.at, foundIn: reply.where, corrections: res.corrections, all: res.all, summary: res.summary, writer: record.writer, slack: SLACK_NOTE };
   await store.setJSON(`learn/correction/${record.jobId}`, { deal: record.address, jobId: record.jobId, comparedAt: now, ...out });
   return out;

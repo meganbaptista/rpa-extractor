@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "scripts": {
     "build": "echo 'No build needed'",
-    "test:audit": "node tests/run.js"
+    "test:audit": "node tests/run.js",
+    "export:learned": "node tests/export-learned.js"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
