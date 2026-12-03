@@ -58,29 +58,37 @@ assert.ok(many.held.filter((h) => /5-topic limit/.test(h.why)).length === 2);
 assert.ok(T.summaryOf({ ...many, written: true }).flags.some((f) => /TRIMMED TO 5 TOPICS/.test(f)));
 
 // The writer's checks.
-const good = `Hi Alex,
-
-Thanks so much for sending these over! I went through everything and have a few things for the seller:
+const good = `Hi Alex! Thank you so much for sending these over. ${T.LEAD_IN}
 
 **ADU**
-- TDS and SPQ, top of page 1 (above section 1): the additional dwelling units box should be checked, since the property has a permitted ADU.
+- TDS and SPQ, top of page 1 (above section 1): could the seller check the additional dwelling units box, since the property has a permitted ADU?
 
 **Solar**
-- SPQ 8B says nothing is owed, but SOLAR 5C lists $619 a month under the PPA, so the seller should correct whichever one is off.
-- SOLAR 3B(2): the net energy metering box was left blank.
-- SOLAR 5D: the box for whether payments vary is blank.
-- SOLAR 3H: the system details still need to be filled in.
-- SPQ 5B is marked No, but the solar change order is in the package, so it looks like it should be Yes.
+- SPQ 8B says nothing is owed, but SOLAR 5C lists $619 a month under the PPA. Could the seller correct whichever one is off?
+- SOLAR 3B(2): the net energy metering box was left blank. Would you mind asking the seller to mark it?
+- SOLAR 5D: the box for whether payments vary is blank. Could the seller fill that in?
+- SOLAR 3H: the system details are still blank. Could the seller add them?
+- SPQ 5B is marked No, but the solar change order is in the package. Could the seller take another look?
 
 **Backyard pump**
-- SPQ 13E is marked No while 6L mentions the broken pump, so 13E should be Yes with a quick note.
+- SPQ 13E is marked No while 6L mentions the broken pump. Could the seller mark 13E Yes with a quick note?
 
 ${T.SIGN_OFF}`;
 assert.strictEqual(T.checkBody(good, t.topics), '', 'a good body passes');
-assert.ok(/audit/.test(T.checkBody(good.replace('I went through everything', 'The audit found'), t.topics)), 'never mentions an audit');
+assert.ok(/audit/.test(T.checkBody(good.replace('Thank you so much for sending these over.', 'The audit found these.'), t.topics)), 'never mentions an audit');
 assert.ok(/not mentioned/.test(T.checkBody(good.replace('SOLAR 5D: ', ''), t.topics)), 'every finding is named');
 assert.ok(/headings/.test(T.checkBody(good.replace('**ADU**\n', ''), t.topics)), 'one heading per topic');
 assert.ok(/sign-off/.test(T.checkBody(good.replace(T.SIGN_OFF, 'Thanks!'), t.topics)), 'her sign-off');
+// Her voice (Megan, 2026-12-02): warm opener, at most two exclamation points, no emojis, none of the stiff phrases, never "need".
+assert.ok(/warm greeting/.test(T.checkBody(good.replace(/^Hi Alex! /, 'Hello Alex. '), t.topics)), 'opens warm');
+assert.ok(/exclamation/.test(T.checkBody(good.replace('Could the seller add them?', 'Could the seller add them!'), t.topics)), 'at most two exclamation points');
+assert.ok(/emoji/.test(T.checkBody(good.replace('quick note?', 'quick note? \u{1F60A}'), t.topics)), 'no emojis');
+for (const bad of ['kindly', 'per the form', 'please have the seller', 'need', 'needed']) {
+  assert.ok(/not her voice/.test(T.checkBody(good.replace('Could the seller fill that in?', `Could the seller ${bad} fill that in?`), t.topics)), `never "${bad}"`);
+}
+assert.strictEqual(T.softWords('the system details still need to be filled in'), 'the system details still should be filled in');
+assert.ok(!/\bneed/i.test(T.plainBody('Jeremy', [{ name: T.MISSING, items: [{ form: 'NHD Statement', issue: 'missing_form' }] }, { name: 'SPQ', items: [{ form: 'SPQ', item: '7C', issue: 'yes_no_explanation', reason: '7C needs an explanation' }] }])), 'the plain body never says need');
+assert.ok(/^Hi Jeremy! Thank you so much for sending these over\./.test(T.plainBody('Jeremy', [])), 'the plain body opens warm');
 
 (async () => {
   const ok = await T.composeEmail({ flags, verify, firstName: 'Alex', call: async () => good, note: 'check' });

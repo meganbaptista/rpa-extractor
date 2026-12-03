@@ -25,8 +25,19 @@
 //   6. Drafts only: nothing here sends anything.
 
 const MAX_TOPICS = 5;
-const SIGN_OFF = "Let me know if any of these don't apply. Thanks!";
-const LEAD_IN = 'I went through everything and have a few things for the seller:';
+/*
+  HER VOICE (Megan, 2026-12-02): warm, friendly, professional, "girly
+  professional": upbeat, kind and polished, never stiff or robotic. Opens
+  "Hi Jeremy! Thank you so much for sending these over.", closes "Thanks so
+  much, I really appreciate it!" then Megan (added by the caller). At most two
+  exclamation points, no emojis, no "kindly", "per the form", "please have the
+  seller", and never "need" (her standing rule, 2026-11-20: "it sounds needy").
+*/
+const SIGN_OFF = 'Thanks so much, I really appreciate it!';
+const LEAD_IN = "Just a few things we're still missing:";
+const MISSING = 'Still outstanding';
+/** Her opener: "Hi Jeremy! Thank you so much for sending these over. Just a few things we're still missing:" */
+const openerFor = (firstName) => `Hi${firstName ? ` ${firstName}` : ' there'}! Thank you so much for sending these over. ${LEAD_IN}`;
 
 const MATERIAL = /\b(permit\w*|unpermitted|lien\w*|payments?|owe[ds]?|owing|ppa|power purchase|leased?|financ\w*|defects?|broken|leak\w*|damage\w*|not (?:in )?(?:operating|working)|mold|crack\w*|foundation|roof)\b/i;
 const MLS = /\bmls\b/i;
@@ -67,7 +78,7 @@ function topicOf(f) {
 
 /** Where a topic ranks (lower first): missing forms, legally material, a contradiction, a blank, the rest. */
 function rankOf(name, items) {
-  if (name === 'Still need') return 0;
+  if (name === MISSING) return 0;
   if (name === 'Current versions') return 1;
   if (items.some((f) => MATERIAL.test(txt(f)))) return 2;
   if (items.some((f) => f.issue === 'answer_contradicts_package')) return 3;
@@ -121,7 +132,7 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [] } = {
   for (const [sheet, refs] of sheets) held.push({ item: [...new Set(refs)].join(', '), why: `answered on ${sheet} (spot-check only)` });
 
   const groups = new Map();
-  if (stillNeeded.length) groups.set('Still need', stillNeeded.map((name) => ({ form: name, item: '', issue: 'missing_form', reason: `${name} is still needed` })));
+  if (stillNeeded.length) groups.set(MISSING, stillNeeded.map((name) => ({ form: name, item: '', issue: 'missing_form', reason: `${name} is still outstanding` })));
   if (outdated.length) groups.set('Current versions', outdated.map((o) => ({ form: o.name, item: '', issue: 'outdated', reason: `we have ${o.received}, the current version is ${o.current}` })));
   for (const f of must) {
     const t = topicOf(f);
@@ -137,37 +148,59 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [] } = {
   return { topics, held, glance, trimmed };
 }
 
-const STYLE = `You write the body of an email from Megan, a friendly, busy California transaction coordinator, to
-the listing agent about their seller's disclosures. It must read like she typed it herself, and it is also a
-checklist the person making the corrections can tick off.
+const STYLE = `You write the body of an email from Megan, a California transaction coordinator, to the listing
+agent about their seller's disclosures. Her voice: warm, friendly and professional, a TC who is good at her job
+and nice to work with. Upbeat, kind and polished ("girly professional"), never stiff, robotic or like a form. It
+is also a checklist the person making the corrections can tick off.
 
 FORMAT, exactly (Markdown):
-Hi {first name},
-
-Thanks so much for sending these over! ${LEAD_IN}
+Hi {first name}! Thank you so much for sending these over. ${LEAD_IN}
 
 **<Topic heading>**
-- <one sentence>
-- <one sentence>
+- <one short ask>
+- <one short ask>
 
 **<next topic>**
 - ...
 
 ${SIGN_OFF}
 
+EXAMPLE OF THE VOICE (match this tone; the content always comes from the findings given):
+Hi Jeremy! Thank you so much for sending these over. ${LEAD_IN}
+
+**${MISSING}**
+- NHD Statement
+- LA AVID
+- Earthquake Booklet receipt
+
+**SPQ**
+- 7C: marked Yes for ongoing maintenance, but the addendum doesn't say what the service is. Could the seller let us know what it covers?
+- 7D: painting in the last 12 months is marked Yes with no details. Would you mind asking the seller what was painted and when?
+
+${SIGN_OFF}
+
 RULES
 - One bold heading per topic given, in the order given, and no others. The heading is 1 to 3 plain words; you may
-  name it more specifically than the topic label (e.g. "Backyard pump" for "Repairs").
-- Under each heading, one bullet per specific fix. Each bullet is ONE sentence saying what is wrong and what to
-  change, naming the form and question numbers (e.g. SPQ 8E, SOLAR 3B(2)) so it is easy to find.
+  name it more specifically than the topic label (e.g. "Backyard pump" for "Repairs"). Forms still missing go under
+  "${MISSING}", one form name per bullet.
+- One plain ask per bullet, short: what is off, then a friendly ask. Name the question number (7C, 8E, SOLAR 3B(2))
+  so it is easy to find; under a form heading like "SPQ" the number alone is fine.
+- Sound like a real person asking for help: "Could you ask the seller to...", "Would you mind...", "Could the
+  seller let us know...". Vary the phrasing from bullet to bullet.
 - Two findings that are the same fix on two forms (two forms that must match) are ONE bullet naming both.
-- Use every finding given; never add one. A "Still need" topic lists each form still needed as a bullet.
-- Vary the wording. Never write "Could you update it to Yes?" more than once in the whole email.
-- No dashes inside sentences. No filler ("just", "I noticed", "we received").
+- Use every finding given; never add one.
+- At most TWO exclamation points in the whole email: the one in the opener and the one in the closing line. None
+  in the bullets. No emojis.
+- Never write: "need" (any form: needs, needed), "kindly", "per the form", "please have the seller", legal
+  wording, "Could you update it to Yes?" more than once.
+- No dashes inside sentences.
 - Never mention AI, automation, an audit, a review, a system or a checklist.
-- A finding with "use_wording" is written with that meaning, in one sentence.`;
+- A finding with "use_wording" is written with that meaning, in one short bullet.`;
 
 const BANNED = /\b(AI|A\.I\.|automat\w*|audit\w*|reviewed|review process|system[- ]generated|checklist)\b/;
+/** Her voice, never (2026-12-02): stiff or form-like wording, and "need" (2026-11-20). */
+const BANNED_VOICE = /\b(kindly|per the form|please have the seller|need|needs|needed|needing|pursuant|herein|aforementioned)\b/i;
+const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 
 /** Why a written body is not usable, or '' when it is. */
 function checkBody(body, topics) {
@@ -176,6 +209,11 @@ function checkBody(body, topics) {
   const headings = (text.match(/^\s*\*\*[^*\n]+\*\*\s*$/gm) || []).length;
   if (headings !== topics.length) return `${headings} bold headings for ${topics.length} topics`;
   if (BANNED.test(text.replace(/\bSOLAR\b/g, ''))) return 'mentions AI, an audit, a review or a checklist';
+  const voice = text.match(BANNED_VOICE);
+  if (voice) return `uses "${voice[0]}", which is not her voice`;
+  if (EMOJI.test(text)) return 'uses an emoji';
+  if ((text.match(/!/g) || []).length > 2) return 'more than two exclamation points';
+  if (!/^Hi\b[^\n]*!/.test(text.trim())) return 'does not open with her warm greeting';
   if (!text.trim().endsWith(SIGN_OFF)) return 'does not end with her sign-off';
   if ((text.match(/could you update it to yes/gi) || []).length > 1) return 'repeats "Could you update it to Yes?"';
   if (/—|–| - /.test(text)) return 'uses a dash inside a sentence';
@@ -206,17 +244,37 @@ function briefOf(topics) {
   }));
 }
 
-/** Grouped plain bullets, for when the written body failed its check: never the old one-line-per-finding list. */
+/**
+ * The words she never uses, softened in the review's own reasons (the plain
+ * body quotes them): "still need to be filled in" -> "still should be filled in".
+ */
+function softWords(text) {
+  return String(text || '')
+    .replace(/\b(still )?needs? to be\b/gi, (m, still) => `${still || ''}should be`)
+    .replace(/\b(is|are) (still )?needed\b/gi, (m, v, still) => `${v} ${still || ''}outstanding`)
+    .replace(/\bneeds? to\b/gi, 'should')
+    .replace(/\bneeded\b/gi, 'required')
+    .replace(/\bneeds?\b/gi, 'is missing')
+    .replace(/\bkindly\b\s*/gi, '')
+    .replace(/\bplease have the seller\b/gi, 'could the seller')
+    .replace(/\bper the form\b,?\s*/gi, '')
+    .replace(/!/g, '.');
+}
+
+/** Grouped plain bullets in her voice, for when the written body failed its check: never the old one-line-per-finding list. */
 function plainBody(firstName, topics) {
-  const lines = [`Hi${firstName ? ` ${firstName}` : ''},`, '', `Thanks so much for sending these over! ${LEAD_IN}`, ''];
+  const lines = [openerFor(firstName), ''];
   for (const t of topics) {
     lines.push(`**${t.name}**`);
     for (const f of t.items) {
+      if (f.issue === 'missing_form') { lines.push(`- ${f.form}`); continue; }
       const r = ref(f) || f.form;
       // The item said once (Megan, 12273 Donald Reed, 2026-10-22: "these all say the section twice"): "SPQ 6G: 6G is marked" -> "SPQ 6G: marked".
       const item = String(f.item || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const said = item ? String(f.reason || '').trim().replace(new RegExp(`^(?:${String(f.form || '').trim()}\\s+)?${item}\\b[\\s:,-]*`, 'i'), '') : String(f.reason || '').trim();
-      lines.push(`- ${f.fixed_line ? f.fixed_line : `${r}: ${said.replace(/\.$/, '')}.`}`);
+      // "SPQ 7C (ongoing maintenance) is marked Yes..." reads as a sentence; anything else is "SPQ 7C: ...".
+      const join = /^(\(|is\b|are\b|was\b|has\b)/i.test(said) ? ' ' : ': ';
+      lines.push(`- ${f.fixed_line ? f.fixed_line : `${r}${join}${softWords(said).replace(/\.$/, '')}. Could you check with the seller?`}`);
     }
     lines.push('');
   }
@@ -327,4 +385,4 @@ async function composeEmail({ flags, verify, stillNeeded, outdated, firstName, c
   };
 }
 
-module.exports = { triage, bucketOf, topicOf, checkBody, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, MAX_TOPICS, SIGN_OFF };
+module.exports = { triage, bucketOf, topicOf, checkBody, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, softWords, openerFor, MAX_TOPICS, SIGN_OFF, LEAD_IN, MISSING };

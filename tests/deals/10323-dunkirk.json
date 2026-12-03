@@ -1,6 +1,6 @@
 {
  "deal": "10323 Dunkirk",
- "rule": "2026-10-02/10-09: the earthquake statement with only a typed name goes to the check list as unsigned ONCE (full name, ERD and HGES are one form), never the email; the AVID is not a seller-signed form; 'ESD' earthquake items are the statement's and never chased; never 'Hi Truline'",
+ "rule": "2026-10-02/10-09: the earthquake statement with only a typed name goes to the check list as unsigned ONCE (full name, ERD and HGES are one form), never the email; the AVID is not a seller-signed form; 'ESD' earthquake items are the statement's and never chased; never 'Hi Truline' [greeting format per Megan 2026-12-02: \"Hi Jeremy!\" / \"Hi there!\"]",
  "date": "2026-10-09",
  "source": "fixture built from the rule comments at netlify/functions/disclosure-intake-check-background.js:3122, :3142-3155, :3186, :4319 (no stored review)",
  "address": "10323 Dunkirk Ave, Los Angeles, CA 90025",
@@ -79,7 +79,7 @@
  },
  "expect": {
   "email": [
-   "Hi,",
+   "Hi there!",
    "SBSA"
   ],
   "notInEmail": [

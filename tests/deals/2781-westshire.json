@@ -1,6 +1,6 @@
 {
  "deal": "2781 Westshire Dr",
- "rule": "Megan 2026-10-09: an explanation on the wrong line is asked as 'on the wrong line, update it', never 'no explanation'; 11D 'rodent extermination' is an answer (no when/who chase); never greet ourselves; 'NEED B' lines are ours",
+ "rule": "Megan 2026-10-09: an explanation on the wrong line is asked as 'on the wrong line, update it', never 'no explanation'; 11D 'rodent extermination' is an answer (no when/who chase); never greet ourselves; 'NEED B' lines are ours [greeting format per Megan 2026-12-02: \"Hi Jeremy!\" / \"Hi there!\"]",
  "date": "2026-10-09",
  "source": "fixture built from the rule comments at netlify/functions/disclosure-intake-check-background.js:3358, :3452, :4309, :4997 (no stored review)",
  "address": "2781 Westshire Dr, Los Angeles, CA 90068",
@@ -87,7 +87,7 @@
   "email": [
    "SPQ 7A",
    "SPQ 15E",
-   "Hi,"
+   "Hi there!"
   ],
   "notInEmail": [
    "no explanation",
