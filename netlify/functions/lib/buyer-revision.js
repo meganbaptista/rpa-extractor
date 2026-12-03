@@ -56,12 +56,15 @@ async function findDealFolder(drive, address) {
   // The street type in either spelling (2073 Deer Trl, 2026-10-29: the folder
   // said "Trail"), so Drive is searched by the street's NAME word, not "Deer Trl".
   const m = street.match(/^(\d+)\s+(.+)$/);
-  const rest = m ? m[2] : street;
+  // A direction is not part of the folder's name (5132 Townsend, 2026-12-02: the documents said "5132 N Townsend
+  // Ave", the folder is "5132 Townsend", and the package was neither saved nor filled). Dropped on both sides.
+  const DIR = /^\s*(?:n|s|e|w|north|south|east|west)\.?\s+/i;
+  const rest = (m ? m[2] : street).replace(DIR, '');
   const want = streetKey(rest);
   const folders = (await drive.findFoldersNameContains(nameWord(rest)))
     .filter((f) => {
       const n = String(f.name || '').toLowerCase();
-      return m ? n.startsWith(m[1]) && ` ${streetKey(n.slice(m[1].length))} `.includes(` ${want} `) && !/^\d/.test(n.slice(m[1].length)) : n.startsWith(street.toLowerCase());
+      return m ? n.startsWith(m[1]) && ` ${streetKey(n.slice(m[1].length).replace(DIR, ' '))} `.includes(` ${want} `) && !/^\d/.test(n.slice(m[1].length)) : n.startsWith(street.toLowerCase());
     });
   const seen = [];
   for (const f of folders) {
