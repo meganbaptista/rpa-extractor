@@ -534,6 +534,14 @@ async function finish(ctx) {
         inReplyTo: job.source.rfcMessageId || '',
       });
       effects.draft = (draft && draft.id) || 'created'; await saveEffects();
+      // PART 1 (2026-12-02): what Keeva drafted, kept for the comparison with what is actually sent. Never in the way.
+      try {
+        const rec = require('./draft-record').buildRecord({
+          jobId: job.id, address, threadId: job.source.threadId || '', draftId: (draft && draft.id) || '',
+          body: payload.chase_email_body || '', composed: payload.email_record || {},
+        });
+        await store.setJSON(`learn/draft/${job.id}`, rec);
+      } catch (err) { ctx.log(`draft record not saved: ${err.message}`); }
     }
     // And into Keeva, the record the team can see when the email snags (keeva-audit). Never in the way.
     if (!effects.keeva) {

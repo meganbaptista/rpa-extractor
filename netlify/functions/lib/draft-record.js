@@ -1,0 +1,180 @@
+// netlify/functions/lib/draft-record.js
+//
+// LEARNING FROM WHAT WAS SENT (Megan, 2026-12-02: "Make the disclosure audit
+// learn from corrections instead of relying on Megan to relay them").
+//
+// Part 1, the record: what Keeva drafted, saved when the draft is made, keyed by
+// the job (and the Gmail thread / draft): the body, every bullet with its item
+// code, topic and bucket (must ask / glance / held back), the auto-resolved
+// list, and whether the writer or the backup wording was used.
+//
+// Part 2, the comparison: the reply actually sent in that thread, read the same
+// way, compared per item code: DELETED, ADDED (or "unmatched" when it names no
+// code), REWORDED, UNCHANGED. Every difference becomes a "learned correction",
+// status "pending". Nothing is applied: a rule only exists after Megan approves.
+//
+// Pure (no I/O): the scheduled function and the tests feed it text.
+
+const FORMS = ['TDS', 'SPQ', 'FHDS', 'SOLAR', 'AVID', 'ESD', 'LPD', 'WCMD', 'WHSD', 'SFLS', 'NHD', 'DIA', 'SBSA', 'MCA', 'TOA', 'ADM', 'AEA', 'RCSD-S', 'BIA'];
+const FORM_RX = new RegExp(`\\b(${FORMS.join('|').replace(/-/g, '\\-')})\\b`, 'i');
+
+const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+const lc = (s) => norm(s).toLowerCase();
+
+/** The email body only: the red summary box and the quoted history are cut. */
+function bodyOnly(text) {
+  let t = String(text || '');
+  const cut = t.lastIndexOf('delete through here');
+  if (cut >= 0) t = t.slice(t.indexOf('\n', cut) + 1);
+  const quote = t.search(/^\s*On .+wrote:\s*$|^\s*-{2,}\s*Original Message|^\s*>+/m);
+  if (quote > 0) t = t.slice(0, quote);
+  return t;
+}
+
+/**
+ * The item codes a line names: "SPQ 7C", "TDS II A", "TDS Section I",
+ * "FHDS 2C(4)", "2C (4) - (6)" (a range: 2C(4), 2C(5), 2C(6)), "TDS C7", "APN",
+ * "seller signature". A code with no form takes the heading's form ("SPQ:").
+ */
+function codesIn(line, headingForm = '', whole = false) {
+  const text = norm(line).replace(/^[-*•●]\s*/, '');
+  const form = ((text.match(FORM_RX) || [])[1] || headingForm || '').toUpperCase();
+  const out = new Set();
+  const add = (item) => out.add(`${form ? `${form} ` : ''}${item}`.toUpperCase().replace(/\s+/g, ' ').trim());
+  // "2C (4) - (6), (11), (12)": every sub-item in the run.
+  const run = text.match(/\b(\d{1,2}[A-Z])\s*\((\d+)\)((?:\s*(?:-|,|and|to)\s*\(\d+\))*)/i);
+  if (run) {
+    const nums = [Number(run[2])];
+    const tail = run[3] || '';
+    const parts = tail.match(/(-|,|and|to)\s*\((\d+)\)/gi) || [];
+    for (const p of parts) {
+      const n = Number(p.match(/\((\d+)\)/)[1]);
+      if (/^-|^to/i.test(p.trim())) { for (let k = nums[nums.length - 1] + 1; k <= n; k++) nums.push(k); } else nums.push(n);
+    }
+    for (const n of nums) add(`${run[1].toUpperCase()}(${n})`);
+  }
+  // The codes a bullet is ABOUT sit before its first colon; a glance or held line is read whole (its label is "FHDS Section 3").
+  const lead = whole ? text : text.split(/[:;]|\s[-–]\s/)[0];
+  for (const m of lead.matchAll(/\bSection\s+([IVX]+|\d)\b/gi)) add(`SECTION ${m[1].toUpperCase()}`);
+  for (const m of lead.matchAll(/\b(II|III|IV)\s+([A-D])\b/g)) add(`${m[1]} ${m[2]}`);
+  for (const m of lead.matchAll(/\b(\d{1,2}[A-Z](?:\(\d+\))?)(?![A-Za-z])/g)) if (!run || !m[1].startsWith(run[1])) add(m[1].replace(/\s+/g, ''));
+  for (const m of lead.matchAll(/\b([A-C]\d{1,2})\b/g)) add(m[1]);
+  if (/\bAPN\b|parcel number/i.test(lead)) add('APN');
+  if (/\bsignature\b|\bsign(?:ed)?\b/i.test(lead) && !out.size) add('SELLER SIGNATURE');
+  return [...out];
+}
+
+const HEADING = /^\s*(?:\*\*([^*]+)\*\*|([A-Za-z][A-Za-z &/()-]{1,40}):?)\s*$/;
+const BULLET = /^\s*(?:[-*•●]|\d+[.)])\s+/;
+
+/**
+ * An email's checklist: headings and bullets. Each bullet: its text, its topic
+ * heading, and the item codes it names (a "Still outstanding" bullet names a
+ * form, kept as FORM:<name>).
+ */
+function parseEmail(text) {
+  const lines = bodyOnly(text).split('\n');
+  let topic = '';
+  let topicForm = '';
+  const bullets = [];
+  for (const raw of lines) {
+    const line = raw.replace(/ /g, ' ');
+    if (!line.trim()) continue;
+    if (BULLET.test(line)) {
+      const t = norm(line.replace(BULLET, ''));
+      let codes = codesIn(t, topicForm);
+      if (!codes.length && /outstanding|missing|still need|forms?/i.test(topic)) codes = [`FORM:${t.replace(/\s*\([^)]*\)\s*$/, '').toUpperCase()}`];
+      bullets.push({ text: t, topic, codes });
+      continue;
+    }
+    const h = line.match(HEADING);
+    if (h && !/^(hi|hello|thanks|thank you|megan)\b/i.test(norm(h[1] || h[2]))) {
+      topic = norm(h[1] || h[2]).replace(/:$/, '');
+      topicForm = ((topic.match(FORM_RX) || [])[1] || '').toUpperCase();
+    }
+  }
+  return { bullets };
+}
+
+/**
+ * PART 1: the record of what Keeva drafted. `composed` is lib/email-triage's
+ * composeEmail result (topics, glance, held, auto, written); `body` the drafted
+ * text. Buckets come from where each item landed.
+ */
+function buildRecord({ jobId, address, threadId = '', draftId = '', body, composed, createdAt = Date.now() }) {
+  const parsed = parseEmail(body);
+  const byRef = (h) => {
+    const form = ((String(h.item || '').match(FORM_RX) || [])[1] || '').toUpperCase();
+    return { item: h.item, why: h.why, detail: h.detail || '', codes: [...new Set([...codesIn(h.item), ...codesIn(`${h.item} ${h.why || ''} ${h.detail || ''}`, form, true)])] };
+  };
+  return {
+    jobId, address, threadId, draftId, createdAt,
+    writer: composed && composed.written === false ? 'backup' : 'writer',
+    body: bodyOnly(body).trim(),
+    bullets: parsed.bullets.map((b) => ({ ...b, bucket: 'must ask' })),
+    glance: ((composed && composed.glance) || []).map(byRef),
+    held: ((composed && composed.held) || []).map(byRef),
+    auto: ((composed && composed.auto) || []).map(byRef),
+    compared: null,
+  };
+}
+
+/** Rough word overlap, 0..1: "meaningfully different" is under 0.5. */
+function similarity(a, b) {
+  const words = (s) => new Set(lc(s).replace(/[^a-z0-9() ]/g, ' ').split(' ').filter((w) => w.length > 2));
+  const A = words(a); const B = words(b);
+  if (!A.size || !B.size) return 0;
+  let same = 0;
+  for (const w of A) if (B.has(w)) same++;
+  return same / Math.max(A.size, B.size);
+}
+
+const sameCode = (a, b) => {
+  if (a === b) return true;
+  // "SPQ 7C" vs "7C" (no form on one side), "FORM:TRUST ADVISORY" vs "FORM:TRUST ADVISORY (ATTACHED)".
+  const strip = (c) => c.replace(/^(?:[A-Z-]+\s)(?=\S)/, '');
+  if (a.startsWith('FORM:') || b.startsWith('FORM:')) return a.startsWith('FORM:') && b.startsWith('FORM:') && (a.includes(b.slice(5)) || b.includes(a.slice(5)));
+  return strip(a) === strip(b) && (!/\s/.test(a) || !/\s/.test(b));
+};
+
+/**
+ * PART 2: compare the record with the sent email. Returns { corrections, summary }.
+ * Each correction: { deal, jobId, code, type, draftText, sentText, bucket, status: 'pending' }.
+ */
+function compare(record, sentText) {
+  const sent = parseEmail(sentText).bullets;
+  const out = [];
+  const used = new Set();
+  // An FHDS item belongs to its section: "FHDS 2C(4)" is in "FHDS Section 2" (the held line names the section only).
+  const sectionOf = (code) => { const m = code.match(/^FHDS (\d)/); return m ? `FHDS SECTION ${['', 'I', 'II', 'III'][Number(m[1])] || m[1]}` : ''; };
+  const inList = (list, code) => (list || []).some((h) => h.codes.some((c) => sameCode(c, code) || (sectionOf(code) && (c === sectionOf(code) || c === sectionOf(code).replace(/SECTION [IV]+$/, `SECTION ${code.match(/^FHDS (\d)/)[1]}`)))));
+  const bucketOf = (code) => {
+    for (const [name, list] of [['glance', record.glance], ['held back', record.held], ['auto-resolved', record.auto]]) {
+      if (inList(list, code)) return name;
+    }
+    return 'not in the draft';
+  };
+  for (const b of record.bullets) {
+    const codes = b.codes.length ? b.codes : [`TEXT:${lc(b.text).slice(0, 40)}`];
+    for (const code of codes) {
+      const hit = sent.findIndex((s, i) => s.codes.some((c) => sameCode(c, code)) && (!used.has(i) || s.codes.length > 1));
+      if (hit < 0) { out.push({ code, type: 'DELETED', draftText: b.text, sentText: '', bucket: b.bucket }); continue; }
+      used.add(hit);
+      const sim = similarity(b.text, sent[hit].text);
+      out.push({ code, type: sim < 0.5 ? 'REWORDED' : 'UNCHANGED', draftText: b.text, sentText: sent[hit].text, bucket: b.bucket });
+    }
+  }
+  sent.forEach((s, i) => {
+    if (used.has(i)) return;
+    if (!s.codes.length) { out.push({ code: 'unmatched', type: 'ADDED', draftText: '', sentText: s.text, bucket: 'not in the draft' }); return; }
+    for (const code of s.codes) {
+      if (record.bullets.some((b) => b.codes.some((c) => sameCode(c, code)))) continue;
+      out.push({ code, type: 'ADDED', draftText: '', sentText: s.text, bucket: bucketOf(code) });
+    }
+  });
+  const corrections = out.filter((c) => c.type !== 'UNCHANGED').map((c) => ({ deal: record.address, jobId: record.jobId, ...c, status: 'pending' }));
+  const count = (t) => out.filter((c) => c.type === t).length;
+  return { corrections, all: out, summary: { unchanged: count('UNCHANGED'), reworded: count('REWORDED'), deleted: count('DELETED'), added: count('ADDED') } };
+}
+
+module.exports = { buildRecord, parseEmail, codesIn, compare, similarity, bodyOnly };

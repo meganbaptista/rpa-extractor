@@ -5274,6 +5274,8 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     // What the approved rules settled without a person (Megan, 2026-12-02, on trial), with the reason: the saved record.
     auto_resolved_lines: composed.autoLines.join('\n'),
     auto_resolved_count: composed.auto.length,
+    // For the draft record (lib/draft-record, 2026-12-02): where every item landed, kept with the draft so a sent reply can be compared later.
+    email_record: { written: composed.written, glance: composed.glance, held: composed.held, auto: composed.auto },
     attachments_not_in_package: composed.attachments,
     // Items that need a human decision (Needs a human glance): tracked per run (step 4).
     human_decision_count: composed.glance.length,

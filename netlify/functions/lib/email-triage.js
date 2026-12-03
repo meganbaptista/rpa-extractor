@@ -129,8 +129,8 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [], auto
     seen.add(key);
     const [b, why] = bucketOf(f);
     if (b === 'must') must.push(f);
-    else if (b === 'auto') auto.push({ item: ref(f) || 'Item', why });
-    else held.push({ item: ref(f) || 'Item', why });
+    else if (b === 'auto') auto.push({ item: ref(f) || 'Item', why, detail: String(f.reason || '').trim() });
+    else held.push({ item: ref(f) || 'Item', why, detail: String(f.reason || '').trim() });
   }
   // What the audit already routed to the check list: a glance when it asks a person to check, else held.
   const sheets = new Map();

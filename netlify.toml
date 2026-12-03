@@ -30,3 +30,9 @@
 # off). See netlify/functions/lib/intake-job.js.
 [functions."disclosure-intake-job-poller"]
   schedule = "*/2 * * * *"
+
+# Learning from sent replies (2026-12-02): once a day, every saved draft at least
+# 24 hours old is compared with the reply actually sent in its thread; the
+# differences are saved as pending corrections. Reads Gmail only, sends nothing.
+[functions."learn-compare"]
+  schedule = "0 15 * * *"
