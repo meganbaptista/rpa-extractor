@@ -137,14 +137,20 @@ function buildInput({ subject, from, bodyText, newestText, sideHint, tagLean, la
   ].filter((l) => l != null).join('\n');
 }
 
-async function callClassifier(system, tool, userText, note = '', attempt = 0) {
+// `model` is only ever set by the model test (classifier-model-test-background):
+// live routing passes nothing and gets cfg.CLASSIFIER.model with the same
+// request as before. A test model may think by default, and some models refuse
+// a forced tool while thinking, so a test model gets more room to answer and,
+// if the forced tool is refused, is asked again with tool_choice auto.
+async function callClassifier(system, tool, userText, note = '', attempt = 0, model = null, autoChoice = false) {
   const MAX_RETRIES = 4;
+  const useModel = model || cfg.CLASSIFIER.model;
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error('ANTHROPIC_API_KEY env var not set');
 
   const body = {
-    model: cfg.CLASSIFIER.model,
-    max_tokens: 1024,
+    model: useModel,
+    max_tokens: model ? 4096 : 1024,
     // Prompt caching: the rulebook system prompt is identical on every call, so
     // mark it cacheable. The breakpoint on the system block caches the static
     // prefix (tool schema + rulebook); only the per-email body pays full price.
@@ -159,7 +165,7 @@ async function callClassifier(system, tool, userText, note = '', attempt = 0) {
     // input either way, so routing cannot change.
     system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral', ttl: '1h' } }],
     tools: [tool],
-    tool_choice: { type: 'tool', name: tool.name },
+    tool_choice: autoChoice ? { type: 'auto' } : { type: 'tool', name: tool.name },
     messages: [{ role: 'user', content: userText }],
   };
 
@@ -174,16 +180,21 @@ async function callClassifier(system, tool, userText, note = '', attempt = 0) {
     const delay = retryAfter ? Math.min(parseFloat(retryAfter) * 1000, 30000) : Math.min(1000 * Math.pow(2, attempt), 30000);
     console.log(`[person-classifier] ${response.status}, retrying in ${delay}ms (${attempt + 1}/${MAX_RETRIES})`);
     await sleep(delay);
-    return callClassifier(system, tool, userText, note, attempt + 1);
+    return callClassifier(system, tool, userText, note, attempt + 1, model, autoChoice);
+  }
+  if (model && !autoChoice && response.status === 400) {
+    const text = await response.text();
+    if (/tool_choice/i.test(text)) return callClassifier(system, tool, userText, note, attempt, model, true);
+    throw new Error(`person-classifier API error 400: ${text}`);
   }
   if (!response.ok) throw new Error(`person-classifier API error ${response.status}: ${await response.text()}`);
 
   const data = await response.json();
-  await usageLog.logUsage({ fn: 'person-classifier', model: cfg.CLASSIFIER.model, effort: cfg.CLASSIFIER.effort, usage: data.usage, note });
+  await usageLog.logUsage({ fn: 'person-classifier', model: useModel, effort: model ? '' : cfg.CLASSIFIER.effort, usage: data.usage, note });
 
   const toolUse = (data.content || []).find((b) => b.type === 'tool_use' && b.name === tool.name);
-  if (!toolUse) throw new Error('person-classifier returned no tool_use block');
-  return toolUse.input;
+  if (!toolUse) throw new Error(`person-classifier returned no tool_use block (stop: ${data.stop_reason})`);
+  return model ? { ...toolUse.input, _usage: data.usage, _autoChoice: autoChoice } : toolUse.input;
 }
 
 // Resolve an assignee to the Gmail label(s) it applies. A roster name yields one
@@ -216,7 +227,7 @@ function resolveLabels(assignee, roster, pairs) {
 // Returns { assignee, person, personLabels, noTag, unsure, side, confidence, reason }.
 // `personLabels` holds 0, 1, or (for a pair) 2 Gmail labels — the router applies
 // them all; an empty array means "no person label" (NO_TAG / UNSURE / unresolved).
-async function classify(message, { roster = cfg.ROSTER, pairs = cfg.PAIRS, side = null, tagLean = null, labelHints = null, note = '' } = {}) {
+async function classify(message, { roster = cfg.ROSTER, pairs = cfg.PAIRS, side = null, tagLean = null, labelHints = null, note = '', model = null } = {}) {
   if (!Array.isArray(roster) || roster.length === 0) {
     return { assignee: UNSURE, person: null, personLabels: [], noTag: false, unsure: true, side: side || 'unknown', confidence: 0, reason: 'roster is empty' };
   }
@@ -228,11 +239,15 @@ async function classify(message, { roster = cfg.ROSTER, pairs = cfg.PAIRS, side 
     buildTool(roster, pairList),
     userText,
     note || `msg ${message.id || '?'}`,
+    0,
+    model,
   );
 
   const assignee = out.assignee || UNSURE;
   const { name, labels } = resolveLabels(assignee, roster, pairList);
+  const testOnly = model ? { model, usage: out._usage, autoChoice: out._autoChoice } : {};
   return {
+    ...testOnly,
     assignee,
     person: name,
     personLabels: labels,
