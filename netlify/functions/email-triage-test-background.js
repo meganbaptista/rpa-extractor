@@ -74,6 +74,7 @@ exports.handler = async (event) => {
     await store.setJSON(`test/progress/${jobId || 'none'}`, trail).catch(() => undefined);
   };
   await mark(`started (job ${jobId || 'none'}, nonce ${nonce ? 'given' : 'missing'})`);
+  require('./lib/usage-log').resetRunCost();
   let job = null;
   try {
     job = jobId ? await store.get(`job/${jobId}`, { type: 'json', consistency: 'strong' }) : null;
@@ -127,6 +128,8 @@ exports.handler = async (event) => {
       await mark('review done');
     }
     await steps.run('finish', ctx);
+    const c = require('./lib/usage-log').runCost();
+    await mark(`cost: $${c.usd.toFixed(2)} over ${c.calls} AI call(s), ${c.input} input and ${c.output} output tokens`);
     await mark(`done: test draft made for ${TEST_RECIPIENT}`);
   } catch (err) {
     await mark(`FAILED: ${err && err.stack ? err.stack.split('\n').slice(0, 5).join(' | ') : err}`);

@@ -132,7 +132,22 @@ function estimateCost(model, u) {
 // Append one row for a single Claude call. Never throws — a ledger failure must
 // not fail the pipeline. No-op (returns false) when unconfigured.
 // opts: { fn, model, usage, effort?, note? }
+/*
+  THIS INVOCATION'S RUNNING TOTAL (Megan, 2026-12-03: "show the cost per run
+  with sharper scans on versus off"). Every priced call adds to it, whether or
+  not the sheet is configured; a trial resets it at its start and reports it at
+  its end. One invocation runs at a time per container, so the total is that run's.
+*/
+const RUN = { usd: 0, calls: 0, input: 0, output: 0 };
+function resetRunCost() { RUN.usd = 0; RUN.calls = 0; RUN.input = 0; RUN.output = 0; }
+function runCost() { return { usd: Math.round(RUN.usd * 100) / 100, calls: RUN.calls, input: RUN.input, output: RUN.output }; }
+
 async function logUsage({ fn, model, usage, effort = '', note = '' } = {}) {
+  if (usage && typeof usage === 'object') {
+    RUN.usd += estimateCost(model, usage); RUN.calls += 1;
+    RUN.input += (usage.input_tokens || 0) + (usage.cache_read_input_tokens || 0) + (usage.cache_creation_input_tokens || 0);
+    RUN.output += usage.output_tokens || 0;
+  }
   try {
     const sheetId = process.env.USAGE_SHEET_ID;
     if (!sheetId) return false;                 // inert until configured
@@ -174,4 +189,4 @@ async function logUsage({ fn, model, usage, effort = '', note = '' } = {}) {
   }
 }
 
-module.exports = { logUsage, estimateCost };
+module.exports = { logUsage, estimateCost, resetRunCost, runCost };
