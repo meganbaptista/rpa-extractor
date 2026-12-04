@@ -359,15 +359,18 @@ function aduHeaderBox(f) {
   had no explanation, and the email asked for it. A "no explanation" flag on an
   item the review also found explained on an addendum is dropped.
 
-  C. SPQ 7F, AS THE FORM READS (Megan, 2026-11-24, with the form: Notes 1 and 2
-  apply only "If yes to F(1)"):
-  - 7F Yes with F(1) No: nothing to ask;
-    - a date inside the 7F explanation is never questioned ("purchased 12/3/2026"
-    after an 11/5/2026 signing: a typo, not a chase);
-    - Note 2's permit copies are there when the package holds a permits file
-      (Winnetka sent "Permits.pdf" and was still asked for copies).
-  Notes 1 and 2 themselves, when F(1) is Yes, are still asked.
+  C. WHAT THE FORM SAYS IS OWED (Megan, 2026-11-24, with the form; made general
+  2026-12-03, group 2):
+    - a follow-up the form prints as applying only "If yes to" a sub-question
+      is not owed when that sub-question is No (lib/form-conditions: SPQ 7F's
+      Notes 1 and 2 apply only "If yes to F(1)"); when it is Yes they are asked;
+    - a date in the seller's explanation said to fall after the form was signed
+      is a typo, not a chase ("purchased 12/3/2026" after an 11/5/2026 signing);
+    - permit copies count as sent when the package holds a permits document.
 */
+const { followUpNotOwed } = require('./form-conditions');
+// A date in the seller's own explanation said to fall after the form was signed: a typo, never a chase.
+const POST_DATED = /\bpost-?dated?\b|\bafter\b[^.;]{0,40}\b(?:sign(?:ed|ing|ature)?)\b|\bin\s+the\s+future\b|\bfuture\s+date\b/i;
 const keyOfItem = (f) => `${String((f && f.form) || '').trim().toUpperCase()}|${String((f && f.item) || '').replace(/\s+/g, '').toUpperCase()}`;
 /*
   A SPA HEATER ON THE SPQ IS THE TDS "HOT TUB/SPA" BOX (Megan, 2026-11-24,
@@ -420,11 +423,8 @@ function answeredElsewhere(flags, fileNames = []) {
     if (/^fhds$/i.test(String(f.form || '').trim()) && /^2\s*C\s*\(?\s*3\s*\)?$/i.test(String(f.item || '').trim()) && /gutter/i.test(why)) return false;
     if (/\bBHAA\b|buyers?['\u2019]?\s+home\s*owners?['\u2019]?\s+association\s+advisory/i.test(why)
       && !/\bdues\b|cc&?rs\b|\bprelim|hoa\s+(?:documents?|docs|statement|demand|certificate)|marked\s+yes|answered\s+yes|\bis\s+yes\b/i.test(why)) return false;
-    const is7F = /^spq$/i.test(String(f.form || '').trim()) && /^7\s*F\b/i.test(String(f.item || '').trim());
-    if (!is7F) return true;
-    const item = String(f.item || '').replace(/\s+/g, '').toUpperCase();
-    if (item === '7F' && f.issue === 'yes_no_explanation' && /(?:follow-?up|F\s*\(1\)|7F\s*\(1\))[^.;]{0,90}\bmarked\s+No\b/i.test(why)) return false;
-    if (f.issue === 'explanation_unclear' && /\bdate\b|\bpost-?dates?\b|\bafter\b[^.;]{0,40}\bsign/i.test(why)) return false;
+    if (followUpNotOwed(f)) return false;
+    if (f.issue === 'explanation_unclear' && POST_DATED.test(why)) return false;
     if (permitsFile && f.issue === 'detail_incomplete' && /\bpermits?\b/i.test(why) && /cop(?:y|ies)|attach|provided/i.test(why)) return false;
     return true;
   });
