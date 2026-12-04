@@ -73,8 +73,6 @@ exports.handler = async function (event) {
   const facts = await store.get('meta/plain-facts', { type: 'json', consistency: 'strong' }).catch(() => null);
   intake.core.setPlainFacts({ identify: Boolean(facts && (facts.on || facts.identify)), review: Boolean(facts && (facts.on || facts.review)) });
   intake.core.setReviewPasses(0);   // real runs: the ANSWER_REVIEW_PASSES setting, never a trial's
-  const sharp = await store.get('meta/sharp-scans', { type: 'json', consistency: 'strong' }).catch(() => null);
-  intake.core.setSharpScans(Boolean(sharp && sharp.on));
 
   const ctx = {
     store,
