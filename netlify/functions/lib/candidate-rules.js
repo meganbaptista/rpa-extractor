@@ -13,7 +13,8 @@ const cfg = require('./routing-config');
 
 const CANDIDATES = {
   'counter-offers-allana': {
-    title: 'Counter offers and the offer as signed -> Allana; changes after acceptance stay Jill',
+    title: 'Counter offers and the offer as signed -> Allana; changes after acceptance stay Jill; '
+      + 'deadline and contingency changes never cleared',
     // Megan, 2026-12-04: "too much mail lands in Needs Attention". In the 30 days
     // to 12-04, of the Needs Attention emails a person later took by hand, every
     // Jill-guess that went to Allana was a counter offer or the unsigned RPA:
@@ -52,6 +53,18 @@ const CANDIDATES = {
         + 'a counter signed or executed. That is the contract being FORMED -> Allana. Jill owns '
         + 'changes made AFTER acceptance.',
     },
+    // Megan, 2026-12-04: "never clear an email that extends, postpones or changes a
+    // contingency, inspection or deadline, even if it asks nothing of us. Those go
+    // to Jill." (1635 N Ogden Dr, an inspection postponement, was cleared.)
+    notes: [
+      'NEVER CLEAR A DEADLINE CHANGE: an email that EXTENDS, POSTPONES, RESCHEDULES or CHANGES a '
+        + 'contingency, an inspection, or any deadline or timeline (e.g. "the inspection is pushed to '
+        + 'next week", "we will need more time on the loan contingency", "extensions to follow") goes '
+        + 'to JILL, even when it asks nothing of our team and even when it arrives as a loan or '
+        + 'status update. This overrides every no-tag rule. Booking a FIRST inspection with no '
+        + 'change to any date is still inspection scheduling (no tag). A change to the CLOSING date '
+        + 'stays Belle\'s.',
+    ],
     filter: 'jill-allana',
     // Message -> who really took it (their label was added by hand afterwards).
     // Always in the sample, and scored on the page. Megan, 2026-12-04: "BELLE has
@@ -72,6 +85,8 @@ const CANDIDATES = {
       // The first run of this rule moved all four to Allana.
       '1a166046ebd546eb': 'Belle', '1a16a1ca3acb5028': 'Belle', '1a17b7ae0fb68a49': 'Belle',
       '1a1a2ae2f0b7eccd': 'Belle',
+      // Inspection postponement, cleared in the 12-04 run: must come back Jill.
+      '1a1c805f17440d7b': 'Jill',
     },
   },
 
