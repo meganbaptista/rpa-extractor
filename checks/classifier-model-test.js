@@ -3,7 +3,9 @@
 // 1. Live routing (no model given) sends exactly the request it always did.
 // 2. A test model is sent its own id, more room, and falls back to tool_choice auto on a 400.
 // 3. testOne strips routing-added labels, asks every model the same input, and reads the team's labels.
-// 4. judge() scores right / sent-wrong / cleared-wrong / human / unlabelled.
+// 4. A RULE test: only the candidate column sees the candidate rule; live never does;
+//    the sample takes the known cases first, then only matching emails.
+// 5. Scoring is against the first column (today's routing), not thread labels.
 process.env.ANTHROPIC_API_KEY = 'test';
 const assert = require('assert');
 // In-memory Blobs, installed before any function module loads.
@@ -76,21 +78,71 @@ const msg = { id: 'm1', threadId: 't1', headers: { subject: 'Re: escrow docs', f
   assert.ok(!/usually\s+(Belle|Jill|Ethan|Edelyn|Allana|Megan|Lovely)\b.*Needs Attention/.test([...userTexts][0]));
   console.log('PASS testOne: thread already assigned still reaches the classifier, all models get identical input, team label read');
 
-  // 4. judge.
-  const { judge, steadyCost } = require(fns + 'classifier-model-test')._internal;
-  const J = (assignee, confidence, truth) => judge({ ok: true, assignee, person: ROSTER.some((p) => p.name === assignee) ? assignee : null, confidence }, truth, 0.7);
-  assert.strictEqual(J(P1.name, 0.9, [P1.name]), 'right');
-  assert.strictEqual(J(P1.name, 0.9, [P2.name, P1.name]), 'right');
-  assert.strictEqual(J(P2.name, 0.9, [P1.name]), 'sent-wrong');
-  assert.strictEqual(J('NO_TAG', 0.9, [P1.name]), 'cleared-wrong');
-  assert.strictEqual(J(P2.name, 0.5, [P1.name]), 'human');
-  assert.strictEqual(J('UNSURE', 0.9, [P1.name]), 'human');
-  assert.strictEqual(J(P1.name, 0.9, []), 'unlabelled');
-  assert.strictEqual(judge({ ok: false }, [], 0.7), 'error');
+  // 4. Rule test.
+  const candidates = require(fns + 'lib/candidate-rules');
+  const [candId, cand] = Object.entries(candidates.CANDIDATES)[0];
+  const marker = Object.values(cand.roster)[0].trim().slice(0, 40);
+  sent.length = 0;
+  const ruleRun = { id: 'rr', baseline: cfg.CLASSIFIER.model, models: [], variants: [
+    { label: 'current', model: cfg.CLASSIFIER.model }, { label: 'again', model: cfg.CLASSIFIER.model },
+    { label: 'new', model: cfg.CLASSIFIER.model, candidate: candId }] };
+  const rr = await bg._internal.testOne({ messageId: 'm1', subject: 's' }, ruleRun, labels);
+  assert.deepStrictEqual(rr.answers.map((a) => a.label), ['current', 'again', 'new']);
+  assert.deepStrictEqual(sent.map((x) => x.system[0].text.includes(marker)), [false, false, true]);
+  assert.strictEqual(new Set(sent.map((x) => x.messages[0].content)).size, 1, 'same email input for every column');
+  sent.length = 0;
+  await pc.classify(msg, {});
+  assert.ok(!sent[0].system[0].text.includes(marker), 'live routing never sees the candidate rule');
+  const fs = require('fs'); const path = require('path');
+  const libDir = path.join(__dirname, '../netlify/functions/lib');
+  const users = fs.readdirSync(path.join(__dirname, '../netlify/functions')).concat(fs.readdirSync(libDir).map((f) => 'lib/' + f))
+    .filter((f) => f.endsWith('.js') && /candidate-rules/.test(fs.readFileSync(path.join(__dirname, '../netlify/functions', f), 'utf8')))
+    .filter((f) => f !== 'lib/candidate-rules.js');
+  assert.deepStrictEqual(users.sort(), ['classifier-model-test-background.js', 'classifier-model-test.js'], users.join());
+  sent.length = 0;
+  console.log('PASS rule test: only the candidate column gets the new rule; live routing and the router never load it');
+
+  // Sample: known cases first, then only emails the filter keeps, one per thread.
+  const today = new Date().toISOString().slice(0, 10);
+  const shadow = (id, extra) => MEM.set(`${today}/${id}`, JSON.stringify({ mode: 'live', messageId: id, threadId: 't-' + id, at: today, subject: 'x', from: 'y', classifier: { assignee: 'Belle', confidence: 0.9 }, ...extra }));
+  const knownId = Object.keys(cand.mustInclude)[0];
+  shadow(knownId, {});
+  shadow('jill1', { classifier: { assignee: 'Jill', confidence: 0.55 } });
+  shadow('counter1', { subject: 'Re: SCO 1 needs buyer signature' });
+  shadow('belle1', {});
+  shadow('belle2', {});
+  const smp = await bg._internal.drawSample(10, 2, { filter: cand.filter, include: Object.keys(cand.mustInclude) });
+  assert.deepStrictEqual(smp.map((x) => x.messageId).sort(), [knownId, 'jill1', 'counter1'].sort());
+  assert.strictEqual(smp[0].messageId, knownId);
+  for (const k of [...MEM.keys()]) if (k.startsWith(today + '/')) MEM.delete(k);
+  console.log('PASS rule sample: known cases first, then only Jill/Allana or counter-offer emails');
+
+  // 5. Scoring against the first column.
+  const { action, compare, steadyCost, report } = require(fns + 'classifier-model-test')._internal;
+  const A = (assignee, confidence) => action({ ok: true, assignee, confidence }, 0.7);
+  assert.strictEqual(A(P1.name, 0.9), P1.name);
+  assert.strictEqual(A(P1.name, 0.55), 'HUMAN');
+  assert.strictEqual(A('UNSURE', 0.9), 'HUMAN');
+  assert.strictEqual(A('NO_TAG', 0.9), 'NO_TAG');
+  assert.strictEqual(action({ ok: false }, 0.7), 'error');
+  assert.strictEqual(compare('Jill', 'Jill'), 'same');
+  assert.strictEqual(compare('Jill', 'Allana'), 'otherPerson');
+  assert.strictEqual(compare('Jill', 'HUMAN'), 'toHuman');
+  assert.strictEqual(compare('HUMAN', 'Allana'), 'fromHuman');
+  assert.strictEqual(compare('Jill', 'NO_TAG'), 'nowCleared');
+  assert.strictEqual(compare('NO_TAG', 'Jill'), 'nowPerson');
+  const ans = (assignee, confidence) => ({ ok: true, assignee, confidence, reason: 'r' });
+  const html = report({ id: 'x', status: 'done', candidate: candId, days: 45, n: 2, variants: ruleRun.variants, sample: [knownId, 'z'] }, [
+    { messageId: knownId, subject: 'known one', answers: [ans('Jill', 0.55), ans('Jill', 0.55), ans(cand.mustInclude[knownId], 0.9)] },
+    { messageId: 'z', subject: 'other', answers: [ans('Jill', 0.9), ans('Jill', 0.9), ans('Jill', 0.9)] },
+  ]);
+  assert.ok(html.includes('0 of 1') && html.includes('1 of 1'), 'known cases scored per column');
+  assert.ok(html.includes('HUMAN -&gt; ' + cand.mustInclude[knownId]), 'changes listed');
+  assert.ok(!html.includes('>other<'), 'an email every column agrees on is not listed');
   const opus = steadyCost('claude-opus-4-8', { input_tokens: 1000, output_tokens: 200, cache_read_input_tokens: 8000 });
   const h55 = steadyCost('claude-haiku-5-5', { input_tokens: 1000, output_tokens: 200, cache_creation_input_tokens: 8000 });
   assert.ok(Math.abs(opus - 0.014) < 0.0002, opus); assert.ok(h55 < opus / 40, h55);
-  console.log('PASS scoring and cost per email');
+  console.log('PASS scoring against today\'s routing, known cases, and cost per email');
   // 5. THE LOCK on the page.
   const page = require(fns + 'classifier-model-test').handler;
   const SECRET_SUBJECT = 'Re: private escrow subject';
@@ -144,6 +196,16 @@ const msg = { id: 'm1', threadId: 't1', headers: { subject: 'Re: escrow docs', f
   r = await call({ cookie, method: 'POST', body: 'action=start&n=50' });
   assert.strictEqual(r.statusCode, 303); assert.strictEqual(starts(), 2); assert.strictEqual(fetched, 1);
   console.log('PASS a link (GET ?start=1) never starts a run; only the logged-in POST button does');
+  for (const k of [...MEM.keys()]) if (k.startsWith('run/') && k !== 'run/r1') { const x = JSON.parse(MEM.get(k)); x.status = 'done'; MEM.set(k, JSON.stringify(x)); }
+  r = await call({ cookie });
+  assert.ok(r.body.includes('name="candidate"'), 'the rule-test button is on the page');
+  r = await call({ cookie, method: 'POST', body: `action=start&candidate=${encodeURIComponent(candId)}&n=50&days=45` });
+  assert.strictEqual(r.statusCode, 303); assert.strictEqual(fetched, 2);
+  const newest = JSON.parse(MEM.get(`run/${decodeURIComponent(r.headers.location.split('run=')[1])}`));
+  assert.strictEqual(newest.candidate, candId); assert.strictEqual(newest.variants.length, 3);
+  assert.strictEqual(newest.variants[2].candidate, candId); assert.ok(!newest.variants[0].candidate && !newest.variants[1].candidate);
+  assert.deepStrictEqual(newest.include, Object.keys(cand.mustInclude)); assert.strictEqual(newest.filter, cand.filter);
+  console.log('PASS the rule-test button starts a 3-column run (current, again, new rule) with the known cases');
 
   // The background function refuses anything without the run's nonce.
   const bgh = require(fns + 'classifier-model-test-background').handler;

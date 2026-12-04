@@ -9,9 +9,10 @@
 //      per thread, last 30 days) from the router's shadow log.
 //   2. For each one, rebuilds the classifier's input the way the router does
 //      (side, label hints, attachments), and asks the current model AND each
-//      test model the same question on byte-identical input.
-//   3. Saves each answer beside what the team's labels on the thread say now
-//      (the labels after any human fix), for the page to score.
+//      test model the same question on byte-identical input. A RULE test asks
+//      the current model with the current rulebook, again (noise), and with a
+//      candidate rule from lib/candidate-rules.js (never live).
+//   3. Saves each answer for the page to score against today's routing.
 //
 // SAFE: nothing in Gmail changes. The router runs with its classifier swapped
 // for the test, and its decision is thrown away (it never reaches the code
@@ -27,6 +28,7 @@ const gmail = require('./lib/gmail');
 const cfg = require('./lib/routing-config');
 const router = require('./lib/email-router');
 const personClassifier = require('./lib/person-classifier');
+const candidates = require('./lib/candidate-rules');
 
 const STORE = 'classifier-model-test';
 const SHADOW = 'email-router-shadow';
@@ -49,19 +51,38 @@ function shuffle(a) {
   return a;
 }
 
-/** Random emails the classifier really decided in the last `days` days, one per thread. */
-async function drawSample(n, days) {
+/**
+ * What each email is asked. A model run: today's model, then each test model.
+ * A rule run (run.variants set by the page): today's model on the current
+ * rulebook, the same again (how much Opus changes its mind by itself), and the
+ * same model with a candidate rule from lib/candidate-rules.js.
+ */
+function variantsOf(run) {
+  if (Array.isArray(run.variants) && run.variants.length) return run.variants;
+  return [run.baseline, ...run.models].map((m) => ({ label: m, model: m }));
+}
+
+/**
+ * Random emails the classifier really decided in the last `days` days, one per
+ * thread. `include` message ids go first; `filter` (a lib/candidate-rules
+ * FILTERS name) narrows the rest.
+ */
+async function drawSample(n, days, { filter = null, include = [] } = {}) {
   const s = store(SHADOW);
   const now = Date.now();
   const dates = Array.from({ length: days }, (_, i) => utcDate(now - i * 86400000));
   const lists = await Promise.all(dates.map((d) => s.list({ prefix: `${d}/` }).catch(() => ({ blobs: [] }))));
-  const keys = shuffle(lists.flatMap((l) => (l.blobs || []).map((b) => b.key)));
+  const all = lists.flatMap((l) => (l.blobs || []).map((b) => b.key));
+  const wanted = new Set(include);
+  const keys = [...all.filter((k) => wanted.has(k.split('/').pop())), ...shuffle(all.filter((k) => !wanted.has(k.split('/').pop())))];
+  const keep = (filter && candidates.FILTERS[filter]) || (() => true);
   const picked = [];
   const threads = new Set();
   for (let i = 0; i < keys.length && picked.length < n; i += 200) {
     const recs = await Promise.all(keys.slice(i, i + 200).map((k) => s.get(k, { type: 'json' }).catch(() => null)));
     for (const r of recs) {
       if (!r || r.mode !== 'live' || !r.classifier || !r.messageId) continue;
+      if (!wanted.has(r.messageId) && !keep(r)) continue;
       if (r.threadId && threads.has(r.threadId)) continue;
       if (r.threadId) threads.add(r.threadId);
       picked.push({
@@ -106,11 +127,10 @@ async function testOne(item, run, allLabels) {
 
   let answers = null;
   const classify = async (msg, opts) => {
-    const models = [run.baseline, ...run.models];
-    const settled = await Promise.all(models.map((m) =>
-      personClassifier.classify(msg, { ...opts, model: m, note: `model-test ${run.id}` })
-        .then((r) => ({ model: m, ok: true, assignee: r.assignee, person: r.person, confidence: r.confidence, reason: r.reason, side: r.side, usage: r.usage || null, autoChoice: !!r.autoChoice }))
-        .catch((e) => ({ model: m, ok: false, error: String(e.message || e).slice(0, 300) }))));
+    const settled = await Promise.all(variantsOf(run).map((v) =>
+      personClassifier.classify(msg, { ...opts, ...(v.candidate ? { roster: candidates.rosterWith(v.candidate) } : {}), model: v.model, note: `model-test ${run.id}` })
+        .then((r) => ({ model: v.model, label: v.label, ok: true, assignee: r.assignee, person: r.person, confidence: r.confidence, reason: r.reason, side: r.side, usage: r.usage || null, autoChoice: !!r.autoChoice }))
+        .catch((e) => ({ model: v.model, label: v.label, ok: false, error: String(e.message || e).slice(0, 300) }))));
     answers = settled;
     const base = settled[0];
     if (!base.ok) throw new Error(`baseline failed: ${base.error}`);
@@ -145,7 +165,7 @@ exports.handler = async (event) => {
   try {
     if (!run.sample) {
       await save({ status: 'sampling' });
-      const sample = await drawSample(run.n, run.days);
+      const sample = await drawSample(run.n, run.days, { filter: run.filter, include: run.include || [] });
       await save({ sample: sample.map((x) => x.messageId), status: 'running' });
       await Promise.all(sample.map((x) => s.setJSON(`item/${runId}/${x.messageId}`, x)));
     }
@@ -183,4 +203,4 @@ exports.handler = async (event) => {
   return { statusCode: 202 };
 };
 
-module.exports._internal = { drawSample, testOne };
+module.exports._internal = { drawSample, testOne, variantsOf };
