@@ -18,11 +18,11 @@ ok('the real booklet is still skipped', I.isBlockedName("4 – Homeowner's Guide
 ok('booklet length unknown: skipped', I.isBlockedName('1 – Residential Environmental Hazards – 01_2011.pdf', 0), true);
 ok('an inspection is still skipped', I.isBlockedName('Home Inspection Report.pdf', 3), true);
 
-const c8 = (reason) => I.c8WithoutItsSubject({ form: 'TDS', item: 'C8', issue: 'answer_contradicts_package', reason });
+const c8 = (reason) => I.offItsSubject({ form: 'TDS', item: 'C8', issue: 'answer_contradicts_package', reason });
 ok('a leak is not C8', c8('SPQ 10A discloses garage water intrusion from the upper deck and an a/c unit leak'), true);
 ok('flooding is C8', c8('SPQ 10A discloses flooding in the backyard'), false);
 ok('drainage is C8', c8('SPQ 10A notes standing water and drainage toward the garage'), false);
-ok('other items untouched', I.c8WithoutItsSubject({ form: 'TDS', item: 'C9', issue: 'answer_contradicts_package', reason: 'a leak' }), false);
+ok('other items untouched', I.offItsSubject({ form: 'TDS', item: 'C9', issue: 'answer_contradicts_package', reason: 'a leak' }), false);
 
 // 3. The deal's side: a deal closing next year is on next year's tab ("it wasnt syncing any deals that close in 2027").
 const S = require('../netlify/functions/lib/deal-side.js')._internal;

@@ -111,4 +111,42 @@ function fhdsSection2BeyondAMark(f) {
   return f.issue !== 'unanswered';
 }
 
-module.exports = { fhdsSection2BeyondAMark, FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer };
+/*
+  WHAT AN ITEM ASKS ABOUT, AS THE FORM PRINTS IT (Megan, 2026-11-05 and 11-24
+  on TDS C8: "10A doesn't match what C8 is asking for", "I think C8 is more like
+  exterior grounds"; made general 2026-12-04, group 2). For each item here:
+    subject      the item's own subject: an ask to change its answer stands only
+                 when its evidence is about this;
+    elsewhere    what belongs to ANOTHER item (C8: water inside the house is SPQ
+                 10A's business). When an ask's reason mixes both, only the
+                 parts about the item's own subject are kept, so the line is
+                 written about that subject, never the other.
+  Data, read off the forms: add a line for another item the same way.
+*/
+const ITEM_SUBJECTS = [
+  {
+    form: 'TDS', item: 'C8', asks: 'flooding, drainage or grading problems (the exterior grounds)',
+    subject: /\b(flood\w*|drainage|drain(?:s|ing)?\s+(?:issue|problem|toward|into|onto)|grad(?:e|ing)\b|standing\s+water|ponding|pond(?:s|ed)?\b|run-?off|erosion|slope\s+(?:issue|problem|failure)|sump\s+pump)/i,
+    elsewhere: /\b(?:SPQ\s*)?10\s*A\b|water\s+intrusion|intrud\w*|leak\w*|into\s+the\s+(?:garage|house|home|basement|crawl\s*space)/i,
+  },
+];
+const subjectRule = (f) => f && ITEM_SUBJECTS.find((r) => r.form === String(f.form || '').trim().toUpperCase() && itemCode(r.form, r.item) === itemCode(f.form, f.item));
+
+/** An ask to change an item's answer whose evidence is not about that item's subject: not that item's ask. */
+function offItsSubject(f) {
+  const r = subjectRule(f);
+  return Boolean(r && f.issue === 'answer_contradicts_package' && !r.subject.test(`${f.reason || ''} ${f.document || ''}`));
+}
+
+/** A reason mixing the item's subject with another item's: keep only the parts about its own subject. */
+function keptToItsSubject(f) {
+  const r = subjectRule(f);
+  const reason = String((f && f.reason) || '');
+  if (!r || !r.elsewhere.test(reason)) return f;
+  const own = reason.split(/(?<=[.;])\s+|,\s+and\s+|\s+and\s+(?=(?:states|says|notes|discloses|the\s+\w+))/i)
+    .filter((part) => r.subject.test(part) && !r.elsewhere.test(part.replace(r.subject, '')));
+  if (!own.length) return f;
+  return { ...f, reason: `the seller discloses ${own.join('; ').replace(/^(?:the seller\s+)?(?:states|says|notes|discloses)\s+/i, '').trim()}` };
+}
+
+module.exports = { ITEM_SUBJECTS, offItsSubject, keptToItsSubject, fhdsSection2BeyondAMark, FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer };

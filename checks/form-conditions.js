@@ -79,4 +79,14 @@ ok('FHDS Section 2 only needs a mark: a cross-check between its lines or an expl
   assert.strictEqual(m(f('3C', 'answer_contradicts_package', 'two 3C options')), false, 'Section 3 is not this rule');
   assert.strictEqual(m({ form: 'SPQ', item: '2C(3)', issue: 'answer_contradicts_package' }), false, 'another form');
 });
+ok('what an item asks about is data, matched by item code: off-subject asks dropped, mixed reasons kept to the subject', () => {
+  const { offItsSubject, keptToItsSubject, ITEM_SUBJECTS } = require('../netlify/functions/lib/form-conditions');
+  assert.ok(ITEM_SUBJECTS.some((r) => r.form === 'TDS' && r.item === 'C8'));
+  const c8 = (item, reason) => ({ form: 'TDS', item, issue: 'answer_contradicts_package', reason });
+  assert.strictEqual(offItsSubject(c8('C 8', 'a pipe under the sink leaked last year')), true, 'however the item is written');
+  assert.strictEqual(offItsSubject(c8('C8', 'water ponds against the back wall after rain; drainage was regraded')), false, 'its own subject: kept');
+  assert.strictEqual(offItsSubject(c8('C9', 'a pipe leaked')), false, 'an item not in the table is never touched');
+  const kept = keptToItsSubject(c8('C8', 'the seller discloses water intrusion into the garage, and the drainage systems were corrected after the grading work.'));
+  assert.ok(/drainage/.test(kept.reason) && !/garage|intrusion/.test(kept.reason), kept.reason);
+});
 console.log(`\nall ${n} form-conditions checks pass`);

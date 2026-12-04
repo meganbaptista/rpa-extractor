@@ -3923,41 +3923,9 @@ function claimsPresentFormMissing(flag, presentCodes) {
   return '';
 }
 
-// TDS C8 ASKS ABOUT FLOODING, DRAINAGE OR GRADING, not every kind of water
-// (8855 St. Ives Drive, 2026-11-05: SPQ 10A's "garage from upper deck ... leaking
-// from a/c unit" was turned into "TDS C8: recommend revising to Yes", and Megan:
-// "10A doesn't match what C8 is asking for"). A leak through a deck, roof,
-// pipe or appliance is SPQ 10A's business, not C8's. A request to make C8 a
-// Yes stands only when its reason describes C8's own subject.
-const RX_C8_SUBJECT = /\b(flood\w*|drainage|drain(?:s|ing)?\s+(?:issue|problem|toward|into|onto)|grad(?:e|ing)\b|standing\s+water|ponding|pond(?:s|ed)?\b|run-?off|erosion|slope\s+(?:issue|problem|failure)|sump\s+pump)/i;
-function c8WithoutItsSubject(flag) {
-  if (!flag) return false;
-  const form = String(flag.form || '').toUpperCase();
-  const item = String(flag.item || '').toUpperCase().replace(/\s+/g, '');
-  if (form !== 'TDS' || item !== 'C8') return false;
-  if (flag.issue !== 'answer_contradicts_package') return false;
-  return !RX_C8_SUBJECT.test(`${flag.reason || ''} ${flag.document || ''}`);
-}
-
-/*
-  C8 IS THE EXTERIOR GROUNDS (Megan, 2026-11-24: "I wouldn't consider C8 to
-  match 10A, I think C8 is more like exterior grounds"). 100 Example Ave on 11/5:
-  the reason named BOTH the SPQ 10A water intrusion into the garage AND the
-  drainage corrections, passed on the word "drainage", and the email asked
-  about the garage water; she cut it. On 11/7 the same fact, worded as the
-  drainage corrections, she sent. A C8 reason that mixes the two keeps only
-  its grounds part, so the line is written about the lot, never the leak.
-*/
-const RX_INTERIOR_WATER = /\b(?:SPQ\s*)?10\s*A\b|water\s+intrusion|intrud\w*|leak\w*|into\s+the\s+(?:garage|house|home|basement|crawl\s*space)/i;
-function c8OnTheGrounds(flag) {
-  if (!flag || String(flag.form || '').toUpperCase() !== 'TDS' || String(flag.item || '').toUpperCase().replace(/\s+/g, '') !== 'C8') return flag;
-  const reason = String(flag.reason || '');
-  if (!RX_INTERIOR_WATER.test(reason)) return flag;
-  const grounds = reason.split(/(?<=[.;])\s+|,\s+and\s+|\s+and\s+(?=(?:states|says|notes|discloses|the\s+drainage))/i)
-    .filter((part) => RX_C8_SUBJECT.test(part) && !RX_INTERIOR_WATER.test(part.replace(RX_C8_SUBJECT, '')));
-  if (!grounds.length) return flag;
-  return { ...flag, reason: `the seller discloses ${grounds.join('; ').replace(/^(?:the seller\s+)?(?:states|says|notes|discloses)\s+/i, '').trim()}` };
-}
+// WHAT AN ITEM ASKS ABOUT (TDS C8: flooding, drainage, grading; never water inside the house) is data now:
+// lib/form-conditions ITEM_SUBJECTS, offItsSubject, keptToItsSubject (group 2, 2026-12-04).
+const { offItsSubject, keptToItsSubject } = require('./lib/form-conditions');
 
 function citesAnUnseenAttachment(flag) {
   if (!flag) return false;
@@ -4900,11 +4868,11 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
       return !code;
     })
     .filter((f) => {
-      const off = c8WithoutItsSubject(f);
-      if (off) console.log(`[disclosure-intake] ${address}: dropped "TDS C8": its reason is not flooding, drainage or grading (${String(f.reason || '').slice(0, 120)})`);
+      const off = offItsSubject(f);
+      if (off) console.log(`[disclosure-intake] ${address}: dropped "${f.form} ${f.item}": its reason is not about what that item asks (${String(f.reason || '').slice(0, 120)})`);
       return !off;
     })
-    .map(c8OnTheGrounds);
+    .map(keptToItsSubject);
   // A flag claiming a cited attachment is absent is a claim the review cannot
   // support (see citesAnUnseenAttachment). Retag before the filtering below so it
   // takes the VERIFY route instead of the chase email.
@@ -5486,12 +5454,12 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 // convention. Netlify only reads exports.handler, so this is inert in production -
 // and the vintage bands decide whether a disclosure counts at all, which is not a
 // thing to leave provable only by deploying and emailing a package at it.
-module.exports._internal = { readsAgree, itemCode, reviewFlagKey, unionReviewFlags, priorSalePages, applyTdsSectionIIIRule, c8WithoutItsSubject, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
+module.exports._internal = { offItsSubject, keptToItsSubject, readsAgree, itemCode, reviewFlagKey, unionReviewFlags, priorSalePages, applyTdsSectionIIIRule, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
 
 // The audit, for the job pipeline (lib/intake-job.js + disclosure-intake-job-*).
 // Same functions the handler below uses, so the two paths cannot drift.
 module.exports.core = {
-  QA_FORM_CODES, citesAnUnseenAttachment, c8OnTheGrounds, c8WithoutItsSubject,
+  QA_FORM_CODES, citesAnUnseenAttachment, offItsSubject, keptToItsSubject,
   loadDocuments, planBatches, identifyForms, reviewAnswers, combineIdentifyReview, historicalFormCodes,
   mergeBatchResults, reconcileAndCallback, sendCallback, pdfPageCount, mergeForms, renderPagesAsImages,
   pdfPageTexts, normalizeAddress, blobsConfig, STATE_STORE, CALLBACK_URL_ENV, EMPTY_KEY_ANSWERS,
