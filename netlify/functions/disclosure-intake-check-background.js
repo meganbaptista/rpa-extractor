@@ -3901,10 +3901,12 @@ const RX_SECTION_ITEM = /^\s*(?:section|paragraph)\b/i;
 // validateAddendumFlags emits after checking real addendum entries.
 // ----------------------------------------------------------------------------
 const RX_CITES_ATTACHMENT = /\b(?:attach(?:ed|ment|ments)|addendum|addenda|exhibit|supplement|renovations?\s+list|improvements?\s+list|separate\s+(?:sheet|page|list))\b/i;
-// "no attachment is in the package", "permit copies are missing" (100 Example Ave, 2026-11-24): a SEE ATTACHED the
-// review could not find goes to VERIFY, never the email (Megan: "you kept flagging it as missing but it wasn't").
-const RX_ASSERTS_ABSENT = /\bnot\s+(?:in\b|included|attached|present|enclosed|found|part\s+of)|\b(?:is|are)\s+missing\b|\bwas\s+not\s+(?:included|attached|provided|sent)\b|\bcannot\s+be\s+found\b|\bnowhere\s+in\b|\bno\s+(?:attachment|attached\s+\w+|list|addendum|sheet)\b[^.;]{0,100}\b(?:is|was|in|found|included|provided)\b/i;
-// ({0,100}: A past deal 2026-12-02, "no attachment describing the energy or water efficiency work is in the package" ran past 40.)
+// The claim that the cited attachment is NOT THERE, in any wording (made general 2026-12-04, group 2; it was
+// widened once to a 100-character window for one deal's sentence): "not included / not attached / not in the
+// package", "missing", "cannot be found", "nowhere in", or the phrase "no attachment / no list / no addendum /
+// no sheet / no exhibit" itself. Never a claim about what an attachment SAYS ("Addendum 1 does not describe
+// the service" stays an ask): only its presence.
+const RX_ASSERTS_ABSENT = /\bnot\s+(?:in\b|included|attached|present|enclosed|found|part\s+of|provided)|\b(?:is|are)\s+missing\b|\bwas\s+not\s+(?:included|attached|provided|sent)\b|\bcannot\s+be\s+found\b|\bnowhere\s+in\b|\bno\s+(?:attachment|attached\s+\w+|list|addendum|sheet|exhibit)s?\b/i;
 
 // "NO C.A.R. FORM SOLAR IS INCLUDED" WHEN IT IS (100 Example St, 2026-11-02:
 // SPQ 8B chased for a SOLAR form that was in the package, and the same review

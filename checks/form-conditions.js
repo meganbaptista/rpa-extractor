@@ -89,4 +89,15 @@ ok('what an item asks about is data, matched by item code: off-subject asks drop
   const kept = keptToItsSubject(c8('C8', 'the seller discloses water intrusion into the garage, and the drainage systems were corrected after the grading work.'));
   assert.ok(/drainage/.test(kept.reason) && !/garage|intrusion/.test(kept.reason), kept.reason);
 });
+ok('a cited attachment said to be missing goes to a person, in any wording and any length; what an attachment SAYS is still asked', () => {
+  const { citesAnUnseenAttachment: u } = require('../netlify/functions/disclosure-intake-check-background.js').core;
+  for (const reason of [
+    'no attachment describing the energy or water efficiency work, the solar panels, the battery, the new windows and the insulation upgrades completed last spring is in the package',
+    'the explanation says see attached list, but no list is in the package',
+    'the improvements list referred to is missing',
+    'the explanation refers to an attached sheet that cannot be found',
+  ]) assert.strictEqual(u({ reason }), true, reason);
+  assert.strictEqual(u({ reason: 'neither the form nor Addendum 1 says what the service is' }), false, 'what the addendum says: still asked');
+  assert.strictEqual(u({ reason: 'marked Yes with no explanation on the form' }), false, 'no attachment cited: still asked');
+});
 console.log(`\nall ${n} form-conditions checks pass`);
