@@ -65,4 +65,36 @@ function restsOnlyOnEveryBuyerForm(f) {
   return !OTHER_EVIDENCE.test(rest);
 }
 
-module.exports = { FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm };
+/*
+  AN UNCHECKED TDS BOX MEANS "NOT ON THE PROPERTY" (Megan, 2026-11-24: "Pool
+  is checked but the Pool/Spa Heater and its type are left blank" was asked; a
+  pool with no heater is a complete answer; made general 2026-12-03, group 2).
+  The TDS Section II A list is answered by its checks: a box left unchecked is
+  an answer. So a TDS II A box is asked about only when something OUTSIDE that
+  list says the item exists (another form, a report, the AVID, an addendum, a
+  photo). Decided by the box itself, never the wording: the flag says THIS box
+  is the blank one, and cites nothing beyond the list. A box that IS checked
+  with its own detail blank ("220 Volt Wiring is checked, but the location is
+  blank") is still asked.
+*/
+// Another form by its CODE (capitals only: the heater line's own "Gas/Solar/Electric" is not the SOLAR form), or a document by its word.
+const BEYOND_THE_LIST_FORM = /\b(?:SPQ|AVID|ESD|SOLAR|FHDS|MLS)\b/;
+const BEYOND_THE_LIST_DOC = /\b(?:inspection|inspector|report|addendum|overflow|invoice|permit|photo|appraisal|prelim)\b/i;
+function uncheckedTdsBoxIsAnAnswer(f) {
+  if (!f || !/^tds$/i.test(String(f.form || '').trim()) || !/^II\s*A\b/i.test(String(f.item || '').trim())) return false;
+  if (String(f.other_form || '').trim() || String(f.document || '').trim()) return false;
+  const why = String(f.reason || '');
+  if (BEYOND_THE_LIST_FORM.test(why) || BEYOND_THE_LIST_DOC.test(why)) return false;
+  const own = String(f.item || '').replace(/^II\s*A\s*[,:-]?\s*/i, '').trim();
+  const head = own.split(/[\s(]/)[0];
+  if (!head) return false;
+  const at = why.toLowerCase().indexOf(head.toLowerCase());
+  if (at < 0) return false;
+  const after = why.slice(at, at + 160);
+  // THIS box checked (its detail is what is blank): still asked.
+  if (/^\S+(?:\s+\S+){0,4}?\s+(?:box\s+)?(?:is|was)\s+(?:checked|marked)\b/i.test(after)) return false;
+  // THIS box the blank one.
+  return /\b(?:left\s+blank|is\s+blank|are\s+blank|not\s+checked|unchecked|is\s+not\s+marked|are\s+not\s+marked)\b/i.test(after);
+}
+
+module.exports = { FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer };

@@ -369,7 +369,7 @@ function aduHeaderBox(f) {
       2026-12-03: "don't treat it as a typo");
     - permit copies count as sent when the package holds a permits document.
 */
-const { followUpNotOwed, restsOnlyOnEveryBuyerForm } = require('./form-conditions');
+const { followUpNotOwed, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer } = require('./form-conditions');
 const { itemCode } = require('./item-code');
 // A date in the seller's own explanation said to fall after the form was signed: a person checks it (glance).
 const POST_DATED = /\bpost-?dated?\b|\bafter\b[^.;]{0,40}\b(?:sign(?:ed|ing|ature)?)\b|\bin\s+the\s+future\b|\bfuture\s+date\b/i;
@@ -426,22 +426,13 @@ function answeredElsewhere(flags, fileNames = []) {
       prelim, HOA papers, a report) still stands.
     */
     /*
-      AN UNCHECKED TDS BOX MEANS "NOT ON THE PROPERTY" (Megan, 2026-11-24:
-      "Pool is checked but the Pool/Spa Heater and its type are left
-      blank" was asked; a pool with no heater is a complete answer). A TDS II A
-      box is asked about only when something else in the package says the item
-      exists (the SPQ, an inspection, the AVID), never because a box beside it
-      is checked. A checked box missing its own detail (220V with no location)
-      is still asked.
+      AN UNCHECKED TDS BOX MEANS "NOT ON THE PROPERTY" (Megan, 2026-11-24; made
+      general 2026-12-03, group 2): lib/form-conditions uncheckedTdsBoxIsAnAnswer.
+      Asked only when something outside the TDS II A list says the item exists;
+      a checked box with its own detail blank is still asked.
     */
-    if (/^tds$/i.test(String(f.form || '').trim()) && /^II\s*A\b/i.test(String(f.item || '').trim())
-      && /\bis\s+checked\s+but\b/i.test(why) && !f.other_form && !f.document
-      && !/\bSPQ\b|\bAVID\b|inspection|report|addendum|invoice|permit|photo/i.test(why)) {
-      const own = String(f.item || '').replace(/^II\s*A\s*/i, '').trim().toLowerCase();
-      const afterBut = why.split(/\bis\s+checked\s+but\b/i)[1] || '';
-      if (own && afterBut.toLowerCase().includes(own.split(/[\s(]/)[0])) return false;
-    }
-    // FHDS 2C(3) against 2B(6)'s gutter covers: "not worth asking" (Megan, 2026-11-24, 100 Example Ave).
+    if (uncheckedTdsBoxIsAnAnswer(f)) return false;
+    // FHDS 2C(3) against 2B(6)'s gutter covers: "not worth asking" (Megan, 2026-11-24).
     if (/^fhds$/i.test(String(f.form || '').trim()) && /^2\s*C\s*\(?\s*3\s*\)?$/i.test(String(f.item || '').trim()) && /gutter/i.test(why)) return false;
     if (restsOnlyOnEveryBuyerForm(f)) return false;
     if (followUpNotOwed(f)) return false;

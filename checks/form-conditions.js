@@ -57,4 +57,17 @@ ok('a form every buyer receives is never evidence about the property, whichever 
   for (const f of real) assert.strictEqual(restsOnlyOnEveryBuyerForm(f), false, f.reason);
   assert.strictEqual(restsOnlyOnEveryBuyerForm({ form: 'SPQ', item: '6D', issue: 'unanswered', reason: 'neither box is checked' }), false, 'no advisory cited: not this rule');
 });
+ok('an unchecked TDS II A box is an answer, whatever the wording; asked only with evidence beyond the list', () => {
+  const { uncheckedTdsBoxIsAnAnswer: u } = require('../netlify/functions/lib/form-conditions');
+  const tds = (item, reason, extra = {}) => ({ form: 'TDS', item, issue: 'detail_incomplete', reason, ...extra });
+  assert.strictEqual(u(tds('II A Garbage Disposal', 'the Garbage Disposal box is not checked while the Dishwasher box is')), true);
+  assert.strictEqual(u(tds('II A Sump Pump', 'Sump Pump is left blank')), true);
+  assert.strictEqual(u(tds('II A Pool/Spa Heater', 'Pool is checked but the Pool/Spa Heater and its type (Gas/Solar/Electric) are left blank.')), true, 'its own Gas/Solar/Electric words are not the SOLAR form');
+  // Still asked.
+  assert.strictEqual(u(tds('II A 220 Volt Wiring', '220 Volt Wiring is checked, but the location is blank')), false, 'a checked box with its own detail blank');
+  assert.strictEqual(u(tds('II A Water Heater', 'the Water Heater box is not checked, but SPQ 13 lists a water heater')), false, 'another form says it exists');
+  assert.strictEqual(u(tds('II A Sprinklers', 'the Sprinklers box is not checked', { other_form: 'SPQ' })), false, 'another form named');
+  assert.strictEqual(u(tds('II A Pool/Spa Heater', 'Pool/Spa Heater is blank, and the home inspection report notes a gas pool heater')), false, 'a report says it exists');
+  assert.strictEqual(u({ form: 'SPQ', item: '13A', issue: 'unanswered', reason: '13A is left blank' }), false, 'only the TDS II A list');
+});
 console.log(`\nall ${n} form-conditions checks pass`);
