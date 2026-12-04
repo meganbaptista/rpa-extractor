@@ -86,9 +86,9 @@ exports.handler = async (event) => {
   }
   // review=1: the AI review runs again first (the current prompt, e.g. addenda read by meaning, 2026-12-02).
   // facts=1 (2026-12-03): with the plain facts on (identify re-run for its pages, review facts), for this trial only.
-  const plainFacts = String(q.facts || '') === '1';
+  const plainFacts = String(q.facts || '') === '1' || String(q.facts || '') === 'identify';
   const freshReview = String(q.review || '') === '1' || plainFacts;
-  intake.core.setPlainFacts(plainFacts);
+  intake.core.setPlainFacts({ identify: plainFacts, review: String(q.facts || '') === '1' });
   await mark(`job found, re-running ${freshReview ? 'the review and ' : ''}finish as a trial`);
   // A clean slate each time: the previous test's effects go, so a new draft is made.
   await store.delete(`test/out/${jobId}/finish-effects`).catch(() => undefined);

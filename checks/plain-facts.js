@@ -59,10 +59,14 @@ ok('a blank with nothing written, or an unrelated note, is still asked', () => {
   assert.strictEqual(T.bucketOf(blank('roof replaced in 2019'))[0], 'must');
 });
 
-ok('the switch: prompts carry the facts only when on', () => {
-  core.setPlainFacts(false); assert.strictEqual(core.plainFactsOn(), false);
-  core.setPlainFacts(true); assert.strictEqual(core.plainFactsOn(), true);
+ok('the switch: two halves, each on its own', () => {
+  core.setPlainFacts(false); assert.deepStrictEqual(core.plainFactsOn(), { identify: false, review: false });
+  core.setPlainFacts(true); assert.deepStrictEqual(core.plainFactsOn(), { identify: true, review: true });
+  core.setPlainFacts({ identify: true }); assert.deepStrictEqual(core.plainFactsOn(), { identify: true, review: false });
   core.setPlainFacts(false);
+});
+ok('a box left blank with "See explanation below" in what the seller wrote is held', () => {
+  assert.strictEqual(T.bucketOf(blank('See explanation below. Seller will introduce buyer to the provider.'))[0], 'hold');
 });
 ok('a review answer keeps tds_section_iii and seller_wrote', () => {
   assert.strictEqual(core.EMPTY_KEY_ANSWERS.tds_section_iii, 'na');

@@ -1766,13 +1766,25 @@ const REVIEW_VERSION = 2;
        checked, which decides whether a listing-agent AVID is coming;
     3. review flag field "seller_wrote": what the seller wrote on a blank
        question's lines, so a blank the seller explained is not chased.
-  OFF by default. On for real runs when the job store's meta/plain-facts says
-  {"on":true}; a trial (email-triage-test-background, facts=1) turns it on for
-  itself, so before and after can be compared on the same deploy.
+  OFF by default. On for real runs by the job store's meta/plain-facts:
+  {"identify":true} and/or {"review":true} ({"on":true} = both); a trial
+  (email-triage-test-background, facts=1 both, facts=identify only identify's
+  pages) turns them on for itself, so before and after share one deploy.
 */
-let PLAIN_FACTS = false;
-function setPlainFacts(on) { PLAIN_FACTS = Boolean(on); }
-const plainFactsOn = () => PLAIN_FACTS;
+/*
+  TWO HALVES, SWITCHED APART (measured 2026-12-03): identify's pages change
+  only identify's own instructions and cannot crowd out a review rule; the
+  review's two facts add to the review's instructions, which has cost a real
+  catch before, so they are measured on their own. setPlainFacts(true) turns
+  both on; setPlainFacts({ identify, review }) each.
+*/
+let FACTS_IDENTIFY = false;
+let FACTS_REVIEW = false;
+function setPlainFacts(on) {
+  if (on && typeof on === 'object') { FACTS_IDENTIFY = Boolean(on.identify); FACTS_REVIEW = Boolean(on.review); return; }
+  FACTS_IDENTIFY = Boolean(on); FACTS_REVIEW = Boolean(on);
+}
+const plainFactsOn = () => ({ identify: FACTS_IDENTIFY, review: FACTS_REVIEW });
 const IDENTIFY_PAGES_ADDON = '\n\nALSO, for EACH form, return "document": the title of the document it is in (as given), and '
   + '"pages": the first and last page number it occupies within that document, as "first-last" (e.g. "18-20", or "5-5" '
   + 'for one page), counting from 1 at the start of each document. Two copies of the same form are two entries, each '
@@ -1783,8 +1795,8 @@ const REVIEW_FACTS_ADDON = '\n\nALSO: (1) in "key_answers" add "tds_section_iii"
   + '"none" (no box checked), or "na" if TDS page 3 is not among these pages. (2) On every "unanswered" flag add '
   + '"seller_wrote": anything the seller wrote, word for word, on that question\'s own lines or on the line of the '
   + 'question it follows from (its "If yes" line or parent question); "" if nothing is written.';
-const identifyPrompt = () => IDENTIFY_PROMPT + (PLAIN_FACTS ? IDENTIFY_PAGES_ADDON : '');
-const reviewPrompt = () => ANSWER_REVIEW_PROMPT + (PLAIN_FACTS ? REVIEW_FACTS_ADDON : '');
+const identifyPrompt = () => IDENTIFY_PROMPT + (FACTS_IDENTIFY ? IDENTIFY_PAGES_ADDON : '');
+const reviewPrompt = () => ANSWER_REVIEW_PROMPT + (FACTS_REVIEW ? REVIEW_FACTS_ADDON : '');
 
 const EMPTY_KEY_ANSWERS = { spq_7e: 'na', hoa_any_no: 'na', fire_clearance: 'na', fire_clearance_item: '', fhds: 'na', tds_section_iii: 'na' };
 

@@ -78,7 +78,7 @@ function bucketOf(f) {
     2026-12-03: a SOLAR 4A with "See explanation below" was removed from her
     email). Held, so it still shows in the red box.
   */
-  if (f.issue === 'unanswered' && /\bsee\s+(?:the\s+)?(?:explanation|below|above|attached|addendum)\b/i.test(String(f.reason || ''))) return ['hold', 'the seller wrote where the answer is instead of checking a box'];
+  if (f.issue === 'unanswered' && /\bsee\s+(?:the\s+)?(?:explanation|below|above|attached|addendum)\b/i.test(`${f.reason || ''} ${f.seller_wrote || ''}`)) return ['hold', 'the seller wrote where the answer is instead of checking a box'];
   /*
     A BLANK THE SELLER EXPLAINED CANNOT BE ANSWERED YET (plain facts, Megan
     2026-12-03: a new home's solar net-metering question left blank under "After
