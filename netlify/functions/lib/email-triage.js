@@ -55,6 +55,12 @@ const MLS = /\bmls\b/i;
 const POINTED_ELSEWHERE = /\b(see (?:paragraph|section|the ppa|attached|addendum)|refer(?:s|red)? to|per the (?:ppa|lease|agreement)|obligations under)\b/i;
 // What a seller writes when a question cannot be answered until after the sale (plain facts, seller_wrote).
 const NOT_YET = /\b(?:after|at|upon|until)\s+(?:the\s+)?(?:close\s+of\s+escrow|closing|close|coe)\b|\bnot\s+(?:yet\s+)?(?:connected|activated|installed|energized|in\s+service)\b|\bwill\s+(?:be\s+)?(?:activate|activated|connect|connected|install|installed)\b/i;
+/** The finding names a DIFFERENT form it disagrees with (not its own explanation, not a report or the MLS). */
+const conflictsWithOtherForm = (f) => {
+  const norm = (s) => String(s || '').trim().toUpperCase().replace(/\s+/g, ' ');
+  const other = norm(f && f.other_form);
+  return Boolean(other) && other !== norm(f && f.form) && !/\bMLS\b|REPORT|PROFILE|INSPECTION/.test(other);
+};
 const GLANCE = /\b(check|confirm|verify|look at|spot-?check|before requesting|make sure)\b/i;
 
 const txt = (f) => `${(f && f.form) || ''} ${(f && f.item) || ''} ${(f && f.reason) || ''} ${(f && f.other_form) || ''} ${(f && f.document) || ''}`;
@@ -65,6 +71,18 @@ function bucketOf(f) {
   if (!f) return ['hold', ''];
   if (f.fixed_line) return ['must', ''];
   if (MLS.test(txt(f)) && !/\b(SPQ|TDS)\b/.test(String(f.other_form || ''))) return ['auto', 'an MLS mismatch: never asked'];
+  /*
+    TWO FORMS THAT CONFLICT GO TO A PERSON (Megan, 2026-12-03, as a general
+    rule: "When a seller explains an item, hold it. When two forms conflict,
+    send it to the glance list"; two forms contradicting each other "deserves a
+    person's eye but isn't a clean question for the listing agent"). A CLEAN
+    question is one with a fix the other form proves ("should be Yes": the TDS
+    spa box when the SPQ lists a spa heater, a Yes explained only on the other
+    form), and those stay asks, as her earlier corrections sent them. Two forms
+    that disagree with no fix the review can name (which one is wrong?) are a
+    glance, never an ask. A fixed-wording ask (the ADU header box) is above.
+  */
+  if (f.issue === 'answer_contradicts_package' && conflictsWithOtherForm(f) && !String(f.should_be || '').trim()) return ['glance', 'two forms disagree: confirm which is right before asking'];
   if (f.issue === 'yes_no_explanation' && POINTED_ELSEWHERE.test(String(f.reason || '')) && Number(f.pass_count || 0) < Number(f.pass_total || 0))
     return ['hold', 'the seller answered it by pointing to another document'];
   // A checked box with its own detail left blank is asked (Megan, 15408 Sutton / 8301 Rayford, 2026-11-24: "220V with no location"; tests/deals).
@@ -148,6 +166,7 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [], auto
     const [b, why] = bucketOf(f);
     if (b === 'must') must.push(f);
     else if (b === 'auto') auto.push({ item: ref(f) || 'Item', why, detail: String(f.reason || '').trim() });
+    else if (b === 'glance') glance.push({ item: [ref(f), f.other_form ? `vs ${String(f.other_form).trim()}` : ''].filter(Boolean).join(' ') || 'Item', why: `${String(f.reason || '').trim().replace(/\.?$/, '.')} Two forms disagree: confirm which is right before asking.` });
     else held.push({ item: ref(f) || 'Item', why, detail: String(f.reason || '').trim() });
   }
   // What the audit already routed to the check list: a glance when it asks a person to check, else held.

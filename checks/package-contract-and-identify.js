@@ -40,6 +40,21 @@ ok("a previous sale's copy is left out, this sale's stays (once)", () => {
   assert.strictEqual(labels.filter((l) => /TRANSFER DISCLOSURE/.test(l)).length, 1);
   assert.ok(plan.leftOut.some((l) => /previous sale/.test(l.why)));
 });
+ok("a previous sale's forms go to the buyer separately as a seller document", () => {
+  const prior = plan.attachments.find((x) => /Previous Sale/.test(x.name));
+  assert.ok(prior && prior.src.pages.join() === '13,14,15', JSON.stringify(plan.attachments));
+});
+ok('a blank NHD statement page stays out; a signed one stays in', () => {
+  const nhdFile = { n: 1, name: 'Disclosures.pdf', pages: 10, forms: [
+    { name: 'REAL ESTATE TRANSFER DISCLOSURE STATEMENT', code: 'TDS', pages: [1, 2, 3] },
+    { name: 'NATURAL HAZARD DISCLOSURE STATEMENT', code: '', pages: [4] },
+    { name: 'Natural Hazard Disclosure Report Summary', code: '', pages: [5, 6, 7, 8, 9, 10] }] };
+  const ids = (signed) => ({ 1: [{ code: 'NHD Receipt', name: 'Natural Hazard Disclosure Statement Signature Page', signed, seller: '', document: 'Disclosures.pdf', pages: '4-4' }] });
+  const blank = P.planPackage({ files: [nhdFile], extras: [], dropIns: {}, flags: {}, identified: ids('') });
+  assert.ok(!blank.units.some((u) => /NATURAL HAZARD DISCLOSURE STATEMENT/i.test(u.label)), blank.units.map((u) => u.label).join(' | '));
+  const signed = P.planPackage({ files: [nhdFile], extras: [], dropIns: {}, flags: {}, identified: ids('12/1/2026') });
+  assert.ok(signed.units.some((u) => /NATURAL HAZARD DISCLOSURE STATEMENT/i.test(u.label)), signed.units.map((u) => u.label).join(' | '));
+});
 ok("an untitled document takes identify's name and goes with the TDS/SPQ", () => {
   const u = plan.units.find((x) => /Disclosure Addendum/.test(x.label));
   assert.ok(u && u.section === P.SECTION.SELLER, labels.join(' | '));

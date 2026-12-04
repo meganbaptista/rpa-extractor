@@ -32,6 +32,7 @@ function runPackages(only = []) {
       const bad = plan.units.filter((u) => u.src && u.src.type === 'file' && u.src.n === x.file);
       if (bad.length) fails.push(`nothing from file ${x.file} (${x.why}), found: ${bad.map((u) => u.label).join('; ')}`);
     }
+    for (const s of e.attached || []) if (!plan.attachments.some((a) => String(a.name).toLowerCase().includes(s.toLowerCase()))) fails.push(`should be attached separately: "${s}"`);
     for (const s of e.leftOutWhy || []) if (!plan.leftOut.some((l) => String(l.why).toLowerCase().includes(s.toLowerCase()))) fails.push(`"left out" should give the reason "${s}"`);
     return { t, fails, labels };
   });

@@ -955,7 +955,7 @@
    "1:190": "Envelope Summary Events Status Timestamps Envelope Sent Hashed/Encrypted 12/3/2026 10:58:46 AM Certified Delivered Security Checked 12/3/2026 11:05:19 AM Signing Complete Security Checked 12/3/2026 11:05:57 AM Completed Security Checked 12/"
   }
  },
- "rule": "Megan 2026-12-03: the package held a 2024 TDS, the executed contract's addenda, its builder solar disclosure and contract pages (RPA, AD, advisories, both CNC-PAs); WCMD, MCA, SBSA (dropped as 'wrong property' off the agent's zipForm footer), the earthquake booklet receipt (inside the NHD report) and the 17-page buyer disclosure addendum were missing.",
+ "rule": "Megan 2026-12-03: the package held a 2024 TDS, the executed contract's addenda, its builder solar disclosure and contract pages (RPA, AD, advisories, both CNC-PAs); WCMD, MCA, SBSA (dropped as 'wrong property' off the agent's zipForm footer), the earthquake booklet receipt (inside the NHD report) and the 17-page buyer disclosure addendum were missing. Megan 2026-12-03 (later): the previous sale's forms go to the buyer separately as a seller document; a blank NHD statement page stays out.",
  "identifiedNote": "identify's pages (the plain facts) as verified on the pages 2026-12-03: the 2024 TDS is pages 127-128, the buyer disclosure addendum 1-17, the seller-signed booklet receipt 188. Replace with a real identify run once the plain facts are measured.",
  "identified": {
   "1": [
@@ -986,6 +986,14 @@
     "signed": "12/3/2026",
     "document": "2803 Cardiff Disclosures.pdf",
     "pages": "188-188"
+   },
+   {
+    "code": "NHD Receipt",
+    "name": "Natural Hazard Disclosure Statement Acknowledgment/Signature Page (MyNHD)",
+    "signed": "",
+    "seller": "",
+    "document": "2803 Cardiff Disclosures.pdf",
+    "pages": "129-129"
    }
   ]
  },
@@ -1014,20 +1022,24 @@
    }
   ],
   "notIn": [
+   "ADDENDUM No. 1",
    "CALIFORNIA RESIDENTIAL PURCHASE AGREEMENT",
    "COMPLETED NEW CONSTRUCTION",
    "DISCLOSURE REGARDING REAL ESTATE AGENCY",
    "FAIR HOUSING",
+   "NATURAL HAZARD DISCLOSURE STATEMENT",
    "SOLAR ENERGY SYSTEM DISCLOSURE",
-   "ADDENDUM No. 1",
    "TEXT OVERFLOW"
   ],
   "onceOnly": [
    "REAL ESTATE TRANSFER DISCLOSURE STATEMENT"
   ],
   "leftOutWhy": [
-   "executed purchase contract",
-   "previous sale"
+   "executed purchase contract"
+  ],
+  "attached": [
+   "Seller Report - Previous Sale Disclosures",
+   "Natural Hazard Disclosure Report"
   ]
  }
 }

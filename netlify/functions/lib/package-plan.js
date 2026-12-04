@@ -280,6 +280,7 @@ function planPackage(input) {
   const firstText = (input.flags || {}).firstText || {};
   out.fx = [];
   const seenCodes = new Set();
+  const blankStatementPages = new Set();   // `${n}:${page}`: an NHD signature page identify read as unsigned
   let nhdStatementPlaced = false;
   let nhdReport = null;
 
@@ -397,16 +398,44 @@ function planPackage(input) {
       const after = u.pages.filter((p) => p > pg[pg.length - 1]);
       units.splice(idx, 1, ...[before.length ? { ...u, pages: before } : null, { name: f.name, code: '', pages: pg, identified: true, signedForm: signed }, after.length ? { ...u, pages: after } : null].filter(Boolean));
     }
-    // A PREVIOUS SALE'S COPY never goes in (plain facts: identify's pages + its own signature date).
+    /*
+      A PREVIOUS SALE'S FORMS GO TO THE BUYER AS A SELLER DOCUMENT, SEPARATELY
+      (Megan, 2026-12-03: "the previous sale goes as a seller document that will
+      be included separately to the buyer"). Never in the package itself (plain
+      facts: identify's pages + each copy's own signature date).
+    */
     const prior = new Set(((input.priorSale || {})[file.n] || []).map(Number));
     if (prior.size) {
+      const priorUnits = [];
       for (let i = units.length - 1; i >= 0; i--) {
         const u = units[i];
         if (!u.pages.length || !u.pages.every((p) => prior.has(p))) continue;
-        out.leftOut.push({ what: `${file.name}, p${span(u.pages)} (${u.name || u.code || 'untitled'})`, why: "a previous sale's copy of the form (signed for an earlier sale): never in the package" });
-        account(file.n, u.pages, "left out (previous sale's copy)");
+        priorUnits.unshift(u);
         units.splice(i, 1);
       }
+      if (priorUnits.length) {
+        const pages = priorUnits.flatMap((u) => u.pages).sort((a, b) => a - b);
+        out.attachments.push({ name: 'Seller Report - Previous Sale Disclosures', src: { type: 'file', n: file.n, pages } });
+        out.leftOut.push({ what: `${file.name}, p${span(pages)} (${priorUnits.map((u) => u.name || u.code || 'untitled').join('; ')})`, why: 'a previous sale\'s forms: attached separately as "Seller Report - Previous Sale Disclosures", not in the package' });
+        account(file.n, pages, 'attached separately (previous sale)');
+      }
+    }
+    /*
+      A BLANK NHD STATEMENT PAGE STAYS OUT (Megan, 2026-12-03: "a blank form
+      helps no one"). When identify reports the NHD signature page with no
+      seller signature date and no seller name, that page goes with the NHD
+      report attachment (or out), never into the package.
+    */
+    const blankNhd = new Set();
+    for (const f of ((input.identified || {})[file.n] || [])) {
+      if (!/\bnhd\b|natural hazard/i.test(`${f.code || ''} ${f.name || ''}`) || !/receipt|statement|signature|acknowledg/i.test(`${f.code || ''} ${f.name || ''}`)) continue;
+      if (String(f.signed || '').trim() || String(f.seller || '').trim()) continue;
+      for (const p of (pageList(f.pages) || [])) { blankNhd.add(p); blankStatementPages.add(`${file.n}:${p}`); }
+    }
+    for (let i = units.length - 1; i >= 0; i--) {
+      const u = units[i];
+      if (!blankNhd.size || !RX.nhdStatement.test(u.name || '') || !u.pages.every((p) => blankNhd.has(p))) continue;
+      u.blankStatement = true;
     }
 
     // NHD report or prelim file already is (classifyFile).
@@ -436,7 +465,13 @@ function planPackage(input) {
       out.leftOut.push({ what: `${file.name}, p${span(pages)} (${as})`, why: `${as.startsWith('Natural') ? 'the NHD report' : 'the preliminary title report'} inside this file: attached separately as "${as}"` })
       if (as.startsWith('Natural')) nhdReport = nhdReport || { ...file, forms: run.map((u) => ({ name: u.name, pages: u.pages })) }
       // The NHD statement page stays in the package as well (her rule): only the report's own pages leave.
-      for (const u of run) if (!RX.nhdStatement.test(u.name || '')) { account(file.n, u.pages, `attached separately (${as})`); u.gone = true }
+      for (const u of run) if (!RX.nhdStatement.test(u.name || '') || u.blankStatement) { account(file.n, u.pages, `attached separately (${as})`); u.gone = true }
+    }
+    for (const u of units) {
+      if (!u.blankStatement || u.gone) continue;
+      out.leftOut.push({ what: `${file.name}, p${span(u.pages)} (${u.name})`, why: 'a blank NHD statement page (no seller signature): never in the package' });
+      account(file.n, u.pages, 'left out (blank NHD statement)');
+      u.gone = true;
     }
     const keep = units.filter((u) => !u.gone)
     units.length = 0
@@ -593,7 +628,8 @@ function planPackage(input) {
   // NHD statement: when none came separately, pull it out of the full report.
   if (!nhdStatementPlaced && nhdReport) {
     const st = (nhdReport.forms || []).find((f) => RX.nhdStatement.test(f.name || ''));
-    if (st) out.units.push({ section: SECTION.FORMS, order: 0, kind: 'NHD_STATEMENT', code: '', label: 'Natural Hazard Disclosure Statement (from the NHD report)', src: { type: 'file', n: nhdReport.n }, pages: [st.pages[0]], file: nhdReport.name, seq: out.units.length });
+    if (st && blankStatementPages.has(`${nhdReport.n}:${st.pages[0]}`)) out.warnings.push('the NHD statement page in the NHD report has no seller signature: not added; the signed NHD statement is still needed');
+    else if (st) out.units.push({ section: SECTION.FORMS, order: 0, kind: 'NHD_STATEMENT', code: '', label: 'Natural Hazard Disclosure Statement (from the NHD report)', src: { type: 'file', n: nhdReport.n }, pages: [st.pages[0]], file: nhdReport.name, seq: out.units.length });
     else out.warnings.push('no NHD statement page found in the NHD report: add it by hand');
   }
 
