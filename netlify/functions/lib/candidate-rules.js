@@ -24,24 +24,34 @@ const CANDIDATES = {
     // never mentioned counter offers, so they were filed as "contract-side
     // amendments", which is Jill's lane.
     roster: {
-      Allana: ' COUNTER OFFERS AND THE OFFER AS SIGNED: the contract as it is FORMED, up to '
-        + 'acceptance, is Allana\'s. That covers counter offers of every kind (SCO = Seller '
-        + 'Counter Offer, BCO = Buyer Counter Offer, SMCO = Seller Multiple Counter Offer, MCO, '
-        + '"Counter Offer #1", "Completed: Counter Offer ...") being sent, returned, or missing a '
-        + 'signature or initials, and a request to get the RPA or a counter signed or fully '
-        + 'executed (e.g. "SCO1 needs the buyer", "please have the seller sign the RPA"). This holds '
-        + 'when an escrow officer is the one asking. "SCO" here is a COUNTER OFFER, never an escrow '
-        + 'instruction. A CHANGE to the contract AFTER acceptance (an addendum, amendment, AOAA / '
-        + 'vesting, RR, contingency removal, ETA, price or credit change, cancellation) is NOT '
-        + 'Allana\'s: it stays Jill\'s, even on a thread that began with counters. When one email '
-        + 'carries both, the after-acceptance change decides: Jill.',
+      Allana: ' COUNTER OFFERS AND MISSING SIGNATURES ON THE OFFER: a counter offer of any kind '
+        + '(SCO = Seller Counter Offer, BCO = Buyer Counter Offer, SMCO = Seller Multiple Counter '
+        + 'Offer, MCO, "Counter Offer #1", "Completed: Counter Offer ...") being sent, returned, or '
+        + 'missing a signature or initials, and a request to get the RPA or a counter signed or '
+        + 'fully executed (e.g. "SCO1 needs the buyer", "BCO1 is missing the buyer\'s signature", '
+        + '"please have the seller sign the RPA"). This holds when an escrow officer is the one '
+        + 'asking, including in a reply on a new-escrow thread: the NEWEST message decides. "SCO" '
+        + 'here is a COUNTER OFFER, never an escrow instruction. NOT ALLANA\'S, even when counters '
+        + 'are mentioned: (1) A NEW ESCROW IS ALWAYS BELLE\'S: opening escrow, the escrow intro, '
+        + '"New Escrow", "accepted offer", the fully executed contract and counters being SENT or '
+        + 'ATTACHED to open the file, and escrow asking for the fully executed contract to open. '
+        + '(2) A COPY of a contract or counter that is already signed (e.g. "please send the fully '
+        + 'executed RPA", "can I get the buyer-signed SCO1") is a document copy: Belle. (3) A '
+        + 'message that only MENTIONS a counter (e.g. "awaiting the counter offer") and asks our '
+        + 'team for nothing does not route to Allana. (4) A CHANGE to the contract AFTER acceptance '
+        + '(an addendum, amendment, AOAA / vesting, RR, contingency removal, ETA, price or credit '
+        + 'change, cancellation) stays Jill\'s, even on a thread that began with counters; when '
+        + 'one email carries both, the after-acceptance change decides: Jill.',
       Jill: ' NOT JILL\'S: counter offers (SCO / BCO / SMCO / MCO) and getting the original RPA or '
         + 'a counter signed or executed. That is the contract being FORMED -> Allana. Jill owns '
         + 'changes made AFTER acceptance.',
     },
     filter: 'jill-allana',
     // Message -> who really took it (their label was added by hand afterwards).
-    // Always in the sample, and scored on the page.
+    // Always in the sample, and scored on the page. Megan, 2026-12-04: "BELLE has
+    // to take all new escrows"; a later reply on a new-escrow thread that asks to
+    // fix a missing signature on a counter or the RPA stays Allana's (Quintessa,
+    // Vineland).
     mustInclude: {
       '1a1a81dbe8fcd90e': 'Allana', '1a1a939cfa9055f2': 'Allana', '1a1d21477fb3a34a': 'Allana',
       '1a1d244117d5c7af': 'Allana', '1a1d5df90d1fb3ea': 'Allana',
@@ -51,6 +61,11 @@ const CANDIDATES = {
       '1a1ef8f4fdaa5808': 'Jill', '1a1f05fdb9b74ff9': 'Jill', '1a1f14e70730bce2': 'Jill',
       '1a20aa85784e9d44': 'Jill', '1a22d5f62c24da63': 'Jill', '1a238497767f0efd': 'Jill',
       '1a1ea6e4044396a5': 'Jill',
+      // Must stay Belle: copies of a signed contract / new escrow. Nobody took these
+      // by hand; Megan's rule decides them ("BELLE has to take all new escrows").
+      // The first run of this rule moved all four to Allana.
+      '1a166046ebd546eb': 'Belle', '1a16a1ca3acb5028': 'Belle', '1a17b7ae0fb68a49': 'Belle',
+      '1a1a2ae2f0b7eccd': 'Belle',
     },
   },
 
