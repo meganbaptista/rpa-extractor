@@ -369,7 +369,7 @@ function aduHeaderBox(f) {
       2026-12-03: "don't treat it as a typo");
     - permit copies count as sent when the package holds a permits document.
 */
-const { followUpNotOwed, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer, notWorthAsking } = require('./form-conditions');
+const { followUpNotOwed, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer, fhdsSection2BeyondAMark } = require('./form-conditions');
 const { itemCode } = require('./item-code');
 // A date in the seller's own explanation said to fall after the form was signed: a person checks it (glance).
 const POST_DATED = /\bpost-?dated?\b|\bafter\b[^.;]{0,40}\b(?:sign(?:ed|ing|ature)?)\b|\bin\s+the\s+future\b|\bfuture\s+date\b/i;
@@ -432,8 +432,8 @@ function answeredElsewhere(flags, fileNames = []) {
       a checked box with its own detail blank is still asked.
     */
     if (uncheckedTdsBoxIsAnAnswer(f)) return false;
-    // Item pairs Megan decided are not worth asking (lib/form-conditions NOT_WORTH_ASKING; FHDS 2C(3) against 2B(6), 2026-11-24).
-    if (notWorthAsking(f)) return false;
+    // FHDS Section 2 only needs a Yes or No mark: cross-checks between its lines and explanations are never asked (lib/form-conditions).
+    if (fhdsSection2BeyondAMark(f)) return false;
     if (restsOnlyOnEveryBuyerForm(f)) return false;
     if (followUpNotOwed(f)) return false;
     if (f.issue === 'explanation_unclear' && POST_DATED.test(why)) { f.route = 'glance'; f.route_why = "the seller's date falls after the form was signed: check it before asking"; }

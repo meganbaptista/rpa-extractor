@@ -98,25 +98,17 @@ function uncheckedTdsBoxIsAnAnswer(f) {
 }
 
 /*
-  PAIRS MEGAN DECIDED ARE NOT WORTH ASKING (firm policy, not form law: another
-  TC could decide differently). A flag on ITEM that rests on AGAINST (named by
-  its item code in the reason) is never asked. One line per decision, with her
-  words; matched by item code, never by a word in the note.
+  FHDS SECTION 2 ONLY NEEDS A MARK (Megan, 2026-12-03: 2B(1)-(6) and 2C(1)-(12)
+  "should all have checkmarks yes or no. NOTE: explanations are not required";
+  the form: "Seller is not obligated to explain"). A review note on a 2B/2C line
+  that is anything but a missing mark (a cross-check between lines, such as
+  2C(3) against 2B(6)'s gutter covers, or an explanation for a Yes) is never
+  asked. A missing mark still is (lib/fhds-rules decides it from the boxes).
 */
-const NOT_WORTH_ASKING = [
-  // FHDS 2C(3) read against 2B(6)'s gutter covers (Megan, 2026-11-24: "not worth asking").
-  { form: 'FHDS', item: '2C(3)', against: '2B(6)', said: 'not worth asking (2026-11-24)' },
-];
-const codeInText = (code, text) => {
-  const m = /^(\d+)([A-Z])\((\d+)\)$/i.exec(String(code || '').replace(/\s+/g, ''));
-  const rx = m ? `\\b${m[1]}\\s*${m[2]}\\s*\\(\\s*${m[3]}\\s*\\)` : `\\b${String(code).replace(/[()]/g, '\\$&')}\\b`;
-  return new RegExp(rx, 'i').test(String(text || ''));
-};
-function notWorthAsking(f) {
-  if (!f) return false;
-  const code = itemCode(f.form, f.item);
-  return NOT_WORTH_ASKING.some((r) => String(r.form).toUpperCase() === String(f.form || '').trim().toUpperCase()
-    && itemCode(r.form, r.item) === code && codeInText(r.against, `${f.reason || ''} ${f.other_form || ''}`));
+function fhdsSection2BeyondAMark(f) {
+  if (!f || !/^fhds$/i.test(String(f.form || '').trim())) return false;
+  if (!/^2\s*[BC]\s*\(?\s*\d+/i.test(itemCode(f.form, f.item).toUpperCase())) return false;
+  return f.issue !== 'unanswered';
 }
 
-module.exports = { NOT_WORTH_ASKING, notWorthAsking, FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer };
+module.exports = { fhdsSection2BeyondAMark, FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer };

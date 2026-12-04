@@ -60,9 +60,9 @@ ok('a blank with nothing written, or an unrelated note, is still asked', () => {
 });
 
 ok('the switch: two halves, each on its own', () => {
-  core.setPlainFacts(false); assert.deepStrictEqual(core.plainFactsOn(), { identify: false, review: false, fhds: false });
-  core.setPlainFacts(true); assert.deepStrictEqual(core.plainFactsOn(), { identify: true, review: true, fhds: false }, 'the FHDS boxes are switched on their own');
-  core.setPlainFacts({ identify: true }); assert.deepStrictEqual(core.plainFactsOn(), { identify: true, review: false, fhds: false });
+  core.setPlainFacts(false); assert.deepStrictEqual(core.plainFactsOn(), { identify: false, review: false });
+  core.setPlainFacts(true); assert.deepStrictEqual(core.plainFactsOn(), { identify: true, review: true });
+  core.setPlainFacts({ identify: true }); assert.deepStrictEqual(core.plainFactsOn(), { identify: true, review: false });
   core.setPlainFacts(false);
 });
 ok('a box left blank with "See explanation below" in what the seller wrote is held', () => {

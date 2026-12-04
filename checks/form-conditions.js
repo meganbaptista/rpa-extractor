@@ -70,13 +70,13 @@ ok('an unchecked TDS II A box is an answer, whatever the wording; asked only wit
   assert.strictEqual(u(tds('II A Pool/Spa Heater', 'Pool/Spa Heater is blank, and the home inspection report notes a gas pool heater')), false, 'a report says it exists');
   assert.strictEqual(u({ form: 'SPQ', item: '13A', issue: 'unanswered', reason: '13A is left blank' }), false, 'only the TDS II A list');
 });
-ok('a pair Megan decided is not worth asking is never asked, matched by item code, not a word', () => {
-  const { notWorthAsking: w } = require('../netlify/functions/lib/form-conditions');
-  const f = (item, reason) => ({ form: 'FHDS', item, issue: 'answer_contradicts_package', reason });
-  assert.strictEqual(w(f('2C(3)', 'on FHDS 2B(6) the seller indicates gutters without noncombustible covers')), true);
-  assert.strictEqual(w(f('2C (3)', 'per 2B (6), there are no metal gutter covers')), true, 'however the codes are written');
-  assert.strictEqual(w(f('2C(3)', 'the vents on 2B(4) are not ember resistant')), false, 'the same item against a different one: still asked');
-  assert.strictEqual(w(f('2C(4)', 'on FHDS 2B(6) the seller indicates gutters without covers')), false, 'a different item');
-  assert.strictEqual(w({ form: 'SPQ', item: '2C(3)', reason: '2B(6)' }), false, 'another form');
+ok('FHDS Section 2 only needs a mark: a cross-check between its lines or an explanation is never asked; a missing mark still is', () => {
+  const { fhdsSection2BeyondAMark: m } = require('../netlify/functions/lib/form-conditions');
+  const f = (item, issue, reason) => ({ form: 'FHDS', item, issue, reason });
+  assert.strictEqual(m(f('2C(3)', 'answer_contradicts_package', 'on FHDS 2B(6) the seller indicates gutters without noncombustible covers')), true, 'the gutter cross-check');
+  assert.strictEqual(m(f('2C (9)', 'yes_no_explanation', '2C(9) is marked Yes with no explanation')), true, 'an explanation for a Yes');
+  assert.strictEqual(m(f('2B(4)', 'unanswered', 'neither Yes nor No is marked')), false, 'a missing mark is still asked');
+  assert.strictEqual(m(f('3C', 'answer_contradicts_package', 'two 3C options')), false, 'Section 3 is not this rule');
+  assert.strictEqual(m({ form: 'SPQ', item: '2C(3)', issue: 'answer_contradicts_package' }), false, 'another form');
 });
 console.log(`\nall ${n} form-conditions checks pass`);

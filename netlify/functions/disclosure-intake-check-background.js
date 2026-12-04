@@ -1780,13 +1780,11 @@ const REVIEW_VERSION = 2;
 */
 let FACTS_IDENTIFY = false;
 let FACTS_REVIEW = false;
-// The FHDS boxes (2026-12-03): measured on their own before they go live; then this switch is removed.
-let FACTS_FHDS = false;
 function setPlainFacts(on) {
-  if (on && typeof on === 'object') { FACTS_IDENTIFY = Boolean(on.identify); FACTS_REVIEW = Boolean(on.review); FACTS_FHDS = Boolean(on.fhds); return; }
-  FACTS_IDENTIFY = Boolean(on); FACTS_REVIEW = Boolean(on); FACTS_FHDS = false;
+  if (on && typeof on === 'object') { FACTS_IDENTIFY = Boolean(on.identify); FACTS_REVIEW = Boolean(on.review); return; }
+  FACTS_IDENTIFY = Boolean(on); FACTS_REVIEW = Boolean(on);
 }
-const plainFactsOn = () => ({ identify: FACTS_IDENTIFY, review: FACTS_REVIEW, fhds: FACTS_FHDS });
+const plainFactsOn = () => ({ identify: FACTS_IDENTIFY, review: FACTS_REVIEW });
 const IDENTIFY_PAGES_ADDON = '\n\nALSO, for EACH form, return "document": the title of the document it is in (as given), and '
   + '"pages": the first and last page number it occupies within that document, as "first-last" (e.g. "18-20", or "5-5" '
   + 'for one page), counting from 1 at the start of each document. Two copies of the same form are two entries, each '
@@ -1803,7 +1801,8 @@ const FHDS_FACTS_ADDON = '\n\nALSO, if a SELLER-SIGNED FHDS (C.A.R. Form FHDS) i
   + 'neither Yes nor No marked],"unmarked_2c":[the numbers of the 2C lines with neither marked],"a3":"IS|IS NOT|blank","b3":[the '
   + 'numbers of the checked 3B boxes],"c3":[the numbers of the checked 3C boxes]}, read off the boxes themselves (3B(1) and 3C(1) '
   + 'have no box: never list them). Omit "fhds_boxes" when no seller-signed FHDS is among these pages.';
-const reviewPrompt = () => ANSWER_REVIEW_PROMPT + (FACTS_REVIEW ? REVIEW_FACTS_ADDON : '') + (FACTS_FHDS ? FHDS_FACTS_ADDON : '');
+// The FHDS boxes are part of the review's plain facts (measured 2026-12-04 on two past deals, then switched on with them).
+const reviewPrompt = () => ANSWER_REVIEW_PROMPT + (FACTS_REVIEW ? REVIEW_FACTS_ADDON + FHDS_FACTS_ADDON : '');
 
 const EMPTY_KEY_ANSWERS = { spq_7e: 'na', hoa_any_no: 'na', fire_clearance: 'na', fire_clearance_item: '', fhds: 'na', tds_section_iii: 'na', fhds_boxes: null };
 
