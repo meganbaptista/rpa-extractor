@@ -3626,33 +3626,9 @@ const isFactOnlyYes = (f) => !!f && f.issue === 'yes_no_explanation'
   && /^spq$/i.test(String(f.form || '').trim()) && /^7E$/i.test(String(f.item || '').trim())
   && !RX_7E_SUB_YES.test(String(f.reason || ''));
 
-/**
- * SPQ 8A AND TDS SECTION II B ARE THE SAME QUESTION. Both ask about defects in
- * the house's systems and components; a defect disclosed on EITHER has been
- * disclosed. A past deal (2026-10-12): "SPQ 8A is marked No, which does not
- * match TDS (TDS Section II B marks Doors as defective ...)". Megan: "a bit too
- * nit picky". A mismatch between just these two is not chased.
- */
-function isMirrorDefectMismatch(f) {
-  if (!f) return false;
-  const here = `${f.form || ''} ${f.item || ''}`;
-  const there = `${f.other_form || ''} ${f.source || ''} ${f.reason || ''}`;
-  const isSpq8A = (t) => /\bspq\b[^a-z0-9]*8\s*a\b|\bspq\s+8a\b/i.test(t);
-  // A past deal (2026-10-23): the review wrote "TDS B is marked No", no
-  // "II", and the mismatch went to the agent. Section B on its own counts.
-  const isTdsIIB = (t) => /\btds\b.{0,20}(section\s+)?(ii|2)\s*\(?b\)?\b/i.test(t) || /\btds\s+(?:section\s+)?b\b/i.test(t);
-  /**
-   * TDS C1 IS NOT SPQ 10B. C1 asks about an environmental HAZARD on the property
-   * now; 10B asks about any mold problem PAST or present. A remediated past mold
-   * issue makes 10B Yes and C1 legitimately No. A past deal (2026-10-22):
-   * "TDS C1 is marked No, which does not match SPQ (On SPQ 10B ...)". Megan: "I
-   * dont agree". An unexplained 10B Yes is still chased under its own rule.
-   */
-  const isTdsC1 = (t) => /\btds\b[^a-z0-9]*c\s*1\b(?!\d)/i.test(t);
-  const isSpq10B = (t) => /\bspq\b[^a-z0-9]*(10\s*b|10b)\b/i.test(t);
-  return (isSpq8A(here) && isTdsIIB(there)) || (isTdsIIB(here) && isSpq8A(there))
-    || (isTdsC1(here) && isSpq10B(there)) || (isSpq10B(here) && isTdsC1(there));
-}
+// PAIRS NEVER ASKED AGAINST EACH OTHER (SPQ 8A / TDS II B, the same question; TDS C1 / SPQ 10B, different
+// questions) are data now: lib/form-conditions PAIRS_NEVER_ASKED, pairNeverAsked (group 2, 2026-12-04).
+const { pairNeverAsked } = require('./lib/form-conditions');
 
 /**
  * MAINTENANCE IS NOT AN ADMISSION OF A PROBLEM. A past deal (2026-10-21):
@@ -5085,11 +5061,11 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     if (!f) continue;
     if (wantsDetailOnly(f)) note(f, 'an explanation is there; it just does not say which, when or who: never asked');
     else if (isBlankFollowUpOnly(f)) note(f, 'only a blank follow-up line under a marked question: never asked');
-    else if (isMirrorDefectMismatch(f)) note(f, 'two forms only touch the same topic: never asked');
+    else if (pairNeverAsked(f)) note(f, 'two forms only touch the same topic: never asked');
     else if (isSpq19B(f)) note(f, 'SPQ 19B only says an addendum is attached: never asked');
     else if (isFactOnlyYes(f)) note(f, 'a Yes that states a fact, not a problem: never asked');
   }
-  const flags = onePerQuestion(sortFlags(relabelEarthquakeFlags(allFlags).filter((f) => !wantsDetailOnly(f) && !isFactOnlyYes(f) && !isMirrorDefectMismatch(f) && !isSpq19B(f) && !isBlankFollowUpOnly(f)
+  const flags = onePerQuestion(sortFlags(relabelEarthquakeFlags(allFlags).filter((f) => !wantsDetailOnly(f) && !isFactOnlyYes(f) && !pairNeverAsked(f) && !isSpq19B(f) && !isBlankFollowUpOnly(f)
     && f.issue !== 'explanation_on_addendum'
     && f.issue !== 'duplicate_form_copy'
     && f.issue !== 'cited_attachment_unseen'
@@ -5456,7 +5432,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 // convention. Netlify only reads exports.handler, so this is inert in production -
 // and the vintage bands decide whether a disclosure counts at all, which is not a
 // thing to leave provable only by deploying and emailing a package at it.
-module.exports._internal = { offItsSubject, keptToItsSubject, readsAgree, itemCode, reviewFlagKey, unionReviewFlags, priorSalePages, applyTdsSectionIIIRule, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
+module.exports._internal = { offItsSubject, keptToItsSubject, readsAgree, itemCode, reviewFlagKey, unionReviewFlags, priorSalePages, applyTdsSectionIIIRule, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, pairNeverAsked, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
 
 // The audit, for the job pipeline (lib/intake-job.js + disclosure-intake-job-*).
 // Same functions the handler below uses, so the two paths cannot drift.

@@ -13,10 +13,10 @@ let failed = 0;
 function ok(label, got, want) { if (got !== want) { failed++; console.error(`FAIL  ${label}: got ${got}, want ${want}`); } else console.log(`pass  ${label}`); }
 
 const tdsB = { form: 'TDS', item: 'B', issue: 'answer_contradicts_package', discrepancy_type: 'inconsistent', marked: 'No', other_form: 'SPQ', reason: 'On SPQ 8A the seller discloses an exterior crack near the balcony door frame and a leak from the master bedroom shower pan' };
-ok('"TDS B" vs SPQ 8A is not chased', I.isMirrorDefectMismatch(tdsB), true);
-ok('"TDS II B" vs SPQ 8A still not chased', I.isMirrorDefectMismatch({ ...tdsB, item: 'II B' }), true);
-ok('"TDS Section B" vs SPQ 8A not chased', I.isMirrorDefectMismatch({ ...tdsB, item: 'Section B' }), true);
-ok('TDS C2 vs SPQ 15D IS still chased', I.isMirrorDefectMismatch({ ...tdsB, item: 'C2', reason: 'On SPQ 15D shared walls' }), false);
+ok('"TDS B" vs SPQ 8A is not chased', I.pairNeverAsked(tdsB), true);
+ok('"TDS II B" vs SPQ 8A still not chased', I.pairNeverAsked({ ...tdsB, item: 'II B' }), true);
+ok('"TDS Section B" vs SPQ 8A not chased', I.pairNeverAsked({ ...tdsB, item: 'Section B' }), true);
+ok('TDS C2 vs SPQ 15D IS still chased', I.pairNeverAsked({ ...tdsB, item: 'C2', reason: 'On SPQ 15D shared walls' }), false);
 
 const g17 = { form: 'SPQ', item: '17G', issue: 'answer_contradicts_package', discrepancy_type: 'inconsistent', marked: 'No', other_form: 'FHDS', reason: 'On FHDS Section 3A the seller indicates the property IS subject to a local vegetation management ordinance' };
 ok('17G vs FHDS on a condo -> CHECK BEFORE SENDING', I.isCondoBrushFlag(g17, true), true);

@@ -145,10 +145,10 @@ ok('the TDS additional-dwelling-units box, in plain words (1707 S Stanley)', M.r
   issue: 'answer_contradicts_package', marked: 'blank', other_form: 'SPQ (On SPQ 8E the seller discloses a detached permitted ADU used as a dwelling)' }),
   'TDS page 1, first line: the box for "duplex, triplex, fourplex, or otherwise has additional dwelling units" is not checked, but SPQ 8E discloses an additional dwelling unit (ADU). Could the seller check that box and mark whether the TDS covers all units or only certain ones?');
 
-ok('SPQ 8A vs TDS II B (Stanley shower doors) is not chased', M.isMirrorDefectMismatch({ form: 'SPQ', item: '8A', issue: 'answer_contradicts_package',
+ok('SPQ 8A vs TDS II B (Stanley shower doors) is not chased', M.pairNeverAsked({ form: 'SPQ', item: '8A', issue: 'answer_contradicts_package',
   other_form: 'TDS (TDS Section II B marks Doors as defective and states that the glass doors ... are not installed)' }), true);
-ok('...nor the other way round', M.isMirrorDefectMismatch({ form: 'TDS', item: 'Section II B', other_form: 'SPQ 8A' }), true);
-ok('TDS C11 vs SPQ 16A still is', M.isMirrorDefectMismatch({ form: 'TDS', item: 'C11', other_form: 'SPQ 16A neighborhood noise' }), false);
+ok('...nor the other way round', M.pairNeverAsked({ form: 'TDS', item: 'Section II B', other_form: 'SPQ 8A' }), true);
+ok('TDS C11 vs SPQ 16A still is', M.pairNeverAsked({ form: 'TDS', item: 'C11', other_form: 'SPQ 16A neighborhood noise' }), false);
 
 // --- Stanley: an explanation that exists is not chased for more detail ----
 const y = (item, reason) => M.wantsDetailOnly({ form: 'SPQ', item, issue: 'yes_no_explanation', reason });

@@ -149,4 +149,44 @@ function keptToItsSubject(f) {
   return { ...f, reason: `the seller discloses ${own.join('; ').replace(/^(?:the seller\s+)?(?:states|says|notes|discloses)\s+/i, '').trim()}` };
 }
 
-module.exports = { ITEM_SUBJECTS, offItsSubject, keptToItsSubject, fhdsSection2BeyondAMark, FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer };
+/*
+  ITEMS NAMED IN A NOTE, BY THEIR CODE ON THE FORM ("SPQ 8A", "TDS Section II
+  B", "TDS C1"). On the TDS, sections A, B and C sit under Section II, so
+  "TDS B", "TDS 2 B" and "TDS Section II B" are one item (2026-12-04: the review
+  has written all three).
+*/
+const CODES_IN_TEXT = /\b(SPQ|TDS|AVID|FHDS|SOLAR|ESD)\b[\s,:(-]*(?:section\s+|item\s+|paragraph\s+|question\s+)?((?:II|2)\s*[A-C]\b|\d{1,2}\s*[A-Z](?:\s*\(\s*\d+\s*\))?(?![a-z])|[A-C]\s*\d{1,2}\b|[A-C]\b)/gi;
+function canonItem(form, item) {
+  const f = String(form || '').trim().toUpperCase();
+  let c = itemCode(f, item);
+  if (f === 'TDS') c = c.replace(/^(?:ii|2)?([abc])$/, 'ii$1');
+  return c;
+}
+function citedItems(text) {
+  const out = [];
+  let m;
+  CODES_IN_TEXT.lastIndex = 0;
+  while ((m = CODES_IN_TEXT.exec(String(text || '')))) out.push({ form: m[1].toUpperCase(), code: canonItem(m[1], m[2]) });
+  return out;
+}
+
+/*
+  PAIRS NEVER ASKED AGAINST EACH OTHER (Megan's decisions, with her words;
+  made general 2026-12-04, group 2). A note that one item disagrees with the
+  other is never asked, whichever way round it is written.
+*/
+const PAIRS_NEVER_ASKED = [
+  // The same question (defects in the systems and components): a defect disclosed on either is disclosed.
+  { a: ['SPQ', '8A'], b: ['TDS', 'II B'], said: 'a bit too nit picky (2026-10-12)' },
+  // Different questions: C1 is a hazard on the property now, 10B any mold past or present (a remediated past mold issue makes 10B Yes and C1 No).
+  { a: ['TDS', 'C1'], b: ['SPQ', '10B'], said: 'I dont agree (2026-10-22)' },
+];
+function pairNeverAsked(f) {
+  if (!f) return false;
+  const own = { form: String(f.form || '').trim().toUpperCase(), code: canonItem(f.form, f.item) };
+  const cited = citedItems(`${f.other_form || ''} ${f.source || ''} ${f.reason || ''}`);
+  const is = (x, [form, item]) => x.form === form && x.code === canonItem(form, item);
+  return PAIRS_NEVER_ASKED.some((p) => (is(own, p.a) && cited.some((c) => is(c, p.b))) || (is(own, p.b) && cited.some((c) => is(c, p.a))));
+}
+
+module.exports = { PAIRS_NEVER_ASKED, pairNeverAsked, citedItems, ITEM_SUBJECTS, offItsSubject, keptToItsSubject, fhdsSection2BeyondAMark, FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer };

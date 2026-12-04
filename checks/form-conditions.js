@@ -100,4 +100,16 @@ ok('a cited attachment said to be missing goes to a person, in any wording and a
   assert.strictEqual(u({ reason: 'neither the form nor Addendum 1 says what the service is' }), false, 'what the addendum says: still asked');
   assert.strictEqual(u({ reason: 'marked Yes with no explanation on the form' }), false, 'no attachment cited: still asked');
 });
+ok('pairs never asked against each other are data, either way round, however the items are written', () => {
+  const { pairNeverAsked: p, citedItems } = require('../netlify/functions/lib/form-conditions');
+  const f = (form, item, rest) => ({ form, item, issue: 'answer_contradicts_package', ...rest });
+  for (const tds of ['TDS B', 'TDS 2 B', 'TDS Section II B', 'TDS II B']) {
+    assert.strictEqual(p(f('SPQ', '8A', { reason: `${tds} marks the doors as defective` })), true, tds);
+  }
+  assert.strictEqual(p(f('TDS', 'Section B', { other_form: 'SPQ 8A' })), true, 'the other way round');
+  assert.strictEqual(p(f('SPQ', '10B', { reason: 'TDS C1 is marked No' })), true, 'the second pair');
+  assert.strictEqual(p(f('SPQ', '10B', { reason: 'TDS C12 is marked No' })), false, 'C12 is not C1');
+  assert.strictEqual(p(f('SPQ', '15D', { reason: 'TDS C2 shows shared walls' })), false, 'a pair not in the list: still asked');
+  assert.deepStrictEqual(citedItems('per TDS Section II B and SPQ 8A').map((c) => `${c.form} ${c.code}`), ['TDS iib', 'SPQ 8a']);
+});
 console.log(`\nall ${n} form-conditions checks pass`);
