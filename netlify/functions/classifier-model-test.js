@@ -6,17 +6,10 @@
 //   /.netlify/functions/classifier-model-test            latest run's report + a Start button
 //   /.netlify/functions/classifier-model-test?run=<id>   one run's report
 //
-// LOCKED (Megan, 2026-12-04: "It shows real email content, so it must not be
-// viewable or triggerable by anyone with the URL"). Every view, the JSON too,
-// needs the password stored in this site's own Blobs (store
-// "classifier-model-test", key "meta/key"; not a Netlify setting, the site is
-// at its 4KB settings limit). Set it from the repo folder:
-//   KEY=$(openssl rand -hex 24); netlify blobs:set classifier-model-test meta/key "$KEY"; printf %s "$KEY" | pbcopy
-// No password stored = the page stays locked. A right password sets a 12-hour
-// cookie for this page only (HttpOnly, Secure, SameSite=Strict, so no other
-// site can use it). A run starts only from the page's POST button, never a link.
-// The background function is not reachable without the run's random nonce,
-// which only this page knows and never shows.
+// LOCKED by lib/page-lock (one password for the pages that show real email;
+// how to set it is in that file). A run starts only from the logged-in POST
+// button, never a link. The background function is not reachable without the
+// run's random nonce, which only this page knows and never shows.
 //
 // Scoring, per model, against the labels the team has on each thread TODAY
 // (after any human fix):
@@ -34,6 +27,7 @@ const { getStore } = require('@netlify/blobs');
 const crypto = require('crypto');
 const cfg = require('./lib/routing-config');
 const { estimateCost } = require('./lib/usage-log');
+const pageLock = require('./lib/page-lock');
 
 const STORE = 'classifier-model-test';
 const DEFAULT_MODELS = ['claude-haiku-5-5', 'claude-haiku-4-5', 'claude-sonnet-5-5'];
@@ -45,40 +39,7 @@ const store = () => getStore({
   token: process.env.NETLIFY_BLOBS_TOKEN,
 });
 const esc = (x) => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const COOKIE = 'cmt';
 const PAGE_PATH = '/.netlify/functions/classifier-model-test';
-const sha = (x) => crypto.createHash('sha256').update(String(x)).digest('hex');
-const sameHex = (a, b) => {
-  const x = Buffer.from(String(a || ''), 'utf8');
-  const y = Buffer.from(String(b || ''), 'utf8');
-  return x.length === y.length && x.length > 0 && crypto.timingSafeEqual(x, y);
-};
-
-/** The stored password's hash, or null when none is set (the page stays locked). */
-async function keyHash(s) {
-  const key = String((await s.get('meta/key', { type: 'text' }).catch(() => null)) || '').trim();
-  return key.length >= 16 ? sha(key) : null;
-}
-
-function cookieValue(event) {
-  const raw = (event.headers && (event.headers.cookie || event.headers.Cookie)) || '';
-  const hit = raw.split(';').map((c) => c.trim()).find((c) => c.startsWith(`${COOKIE}=`));
-  return hit ? hit.slice(COOKIE.length + 1) : '';
-}
-
-function formBody(event) {
-  const raw = event.body ? (event.isBase64Encoded ? Buffer.from(event.body, 'base64').toString('utf8') : event.body) : '';
-  return Object.fromEntries(new URLSearchParams(raw));
-}
-
-const loginPage = (note) => ({
-  statusCode: 401,
-  headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
-  body: `<html><head><meta charset="utf-8"><title>Classifier model test</title></head>
-<body style="font-family:-apple-system,Arial,sans-serif;font-size:14px;margin:40px">
-<h3>Classifier model test</h3>${note ? `<p style="color:#b00">${note}</p>` : ''}
-<form method="post"><input type="password" name="key" autofocus style="width:340px;padding:6px"> <button>Open</button></form></body></html>`,
-});
 
 const html = (body, refresh) => ({
   statusCode: 200,
@@ -173,29 +134,11 @@ exports.handler = async (event) => {
   const q = (event && event.queryStringParameters) || {};
   const s = store();
   const isPost = String(event.httpMethod || '').toUpperCase() === 'POST';
-  const form = isPost ? formBody(event) : {};
+  const form = isPost ? pageLock.formBody(event) : {};
 
-  // THE LOCK. Nothing below runs, and nothing is read, without it.
-  const wanted = await keyHash(s);
-  if (!wanted) {
-    return { statusCode: 403, headers: { 'content-type': 'text/plain' }, body: 'Locked: no password has been set for this page.' };
-  }
-  if (isPost && form.key != null) {
-    if (!sameHex(sha(String(form.key).trim()), wanted)) {
-      await new Promise((r) => setTimeout(r, 1000));
-      return loginPage('Wrong password.');
-    }
-    return {
-      statusCode: 303,
-      headers: {
-        location: `${PAGE_PATH}${q.run ? `?run=${encodeURIComponent(q.run)}` : ''}`,
-        'set-cookie': `${COOKIE}=${wanted}; Path=${PAGE_PATH}; HttpOnly; Secure; SameSite=Strict; Max-Age=43200`,
-        'cache-control': 'no-store',
-      },
-      body: '',
-    };
-  }
-  if (!sameHex(cookieValue(event), wanted)) return loginPage('');
+  // THE LOCK (lib/page-lock). Nothing below runs, and nothing is read, without it.
+  const lock = await pageLock.guard(event, { path: PAGE_PATH });
+  if (lock) return lock;
 
   if (isPost && form.action === 'start') {
     const latest = await s.get('latest', { type: 'json' }).catch(() => null);
@@ -241,4 +184,4 @@ models <input name="models" value="${esc(DEFAULT_MODELS.join(','))}" size="55">
   return html(`${going ? '<p style="color:#555">Still running; this page refreshes every 20 seconds.</p>' : startForm}${report(run, results)}`, going);
 };
 
-exports._internal = { judge, steadyCost, report, sameHex, sha };
+exports._internal = { judge, steadyCost, report };

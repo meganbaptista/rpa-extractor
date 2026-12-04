@@ -34,6 +34,7 @@ const router = require('./lib/email-router');
 const shadowLog = require('./lib/shadow-log');
 const render = require('./lib/shadow-render');
 const dealSide = require('./lib/deal-side');
+const pageLock = require('./lib/page-lock');
 
 async function labelNamesFor(labelIds, allLabels) {
   if (!labelIds || !labelIds.length) return [];
@@ -133,6 +134,9 @@ ${rows.map((r) => { const x = r.result || {}; const good = x.filed && x.filed.le
 }
 
 exports.handler = async function (event) {
+  // Real email, AI spend and (with &apply=1) Drive filing: locked (lib/page-lock), checked first.
+  const lock = await pageLock.guard(event, { path: '/.netlify/functions/email-router-dryrun' });
+  if (lock) return lock;
   const q = (event && event.queryStringParameters) || {};
   if (q.inspections) {
     try { return await inspectionSweep(q); } catch (e) { return { statusCode: 500, body: `inspection sweep failed: ${e.message}` }; }

@@ -115,9 +115,9 @@ const msg = { id: 'm1', threadId: 't1', headers: { subject: 'Re: escrow docs', f
     r = await call({ q });
     assert.strictEqual(r.statusCode, 401, JSON.stringify(q)); assert.ok(!leaks(r), JSON.stringify(q));
   }
-  r = await call({ cookie: 'cmt=' + 'a'.repeat(64) });
+  r = await call({ cookie: 'pagelock=' + 'a'.repeat(64) });
   assert.strictEqual(r.statusCode, 401); assert.ok(!leaks(r));
-  r = await call({ cookie: 'cmt=' + KEY });
+  r = await call({ cookie: 'pagelock=' + KEY });
   assert.strictEqual(r.statusCode, 401, 'the raw password is not a valid cookie');
   console.log('PASS no cookie / forged cookie: login box only, for the report, ?run=, JSON and ?start=1');
 
@@ -130,14 +130,14 @@ const msg = { id: 'm1', threadId: 't1', headers: { subject: 'Re: escrow docs', f
   r = await call({ method: 'POST', body: 'key=' + encodeURIComponent(KEY) });
   assert.strictEqual(r.statusCode, 303);
   const setCookie = r.headers['set-cookie'];
-  for (const part of ['HttpOnly', 'Secure', 'SameSite=Strict', 'Path=/.netlify/functions/classifier-model-test', 'Max-Age=43200']) assert.ok(setCookie.includes(part), part);
+  for (const part of ['HttpOnly', 'Secure', 'SameSite=Strict', 'Path=/.netlify/functions/', 'Max-Age=43200']) assert.ok(setCookie.includes(part), part);
   assert.ok(!setCookie.includes(KEY), 'the cookie never holds the password itself');
   const cookie = setCookie.split(';')[0];
   r = await call({ cookie });
   assert.strictEqual(r.statusCode, 200); assert.ok(r.body.includes(SECRET_SUBJECT)); assert.ok(!r.body.includes('n0nce-r1'));
   r = await call({ cookie, q: { format: 'json' } });
   assert.strictEqual(r.statusCode, 200); assert.ok(!r.body.includes('n0nce-r1'), 'nonce never shown');
-  console.log('PASS right password: cookie is HttpOnly/Secure/SameSite=Strict for this page only, report shown, nonce never shown');
+  console.log('PASS right password: cookie is HttpOnly/Secure/SameSite=Strict (lib/page-lock), report shown, nonce never shown');
 
   r = await call({ cookie, q: { start: '1' } });
   assert.strictEqual(starts(), 1); assert.strictEqual(fetched, 0);

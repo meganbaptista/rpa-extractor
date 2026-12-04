@@ -21,8 +21,12 @@
 
 const shadowLog = require('./lib/shadow-log');
 const render = require('./lib/shadow-render');
+const pageLock = require('./lib/page-lock');
 
 exports.handler = async function (event) {
+  // Real email subjects and senders: locked (lib/page-lock), checked before anything is read.
+  const lock = await pageLock.guard(event, { path: '/.netlify/functions/email-router-log' });
+  if (lock) return lock;
   const q = (event && event.queryStringParameters) || {};
   const limit = Math.min(Math.max(parseInt(q.limit, 10) || 200, 1), 2000);
   // Daily summary: the last N days (default 7, ?days=30 for more). Closed days
