@@ -61,6 +61,24 @@ const conflictsWithOtherForm = (f) => {
   const other = norm(f && f.other_form);
   return Boolean(other) && other !== norm(f && f.form) && !/\bMLS\b|REPORT|PROFILE|INSPECTION/.test(other);
 };
+/*
+  A FINDING THAT RESTS ON A REPORT, NOT A FORM (standing rule 9): its evidence
+  is an inspection, termite, roof, sewer, geotechnical or other report, an
+  invoice or estimate, a permit record, the MLS or a property profile, rather
+  than another disclosure form or the seller's own addendum / overflow page.
+*/
+const REPORT_DOC = /\b(report|inspection|inspector|invoice|estimate|proposal|termite|wood destroying|permit\s+(?:record|history|detail)|mls|property\s+profile|appraisal|survey|geotech\w*|methane|warranty|nhd)\b/i;
+// A C.A.R. form that LISTS reports (the Receipt for Reports, TDS Section I) is a form: its contents are a form's answer.
+const FORM_DOC = /\b(addendum|overflow|explanation|questionnaire|statement|tds|spq|avid|sbsa|fhds|solar|advisory|disclosure\s+form|receipt\s+for\s+reports|rfr)\b/i;
+const REPORT_SOURCE = /\b(?:inspection|inspector'?s?|termite|pest|roof(?:ing)?|sewer|plumbing|geotechnical|methane|appraisal|home\s+warranty|nhd)\s+(?:report|findings|notes?|states|recommends|invoice)\b|\bthe\s+(?:report|inspector|invoice|estimate)\s+(?:states|notes|shows|says|recommends|lists|found)\b|\b(?:invoice|estimate|work\s+order|permit\s+record)s?\s+(?:shows?|states?|lists?)\b/i;
+const restsOnReportOnly = (f) => {
+  if (!f || !['answer_contradicts_package', 'explanation_unclear', 'detail_incomplete', 'verify_mismatch'].includes(f.issue)) return false;
+  if (f.fixed_line) return false;
+  const doc = String(f.document || '').trim();
+  if (doc) return REPORT_DOC.test(doc) && !FORM_DOC.test(doc);
+  if (String(f.other_form || '').trim() && !REPORT_DOC.test(String(f.other_form))) return false;
+  return REPORT_SOURCE.test(String(f.reason || ''));
+};
 const GLANCE = /\b(check|confirm|verify|look at|spot-?check|before requesting|make sure)\b/i;
 
 const txt = (f) => `${(f && f.form) || ''} ${(f && f.item) || ''} ${(f && f.reason) || ''} ${(f && f.other_form) || ''} ${(f && f.document) || ''}`;
@@ -90,6 +108,17 @@ function bucketOf(f) {
     // A checked box with its own detail left blank is asked (Megan, 15408 Sutton / a past deal, 2026-11-24: "220V with no location"; tests/deals).
   if (f.issue === 'detail_incomplete' && /\b(left\s+)?blank\b|\bnot\s+(filled|given|stated|provided)\b|\bno\s+location\b/i.test(txt(f))) return ['must', ''];
   if ((f.issue === 'explanation_unclear' || f.issue === 'detail_incomplete') && !MATERIAL.test(txt(f))) return ['auto', 'an explanation is there; it just could say more: never asked'];
+  /*
+    STANDING RULE 9 (Megan, 2026-12-03): the email asks the listing agent to fix
+    a disclosure ONLY when a form is unanswered, unsigned, or contradicts another
+    form on the same fact. Never for details buried in inspection or seller
+    reports, wording style, or "could be more complete": "Humans fill these out,
+    and small imperfections are fine." A report detail that looks important goes
+    to "Needs a human glance" at most; a "could say more" on something material
+    too. (Blank answers and missing signatures are decided below and still asked.)
+  */
+  if (restsOnReportOnly(f)) return ['glance', 'a detail from a report, not a form: a person decides; never asked'];
+  if (f.issue === 'explanation_unclear' || (f.issue === 'detail_incomplete' && !/\b(left\s+)?blank\b|\bnot\s+(filled|given|stated|provided)\b|\bno\s+location\b/i.test(txt(f)))) return ['glance', 'an explanation is there; it could say more: a person decides; never asked'];
   // A seller form left unsigned is always asked, whatever the review called it (2506 Westminster: "the TDS and its addendum are not signed" was held as minor; tests/deals).
   if (/\b(not|never)\s+(been\s+)?(signed|dated|initialed)\b|\bunsigned\b|\bsignature\b[^.;]{0,30}\b(missing|blank|absent)\b/i.test(txt(f))) return ['must', ''];
   /*
@@ -473,4 +502,4 @@ async function composeEmail({ flags, verify, stillNeeded, outdated, autoNotes = 
   };
 }
 
-module.exports = { MATERIAL, humanAddendum, triage, bucketOf, topicOf, checkBody, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, softWords, openerFor, MAX_TOPICS, SIGN_OFF, LEAD_IN, MISSING };
+module.exports = { restsOnReportOnly, MATERIAL, humanAddendum, triage, bucketOf, topicOf, checkBody, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, softWords, openerFor, MAX_TOPICS, SIGN_OFF, LEAD_IN, MISSING };

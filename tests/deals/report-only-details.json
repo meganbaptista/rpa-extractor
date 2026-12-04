@@ -1,0 +1,31 @@
+{
+ "deal": "Standing rule 9: report details are never asks",
+ "rule": "Megan 2026-12-03: the audit asks the listing agent to fix a disclosure only when a form is unanswered, unsigned, or contradicts another form on the same fact; never for details buried in inspection or seller reports, wording, or 'could be more complete'. A report detail that looks important goes to Needs a human glance at most.",
+ "date": "2026-12-03",
+ "source": "fixture built from the standing rule (made-up property, made-up findings)",
+ "address": "100 Example Ave, Exampleville, CA 90000",
+ "forms": [
+  {"code": "TDS", "name": "Real Estate Transfer Disclosure Statement", "revision": "6/24", "signed": "12/1/2026", "seller": "Seller One"},
+  {"code": "SPQ", "name": "Seller Property Questionnaire", "revision": "6/26", "signed": "12/1/2026", "seller": "Seller One"},
+  {"code": "RFR", "name": "Receipt for Reports", "revision": "12/25", "signed": "", "seller": ""}
+ ],
+ "flags": [
+  {"form": "SPQ", "item": "10A", "issue": "answer_contradicts_package", "marked": "No", "should_be": "Yes", "document": "the home inspection report", "reason": "the home inspection report notes past water staining at the kitchen ceiling"},
+  {"form": "TDS", "item": "C4", "issue": "answer_contradicts_package", "marked": "No", "should_be": "Yes", "document": "", "reason": "the roof inspection report states the patio cover was added without a permit"},
+  {"form": "SPQ", "item": "7A", "issue": "answer_contradicts_package", "marked": "No", "should_be": "Yes", "document": "the plumbing invoice", "reason": "an invoice shows the water heater was replaced last year"},
+  {"form": "SPQ", "item": "11B", "issue": "verify_mismatch", "document": "the termite report", "reason": "the termite report lists drywood termites in the garage"},
+  {"form": "SPQ", "item": "8E", "issue": "explanation_unclear", "reason": "the explanation of the permit for the ADU could say more about when it was finaled"},
+  {"form": "SPQ", "item": "6D", "issue": "unanswered", "marked": "blank", "reason": "neither Yes nor No is checked"},
+  {"form": "SPQ", "item": "13B", "issue": "yes_no_explanation", "marked": "Yes", "reason": "13B is marked Yes but the explanation line is blank"},
+  {"form": "TDS", "item": "seller signature", "issue": "seller_signature_missing", "reason": "no seller signature or signature date appears on this form"},
+  {"form": "TDS", "item": "II A Hot Tub/Spa", "issue": "answer_contradicts_package", "marked": "blank", "should_be": "Yes", "other_form": "SPQ", "reason": "SPQ 13D is marked Yes for an operational spa heater, but the Hot Tub/Spa box is not checked"},
+  {"form": "SPQ", "item": "5B", "issue": "answer_contradicts_package", "marked": "No", "should_be": "Yes", "document": "the Receipt for Reports, which lists a roof report in the seller's possession", "reason": "reports on the property's condition are listed as in the seller's possession"}
+ ],
+ "keyAnswers": {},
+ "reconciled": {"overall": "outstanding", "present": ["TDS", "SPQ", "Receipt for Reports (RFR)"], "still_needed": [], "verify": [], "not_applicable": [], "summary": ""},
+ "expect": {
+  "email": ["SPQ 6D", "SPQ 13B", "Hot Tub/Spa", "SPQ 5B", "sign"],
+  "notInEmail": ["10A", "kitchen ceiling", "C4", "patio cover", "7A", "water heater", "11B", "termite", "8E", "finaled"],
+  "glance": ["SPQ 10A", "TDS C4", "SPQ 7A", "SPQ 11B", "SPQ 8E"]
+ }
+}

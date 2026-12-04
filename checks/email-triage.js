@@ -36,16 +36,18 @@ const t = T.triage({ flags, verify });
 const names = t.topics.map((x) => x.name);
 assert.deepStrictEqual(names.slice().sort(), ['ADU', 'Repairs', 'Solar'].sort(), `topics: ${names.join(', ')}`);
 const solar = t.topics.find((x) => x.name === 'Solar').items.map((f) => `${f.form} ${f.item}`);
-for (const r of ['SPQ 5B', 'SPQ 8B', 'SOLAR 3B(2)', 'SOLAR 3H', 'SOLAR 5D']) assert.ok(solar.includes(r), `Solar asks ${r}`);
+for (const r of ['SPQ 5B', 'SOLAR 3B(2)', 'SOLAR 3H', 'SOLAR 5D']) assert.ok(solar.includes(r), `Solar asks ${r}`);
 // Two forms that disagree with no fix the review can name go to a person (Megan, 2026-12-03: "When two forms conflict, send it to the glance list").
 assert.ok(!solar.includes('SOLAR 5C') && t.glance.some((g) => /SOLAR 5C/.test(g.item)), 'SOLAR 5C against the SPQ addendum: a glance, not an ask');
+// Standing rule 9 (2026-12-03): "could be more complete" is never an ask; SPQ 8B's explanation against the SOLAR form goes to a person.
+assert.ok(!solar.includes('SPQ 8B') && t.glance.some((g) => /SPQ 8B/.test(g.item)), 'SPQ 8B (explanation against SOLAR): a glance');
 assert.ok(!solar.includes('SOLAR 5A'), 'the MLS mismatch is held back');
 // Approved rules (Megan, 2026-12-02, on trial): resolved without a person, recorded, never in the red box.
 assert.ok(t.auto.some((h) => /SOLAR 5A/.test(h.item) && /MLS/.test(h.why)), 'SOLAR 5A auto-resolved: an MLS mismatch');
 assert.ok(t.auto.some((h) => /13B\(2\)/.test(h.item)), 'SPQ 13B(2) auto-resolved: could say more');
 assert.ok(/auto-resolved/.test(T.summaryOf({ ...t, written: true }).flags.join(' ')), 'the red box shows the auto-resolved count');
 assert.ok(!JSON.stringify(t).includes('"7E"'), 'SPQ 7E vs the earthquake statement is never asked or listed');
-assert.deepStrictEqual(t.glance.map((g) => g.item).sort(), ['NHD seller signature', 'SOLAR 3E', 'SOLAR 5C vs SPQ addendum (8B)', 'TDS II A'].sort(), 'check/confirm items (and a two-form conflict with no clear fix) are "Needs a human glance"; never the SFLS note (Megan 2026-10-12)');
+assert.deepStrictEqual(t.glance.map((g) => g.item).sort(), ['NHD seller signature', 'SOLAR 3E', 'SOLAR 5C vs SPQ addendum (8B)', 'SPQ 8B', 'TDS II A'].sort(), 'check/confirm items (and a two-form conflict with no clear fix) are "Needs a human glance"; never the SFLS note (Megan 2026-10-12)');
 // "Addendum No. ONE" is not the end of a sentence (9828 Easton, 2026-12-02: the line read "SPQ 8A: Addendum No.").
 {
   const e = T.triage({ verify: [{ item: 'SPQ 8A', short: 'Addendum No. ONE discloses a 2023 roof leak (scanned page, look at the mark)' }] });
