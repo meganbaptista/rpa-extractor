@@ -83,7 +83,7 @@ function bucketOf(f) {
     glance, never an ask. A fixed-wording ask (the ADU header box) is above.
   */
   if (f.issue === 'answer_contradicts_package' && conflictsWithOtherForm(f) && !String(f.should_be || '').trim()) return ['glance', 'two forms disagree: confirm which is right before asking'];
-  if (f.issue === 'yes_no_explanation' && POINTED_ELSEWHERE.test(String(f.reason || '')) && Number(f.pass_count || 0) < Number(f.pass_total || 0))
+  if (f.issue === 'yes_no_explanation' && POINTED_ELSEWHERE.test(String(f.reason || '')) && Number(f.pass_total || 0) >= 2 && !(Number(f.pass_count || 0) * 2 > Number(f.pass_total || 0)))
     return ['hold', 'the seller answered it by pointing to another document'];
   // A checked box with its own detail left blank is asked (Megan, 15408 Sutton / 8301 Rayford, 2026-11-24: "220V with no location"; tests/deals).
   if (f.issue === 'detail_incomplete' && /\b(left\s+)?blank\b|\bnot\s+(filled|given|stated|provided)\b|\bno\s+location\b/i.test(txt(f))) return ['must', ''];

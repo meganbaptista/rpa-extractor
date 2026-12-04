@@ -89,6 +89,8 @@ exports.handler = async (event) => {
   const plainFacts = String(q.facts || '') === '1' || String(q.facts || '') === 'identify';
   const freshReview = String(q.review || '') === '1' || plainFacts;
   intake.core.setPlainFacts({ identify: plainFacts, review: String(q.facts || '') === '1' });
+  // passes=3 (2026-12-03): a third review read for this trial only.
+  intake.core.setReviewPasses(Number(q.passes) || 0);
   await mark(`job found, re-running ${freshReview ? 'the review and ' : ''}finish as a trial`);
   // A clean slate each time: the previous test's effects go, so a new draft is made.
   await store.delete(`test/out/${jobId}/finish-effects`).catch(() => undefined);

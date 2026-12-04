@@ -3067,14 +3067,14 @@ async function reviewAnswers(docs) {
     const selectionNote = i === 0 && selections.length ? ` || selection: ${selections.join(' ; ')}` : '';
     const note = `answer-review-images | batch ${i + 1}/${batches.length} | ${batches[i].length} page(s): ${labels.join(', ')}${selectionNote}`;
     const settled = await Promise.allSettled(
-      Array.from({ length: ANSWER_REVIEW_PASSES }, (_, k) => callClaude(
-        content, 48000, `${note}${ANSWER_REVIEW_PASSES > 1 ? ` | pass ${k + 1}/${ANSWER_REVIEW_PASSES}` : ''}`)));
+      Array.from({ length: reviewPasses() }, (_, k) => callClaude(
+        content, 48000, `${note}${reviewPasses() > 1 ? ` | pass ${k + 1}/${reviewPasses()}` : ''}`)));
 
     const passes = [];
     for (let k = 0; k < settled.length; k++) {
       if (settled[k].status === 'fulfilled') { passes.push(parseAnswerReview(settled[k].value, isScanBatch ? carriedEntries : [])); continue; }
       console.warn(`[disclosure-intake] answer-review batch ${i + 1}/${batches.length} pass ${k + 1}/`
-        + `${ANSWER_REVIEW_PASSES} FAILED (${settled[k].reason && settled[k].reason.message}); `
+        + `${reviewPasses()} FAILED (${settled[k].reason && settled[k].reason.message}); `
         + 'continuing on the other pass(es)');
     }
     // Every pass failing is the pre-existing single-pass failure, so behave as before
@@ -3087,7 +3087,7 @@ async function reviewAnswers(docs) {
     // only one pass saw is an ambiguous one. Megan wants evidence first, so this
     // only shows up in the log and the VERIFY note until it is judged.
     if (passes.length > 1) {
-      const keyOf = (f) => [f && f.form, f && f.item, f && f.issue].map((v) => String(v || '').trim().toLowerCase()).join('|');
+      const keyOf = reviewFlagKey;   // the same item-code key the union uses, so a renamed question still counts both reads
       for (const f of merged) {
         if (!f) continue;
         f.pass_count = passes.filter((x) => (x.responseFlags || []).some((g) => keyOf(g) === keyOf(f))).length;
@@ -3157,12 +3157,40 @@ async function reviewAnswers(docs) {
 // COST LEVER: ANSWER_REVIEW_PASSES, clamped 1-3. Set it to 1 to go back to one
 // pass without a deploy.
 // ----------------------------------------------------------------------------
-const ANSWER_REVIEW_PASSES = Math.max(1, Math.min(3,
+const ANSWER_REVIEW_PASSES_ENV = Math.max(1, Math.min(3,
   parseInt(process.env.ANSWER_REVIEW_PASSES || '2', 10) || 2));
+// A trial may ask for a different number of reads (email-triage-test-background passes=3, 2026-12-03); real runs use the setting.
+let REVIEW_PASSES_OVERRIDE = 0;
+function setReviewPasses(n) { REVIEW_PASSES_OVERRIDE = Math.max(0, Math.min(3, Number(n) || 0)); }
+const reviewPasses = () => REVIEW_PASSES_OVERRIDE || ANSWER_REVIEW_PASSES_ENV;
+/*
+  THE READS AGREE when MOST of them raised it: 2 of 2, 2 of 3, 3 of 3 (2026-12-03,
+  for a third read). With two reads that is both, exactly as before.
+*/
+const readsAgree = (f) => Number(f && f.pass_total) >= 2 && Number(f.pass_count) * 2 > Number(f.pass_total);
 
+/*
+  ONE QUESTION, ONE KEY, BY THE FORM'S OWN ITEM CODE (Megan, 2026-12-03: "Match
+  names by the form's real item code, not a list of names from past deals").
+  The two review reads name the same question differently ("Section 2" / "2",
+  "II A, 220 Volt Wiring" / "II A 220 Volt Wiring"), which split their
+  agreement in half and sent a both-reads catch on a scanned page to the glance
+  list. The key is the item as printed: a leading "Section", "Paragraph",
+  "Item", "Question" or "Line" word and the form's own code repeated in front
+  are dropped, and case, spaces and punctuation (other than the parentheses of
+  "2C(4)") do not count. Different words stay different: "seller signature" and
+  "V" are two keys.
+*/
+function itemCode(form, item) {
+  const formCode = String(form || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  let t = String(item || '').trim().toLowerCase();
+  if (formCode) t = t.replace(new RegExp(`^${formCode.split('').join('[\\s.-]*')}\\b[\\s:,-]*`), '');
+  t = t.replace(/^(?:section|paragraph|para|item|question|line)\b\.?\s*/, '');
+  return t.replace(/[^a-z0-9()]/g, '');
+}
 const reviewFlagKey = (f) => [
-  String((f && f.form) || '').trim().toLowerCase(),
-  String((f && f.item) || '').trim().toLowerCase(),
+  String((f && f.form) || '').trim().toLowerCase().replace(/[^a-z0-9]/g, ''),
+  itemCode(f && f.form, f && f.item),
   String((f && f.issue) || '').trim().toLowerCase(),
 ].join('|');
 
@@ -3344,7 +3372,7 @@ function routeUnconfirmedFlags(allFlags, opts = {}) {
       for, "Explanation in TOA"). A typed page too: the disagreement itself is
       the doubt. To VERIFY, not to the listing agent.
     */
-    if (opts.hasAddendum && f.issue === 'yes_no_explanation' && Number(f.pass_total) >= 2 && Number(f.pass_count) < Number(f.pass_total)) {
+    if (opts.hasAddendum && f.issue === 'yes_no_explanation' && Number(f.pass_total) >= 2 && !readsAgree(f)) {
       f.original_issue = f.issue;
       f.issue = 'scan_unconfirmed';
       scanUnconfirmed.push(f);
@@ -3380,18 +3408,18 @@ function routeUnconfirmedFlags(allFlags, opts = {}) {
      * WHICH box a mark sat in; "no mark in either box" has no box to misplace.
      * Chased when every pass agreed; a one-pass reading still goes to VERIFY.
      */
-    const agreedBlank = f.issue === 'unanswered' && Number(f.pass_total) >= 2 && f.pass_count === f.pass_total;
+    const agreedBlank = f.issue === 'unanswered' && readsAgree(f);
     // TDS SECTION III WITH NO BOX CHECKED goes to the agent, not the check
     // list (Megan, 2026-10-09: "I do want the section III item about the AVID
     // to have a checkbox at the very least"). Still only when every pass agreed:
     // on 20371 Bluffside a one-off reading called a completed Section III blank.
-    const agreedSectionIII = isTdsSectionIII(f) && Number(f.pass_total) >= 2 && f.pass_count === f.pass_total;
+    const agreedSectionIII = isTdsSectionIII(f) && readsAgree(f);
     // A YES WITH NO EXPLANATION ANYWHERE, every pass agreeing. 931 Chautauqua
     // TDS C9 (major damage, marked Yes; the seller's sheet explains Lines 1,
     // 4 & 5 and 11 only) sat in the check list; Bluffside SPQ 6G was the same
     // and Megan sent it. Reliable now that scanned pages are read WITH the
     // typed sheet: what is left is a Yes nothing explains.
-    const agreedUnexplained = f.issue === 'yes_no_explanation' && Number(f.pass_total) >= 2 && f.pass_count === f.pass_total;
+    const agreedUnexplained = f.issue === 'yes_no_explanation' && readsAgree(f);
     /*
       EXPLAINED ON THE OTHER FORM ONLY (Megan, 2026-11-24, 3175 Sunburst, her
       option #2): SPQ 15D marked Yes with its own line blank, the shared wall
@@ -4829,7 +4857,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   const allFlags = (Array.isArray(responseFlags) ? responseFlags : []).filter((f) => !(f
     && f.issue === 'yes_no_explanation'
     && explainedOnSheet.has(`${String(f.form || '').toUpperCase()}|${String(f.item || '').toUpperCase()}`)
-    && !(Number(f.pass_total) >= 2 && f.pass_count === f.pass_total)))
+    && !(readsAgree(f))))
     .filter((f) => {
       const code = claimsPresentFormMissing(f, presentCodes);
       if (code) console.log(`[disclosure-intake] ${address}: dropped "${f.form} ${f.item}": it says no ${code} is included, but the package has one`);
@@ -5422,7 +5450,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 // convention. Netlify only reads exports.handler, so this is inert in production -
 // and the vintage bands decide whether a disclosure counts at all, which is not a
 // thing to leave provable only by deploying and emailing a package at it.
-module.exports._internal = { priorSalePages, applyTdsSectionIIIRule, c8WithoutItsSubject, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
+module.exports._internal = { readsAgree, itemCode, reviewFlagKey, unionReviewFlags, priorSalePages, applyTdsSectionIIIRule, c8WithoutItsSubject, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
 
 // The audit, for the job pipeline (lib/intake-job.js + disclosure-intake-job-*).
 // Same functions the handler below uses, so the two paths cannot drift.
@@ -5433,6 +5461,7 @@ module.exports.core = {
   pdfPageTexts, normalizeAddress, blobsConfig, STATE_STORE, CALLBACK_URL_ENV, EMPTY_KEY_ANSWERS,
   // The plain facts (2026-12-03): the switch, and the prior-sale pages the review skips.
   setPlainFacts, plainFactsOn, priorSalePages,
+  setReviewPasses, reviewPasses,
   // For Google Drive folder links (lib/drive-share.js): the same limits and name rules as a zip.
   isBlockedName, MAX_DOC_BYTES, MAX_UNZIP_TOTAL_BYTES,
 };
