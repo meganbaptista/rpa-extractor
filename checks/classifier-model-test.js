@@ -96,11 +96,30 @@ const msg = { id: 'm1', threadId: 't1', headers: { subject: 'Re: escrow docs', f
   const fs = require('fs'); const path = require('path');
   const libDir = path.join(__dirname, '../netlify/functions/lib');
   const users = fs.readdirSync(path.join(__dirname, '../netlify/functions')).concat(fs.readdirSync(libDir).map((f) => 'lib/' + f))
-    .filter((f) => f.endsWith('.js') && /candidate-rules/.test(fs.readFileSync(path.join(__dirname, '../netlify/functions', f), 'utf8')))
+    .filter((f) => f.endsWith('.js') && /require\([^)]*candidate-rules/.test(fs.readFileSync(path.join(__dirname, '../netlify/functions', f), 'utf8')))
     .filter((f) => f !== 'lib/candidate-rules.js');
   assert.deepStrictEqual(users.sort(), ['classifier-model-test-background.js', 'classifier-model-test.js'], users.join());
   sent.length = 0;
   console.log('PASS rule test: only the candidate column gets the new rule; live routing and the router never load it');
+
+  // A candidate with extra notes and no-tag cases: they reach only its column too.
+  const c2 = candidates.CANDIDATES['unsure-topic-owners'];
+  const noteMark = c2.notes[0].slice(0, 40); const noTagMark = c2.noTag[0].slice(0, 40);
+  sent.length = 0;
+  await bg._internal.testOne({ messageId: 'm1', subject: 's' }, { ...ruleRun, variants: [ruleRun.variants[0], { label: 'new', model: cfg.CLASSIFIER.model, candidate: 'unsure-topic-owners' }] }, labels);
+  assert.deepStrictEqual(sent.map((x) => x.system[0].text.includes(noteMark) && x.system[0].text.includes(noTagMark)), [false, true]);
+  sent.length = 0;
+  await pc.classify(msg, {});
+  assert.ok(!sent[0].system[0].text.includes(noteMark) && !sent[0].system[0].text.includes(noTagMark));
+  const liveSystem = sent[0].system[0].text;
+  assert.strictEqual(liveSystem, pc._internal.buildSystem(cfg.ROSTER, cfg.ROUTING_NOTES, cfg.NO_TAG_RULES, cfg.PAIRS), 'live rulebook byte-identical');
+  sent.length = 0;
+  const keepNA = candidates.FILTERS[c2.filter];
+  assert.ok(keepNA({ messageId: 'aaa1', classifier: { assignee: 'UNSURE', confidence: 0.4 } }));
+  assert.ok(keepNA({ messageId: 'aaa1', classifier: { assignee: 'Belle', confidence: 0.55 } }));
+  assert.ok(keepNA({ messageId: 'aaa3', classifier: { assignee: 'Belle', confidence: 0.9 } }), '1 in 3 confident kept (0xaaa3 % 3 = 0)');
+  assert.ok(!keepNA({ messageId: 'aaa1', classifier: { assignee: 'Belle', confidence: 0.9 } }));
+  console.log('PASS topic-owner rule: its notes and no-action cases reach only its column; live rulebook byte-identical; sample = Needs Attention + 1 in 3 confident');
 
   // Sample: known cases first, then only emails the filter keeps, one per thread.
   const today = new Date().toISOString().slice(0, 10);

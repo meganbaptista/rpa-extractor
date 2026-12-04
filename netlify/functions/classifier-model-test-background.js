@@ -128,7 +128,7 @@ async function testOne(item, run, allLabels) {
   let answers = null;
   const classify = async (msg, opts) => {
     const settled = await Promise.all(variantsOf(run).map((v) =>
-      personClassifier.classify(msg, { ...opts, ...(v.candidate ? { roster: candidates.rosterWith(v.candidate) } : {}), model: v.model, note: `model-test ${run.id}` })
+      personClassifier.classify(msg, { ...opts, ...(v.candidate ? candidates.rulebookFor(v.candidate) : {}), model: v.model, note: `model-test ${run.id}` })
         .then((r) => ({ model: v.model, label: v.label, ok: true, assignee: r.assignee, person: r.person, confidence: r.confidence, reason: r.reason, side: r.side, usage: r.usage || null, autoChoice: !!r.autoChoice }))
         .catch((e) => ({ model: v.model, label: v.label, ok: false, error: String(e.message || e).slice(0, 300) }))));
     answers = settled;

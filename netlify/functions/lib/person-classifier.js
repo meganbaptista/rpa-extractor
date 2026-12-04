@@ -227,7 +227,9 @@ function resolveLabels(assignee, roster, pairs) {
 // Returns { assignee, person, personLabels, noTag, unsure, side, confidence, reason }.
 // `personLabels` holds 0, 1, or (for a pair) 2 Gmail labels — the router applies
 // them all; an empty array means "no person label" (NO_TAG / UNSURE / unresolved).
-async function classify(message, { roster = cfg.ROSTER, pairs = cfg.PAIRS, side = null, tagLean = null, labelHints = null, note = '', model = null } = {}) {
+// `notes` and `noTagRules` default to the live rulebook; only the rule test
+// (lib/candidate-rules.js) passes others.
+async function classify(message, { roster = cfg.ROSTER, pairs = cfg.PAIRS, notes = cfg.ROUTING_NOTES, noTagRules = cfg.NO_TAG_RULES, side = null, tagLean = null, labelHints = null, note = '', model = null } = {}) {
   if (!Array.isArray(roster) || roster.length === 0) {
     return { assignee: UNSURE, person: null, personLabels: [], noTag: false, unsure: true, side: side || 'unknown', confidence: 0, reason: 'roster is empty' };
   }
@@ -235,7 +237,7 @@ async function classify(message, { roster = cfg.ROSTER, pairs = cfg.PAIRS, side 
   const h = message.headers || {};
   const userText = buildInput({ subject: h.subject, from: h.from, bodyText: message.bodyText, newestText: message.newestText, sideHint: side, tagLean, labelHints, attachments: message.attachments });
   const out = await callClassifier(
-    buildSystem(roster, cfg.ROUTING_NOTES, cfg.NO_TAG_RULES, pairList),
+    buildSystem(roster, notes, noTagRules, pairList),
     buildTool(roster, pairList),
     userText,
     note || `msg ${message.id || '?'}`,
