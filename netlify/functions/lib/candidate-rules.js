@@ -14,7 +14,7 @@ const cfg = require('./routing-config');
 const CANDIDATES = {
   'counter-offers-allana': {
     title: 'Counter offers and the offer as signed -> Allana; changes after acceptance stay Jill; '
-      + 'deadline and contingency changes never cleared',
+      + 'deadline, contingency and close-date changes -> Jill, never cleared',
     // Megan, 2026-12-04: "too much mail lands in Needs Attention". In the 30 days
     // to 12-04, of the Needs Attention emails a person later took by hand, every
     // Jill-guess that went to Allana was a counter offer or the unsigned RPA:
@@ -36,10 +36,16 @@ const CANDIDATES = {
         + 'are mentioned: (1) A NEW ESCROW IS ALWAYS BELLE\'S: opening escrow, the escrow intro, '
         + '"New Escrow", "accepted offer", the fully executed contract and counters being SENT or '
         + 'ATTACHED to open the file, and escrow asking for the fully executed contract to open. '
+        + 'An agent SENDING OVER the signed RPA and counters for a deal we do not have open yet '
+        + '(the first we hear of it, e.g. "counter, etc.", "here is the offer and counter") is the '
+        + 'new file: Belle. Escrow asking us to sign the BROKER pages of the RPA (page 16 / 17, '
+        + 'the escrow acknowledgement or real estate brokers section) is opening-package work: '
+        + 'Belle. Allana gets it only when something is missing a signature or initials, or a '
+        + 'counter is still going back and forth. '
         + '(2) A COPY of the RPA or a counter that is already signed (e.g. "please send the fully '
         + 'executed RPA", "can I get the buyer-signed SCO1") is a document copy: Belle. This is '
         + 'ONLY the RPA and counters: a signed page or copy of an after-acceptance document (a '
-        + 'cancellation, addendum, amendment, RR) stays Jill\'s, see (4). It is also not a copy '
+        + 'cancellation, addendum, amendment, RR) stays Jill\'s, see (4), even when a lender asks. It is also not a copy '
         + 'request when the signed RPA or counter is sent back on a PURCHASE CONTRACT AUDIT '
         + 'thread: audits are Allana\'s, so that stays Allana. (3) A '
         + 'message that only MENTIONS a counter (e.g. "awaiting the counter offer") and asks our '
@@ -49,6 +55,9 @@ const CANDIDATES = {
         + 'when escrow is only asking for a signed page or a copy of it (e.g. "please send the '
         + 'seller-signed page of the cancellation"); when one email carries both, the '
         + 'after-acceptance change decides: Jill.',
+      Belle: ' NOT BELLE\'S: an ETA, close date extension or amendment that MOVES the close date '
+        + 'is Jill\'s (Megan, 2026-12-04). Belle keeps emails that only state or confirm a '
+        + 'closing date.',
       Jill: ' NOT JILL\'S: counter offers (SCO / BCO / SMCO / MCO) and getting the original RPA or '
         + 'a counter signed or executed. That is the contract being FORMED -> Allana. Jill owns '
         + 'changes made AFTER acceptance.',
@@ -62,8 +71,9 @@ const CANDIDATES = {
         + 'next week", "we will need more time on the loan contingency", "extensions to follow") goes '
         + 'to JILL, even when it asks nothing of our team and even when it arrives as a loan or '
         + 'status update. This overrides every no-tag rule. Booking a FIRST inspection with no '
-        + 'change to any date is still inspection scheduling (no tag). A change to the CLOSING date '
-        + 'stays Belle\'s.',
+        + 'change to any date is still inspection scheduling (no tag). An ETA or amendment that '
+        + 'MOVES THE CLOSE DATE is Jill\'s too; Belle keeps emails that only STATE or CONFIRM a '
+        + 'closing date ("we close Friday", "we are recorded").',
     ],
     filter: 'jill-allana',
     // Message -> who really took it (their label was added by hand afterwards).
@@ -87,6 +97,11 @@ const CANDIDATES = {
       '1a1a2ae2f0b7eccd': 'Belle',
       // Inspection postponement, cleared in the 12-04 run: must come back Jill.
       '1a1c805f17440d7b': 'Jill',
+      // From the third run, 12-04: Megan's answers decide these.
+      '1a1d15e5231fdccc': 'Jill', '1a15f5f682b0db56': 'Jill', // ETA / amendment moving COE
+      '1a1d1cfda5a51be5': 'Belle', // agent sends counter + RPA, deal not open yet
+      '1a1a283492fa909c': 'Belle', // escrow wants the broker page of the RPA signed
+      '1a1f9fa98df2de8d': 'Jill', // lender wants a copy of an addendum
     },
   },
 
