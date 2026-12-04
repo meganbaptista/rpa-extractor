@@ -1,6 +1,6 @@
 {
  "deal": "4527 Winnetka Ave",
- "rule": "Megan 2026-11-24 (4527 Winnetka): (B) no 'no explanation' ask for an item the review found explained on the addendum; (C) Note 2 permit copies are there when a Permits.pdf was sent; SPQ 13D spa heater is the TDS Hot Tub/Spa ask only, never also Pool/Spa Heater",
+ "rule": "Megan 2026-11-24 (4527 Winnetka): (B) no 'no explanation' ask for an item the review found explained on the addendum; (C) Note 2 permit copies are there when a Permits.pdf was sent; SPQ 13D spa heater: the TDS Hot Tub/Spa and Pool/Spa Heater boxes in ONE line (Megan 2026-12-03: \"Both boxes in one line\", replacing her 11-24 Hot Tub/Spa-only rule)",
  "date": "2026-11-09",
  "source": "stored job j_1a1b95a108412dcb",
  "address": "4527 Winnetka Ave, Woodland Hills, CA 91364",
@@ -512,10 +512,9 @@
  },
  "expect": {
   "email": [
-   "TDS II A Hot Tub/Spa"
+   "Hot Tub/Spa and Pool/Spa Heater"
   ],
   "notInEmail": [
-   "Pool/Spa Heater",
    "SPQ 5A",
    "SPQ 7F",
    "permits"

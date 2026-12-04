@@ -70,6 +70,8 @@ const ref = (f) => [f && f.form, f && f.item].filter(Boolean).join(' ').trim();
 function bucketOf(f) {
   if (!f) return ['hold', ''];
   if (f.fixed_line) return ['must', ''];
+  // Routed to a person by a rule before this one (a date after signing, 2026-12-03).
+  if (f.route === 'glance') return ['glance', f.route_why || 'check before asking'];
   if (MLS.test(txt(f)) && !/\b(SPQ|TDS)\b/.test(String(f.other_form || ''))) return ['auto', 'an MLS mismatch: never asked'];
   /*
     TWO FORMS THAT CONFLICT GO TO A PERSON (Megan, 2026-12-03, as a general
@@ -166,7 +168,7 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [], auto
     const [b, why] = bucketOf(f);
     if (b === 'must') must.push(f);
     else if (b === 'auto') auto.push({ item: ref(f) || 'Item', why, detail: String(f.reason || '').trim() });
-    else if (b === 'glance') glance.push({ item: [ref(f), f.other_form ? `vs ${String(f.other_form).trim()}` : ''].filter(Boolean).join(' ') || 'Item', why: `${String(f.reason || '').trim().replace(/\.?$/, '.')} Two forms disagree: confirm which is right before asking.` });
+    else if (b === 'glance') glance.push({ item: [ref(f), f.route !== 'glance' && f.other_form ? `vs ${String(f.other_form).trim()}` : ''].filter(Boolean).join(' ') || 'Item', why: `${String(f.reason || '').trim().replace(/\.?$/, '.')} ${why.charAt(0).toUpperCase()}${why.slice(1)}${/[.!?]$/.test(why) ? '' : '.'}` });
     else held.push({ item: ref(f) || 'Item', why, detail: String(f.reason || '').trim() });
   }
   // What the audit already routed to the check list: a glance when it asks a person to check, else held.

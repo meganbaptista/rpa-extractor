@@ -26,9 +26,13 @@ ok('a question the form does not condition is never dropped by this rule', () =>
   assert.strictEqual(followUpNotOwed({ form: 'SPQ', item: '6G', issue: 'yes_no_explanation', reason: 'the follow-up is marked No' }), false);
   assert.strictEqual(followUpNotOwed({ form: 'TDS', item: '7F', issue: 'yes_no_explanation', reason: '7F(1) is marked No' }), false, 'same code, another form');
 });
-ok('a date said to fall after the form was signed is never questioned, on any question', () => {
+ok('a date said to fall after the form was signed goes to "Needs a human glance", on any question', () => {
   const late = (form, item) => ({ form, item, issue: 'explanation_unclear', reason: 'the explanation gives a date of 12/3/2026, after the 11/5/2026 date the seller signed the form' });
-  assert.deepStrictEqual(answeredElsewhere([late('SPQ', '8E'), late('TDS', 'C4')]), []);
+  const kept = answeredElsewhere([late('SPQ', '8E'), late('TDS', 'C4')]);
+  assert.deepStrictEqual(kept.map((f) => f.route), ['glance', 'glance'], 'kept, routed to a person: not asked, not dropped');
+  const t = require('../netlify/functions/lib/email-triage').triage({ flags: kept });
+  assert.ok(t.glance.length === 2 && t.topics.length === 0, 'in the glance list, nothing in the email');
+  assert.ok(/after the form was signed/.test(t.glance[0].why), t.glance[0].why);
   assert.strictEqual(answeredElsewhere([{ form: 'SPQ', item: '8E', issue: 'explanation_unclear', reason: 'the explanation does not say which unit' }]).length, 1, 'other unclear explanations are untouched here');
 });
 ok('permit copies count as sent when the package holds a permits document, on any question', () => {

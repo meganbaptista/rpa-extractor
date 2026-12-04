@@ -365,31 +365,52 @@ function aduHeaderBox(f) {
       is not owed when that sub-question is No (lib/form-conditions: SPQ 7F's
       Notes 1 and 2 apply only "If yes to F(1)"); when it is Yes they are asked;
     - a date in the seller's explanation said to fall after the form was signed
-      is a typo, not a chase ("purchased 12/3/2026" after an 11/5/2026 signing);
+      goes to "Needs a human glance", never asked and never dropped (Megan,
+      2026-12-03: "don't treat it as a typo");
     - permit copies count as sent when the package holds a permits document.
 */
 const { followUpNotOwed } = require('./form-conditions');
-// A date in the seller's own explanation said to fall after the form was signed: a typo, never a chase.
+const { itemCode } = require('./item-code');
+// A date in the seller's own explanation said to fall after the form was signed: a person checks it (glance).
 const POST_DATED = /\bpost-?dated?\b|\bafter\b[^.;]{0,40}\b(?:sign(?:ed|ing|ature)?)\b|\bin\s+the\s+future\b|\bfuture\s+date\b/i;
 const keyOfItem = (f) => `${String((f && f.form) || '').trim().toUpperCase()}|${String((f && f.item) || '').replace(/\s+/g, '').toUpperCase()}`;
 /*
-  A SPA HEATER ON THE SPQ IS THE TDS "HOT TUB/SPA" BOX (Megan, 2026-11-24,
-  4527 Winnetka: SPQ 13D's spa heater was asked as both "Hot Tub/Spa" and
-  "Pool/Spa Heater"; she sent only the first). A Pool/Spa Heater ask resting on
-  the spa heater becomes the Hot Tub/Spa ask, or goes when that is asked already.
+  ONE SPQ FACT, ONE LINE (Megan, 2026-12-03: when one SPQ answer makes two TDS
+  boxes look wrong - a spa heater on the SPQ against both "Hot Tub/Spa" and
+  "Pool/Spa Heater" - ask "both boxes in one line"). TDS Section II A box asks
+  that rest on the same SPQ item (matched by its item code) become ONE ask that
+  names every box. A box resting on its own SPQ item is asked as it is.
 */
-const isPoolSpaHeater = (f) => /^tds$/i.test(String(f.form || '').trim()) && /pool\s*\/\s*spa\s+heater/i.test(String(f.item || ''));
-const isHotTub = (f) => /^tds$/i.test(String(f.form || '').trim()) && /hot\s*tub|\bspa\b(?!\s+heater)/i.test(String(f.item || '')) && !isPoolSpaHeater(f);
-function spaHeaterIsHotTub(flags) {
-  const hotTubAsked = flags.some((f) => f && isHotTub(f));
-  return flags.flatMap((f) => {
-    if (!f || !isPoolSpaHeater(f) || !/spa\s+heater/i.test(String(f.reason || '')) || !/\bSPQ\b/i.test(String(f.reason || ''))) return [f];
-    return hotTubAsked ? [] : [{ ...f, item: 'II A Hot Tub/Spa' }];
-  });
+const isTdsBox = (f) => f && /^tds$/i.test(String(f.form || '').trim()) && /^II\s*A\b/i.test(String(f.item || '').trim()) && f.issue === 'answer_contradicts_package';
+const spqItemCited = (f) => {
+  const m = /\bSPQ\s*(?:item\s*)?(\d{1,2}\s*[A-Z](?:\s*\(\s*\d+\s*\))?)/i.exec(`${f.reason || ''} ${f.other_form || ''}`);
+  return m ? itemCode('SPQ', m[1]) : '';
+};
+function oneLinePerSpqFact(flags) {
+  const groups = new Map();
+  for (const f of flags) {
+    if (!isTdsBox(f)) continue;
+    const k = spqItemCited(f);
+    if (k) groups.set(k, [...(groups.get(k) || []), f]);
+  }
+  const merged = new Set();
+  const out = [];
+  for (const f of flags) {
+    if (merged.has(f)) continue;
+    const k = isTdsBox(f) ? spqItemCited(f) : '';
+    const g = k ? groups.get(k) : null;
+    if (!g || g.length < 2) { out.push(f); continue; }
+    g.forEach((x) => merged.add(x));
+    const boxes = [...new Set(g.map((x) => String(x.item).replace(/^II\s*A\s*/i, '').trim()))].sort();
+    // The SPQ fact once (the part before ", but the ... box is not checked"), then every box.
+    const fact = String(g[0].reason || '').split(/,?\s+but\s+(?:the\s+)?(?:TDS\s+)?\S/i)[0].replace(/[.\s]+$/, '');
+    out.push({ ...g[0], item: `II A ${boxes.join(' and ')}`, boxes, reason: `${fact}, but the TDS ${boxes.join(' and ')} boxes are not checked` });
+  }
+  return out;
 }
 
 function answeredElsewhere(flags, fileNames = []) {
-  flags = spaHeaterIsHotTub(flags);
+  flags = oneLinePerSpqFact(flags);
   const onAddendum = new Set(flags.filter((f) => f && f.issue === 'explanation_on_addendum').map(keyOfItem));
   const permitsFile = fileNames.some((n) => /\bpermits?\b/i.test(String(n || '')));
   return flags.filter((f) => {
@@ -424,7 +445,7 @@ function answeredElsewhere(flags, fileNames = []) {
     if (/\bBHAA\b|buyers?['\u2019]?\s+home\s*owners?['\u2019]?\s+association\s+advisory/i.test(why)
       && !/\bdues\b|cc&?rs\b|\bprelim|hoa\s+(?:documents?|docs|statement|demand|certificate)|marked\s+yes|answered\s+yes|\bis\s+yes\b/i.test(why)) return false;
     if (followUpNotOwed(f)) return false;
-    if (f.issue === 'explanation_unclear' && POST_DATED.test(why)) return false;
+    if (f.issue === 'explanation_unclear' && POST_DATED.test(why)) { f.route = 'glance'; f.route_why = "the seller's date falls after the form was signed: check it before asking"; }
     if (permitsFile && f.issue === 'detail_incomplete' && /\bpermits?\b/i.test(why) && /cop(?:y|ies)|attach|provided/i.test(why)) return false;
     return true;
   });

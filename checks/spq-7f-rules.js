@@ -13,7 +13,8 @@ assert.deepStrictEqual(answeredElsewhere([stIves]), [], 'F(1) No: the Notes do n
 
 // St Ives: a date inside the explanation is not questioned.
 const stIvesDate = { form: 'SPQ', item: '7F', issue: 'explanation_unclear', reason: "The explanation 'Purchased the property 12/3/2026' gives a purchase date after the 11/5/2026 date the seller signed the SPQ; please correct the acquisition date." };
-assert.deepStrictEqual(answeredElsewhere([stIvesDate]), []);
+// A date after signing goes to "Needs a human glance" (Megan, 2026-12-03: "don't treat it as a typo").
+assert.deepStrictEqual(answeredElsewhere([stIvesDate]).map((f) => f.route), ['glance']);
 
 // Winnetka: explained on the addendum, and a permits file in the package.
 const winnetka = [
@@ -57,13 +58,13 @@ assert.ok(c8WithoutItsSubject({ form: 'TDS', item: 'C8', issue: 'answer_contradi
 // FHDS 2C(3) vs gutter covers: never asked (St Ives).
 assert.deepStrictEqual(answeredElsewhere([{ form: 'FHDS', item: '2C(3)', issue: 'answer_contradicts_package', reason: 'the seller indicates on FHDS 2B(6) that the property has rain gutters without metal or noncombustible gutter covers' }]), []);
 
-// Winnetka: a spa heater on the SPQ is asked as the TDS Hot Tub/Spa box only.
+// One SPQ fact against two TDS boxes: ONE line naming both (Megan, 2026-12-03: "Both boxes in one line").
 const spa = [
   { form: 'TDS', item: 'II A Hot Tub/Spa', issue: 'answer_contradicts_package', reason: 'SPQ 13D is marked Yes that a spa heater is on the Property and operational, but the Hot Tub/Spa box is not checked' },
   { form: 'TDS', item: 'II A Pool/Spa Heater', issue: 'answer_contradicts_package', reason: 'the seller marked SPQ 13D Yes for an operational spa heater on the Property, but the TDS Pool/Spa Heater box is not checked' },
 ];
-assert.deepStrictEqual(answeredElsewhere(spa).map((f) => f.item), ['II A Hot Tub/Spa']);
-assert.deepStrictEqual(answeredElsewhere([spa[1]]).map((f) => f.item), ['II A Hot Tub/Spa'], 'alone, it becomes the Hot Tub/Spa ask');
+assert.deepStrictEqual(answeredElsewhere(spa).map((f) => f.item), ['II A Hot Tub/Spa and Pool/Spa Heater']);
+assert.deepStrictEqual(answeredElsewhere([spa[1]]).map((f) => f.item), ['II A Pool/Spa Heater'], 'alone, it is asked as it is');
 
 // Sutton: an unchecked TDS II A box beside a checked one is "not on the property", not a question.
 assert.deepStrictEqual(answeredElsewhere([{ form: 'TDS', item: 'II A Pool/Spa Heater', issue: 'detail_incomplete', reason: 'Pool is checked but the Pool/Spa Heater and its type (Gas/Solar/Electric) are left blank.' }]), []);
