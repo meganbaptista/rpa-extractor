@@ -14,7 +14,7 @@
 //   wantedCodes    the DISCLOSURES lines' leading codes (the template drop-in
 //                  allowlist decides which of these we may add ourselves)
 //   contractItems  the PURCHASE DOCUMENTS lines still open: if one comes back
-// inside the disclosures (: FHDA, WFA, MCA, SIDE ABA)
+// inside the disclosures (on one deal: FHDA, WFA, MCA, SIDE ABA)
 //                  it is filed as "FX - <line>" instead of going in the package
 //   brokerage      the buyer agent's brokerage: the "Brokerage Affiliate
 //                  Disclosures - <firm>" line, else the platform line's first word

@@ -40,4 +40,21 @@ ok('permit copies count as sent when the package holds a permits document, on an
   assert.deepStrictEqual(answeredElsewhere([ask], ['Disclosures.pdf', 'City Permits.pdf']), []);
   assert.strictEqual(answeredElsewhere([ask], ['Disclosures.pdf']).length, 1, 'no permits document: still asked');
 });
+ok('a form every buyer receives is never evidence about the property, whichever form it is', () => {
+  const { restsOnlyOnEveryBuyerForm } = require('../netlify/functions/lib/form-conditions');
+  const only = [
+    { form: 'SPQ', item: '14A', issue: 'verify_mismatch', reason: "a Buyers Homeowners' Association Advisory is in the package while the seller marked 14A No" },
+    { form: 'SPQ', item: '10A', issue: 'answer_contradicts_package', reason: 'the Statewide Buyer and Seller Advisory discusses mold, so 10A should be Yes' },
+    { form: 'TDS', item: 'C12', issue: 'answer_contradicts_package', document: 'MCA', reason: 'the MCA is included' },
+  ];
+  for (const f of only) assert.strictEqual(restsOnlyOnEveryBuyerForm(f), true, f.reason);
+  assert.deepStrictEqual(answeredElsewhere(only), [], 'all dropped');
+  const real = [
+    { form: 'SPQ', item: '14A', issue: 'answer_contradicts_package', reason: 'the BHAA and the HOA dues statement show dues of $450 a month' },
+    { form: 'SPQ', item: '6G', issue: 'answer_contradicts_package', reason: 'the BHAA is included and TDS C12 is marked Yes' },
+    { form: 'SPQ', item: '10A', issue: 'answer_contradicts_package', reason: 'the SBSA is included and the home inspection report notes mold' },
+  ];
+  for (const f of real) assert.strictEqual(restsOnlyOnEveryBuyerForm(f), false, f.reason);
+  assert.strictEqual(restsOnlyOnEveryBuyerForm({ form: 'SPQ', item: '6D', issue: 'unanswered', reason: 'neither box is checked' }), false, 'no advisory cited: not this rule');
+});
 console.log(`\nall ${n} form-conditions checks pass`);

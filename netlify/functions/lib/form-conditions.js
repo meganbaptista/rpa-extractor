@@ -34,4 +34,35 @@ function followUpNotOwed(f) {
   return Boolean(rule && rule.onlyIfYes.some((sub) => subMarkedNo(f.reason, sub)));
 }
 
-module.exports = { FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo };
+/*
+  FORMS EVERY BUYER RECEIVES ARE NEVER EVIDENCE ABOUT THE PROPERTY (Megan,
+  2026-11-24: the BHAA "goes to every buyer, HOA or not"; made general
+  2026-12-03, group 2). These C.A.R. advisories are in nearly every package
+  whatever the property is, so their PRESENCE proves nothing: a flag resting on
+  one alone is dropped. Data: add an advisory here when it goes to every buyer.
+*/
+const EVERY_BUYER_GETS = [
+  { code: 'BHAA', name: /buyers?['\u2019]?\s+home\s*owners?['\u2019]?\s+association\s+advisory/i },
+  { code: 'SBSA', name: /statewide\s+buyer\s+(?:and|&)\s+seller\s+advisory/i },
+  { code: 'BIA', name: /buyer['\u2019]?s?\s+investigation\s+advisory/i },
+  { code: 'WFA', name: /wire\s+fraud(?:\s+and\s+electronic\s+funds\s+transfer)?\s+advisory/i },
+  { code: 'FHDA', name: /fair\s+housing\s+(?:and\s+discrimination\s+)?advisory/i },
+  { code: 'MCA', name: /market\s+conditions\s+advisory/i },
+  { code: 'BHIA', name: /buyer\s+homeowners['\u2019]?\s+insurance\s+advisory/i },
+];
+// Real evidence beside it: a Yes answer, or a document about THIS property (dues, CC&Rs, the prelim, HOA papers, a report, a permit, an invoice).
+const OTHER_EVIDENCE = /\b(?:marked|answered|checked)\s+yes\b|\bis\s+yes\b|\bdues\b|\bcc&?rs\b|\bprelim\w*|\btitle\s+report\b|\bhoa\s+(?:documents?|docs|statement|demand|certificate|minutes|budget)\b|\breport\b|\bpermit\w*\b|\binvoice\b|\bstatement\s+of\s+information\b/i;
+
+/** The flag's only evidence is the presence of a form every buyer receives. */
+function restsOnlyOnEveryBuyerForm(f) {
+  if (!f) return false;
+  const text = `${f.reason || ''} ${f.document || ''} ${f.other_form || ''}`;
+  const cites = EVERY_BUYER_GETS.some((a) => a.name.test(text) || new RegExp(`\\b${a.code}\\b`).test(text));
+  if (!cites) return false;
+  // Strip the advisory names before looking for other evidence (the BHAA's own title says "association").
+  let rest = text;
+  for (const a of EVERY_BUYER_GETS) rest = rest.replace(a.name, ' ').replace(new RegExp(`\\b${a.code}\\b`, 'g'), ' ');
+  return !OTHER_EVIDENCE.test(rest);
+}
+
+module.exports = { FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm };

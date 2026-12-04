@@ -5,13 +5,13 @@
 //
 //   1. findDuplicates / findWrongProperty: the two facts the planner cannot
 // know from form titles, found by comparing page TEXT. A past deal
-//      #2 (2026-10-23): four separate attachments repeated pages already inside
+//      (2026-10-23): four separate attachments repeated pages already inside
 //      the combined PDF, and the NHD report AND the NHD statement inside the
-//      combined PDF were for 5722, not 5733.
+//      combined PDF were for a neighbouring house, not this one.
 //   2. buildPdf: the package and each separate attachment, pages copied as they
 //      are. A damaged file pdf-lib cannot copy is rendered as images instead
-//. NEVER compressed: pypdf compression blanked pages
-//      on 2647 E Wilson and REMOVED SIGNATURES on 6051 Scenic.
+//      (never refused). NEVER compressed: pypdf compression blanked pages
+//      on one deal and REMOVED SIGNATURES on another.
 //   3. checks: every output page rendered; a near-blank page whose source page
 //      had words is a problem. Size: Gmail takes 25MB after encoding (raw x
 //      1.37), so the package plus attachments aim under 17MB raw. Over that,

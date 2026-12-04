@@ -4,7 +4,7 @@
 // buyer package). Pure: the caller lists the deal folder's TOP level (never a
 // subfolder: those are already uploaded to the broker platform), reads page
 // texts, and maps the Audit Disclosures template with the page-strip reader
-// (its text layer is font-broken: 2647 E Wilson's reads as "!"#$"). The
+// (its text layer is font-broken: a past deal's reads as "!"#$"). The
 // rulebook, as Megan set it 2026-10-21..23:
 //
 //   - Property Profile and MLS CLIENT TO SIGN from the deal folder, unless the
@@ -94,7 +94,7 @@ function planDropIns({ dealFiles = [], template = null, deliveredCodes = [], wan
   if (avid) dropIns.ourAvid = { type: 'drive', id: avid.id, name: avid.name };
 
   // Agency forms file. Never two copies: when the listing side already sent
-  // the same form (: their AAA naming OUR agents, seller-signed),
+  // the same form (on one deal: their AAA naming OUR agents, seller-signed),
   // ours is not added. What the file holds is read from its page titles.
   const agency = pickFile(pdfs, /^blank\s+(aaa|ac|aba)\b/i);
   const agencyCodes = agency && agency.codes && agency.codes.length ? [...new Set(agency.codes)] : agency && agency.texts ? [

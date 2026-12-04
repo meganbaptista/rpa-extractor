@@ -32,10 +32,29 @@ function lists() {
   return JSON.parse(fs.readFileSync(path.join(__dirname, 'deal-names.json'), 'utf8'));
 }
 
+/**
+ * EVERY DEAL THAT HAS A TEST, BY ITS STREET (2026-12-03): the street name of
+ * each tests/deals/<deal>.json, so "2647 E Wilson" is caught with or without
+ * its "Ave", and a new test deal is covered without editing a list. A house
+ * number is required in front, so a common word ("Wilson") alone is never a hit.
+ */
+function testDealStreets() {
+  const dir = path.join(__dirname, 'deals');
+  const out = new Set();
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    let deal = '';
+    try { deal = String(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).deal || ''); } catch { continue; }
+    const m = /^\s*\d{1,6}(?:\s*-\s*\d{1,6})?\s+(?:[NSEW]\.?\s+)?(.+?)(?:\s+(?:St|Street|Ave|Avenue|Blvd|Boulevard|Dr|Drive|Rd|Road|Ln|Lane|Way|Pl|Place|Ct|Court|Ter|Terrace|Cir|Circle|Pkwy|Hwy|Trl|Trail))?\b\.?(?:\s*#\s*\w+)?(?:\s*\(.*\))?\s*$/.exec(deal);
+    if (m && /^[A-Za-z]/.test(m[1])) out.add(m[1].trim());
+  }
+  return [...out];
+}
+
 function namesPattern() {
   const { names, people = [] } = lists();
+  const streets = testDealStreets().map((n) => `\\d{2,6}\\s+(?:[NSEW]\\.?\\s+)?${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')}`);
   const esc = [...names, ...people].map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
-  return new RegExp(`\\b(?:${esc.join('|')})\\b`, 'gi');
+  return new RegExp(`\\b(?:${[...esc, ...streets].join('|')})\\b`, 'gi');
 }
 
 function files(dir, out = []) {

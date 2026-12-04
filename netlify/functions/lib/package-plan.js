@@ -130,7 +130,7 @@ function classify(unit) {
   if (ADDITIONAL_FORM_CODES.has(code) || RX.eqDisclosure.test(name) || RX.bookletReceipt.test(name)) return { section: SECTION.FORMS, kind: code || 'FORM' };
   if (CONTRACT_CODES.has(code)) return { section: SECTION.OTHER, kind: code };
   // Contract documents from the purchase-agreement audit come back signed with
-  // the disclosures (: FHDA, WFA, the brokerage ABA, MCA).
+  // the disclosures (on one deal: FHDA, WFA, the brokerage ABA, MCA).
   // Only a signature check can say they are fully executed: kept, and flagged.
   if (code === 'FHDA' || code === 'WFA') return { section: SECTION.ADVISORIES, order: 1, kind: code, warn: `${code} is a purchase-agreement document: if it came back fully signed, file it as "FX - ${code}" and take it out of the package` };
   if (ADVISORY_CODES.has(code)) return { section: SECTION.ADVISORIES, order: 1, kind: code };
@@ -179,7 +179,7 @@ function classifyFile(file) {
   if (isExecutedContractFile(file)) return { leave: 'the executed purchase contract (the purchase agreement with its counters, addenda and advisories): yours to file, never in the buyer package' };
   if (RX.nhdInvoice.test(name) && /nhd|natural hazard|disclosure source|mynhd|priority/i.test(name)) return { leave: 'NHD invoice (always left out)' };
   if (RX.prelim.test(name) || RX.prelim.test(first)) return { attach: 'Preliminary Title Report' };
-  // A home warranty the seller ordered (2647 E Wilson: an order confirmation):
+  // A home warranty the seller ordered (an order confirmation):
   // never in the package, saved and attached as a seller report (Megan 10/23).
   if (RX.homeWarranty.test(name) || RX.homeWarranty.test(first)) return { attach: 'Seller Report - Home Warranty' };
   // By its first page's title too (901 Malcolm, 2026-11-30: a 12-page "Wildfire
@@ -228,7 +228,7 @@ function planPackage(input) {
     for (const p of w.good || []) goodPages.add(`${w.n}:${p}`);
   }
   // Whole files (or extras) that repeat pages already in another delivered file
-  // (: four separate attachments were copies of pages inside
+  // (on one deal: four separate attachments were copies of pages inside
   // the combined PDF). Found by the assembler's text comparison; placed once.
   /*
   NEVER A DUPLICATE OF A STATE BOOKLET (2026-11-24): the
@@ -263,7 +263,7 @@ function planPackage(input) {
   // the document before them.
   const tails = new Set(((input.flags || {}).tails || []).map((t) => `${t.n}:${t.page}`));
   // Purchase-agreement documents the contract audit was waiting on, found in the
-  // delivery (: FHDA, WFA, our brokerage's ABA, MCA, all fully signed):
+  // delivery (on one deal: FHDA, WFA, our brokerage's ABA, MCA, all fully signed):
   // filed as "FX - <name>" at the top of the deal folder, never in the package.
   const fxPages = new Map();
   // ONLY when confirmed fully signed (signed: true). A past deal (2026-10-26):
@@ -691,7 +691,7 @@ function planPackage(input) {
 
 /**
  * A better name for a separate seller report than the map's page title: what
- * the delivered copies of the same pages were called (: the map said
+ * the delivered copies of the same pages were called (on one deal: the map said
  * "Photo Report" for pages that came separately as "Mitigation Letter" and
  * "Roman Restoration"; Megan named it "Restoration Report").
  */

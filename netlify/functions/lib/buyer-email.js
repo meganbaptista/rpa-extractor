@@ -367,7 +367,7 @@ function buildRevisionEmail({ greeting, changes, forms, totalPages, stillToCome 
   const parts = [
     `<div>${esc(String(greeting).trim())}</div><br>`,
     '<div>The seller has sent over a few updates to their disclosures. The revised pages are attached:</div>',
-    // Two changes on the same page read as one line (: both
+    // Two changes on the same page read as one line (on one deal: both
     // fixes on the one-page amendment gave "Pages 1:" twice).
     mergeSamePage(changes).map(line).join(''),
     '<br>',
@@ -394,7 +394,7 @@ function mergeSamePage(changes) {
 function closingLine(forms) {
   const amend = forms.filter((f) => /amendment/i.test(f));
   // At most three documents by name (her own revision email names three);
-  // more reads as a wall (6051 Scenic, 2026-10-26: every section title of an
+  // more reads as a wall (2026-10-26: every section title of an
   // NHD report was listed, "a little wild"). Past three, the plain sentence.
   const named = forms.filter((f) => !/amendment/i.test(f));
   const other = named.length > 3 ? [] : named;

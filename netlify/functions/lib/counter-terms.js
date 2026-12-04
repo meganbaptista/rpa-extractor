@@ -251,7 +251,7 @@ function applyCounterTerms(fields, counters) {
  * The last counter not yet accepted (a "NeedB" packet): Acceptance is left
  * EMPTY and said so - Hatteras's unsigned second contract was given the first
  * escrow's 10/02. A back-up offer is accepted when the first deal's
- * cancellation comes in (: 10/09, on page 1), which no
+ * cancellation comes in (on one deal: 10/09, on page 1), which no
  * signature on the counters says - so it is flagged, not guessed.
  */
 function acceptanceFromCounters(fields, counters) {

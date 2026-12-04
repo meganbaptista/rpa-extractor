@@ -354,7 +354,7 @@ function aduHeaderBox(f) {
 }
 
 /*
-  B. NEVER "NO EXPLANATION" WHEN THE REVIEW FOUND IT (4527 Winnetka, 2026-11-24):
+  B. NEVER "NO EXPLANATION" WHEN THE REVIEW FOUND IT (2026-11-24):
   the same review said SPQ 7F was explained on the seller's addendum AND that it
   had no explanation, and the email asked for it. A "no explanation" flag on an
   item the review also found explained on an addendum is dropped.
@@ -369,7 +369,7 @@ function aduHeaderBox(f) {
       2026-12-03: "don't treat it as a typo");
     - permit copies count as sent when the package holds a permits document.
 */
-const { followUpNotOwed } = require('./form-conditions');
+const { followUpNotOwed, restsOnlyOnEveryBuyerForm } = require('./form-conditions');
 const { itemCode } = require('./item-code');
 // A date in the seller's own explanation said to fall after the form was signed: a person checks it (glance).
 const POST_DATED = /\bpost-?dated?\b|\bafter\b[^.;]{0,40}\b(?:sign(?:ed|ing|ature)?)\b|\bin\s+the\s+future\b|\bfuture\s+date\b/i;
@@ -418,15 +418,16 @@ function answeredElsewhere(flags, fileNames = []) {
     const why = String(f.reason || '');
     if (f.issue === 'yes_no_explanation' && onAddendum.has(keyOfItem(f))) return false;
     /*
-    E. A BHAA IS NOT AN HOA (Megan, 2026-11-24: SPQ 14A chased
-      because "a Buyers Homeowners' Association Advisory is included in the
-      package"). The BHAA goes to every buyer, HOA or not. A flag resting on it
-      alone is dropped; real evidence (HOA documents, dues, CC&Rs, the prelim, a
-      Yes elsewhere) still stands.
+      E. A FORM EVERY BUYER RECEIVES IS NEVER EVIDENCE (Megan, 2026-11-24: SPQ
+      14A chased because a BHAA was in the package; the BHAA "goes to every
+      buyer, HOA or not"; made general 2026-12-03, group 2). A flag resting only
+      on the presence of one of those advisories (lib/form-conditions
+      EVERY_BUYER_GETS) is dropped; real evidence (a Yes, dues, CC&Rs, the
+      prelim, HOA papers, a report) still stands.
     */
     /*
-      AN UNCHECKED TDS BOX MEANS "NOT ON THE PROPERTY" (Megan, 2026-11-24, 15408
-      Sutton: "Pool is checked but the Pool/Spa Heater and its type are left
+      AN UNCHECKED TDS BOX MEANS "NOT ON THE PROPERTY" (Megan, 2026-11-24:
+      "Pool is checked but the Pool/Spa Heater and its type are left
       blank" was asked; a pool with no heater is a complete answer). A TDS II A
       box is asked about only when something else in the package says the item
       exists (the SPQ, an inspection, the AVID), never because a box beside it
@@ -442,8 +443,7 @@ function answeredElsewhere(flags, fileNames = []) {
     }
     // FHDS 2C(3) against 2B(6)'s gutter covers: "not worth asking" (Megan, 2026-11-24, 100 Example Ave).
     if (/^fhds$/i.test(String(f.form || '').trim()) && /^2\s*C\s*\(?\s*3\s*\)?$/i.test(String(f.item || '').trim()) && /gutter/i.test(why)) return false;
-    if (/\bBHAA\b|buyers?['\u2019]?\s+home\s*owners?['\u2019]?\s+association\s+advisory/i.test(why)
-      && !/\bdues\b|cc&?rs\b|\bprelim|hoa\s+(?:documents?|docs|statement|demand|certificate)|marked\s+yes|answered\s+yes|\bis\s+yes\b/i.test(why)) return false;
+    if (restsOnlyOnEveryBuyerForm(f)) return false;
     if (followUpNotOwed(f)) return false;
     if (f.issue === 'explanation_unclear' && POST_DATED.test(why)) { f.route = 'glance'; f.route_why = "the seller's date falls after the form was signed: check it before asking"; }
     if (permitsFile && f.issue === 'detail_incomplete' && /\bpermits?\b/i.test(why) && /cop(?:y|ies)|attach|provided/i.test(why)) return false;
@@ -717,7 +717,7 @@ async function revdraft(ctx) {
     const items0 = rev.items.filter((v) => !contractNs.has(v.n));
     const ordered0 = rev.ordered.filter((f) => !contractNs.has(f.n));
     // Package rules inside each file (rc.pagesToSend): no DSDT / BIE / BIW
-    // pages, and only the changed pages of a long report (6051 Scenic: the
+    // pages, and only the changed pages of a long report (the
     // whole NHD report went to the buyer for one signature).
     const sel = new Map(); const pageNotes = [];
     for (const f of ordered0) {
@@ -749,7 +749,7 @@ async function revdraft(ctx) {
     let pdf = await R.mergePdfs(await Promise.all(plan.attached.map(fileBytes)), {
       render: ctx.core.renderPagesAsImages, pageCount: ctx.core.pdfPageCount, names: plan.attached.map((f) => f.name),
     });
-    // THE SAME BLANK-PAGE NET AS THE PACKAGE (2506 Westminster, 2026-10-26: all
+    // THE SAME BLANK-PAGE NET AS THE PACKAGE (2026-10-26: all
     // 11 merged pages came out blank while the originals read fine). Every page
     // is rendered; a blank one whose original is not is rebuilt from an image
     // of the original, and a page still blank after that is said loudly.
@@ -804,7 +804,7 @@ async function revdraft(ctx) {
     const built = buildRevisionEmail({ greeting, ...inputs, totalPages: pdf.pages });
     const notes = [];
     let banner = '';
-    // Several replies with revisions in one thread (: a 3:17
+    // Several replies with revisions in one thread (on one deal: a 3:17
     // reply with one seller's signature, a 3:39 reply signed by both). Megan:
     // the older draft says it is superseded; a newer one says what it replaces.
     try {

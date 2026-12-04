@@ -118,7 +118,7 @@ exports.handler = async function (event) {
     const labelNames = Array.isArray(b.labels) && b.labels.length ? b.labels : ['Buyer Disclosures', 'Edelyn'];
     const ids = (await Promise.all(labelNames.map((n) => gmail.labelId(n)))).filter(Boolean);
     if (newMsgId && ids.length) await gmail.modifyMessage(newMsgId, { add: ids });
-    // READ IT BACK. 2026-10-23 Scenic: an update made 11s after a deploy ran
+    // READ IT BACK. 2026-10-a past deal: an update made 11s after a deploy ran
     // on the old code, and a fresh preview (built, not read) looked right.
     // What the draft really holds is saved, so "updated" is checked, not assumed.
     let readBack = '';

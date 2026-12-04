@@ -42,7 +42,7 @@ function correctionItems(msg) {
       .replace(/CHECK BEFORE SENDING[\s\S]*?delete through here.*/i, '');
     items = text.split(/\r?\n/).map((l) => l.trim()).filter((l) => /^[-*•]\s+\S/.test(l)).map((l) => l.replace(/^[-*•]\s+/, ''));
   }
-  // Any non-empty bullet is an item: "LPD" is three letters (6051 Scenic,
+  // Any non-empty bullet is an item: "LPD" is three letters (
   // 2026-10-23, the check silently skipped it with a "longer than 3" rule).
   return items.map((s) => s.replace(/\s+/g, ' ').trim()).filter((s) => /[A-Za-z0-9]/.test(s));
 }
@@ -136,7 +136,7 @@ function agree(items, readA, readB) {
     const fixedBoth = x.status === 'fixed' && y.status === 'fixed';
     const samePlace = Number(x.file) === Number(y.file) && Number(x.page) === Number(y.page);
     // A fix on a form a seller has not signed is not done: the buyer side sends
-    // it back (: Omer Lavian's line blank on the first APD).
+    // it back (on one deal: one agent's line blank on the first APD).
     const unsigned = x.signed_by_all_sellers === false || y.signed_by_all_sellers === false;
     if (fixedBoth && samePlace && unsigned) {
       return { item: text, status: 'unclear', file: Number(x.file), page: Number(x.page), evidence: x.evidence || y.evidence || '', buyerLine: x.buyer_line || y.buyer_line || '', why: 'fixed, but not every seller has signed the form with the fix' };
@@ -267,7 +267,7 @@ function emailInputs(verdicts, ordered) {
 
 /**
  * THE FOLLOW-UP TO THE LISTING SIDE when a revision leaves items open (Megan,
- * 6051 Scenic, 2026-10-23: "please prepare the draft back to the TC, not sure
+ * A past deal, 2026-10-23: "please prepare the draft back to the TC, not sure
  * why that wasn't drafted?"). Her corrections-email voice; her own item text,
  * split the way her emails are: forms still outstanding vs answers to update.
  */
@@ -327,7 +327,7 @@ function contractCode(file) {
 }
 
 /**
- * WHICH PAGES OF EACH FILE GO TO THE BUYER (6051 Scenic, 2026-10-26: the
+ * WHICH PAGES OF EACH FILE GO TO THE BUYER (2026-10-26: the
  * revised PDF carried the whole 31-page NHD report, whose only fix was the
  * seller's signature on the statement page, and the FHDS file's Defensible
  * Space Decision Tree). The package rules hold for revisions too:
@@ -349,7 +349,7 @@ const NEVER_PAGES = [
 function pagesToSend(file, texts, fixPages, formPages = null) {
   const all = Array.from({ length: file.pages }, (_, i) => i + 1);
   // formPages (the page reader's map, [{ name, pages }]) names each page's form
-  // when the text layer is unreadable (6051 Scenic's FHDS file).
+  // when the text layer is unreadable (a past deal's FHDS file).
   const fromMap = (p) => ((formPages || []).find((f) => (f.pages || []).includes(p)) || {}).name || '';
   const head = (p) => `${fromMap(p)} ${String(((texts || []).find((t) => t.num === p) || {}).text || '').replace(/docusign envelope id:\s*[0-9a-f-]+/ig, ' ').replace(/\s+/g, ' ').trim().slice(0, 160)}`;
   const dropped = [];

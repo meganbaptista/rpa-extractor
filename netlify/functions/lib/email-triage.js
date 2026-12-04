@@ -105,7 +105,7 @@ function bucketOf(f) {
   if (f.issue === 'answer_contradicts_package' && conflictsWithOtherForm(f) && !String(f.should_be || '').trim()) return ['glance', 'two forms disagree: confirm which is right before asking'];
   if (f.issue === 'yes_no_explanation' && POINTED_ELSEWHERE.test(String(f.reason || '')) && Number(f.pass_total || 0) >= 2 && !(Number(f.pass_count || 0) * 2 > Number(f.pass_total || 0)))
     return ['hold', 'the seller answered it by pointing to another document'];
-    // A checked box with its own detail left blank is asked (Megan, 15408 Sutton / a past deal, 2026-11-24: "220V with no location"; tests/deals).
+    // A checked box with its own detail left blank is asked (Megan, two past deals, 2026-11-24: "220V with no location"; tests/deals).
   if (f.issue === 'detail_incomplete' && /\b(left\s+)?blank\b|\bnot\s+(filled|given|stated|provided)\b|\bno\s+location\b/i.test(txt(f))) return ['must', ''];
   if ((f.issue === 'explanation_unclear' || f.issue === 'detail_incomplete') && !MATERIAL.test(txt(f))) return ['auto', 'an explanation is there; it just could say more: never asked'];
   /*
@@ -119,7 +119,7 @@ function bucketOf(f) {
   */
   if (restsOnReportOnly(f)) return ['glance', 'a detail from a report, not a form: a person decides; never asked'];
   if (f.issue === 'explanation_unclear' || (f.issue === 'detail_incomplete' && !/\b(left\s+)?blank\b|\bnot\s+(filled|given|stated|provided)\b|\bno\s+location\b/i.test(txt(f)))) return ['glance', 'an explanation is there; it could say more: a person decides; never asked'];
-  // A seller form left unsigned is always asked, whatever the review called it (2506 Westminster: "the TDS and its addendum are not signed" was held as minor; tests/deals).
+  // A seller form left unsigned is always asked, whatever the review called it ("the TDS and its addendum are not signed" was held as minor; tests/deals).
   if (/\b(not|never)\s+(been\s+)?(signed|dated|initialed)\b|\bunsigned\b|\bsignature\b[^.;]{0,30}\b(missing|blank|absent)\b/i.test(txt(f))) return ['must', ''];
   /*
     A BOX LEFT BLANK WITH A POINTER WRITTEN IN ITS PLACE ("See explanation
@@ -190,7 +190,7 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [], auto
     if (!f) continue;
     // Her never-chase rule (2026-11-24): nothing is asked off the earthquake statement, its own answers or another form read against it.
     if (/earthquake risk disclosure|earthquake (?:hazards? )?(?:statement|disclosure)/i.test(`${f.form || ''} ${f.other_form || ''} ${f.document || ''}`)) continue;
-    // A fixed line is ONE ask whichever form raised it (the ADU header box on the TDS and the SPQ printed twice, 231 S Orchard; tests/deals).
+    // A fixed line is ONE ask whichever form raised it (the ADU header box on the TDS and the SPQ printed twice; tests/deals).
     const key = (f.fixed_line ? `FIXED|${f.fixed_line}` : `${ref(f)}|${f.issue}`).toUpperCase();
     if (seen.has(key)) continue;
     seen.add(key);

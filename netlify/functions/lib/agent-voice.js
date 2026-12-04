@@ -2,11 +2,11 @@
 //
 // THE CORRECTIONS, WRITTEN THE WAY MEGAN WOULD WRITE THEM (2026-11-03).
 //
-// Megan, on 533 Lincoln: "we are getting agents lashing out at us over these
+// Megan, on a past deal: "we are getting agents lashing out at us over these
 // corrections, although correct, it needs to stop reading so AI ... its up to
 // you to sound like me, a human." And: "way less words, it needs to be as if I
 // put it together not regergitating the seller whole response and giving a
-// dissertation." The 533 Lincoln email listed 20 lines for about 12 questions
+// dissertation." The a past deal email listed 20 lines for about 12 questions
 // (SPQ 5B twice, the lead report three times), each quoting the seller back
 // and ending "Could you update it to Yes?".
 //

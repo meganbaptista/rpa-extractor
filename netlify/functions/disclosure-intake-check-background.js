@@ -1021,7 +1021,7 @@ const vnorm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').t
 // Does a received form match a versions-sheet key? Whole-key match against the
 // form's code+name (word-bounded), so short codes like "SA" don't match "SBSA".
 //
-// A CODE ON THE SHEET MATCHES ONLY THAT CODE (533 Lincoln, 2026-11-02): "SPQ"
+// A CODE ON THE SHEET MATCHES ONLY THAT CODE (2026-11-02): "SPQ"
 // was found inside "Text Overflow Addendum No. 1 (to SPQ)", so the addendum's
 // own 6/23 revision was reported as an outdated SPQ (current 6/26). A form
 // with a code is compared by code; a long key ("Orange County Local Area") is
@@ -1608,7 +1608,7 @@ const ANSWER_REVIEW_PROMPT =
   'Flag each one marked No or left blank, saying it should be YES because the unit shares walls. Also flag TDS C2 ' +
   'and SPQ 15D answered differently from each other: they ask the same question. (Megan, 1131 Alta Loma #415: a ' +
   'buyer-side TC sent both back.)\n' +
-  '   - NOT WORTH CHASING (Megan, 2647 E Wilson; she cut these from the email to the agent): (1) SPQ 7A vs 7B: ' +
+  '   - NOT WORTH CHASING (Megan cut these from the email to the agent): (1) SPQ 7A vs 7B: ' +
   'work done for energy or water efficiency (tankless water heater, solar, insulation, efficient fixtures) is ' +
   'disclosed under 7B; when 7B is Yes, do NOT say 7A should be Yes for that same work. (2) The SOLAR form\'s system ' +
   'age and installation date are the seller\'s estimates: never flag them because a permit, BuildFax or other record ' +
@@ -1621,7 +1621,7 @@ const ANSWER_REVIEW_PROMPT =
   'ROUTINE SERVICE, MAINTENANCE, UPGRADES, REPLACEMENTS or REMODELING ("monthly pest control", "pool equipment ' +
   'replaced", "sprinkler lines redone", "new water heater"). That is the seller looking after the house, not a ' +
   'problem. Flag one of these items only when the package describes an ACTUAL problem: something broken, leaking, ' +
-  'cracked, failed, damaged, an infestation, termites, rodents, mold. (Megan, 2506 Westminster.)\n' +
+  'cracked, failed, damaged, an infestation, termites, rodents, mold.\n' +
   '   - Provided documents: SPQ Section 6 asks whether specific reports/booklets/advisories were provided (e.g. 6K). ' +
   'If that document is PHYSICALLY PRESENT in this package, the matching "provided?" box should be YES; flag it if it ' +
   'is not marked YES.\n' +
@@ -1640,7 +1640,7 @@ const ANSWER_REVIEW_PROMPT =
   '"item":"Section I", "issue":"unanswered", "marked":"blank", and "reason":"none of the Section I (Substituted ' +
   'Disclosures) boxes is checked; one of them, usually \'No substituted disclosures for this transfer\', should be". ' +
   'If "Additional inspection reports or disclosures" is checked but its line is blank, flag it "detail_incomplete". ' +
-  '(Megan, 2647 E Wilson, 2026-10-23.)\n' +
+  '(Megan, 2026-10-23.)\n' +
   'ALSO check TDS Section II (the Seller\'s Information checklist of features the property HAS). Go through EVERY row ' +
   'of this checklist in order and do not skip any. For any item the ' +
   'seller marked the property HAS but left its REQUIRED DETAIL blank, raise a "detail_incomplete" flag: in ' +
@@ -2589,7 +2589,7 @@ async function renderQAPageImages(buffer, name, opts = {}) {
       // A textless page INSIDE the earthquake guide booklet is the booklet's own
       // (its blank statement, a figure). When a separate statement is in the
       // delivery it must not reach the image classifier either; see
-      // markEqBookletStatements (2506 Westminster).
+      // markEqBookletStatements.
       const eqBook = opts.skipBookletStatement ? eqStatementLayout(texts) : null;
       const scanned = texts
         .filter((t) => pageTextLen(t.text) < SCAN_PAGE_TEXT_MIN)
@@ -3456,7 +3456,7 @@ const isTdsSectionIII = (f) => !!f && /^tds$/i.test(String(f.form || '').trim())
   && /section\s*(iii|3)\b|^iii$/i.test(String(f.item || '').trim());
 
 function reviseLineFor(f) {
-  // THE TDS's "ADDITIONAL DWELLING UNITS" BOX, in plain words. 1707 S Stanley
+  // THE TDS's "ADDITIONAL DWELLING UNITS" BOX, in plain words. A past deal
   // (2026-10-12): "TDS additional dwelling units is marked blank, which does
   // not match SPQ" left Megan asking what it meant. It is the unlabeled first
   // box on TDS page 1 ("This property is a duplex, triplex, fourplex, or
@@ -3515,7 +3515,7 @@ function reviseLineFor(f) {
   }
   const t = f.discrepancy_type || (f.other_form ? 'inconsistent' : f.document ? 'document' : f.source ? 'transaction' : 'incorrect');
   /**
-   * "UPDATE IT TO YES" ONLY WHEN THAT IS THE FIX. 2647 E Wilson (2026-10-23):
+   * "UPDATE IT TO YES" ONLY WHEN THAT IS THE FIX. A past deal (2026-10-23):
    * "SOLAR 1C is marked Yes ... Could you update it to Yes?", "SOLAR 3B(1) is
    * marked 5/2018 ... update it to Yes?", and "SPQ 7F is marked No, but 7F is
    * marked No, yet ...". The ask defaulted to Yes whenever the review named no
@@ -3617,7 +3617,7 @@ const isFactOnlyYes = (f) => !!f && f.issue === 'yes_no_explanation'
 /**
  * SPQ 8A AND TDS SECTION II B ARE THE SAME QUESTION. Both ask about defects in
  * the house's systems and components; a defect disclosed on EITHER has been
- * disclosed. 1707 S Stanley (2026-10-12): "SPQ 8A is marked No, which does not
+ * disclosed. A past deal (2026-10-12): "SPQ 8A is marked No, which does not
  * match TDS (TDS Section II B marks Doors as defective ...)". Megan: "a bit too
  * nit picky". A mismatch between just these two is not chased.
  */
@@ -3643,7 +3643,7 @@ function isMirrorDefectMismatch(f) {
 }
 
 /**
- * MAINTENANCE IS NOT AN ADMISSION OF A PROBLEM. 2506 Westminster (2026-10-21):
+ * MAINTENANCE IS NOT AN ADMISSION OF A PROBLEM. A past deal (2026-10-21):
  * "SPQ 13E is marked No, but the SPQ addendum discloses backyard sprinkler
  * irrigation lines redone and pool equipment replaced in 2014" and "SPQ 11D is
  * marked No, but the seller discloses monthly MOXI pest control". Megan: "just
@@ -3660,13 +3660,13 @@ function isMirrorDefectMismatch(f) {
  * package the seller has done the substance, and asking them to tick the box
  * is noise. A past deal (2026-10-22): "SPQ 19B is marked blank, but Text
  * Overflow Addendum No. 1 through No. 5 ... is in the package. Could you update
- * it to Yes?" - Megan: the incorrect note. 2506 Westminster raised it too.
+ * it to Yes?" - Megan: the incorrect note. A past deal raised it too.
  */
 const isSpq19B = (f) => !!f && /^spq$/i.test(String(f.form || '').trim())
   && /^19\s*\(?\s*B\s*\)?$/i.test(String(f.item || '').trim());
 
 /**
- * MEGAN'S WILSON CUTS (2647 E Wilson, 2026-10-23: removed from her email to
+ * MEGAN'S WILSON CUTS (2026-10-23: removed from her email to
  * the agent; "I just dont want to look like a psycho TC"). Routed to CHECK
  * BEFORE SENDING, never chased. Matched on what the finding is ABOUT, not on
  * one sentence, because the review never words it the same way twice.
@@ -3741,7 +3741,7 @@ function isUpkeepNotProblem(f) {
 }
 
 // THE EXPLANATION IS THERE, IT JUST DOES NOT SAY WHICH / WHEN / WHO / HOW.
-// 1707 S Stanley (2026-10-12): SPQ 8E(1) "does not identify which utilities or
+// A past deal (2026-10-12): SPQ 8E(1) "does not identify which utilities or
 // meters are separate", SPQ 18F "does not state how any tenancy ended". Megan:
 // "a little drastic, lets chill those out". Only a wh- question counts: SPQ 7D
 // "does not address painting" names a missing TOPIC and is still chased.
@@ -4070,7 +4070,7 @@ async function markEqBookletStatements(docs) {
       // A file that IS the statement: it opens on the form.
       if (!dedicated && eq.standaloneStatementPages.includes(1)) dedicated = d;
       // A booklet counts even when its statement page has no text layer. On
-      // 2506 Westminster (2026-10-21) the guide's blank statement was an image
+      // A past deal (2026-10-21) the guide's blank statement was an image
       // (p75 of 127), so it was never detected here, the skip never fired, and
       // the image path reviewed the blank copy: nine false "left unanswered"
       // flags while the seller's own copy (a separate file) was fully answered.
@@ -4080,7 +4080,7 @@ async function markEqBookletStatements(docs) {
     }
   }
   /**
-   * VENDOR COPIES. 2506 Westminster (2026-10-22): besides the booklet's blank,
+   * VENDOR COPIES. A past deal (2026-10-22): besides the booklet's blank,
    * MyNHD bundled a third, BLANK statement as page 4 of its 5-page "Natural
    * Hazard Disclosure Receipt". The seller's own, fully answered statement was
    * its own file (04), so the nine "left unanswered" flags came from a form the
@@ -4882,7 +4882,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 
   // FHDS 3B(1) and 3C(1) HAVE NO CHECKBOX: they are what applies when no other
   // box in 3B / 3C is checked. "No 3C option selected" therefore describes a
-  // valid form (: 3A "is NOT", nothing else checked = 3C(1), the
+  // valid form (on one deal: 3A "is NOT", nothing else checked = 3C(1), the
   // correct pairing). The review does not know that, and telling it would mean
   // more prompt text, which has displaced a real rule before. So: VERIFY.
   /*
@@ -4944,7 +4944,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   if (hasAddendum) {
     const addendumName = (currentForms.find((f) => /^(ADM|TOA|APD)$/i.test(String((f && f.code) || ''))) || {}).name || 'the addendum';
     for (const f of allFlags) {
-      // TDS and SPQ only: the addenda explain those forms' answers. SOLAR 3H stays a seller question (Megan, 231 S Orchard, 2026-12-02; tests/deals/231-s-orchard).
+    // TDS and SPQ only: the addenda explain those forms' answers. SOLAR 3H stays a seller question (Megan, 2026-12-02; tests/deals/231-s-orchard).
       if (!f || f.issue !== 'yes_no_explanation' || Number(f.review_version) >= 2 || !/^(TDS|SPQ)$/i.test(String(f.form || '').trim())) continue;
       f.original_issue = f.issue;
       f.issue = 'addendum_unconfirmed';
@@ -5062,7 +5062,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   }
   const followUps = allFlags.filter(isBlankFollowUpOnly);
   if (followUps.length) console.log(`[disclosure-intake] dropped ${followUps.length} "unanswered" flag(s) about a blank follow-up line under a marked question`);
-  // One line per question (agent-voice onePerQuestion, 533 Lincoln: SPQ 5B was asked twice, the lead report three times).
+  // One line per question (agent-voice onePerQuestion: SPQ 5B was asked twice, the lead report three times).
   /*
     AUTO-RESOLVED, RECORDED (Megan's approved rules, 2026-12-02, on trial): what
     the rules below drop is never shown in the red box, only counted, and kept
