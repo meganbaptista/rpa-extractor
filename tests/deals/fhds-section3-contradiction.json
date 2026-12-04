@@ -1,0 +1,94 @@
+{
+ "deal": "FHDS: 3A IS NOT with an ordinance 3C box, compliance claimed, 2B/2C blanks (Townsend shape)",
+ "rule": "Megan 2026-12-03 (FHDS rules, with the form and the Decision Tree): Section 2 only for 1-4 units + TDS + high fire + built before 2010 (2010+: check the box); 2B/2C need a Yes or No, no explanation; Section 3 only for 1-4 units + TDS + high fire; 3A IS -> 3C(2)/(3) (tree: 2-6), IS NOT -> (1)/(5)/(6); a 3A/3C contradiction is asked; 3B(2)/3C(5) -> compliance documentation asked for.",
+ "date": "2026-12-03",
+ "source": "fixture built from the FHDS rules (made-up property)",
+ "address": "100 Example Ave, Exampleville, CA 90000",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "11/25/2026",
+   "seller": "Seller One"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/26",
+   "signed": "11/25/2026",
+   "seller": "Seller One"
+  },
+  {
+   "code": "FHDS",
+   "name": "Fire Hardening and Defensible Space Disclosure and Addendum",
+   "revision": "6/25",
+   "signed": "11/25/2026",
+   "seller": "Seller One"
+  }
+ ],
+ "flags": [
+  {
+   "form": "FHDS",
+   "item": "2C(9)",
+   "issue": "yes_no_explanation",
+   "marked": "Yes",
+   "reason": "2C(9) is marked Yes but no explanation is provided"
+  },
+  {
+   "form": "FHDS",
+   "item": "Section 3",
+   "issue": "verify_mismatch",
+   "reason": "the FHDS Section 3 is not completed; please mark Section 3A and select a 3C option"
+  }
+ ],
+ "keyAnswers": {
+  "fhds_boxes": {
+   "box_2010": "unchecked",
+   "unmarked_2b": [
+    4
+   ],
+   "unmarked_2c": [
+    4,
+    5,
+    6,
+    11,
+    12
+   ],
+   "a3": "IS NOT",
+   "b3": [],
+   "c3": [
+    2,
+    5
+   ]
+  }
+ },
+ "dealContext": {
+  "yearBuilt": 1922,
+  "hasHoa": null,
+  "highFireHazard": true
+ },
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [
+   "TDS",
+   "SPQ",
+   "FHDS"
+  ],
+  "still_needed": [],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "email": [
+   "3C(2)",
+   "2B(4), 2C(4), 2C(5), 2C(6), 2C(11), 2C(12)",
+   "Defensible space compliance documentation"
+  ],
+  "notInEmail": [
+   "2C(9)",
+   "more than one 3C"
+  ]
+ }
+}

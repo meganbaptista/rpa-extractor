@@ -97,4 +97,26 @@ function uncheckedTdsBoxIsAnAnswer(f) {
   return /\b(?:left\s+blank|is\s+blank|are\s+blank|not\s+checked|unchecked|is\s+not\s+marked|are\s+not\s+marked)\b/i.test(after);
 }
 
-module.exports = { FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer };
+/*
+  PAIRS MEGAN DECIDED ARE NOT WORTH ASKING (firm policy, not form law: another
+  TC could decide differently). A flag on ITEM that rests on AGAINST (named by
+  its item code in the reason) is never asked. One line per decision, with her
+  words; matched by item code, never by a word in the note.
+*/
+const NOT_WORTH_ASKING = [
+  // FHDS 2C(3) read against 2B(6)'s gutter covers (Megan, 2026-11-24: "not worth asking").
+  { form: 'FHDS', item: '2C(3)', against: '2B(6)', said: 'not worth asking (2026-11-24)' },
+];
+const codeInText = (code, text) => {
+  const m = /^(\d+)([A-Z])\((\d+)\)$/i.exec(String(code || '').replace(/\s+/g, ''));
+  const rx = m ? `\\b${m[1]}\\s*${m[2]}\\s*\\(\\s*${m[3]}\\s*\\)` : `\\b${String(code).replace(/[()]/g, '\\$&')}\\b`;
+  return new RegExp(rx, 'i').test(String(text || ''));
+};
+function notWorthAsking(f) {
+  if (!f) return false;
+  const code = itemCode(f.form, f.item);
+  return NOT_WORTH_ASKING.some((r) => String(r.form).toUpperCase() === String(f.form || '').trim().toUpperCase()
+    && itemCode(r.form, r.item) === code && codeInText(r.against, `${f.reason || ''} ${f.other_form || ''}`));
+}
+
+module.exports = { NOT_WORTH_ASKING, notWorthAsking, FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer };

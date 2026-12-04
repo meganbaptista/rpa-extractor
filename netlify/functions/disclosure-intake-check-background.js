@@ -1780,11 +1780,13 @@ const REVIEW_VERSION = 2;
 */
 let FACTS_IDENTIFY = false;
 let FACTS_REVIEW = false;
+// The FHDS boxes (2026-12-03): measured on their own before they go live; then this switch is removed.
+let FACTS_FHDS = false;
 function setPlainFacts(on) {
-  if (on && typeof on === 'object') { FACTS_IDENTIFY = Boolean(on.identify); FACTS_REVIEW = Boolean(on.review); return; }
-  FACTS_IDENTIFY = Boolean(on); FACTS_REVIEW = Boolean(on);
+  if (on && typeof on === 'object') { FACTS_IDENTIFY = Boolean(on.identify); FACTS_REVIEW = Boolean(on.review); FACTS_FHDS = Boolean(on.fhds); return; }
+  FACTS_IDENTIFY = Boolean(on); FACTS_REVIEW = Boolean(on); FACTS_FHDS = false;
 }
-const plainFactsOn = () => ({ identify: FACTS_IDENTIFY, review: FACTS_REVIEW });
+const plainFactsOn = () => ({ identify: FACTS_IDENTIFY, review: FACTS_REVIEW, fhds: FACTS_FHDS });
 const IDENTIFY_PAGES_ADDON = '\n\nALSO, for EACH form, return "document": the title of the document it is in (as given), and '
   + '"pages": the first and last page number it occupies within that document, as "first-last" (e.g. "18-20", or "5-5" '
   + 'for one page), counting from 1 at the start of each document. Two copies of the same form are two entries, each '
@@ -1796,9 +1798,14 @@ const REVIEW_FACTS_ADDON = '\n\nALSO: (1) in "key_answers" add "tds_section_iii"
   + '"seller_wrote": anything the seller wrote, word for word, on that question\'s own lines or on the line of the '
   + 'question it follows from (its "If yes" line or parent question); "" if nothing is written.';
 const identifyPrompt = () => IDENTIFY_PROMPT + (FACTS_IDENTIFY ? IDENTIFY_PAGES_ADDON : '');
-const reviewPrompt = () => ANSWER_REVIEW_PROMPT + (FACTS_REVIEW ? REVIEW_FACTS_ADDON : '');
+const FHDS_FACTS_ADDON = '\n\nALSO, if a SELLER-SIGNED FHDS (C.A.R. Form FHDS) is among these pages (never a blank template inside a vendor '
+  + 'report), add to "key_answers" "fhds_boxes": {"box_2010":"checked|unchecked","unmarked_2b":[the numbers of the 2B lines with '
+  + 'neither Yes nor No marked],"unmarked_2c":[the numbers of the 2C lines with neither marked],"a3":"IS|IS NOT|blank","b3":[the '
+  + 'numbers of the checked 3B boxes],"c3":[the numbers of the checked 3C boxes]}, read off the boxes themselves (3B(1) and 3C(1) '
+  + 'have no box: never list them). Omit "fhds_boxes" when no seller-signed FHDS is among these pages.';
+const reviewPrompt = () => ANSWER_REVIEW_PROMPT + (FACTS_REVIEW ? REVIEW_FACTS_ADDON : '') + (FACTS_FHDS ? FHDS_FACTS_ADDON : '');
 
-const EMPTY_KEY_ANSWERS = { spq_7e: 'na', hoa_any_no: 'na', fire_clearance: 'na', fire_clearance_item: '', fhds: 'na', tds_section_iii: 'na' };
+const EMPTY_KEY_ANSWERS = { spq_7e: 'na', hoa_any_no: 'na', fire_clearance: 'na', fire_clearance_item: '', fhds: 'na', tds_section_iii: 'na', fhds_boxes: null };
 
 // ----------------------------------------------------------------------------
 // IDENTIFY MEMOIZATION — the most expensive call in the pipeline, cached on content.
@@ -2782,6 +2789,7 @@ function parseAnswerReview(raw, extraEntries = []) {
     fire_clearance_item: String(ka.fire_clearance_item || '').trim(),
     fhds: String(ka.fhds || 'na').toLowerCase().trim(),
     tds_section_iii: String(ka.tds_section_iii || 'na').toLowerCase().trim(),
+    fhds_boxes: ka.fhds_boxes && typeof ka.fhds_boxes === 'object' ? ka.fhds_boxes : null,
   };
   return { responseFlags: validateAddendumFlags(responseFlags, [...addendumEntries, ...(extraEntries || [])]), keyAnswers, addendumEntries };
 }
@@ -2952,6 +2960,7 @@ function mergeKeyAnswers(acc, next) {
   }
   acc.fhds = mergeFhdsAnswer(acc.fhds, next.fhds);
   if ((!acc.tds_section_iii || acc.tds_section_iii === 'na') && next.tds_section_iii && next.tds_section_iii !== 'na') acc.tds_section_iii = next.tds_section_iii;
+  if (!acc.fhds_boxes && next.fhds_boxes) acc.fhds_boxes = next.fhds_boxes;
   return acc;
 }
 
@@ -4218,6 +4227,7 @@ function mergeBatchResults(batches, outcomes) {
       }
       keyAnswers.fhds = mergeFhdsAnswer(keyAnswers.fhds, r.keyAnswers.fhds);
       if ((!keyAnswers.tds_section_iii || keyAnswers.tds_section_iii === 'na') && r.keyAnswers.tds_section_iii && r.keyAnswers.tds_section_iii !== 'na') keyAnswers.tds_section_iii = r.keyAnswers.tds_section_iii;
+      if (!keyAnswers.fhds_boxes && r.keyAnswers.fhds_boxes) keyAnswers.fhds_boxes = r.keyAnswers.fhds_boxes;
     }
     if (!address && r.propertyAddress) address = r.propertyAddress;
     if (r.dropped && r.dropped.length) dropped = dropped.concat(r.dropped);
@@ -4555,7 +4565,11 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   // Cross-check the seller's answers against our own records (Year Built, HOA from
   // the master sheet) — facts the disclosure package may not contain. Adds flags the
   // package-only check can't catch (e.g. SPQ 7E when the build year isn't in the pack).
-  const ctx = opts.dealContext || await fetchDealContext(address);
+  const ctx = { ...(opts.dealContext || await fetchDealContext(address)) };
+  // Keeva knows the year built and the fire zone on a Keeva-only deal (its "not high fire" cannot be told from "unknown", so only its yes is used).
+  const kctx = (keeva && keeva.context) || {};
+  if (ctx.yearBuilt == null && Number(kctx.yearBuilt) > 0) ctx.yearBuilt = Number(kctx.yearBuilt);
+  if (ctx.highFireHazard == null && kctx.highFireHazard === true) ctx.highFireHazard = true;
   const ka = keyAnswers || {};
   // Tolerant parse: the model may answer "Yes" / "marked yes" / "y" etc., not exactly "yes".
   const norm7e = String(ka.spq_7e || '').toLowerCase();
@@ -4841,10 +4855,32 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   /**
    * ONE ITEM, ONE VERDICT. When one review pass found a sub-item's explanation
    * on the seller's sheet and the other did not, the union kept both, and the
-   * same TDS C1 showed as "explained" and "not explained" side by side (931
-   * A past deal). A validated sheet explanation wins over a "no explanation"
+   * same TDS C1 showed as "explained" and "not explained" side by side. A validated sheet explanation wins over a "no explanation"
    * reading of the same item that not every pass made.
    */
+  /*
+    THE FHDS, DECIDED FROM ITS BOXES (Megan, 2026-12-03, with the form and the
+    Decision Tree; lib/fhds-rules). When the review reported the FHDS boxes as
+    plain facts, every FHDS ask comes from them, and the review's own FHDS notes
+    (section completeness, an explanation for a Yes) are set aside.
+  */
+  if (ka.fhds_boxes && typeof ka.fhds_boxes === 'object') {
+    const fhdsRules = require('./lib/fhds-rules');
+    const d = fhdsRules.fhdsDecisions(ka.fhds_boxes, {
+      tds: currentForms.some((x) => /^(TDS|MHTDS)$/i.test(String((x && x.code) || '').trim())),
+      yearBuilt: ctx.yearBuilt,
+      highFire: ctx.highFireHazard === true ? true : ctx.highFireHazard === false ? false : null,
+      // A compliance document or inspection report, never the FHDS or its Decision Tree themselves (their titles say "Defensible Space").
+      complianceDoc: currentForms.some((x) => !/^(FHDS|DSDT)$/i.test(String((x && x.code) || '').trim())
+        && !/fire\s+hardening|decision\s+tree/i.test(String((x && x.name) || ''))
+        && /defensible\s+space|vegetation\s+management|fire\s+(?:clearance|compliance|inspection)|cal\s*fire|compliance\s+(?:certificate|documentation|report)/i.test(`${(x && x.code) || ''} ${(x && x.name) || ''}`)),
+    });
+    const before = (Array.isArray(responseFlags) ? responseFlags : []).filter(fhdsRules.isFhdsFlag).length;
+    responseFlags = (Array.isArray(responseFlags) ? responseFlags : []).filter((x) => !fhdsRules.isFhdsFlag(x)).concat(d.asks);
+    for (const g of d.glance) verify.push({ item: g.item, note: `${g.why}.`, short: g.why });
+    if (d.stillNeeded.length) result.still_needed = (result.still_needed || []).concat(d.stillNeeded);
+    console.log(`[disclosure-intake] FHDS from its boxes: ${d.asks.length} ask(s), ${d.glance.length} glance, ${d.stillNeeded.length} document(s); ${before} review note(s) set aside`);
+  }
   const explainedOnSheet = new Set((Array.isArray(responseFlags) ? responseFlags : [])
     .filter((f) => f && f.issue === 'explanation_on_addendum')
     .map((f) => `${String(f.form || '').toUpperCase()}|${String(f.item || '').toUpperCase()}`));

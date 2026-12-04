@@ -83,7 +83,8 @@ async function keevaAuditList(store, address) {
   const data = await res.json().catch(() => ({}));
   if (!data.id || typeof data.auditList !== 'string') return null;
   // Which deal answered: a Keeva-only deal (kl_) or a Process Street run, so the audit knows which list leads.
-  return { list: data.auditList.trim(), keevaOnly: /^kl_/.test(String(data.id)) };
+  // The deal's year built and fire zone ride along (2026-12-03, the FHDS rules), when Keeva has them.
+  return { list: data.auditList.trim(), keevaOnly: /^kl_/.test(String(data.id)), context: data.context || null };
 }
 
 /**
