@@ -4570,6 +4570,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   const kctx = (keeva && keeva.context) || {};
   if (ctx.yearBuilt == null && Number(kctx.yearBuilt) > 0) ctx.yearBuilt = Number(kctx.yearBuilt);
   if (ctx.highFireHazard == null && kctx.highFireHazard === true) ctx.highFireHazard = true;
+  if (kctx.localFireZone === 'IN' || kctx.localFireZone === 'OUT') ctx.localFireZone = kctx.localFireZone;
   const ka = keyAnswers || {};
   // Tolerant parse: the model may answer "Yes" / "marked yes" / "y" etc., not exactly "yes".
   const norm7e = String(ka.spq_7e || '').toLowerCase();
@@ -4870,6 +4871,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
       tds: currentForms.some((x) => /^(TDS|MHTDS)$/i.test(String((x && x.code) || '').trim())),
       yearBuilt: ctx.yearBuilt,
       highFire: ctx.highFireHazard === true ? true : ctx.highFireHazard === false ? false : null,
+      localZone: ctx.localFireZone || null,
       // A compliance document or inspection report, never the FHDS or its Decision Tree themselves (their titles say "Defensible Space").
       complianceDoc: currentForms.some((x) => !/^(FHDS|DSDT)$/i.test(String((x && x.code) || '').trim())
         && !/fire\s+hardening|decision\s+tree/i.test(String((x && x.name) || ''))

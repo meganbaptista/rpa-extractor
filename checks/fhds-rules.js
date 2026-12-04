@@ -35,7 +35,7 @@ ok('Section 3: 3A blank asked; IS with no 3C asked; IS with 3C(1) asked', () => 
 ok('the Decision Tree: IS fits 3C(2)-(6); IS NOT fits (1) by default, (5), (6)', () => {
   for (const c of [2, 3, 4, 5, 6]) assert.ok(!asks({ a3: 'IS', c3: [c] }, { complianceDoc: true }).some((a) => /3C/.test(a)), `IS + 3C(${c})`);
   for (const c of [[], [5], [6]]) assert.ok(!asks({ a3: 'IS NOT', c3: c }, { complianceDoc: true }).some((a) => /3C/.test(a)), `IS NOT + ${c}`);
-  for (const c of [2, 3, 4]) assert.ok(asks({ a3: 'IS NOT', c3: [c] }, {}).some((a) => /NOT subject/.test(a)), `IS NOT + 3C(${c}) contradicts`);
+  for (const c of [2, 3, 4]) assert.ok(asks({ a3: 'IS NOT', c3: [c] }, {}).some((a) => new RegExp('does not have local area management, so please have the seller revisit their 3C\\(' + c + '\\) checkmark').test(a)), `IS NOT + 3C(${c}) contradicts`);
 });
 ok('3B(2) needs 3C(5) too; 3B(2) or 3C(5) asks for the compliance documentation when it is missing', () => {
   assert.ok(asks({ b3: [2], c3: [3] }, { complianceDoc: true }).some((a) => /3C\(5\) should be checked/.test(a)));
@@ -49,5 +49,17 @@ ok('fire zone unknown: Section 3 goes to a person, never asked', () => {
 ok('nothing the email may quote says "need"', () => {
   const all = fhdsDecisions(box({ a3: 'IS NOT', c3: [2, 5], unmarked_2b: [1], b3: [2] }), deal({ yearBuilt: 1950 }));
   for (const a of all.asks) assert.ok(!/\bneed/i.test(a.reason), a.reason);
+});
+ok('3A IS NOT with an ordinance 3C box: her words, with "and myNHD" only when myNHD says no local zone', () => {
+  const line = (d) => fhdsDecisions(box({ a3: 'IS NOT', c3: [2] }), deal(d)).asks.find((x) => x.item === '3C');
+  assert.strictEqual(line({ localZone: 'OUT' }).fixed_line, 'FHDS: Per the seller and myNHD, property does not have local area management, so please have the seller revisit their 3C(2) checkmark. I think they could have left 3C(1) as default since there is no local ordinance.');
+  assert.ok(/^FHDS: Per the seller, property/.test(line({ localZone: null }).fixed_line), 'no MyNHD answer: the seller alone');
+  assert.ok(/revisit their 3C\(3\) and 3C\(4\) checkmarks/.test(fhdsDecisions(box({ a3: 'IS NOT', c3: [3, 4] }), deal()).asks.find((x) => x.item === '3C').fixed_line));
+});
+ok('myNHD disagreeing with 3A goes to a person, never asked', () => {
+  const inZone = fhdsDecisions(box({ a3: 'IS NOT', c3: [] }), deal({ localZone: 'IN' }));
+  assert.ok(inZone.glance.some((g) => /myNHD shows a local fire zone/.test(g.why)) && !inZone.asks.some((x) => x.item === '3A'));
+  const outZone = fhdsDecisions(box({ a3: 'IS', c3: [3] }), deal({ localZone: 'OUT' }));
+  assert.ok(outZone.glance.some((g) => /myNHD shows no local fire zone/.test(g.why)));
 });
 console.log(`\nall ${n} fhds checks pass`);

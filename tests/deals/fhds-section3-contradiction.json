@@ -1,6 +1,6 @@
 {
  "deal": "FHDS: 3A IS NOT with an ordinance 3C box, compliance claimed, 2B/2C blanks (Townsend shape)",
- "rule": "Megan 2026-12-03 (FHDS rules, with the form and the Decision Tree): Section 2 only for 1-4 units + TDS + high fire + built before 2010 (2010+: check the box); 2B/2C need a Yes or No, no explanation; Section 3 only for 1-4 units + TDS + high fire; 3A IS -> 3C(2)/(3) (tree: 2-6), IS NOT -> (1)/(5)/(6); a 3A/3C contradiction is asked; 3B(2)/3C(5) -> compliance documentation asked for.",
+ "rule": "Megan 2026-12-03 (FHDS rules, with the form and the Decision Tree): Section 2 only for 1-4 units + TDS + high fire + built before 2010 (2010+: check the box); 2B/2C need a Yes or No, no explanation; Section 3 only for 1-4 units + TDS + high fire; 3A IS -> 3C(2)/(3) (tree: 2-6), IS NOT -> (1)/(5)/(6); a 3A/3C contradiction is asked; 3B(2)/3C(5) -> compliance documentation asked for. Megan 2026-12-03: 3A IS NOT with 3C(2)/(3)/(4): \"FHDS: Per the seller and myNHD, property does not have local area management, so please have the seller revisit their 3C(2) checkmark. I think they could have left 3C(1) as default since there is no local ordinance.\"",
  "date": "2026-12-03",
  "source": "fixture built from the FHDS rules (made-up property)",
  "address": "100 Example Ave, Exampleville, CA 90000",
@@ -66,7 +66,8 @@
  "dealContext": {
   "yearBuilt": 1922,
   "hasHoa": null,
-  "highFireHazard": true
+  "highFireHazard": true,
+  "localFireZone": "OUT"
  },
  "reconciled": {
   "overall": "outstanding",
@@ -82,7 +83,7 @@
  },
  "expect": {
   "email": [
-   "3C(2)",
+   "Per the seller and myNHD, property does not have local area management, so please have the seller revisit their 3C(2) checkmark. I think they could have left 3C(1) as default since there is no local ordinance.",
    "2B(4), 2C(4), 2C(5), 2C(6), 2C(11), 2C(12)",
    "Defensible space compliance documentation"
   ],

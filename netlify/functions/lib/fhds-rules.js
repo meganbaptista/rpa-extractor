@@ -26,7 +26,8 @@ const parts = (list) => (Array.isArray(list) ? list : []).map((x) => String(x ||
 
 /**
  * fhds   the review's fhds_boxes: { box_2010, unmarked_2b[], unmarked_2c[], a3, b3[], c3[] }
- * deal   { tds: boolean, yearBuilt: number|null, highFire: true|false|null, complianceDoc: boolean }
+ * deal   { tds: boolean, yearBuilt: number|null, highFire: true|false|null, complianceDoc: boolean,
+ *          localZone: 'IN'|'OUT'|null (MyNHD's local fire zone, from Keeva) }
  * Returns { asks: [flag], glance: [{item, why}], stillNeeded: [label] }.
  */
 function fhdsDecisions(fhds, deal) {
@@ -63,7 +64,25 @@ function fhdsDecisions(fhds, deal) {
   if (a3 === 'IS' && !c3.length) say('3C', '3A says the property IS subject to a local ordinance, but no 3C option is checked; usually 3C(2) or 3C(3)');
   if (a3 === 'IS' && c3.includes('1')) say('3C', '3A says the property IS subject to a local ordinance, but 3C(1) "no local ordinance" is marked');
   const clash = c3.filter((n) => ['2', '3', '4'].includes(n));
-  if (a3 === 'IS NOT' && clash.length) say('3C', `3A says the property is NOT subject to a local ordinance, but 3C(${clash.join('), 3C(')}) ("local ordinance in effect") ${clash.length > 1 ? 'are' : 'is'} checked; could the seller check the 3C option that matches 3A`);
+  /*
+    3A IS NOT, AND AN ORDINANCE 3C BOX CHECKED (Megan, 2026-12-03, her words):
+    "FHDS: Per the seller and myNHD, property does not have local area
+    management, so please have the seller revisit their 3C(2) checkmark. I
+    think they could have left 3C(1) as default since there is no local
+    ordinance." Fixed wording, never reworded. "and myNHD" only when MyNHD's
+    local zone says OUT; without a MyNHD answer it rests on the seller alone.
+  */
+  if (a3 === 'IS NOT' && clash.length) {
+    const boxes = clash.map((c) => `3C(${c})`).join(' and ');
+    const who = String(deal.localZone || '').toUpperCase() === 'OUT' ? 'the seller and myNHD' : 'the seller';
+    const line = `FHDS: Per ${who}, property does not have local area management, so please have the seller revisit their ${boxes} checkmark${clash.length > 1 ? 's' : ''}. I think they could have left 3C(1) as default since there is no local ordinance.`;
+    if (fire === true) out.asks.push({ form: 'FHDS', item: '3C', issue: 'answer_contradicts_package', reason: line, fixed_line: line, fhds_rule: true });
+    else say('3C', line);
+  }
+  // MyNHD's local zone disagrees with 3A: a report against a form (standing rule 9), so a person looks; never asked.
+  const zone = String(deal.localZone || '').toUpperCase();
+  if (zone === 'IN' && a3 === 'IS NOT') glance('3A', 'myNHD shows a local fire zone, but 3A says the property is NOT subject to a local ordinance: confirm before asking');
+  if (zone === 'OUT' && a3 === 'IS') glance('3A', 'myNHD shows no local fire zone, but 3A says the property IS subject to a local ordinance: confirm before asking');
   if (c3.length > 1 && !(a3 === 'IS NOT' && clash.length)) say('3C', `more than one 3C option is checked (3C(${c3.join('), 3C(')})); only one applies`);
   if (b3.includes('2') && !c3.includes('5')) say('3C', '3B(2) says the property IS in compliance, so 3C(5) should be checked too');
   if ((b3.includes('2') || c3.includes('5')) && !deal.complianceDoc) {
