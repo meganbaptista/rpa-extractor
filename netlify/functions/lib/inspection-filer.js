@@ -70,7 +70,7 @@ function pickFiles(message, decision) {
     || /inspection\s+reports?\b|termite\s+(report|inspection)|sewer\s+(line|lateral|scope|camera|video)\s*(inspection|report)?|roof\s+(report|inspection)/i.test(reason);
   const keep = pdfs.filter((a) => {
     // Underscores and dots are separators in file names: "54_BIW - Master.pdf"
-    // hid "BIW" from the word match (1755 Ocean Ave, 2026-10-14).
+    // hid "BIW" from the word match (100 Example Ave, 2026-10-14).
     const name = String(a.filename || '').replace(/[_.]+/g, ' ');
     if (EXCLUDE_RX.test(name)) return false;
     // A PDF named like a report files on its own name. Anything else (an
@@ -213,7 +213,7 @@ function cleanName(name) {
  * log: { filed: [names], skipped: [names already there], folder, why }.
  */
 // Our own outgoing mail is never filed: a "Seller Disclosure Package" we send
-// carries reports that are ALREADY in the folder (17942 Karen Dr, 2026-10-09).
+// carries reports that are ALREADY in the folder (2026-10-09).
 const OWN_DOMAINS = String(process.env.ROUTER_OWN_DOMAINS || 'mytcconcierge.com')
   .split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
 const fromOurselves = (message) => {

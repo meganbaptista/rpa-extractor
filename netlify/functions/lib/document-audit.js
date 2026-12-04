@@ -11,7 +11,7 @@
 //
 // WHY THE SPLIT IS WORTH IT. The old single call asked for the whole split map
 // AND a per-form signature audit over an entire packet in one response. On the
-// 65-page 1333 S Beverly Glen delivery it answered plausibly and incompletely:
+// 65-page a past deal delivery it answered plausibly and incompletely:
 // 28 forms covering 73 of 110 pages, with the cooperating broker's disclosures
 // and the buyer agent's AVID simply absent. Nothing in the output said so.
 //
@@ -51,7 +51,7 @@ const MODEL = process.env.SPLIT_MODEL || 'claude-opus-4-8';
 /**
  * How many audit calls run at once.
  *
- * Measured: the 65-page Beverly Glen packet needs 7 calls and took 335s in
+ * Measured: the 65-page a past deal packet needs 7 calls and took 335s in
  * sequence. A 110-page delivery would be near 10 minutes, which crowds the
  * background function's ceiling for no reason, since the calls are
  * independent. Three at a time is a bounded speed-up that does not race the
@@ -287,7 +287,7 @@ function normTokens(arr) {
  * THE REQUIREMENT COMES FROM THE PRINTED LINES. THIS IS THE FIX FOR AN
  * UNSIGNED FORM BEING STAMPED FX.
  *
- * On the 1333 S Beverly Glen delivery two affiliated business disclosures
+ * On the a past deal delivery two affiliated business disclosures
  * filed as fully executed with the sellers' signature lines blank. The audit
  * had reported `required_signers: ["B"]`, because the buyers were the only
  * parties who HAD signed. Asking "who signed?" and "who had to sign?" as one
@@ -403,7 +403,7 @@ function resolveSigners(audit, code) {
    *
    * Sotheby's affiliated business disclosure prints four identical lines
    * reading "Buyer's or Seller's Signature" with no printed names beside them.
-   * On the Beverly Glen packet two were signed and two were blank, and the
+   * On the a past deal packet two were signed and two were blank, and the
    * audit called the signers the SELLERS - but their date, 09/18/2026, is the
    * buyers' signing date everywhere else in that delivery (the sellers signed
    * 09/10). From that page alone the attribution is genuinely undecidable, and
@@ -470,7 +470,7 @@ function hintFor(doc) {
  *
  * An AVID is the listing agent's or the buyer's agent's, and the only way to
  * tell from the packet is whose brokerage performed the inspection. Bare names
- * were not enough: on the Beverly Glen packet the same AVID came back AVID-BA
+ * were not enough: on the a past deal packet the same AVID came back AVID-BA
  * twice and AVID-LA once, because "these brokerages appear in this delivery"
  * gives no way to tell the side that ASSEMBLED the package from the side that
  * sent two pages into it.
@@ -599,7 +599,7 @@ function applySplit(doc, splitAfter) {
     declaredLength: 0,
     // The block's OWN span notes are dropped: "span is 2 page(s) but the
     // document says 1" described the merged block and stopped being true the
-    // moment it was split, but it rode onto both halves on 834 Victoria Ln and
+    // moment it was split, but it rode onto both halves on a past deal and
     // sat in the log beside two correctly filed documents.
     notes: [`split out of pages ${doc.pages[0]}-${doc.pages[doc.pages.length - 1]} after the audit found more than one document there`],
   }));
@@ -920,7 +920,7 @@ function joinOrphanAcknowledgement(forms) {
  *
  * The audit sees one block at a time, so it can say "there are two documents
  * in this block" and can never say "this block and the next one are halves of
- * the same form". That blind spot is structural, and 834 Victoria Ln walked
+ * the same form". That blind spot is structural, and 100 Example Ln walked
  * straight into it: the DIA filed as `DIA - ... - FX.pdf` (pages 1,2) and
  * `DIA - ... - FX (2).pdf` (page 3), and the SBSA as a 1-page NeedReview plus
  * a 14-page FX. Downstream the compliance reconcile then matched the WRONG
@@ -948,7 +948,7 @@ function rejoinSplitForms(forms) {
           + 'and was filed as two');
         prev.pages = [...prev.pages, ...form.pages];
         // The fuller audit wins. A form cut in two leaves one half missing the
-        // signature block, and on 834 Victoria Ln that half was the one
+        // signature block, and on a past deal that half was the one
         // stamped NeedReview - so taking the half that could actually see the
         // signatures is what makes the rejoined status right.
         if ((form.required_signers || []).length > (prev.required_signers || []).length) {

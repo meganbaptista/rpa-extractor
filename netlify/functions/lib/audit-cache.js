@@ -18,7 +18,7 @@
 //   AUDIT_VERSION  bump it whenever the audit's prompt or its checks change,
 //                  so a better audit is never hidden behind an old cached one
 //                  (the counter-chain check of 2026-09-30 is v2; the
-//                  Loadstone chain checks of 2026-10-01 are v3; their
+// A past deal chain checks of 2026-10-01 are v3; their
 //                  live-run fixes the same day are v4; the acceptance
 //                  box read as "[X]" is v5; S3 shared signatures v6; S1 judged on the mark
 //                  only, v7; S3 judged on the mark only, v8;

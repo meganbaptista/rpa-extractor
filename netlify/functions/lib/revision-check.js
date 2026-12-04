@@ -61,7 +61,7 @@ function looksLikeCorrections(m) {
 
 /**
  * Items Megan said she will handle herself ("Earthquake Booklet Receipt - I can
- * add this on my end", 12273 Donald Reed, 2026-10-22) are not the seller's to
+ * add this on my end", 100 Example Ave, 2026-10-22) are not the seller's to
  * fix: they are never checked against the revision and never go in the buyer's
  * "still to come" line. Returns { seller: [...], ours: [...] }.
  */
@@ -136,7 +136,7 @@ function agree(items, readA, readB) {
     const fixedBoth = x.status === 'fixed' && y.status === 'fixed';
     const samePlace = Number(x.file) === Number(y.file) && Number(x.page) === Number(y.page);
     // A fix on a form a seller has not signed is not done: the buyer side sends
-    // it back (1222 N Kings Rd #8: Omer Lavian's line blank on the first APD).
+    // it back (: Omer Lavian's line blank on the first APD).
     const unsigned = x.signed_by_all_sellers === false || y.signed_by_all_sellers === false;
     if (fixedBoth && samePlace && unsigned) {
       return { item: text, status: 'unclear', file: Number(x.file), page: Number(x.page), evidence: x.evidence || y.evidence || '', buyerLine: x.buyer_line || y.buyer_line || '', why: 'fixed, but not every seller has signed the form with the fix' };
@@ -304,7 +304,7 @@ function checkNoteHtml({ verdicts, correctionsDate, greetingNote, extra = [], ba
 }
 
 /**
- * PURCHASE-AGREEMENT DOCUMENTS in a revision reply (20701 Schoolcraft,
+ * PURCHASE-AGREEMENT DOCUMENTS in a revision reply (
  * 2026-10-26: her corrections asked for the FHDA "with seller signature from
  * the RPA", and the returned FHDA went to the buyers inside the revised
  * disclosures). They are contract documents: filed as "FX - <code>" in the deal

@@ -5,7 +5,7 @@
 // ============================================================================
 // The splitter used to hand a whole packet to one model call and ask for the
 // complete split map plus a signature audit for every form. On a 65-page
-// image-only delivery (1333 S Beverly Glen, 2026-09-23) that returned a
+// image-only delivery (2026-09-23) that returned a
 // plausible, INCOMPLETE answer: 28 forms covering 73 of 110 pages, with the
 // cooperating broker's addendum and the buyer agent's AVID silently absent. No
 // error, no refusal - the model just stopped accounting for pages.
@@ -47,7 +47,7 @@ const { mapLimit } = require('./map-limit');
  *
  * Measured, not guessed, and BOTH were wrong on the first try:
  *
- *   FOOT at 0.10 sliced through the top line of page 47 of the Beverly Glen
+ * FOOT at 0.10 sliced through the top line of page 47 of the a past deal
  *     packet - "AVID REVISED 6/24 (PAGE 1 OF 3)", the line that states the
  *     document's own length. 0.14 takes the whole C.A.R. footer block plus the
  *     brokerage office line beneath it.
@@ -167,7 +167,7 @@ const STRIP_PROMPT =
  * version rendered every page, kept all 65 full-page PNGs in one array, and
  * only then cropped them into a second array - so an image-only packet held
  * roughly 32MB of page images plus the strips, on top of the source PDF and
- * pdf-lib's parse of it. The real 65-page Beverly Glen run peaked at 784MB
+ * pdf-lib's parse of it. The real 65-page 100 Example Ave run peaked at 784MB
  * against a 1024MB ceiling, which leaves a 110-page delivery no headroom at
  * all, and the way this pipeline dies of memory is with no stack and no error
  * - just `Duration:` - so it would look like a silent failure.
@@ -325,7 +325,7 @@ const MAX_PLAUSIBLE_PAGES = 200;
 /**
  * "3 of 3", "Page 2 of 3", "Page 1/3", "2" -> { m, n } as far as it is stated.
  *
- * The slash form is here because page 19 of the Beverly Glen packet prints
+ * The slash form is here because page 19 of the a past deal packet prints
  * "Page 1/3" and nothing else, so without it a three-page report states its
  * own length and is not heard. But the slash form REQUIRES the word "page",
  * and every reading is sanity-checked, because "Rev. 6/2022" otherwise parses
@@ -373,7 +373,7 @@ function parseCounter(text) {
  *   THE REVISION. A bare revision names no document, so it can only confirm a
  *     name, never contradict one.
  *   PUBLISHER BOILERPLATE. "Official C.A.R. Publication", "California
- *     Association of Realtors". Page 25 of the Beverly Glen packet carries
+ * Association of Realtors". Page 25 of the 100 Example Ave packet carries
  *     "Revised 09/10 Official C.A.R. Publication 09/10" and nothing else,
  *     which is not a document name and split the NHD statement in two.
  *
@@ -441,7 +441,7 @@ function envelopeChanged(prev, next) {
  * already identified as the DIA is not evidence of a new form; it is the form
  * numbering its own page. So is a branded footer's plain counter.
  *
- * THIS IS HERE BECAUSE 834 VICTORIA LN FILED TWO FORMS IN TWO PIECES EACH.
+ * THIS IS HERE BECAUSE ONE PACKAGE FILED TWO FORMS IN TWO PIECES EACH.
  * The DIA declared 3 pages; its page 3 also carries the words "EXEMPT SELLER
  * DISCLOSURE" in the top third, and that read as a title and started a new
  * document - so the DIA filed as `DIA - ... - FX.pdf` (pages 1,2) and
@@ -518,7 +518,7 @@ function footerNameChanged(prev, next) {
  *      states its own length. It is not restricted to C.A.R. forms - a
  *      property report printing "Page 1/3" is making the same statement, and
  *      requiring a C.A.R. code alongside it cost the boundary at page 19 of
- *      the Beverly Glen packet, where a vendor report with no title and no
+ * the a past deal packet, where a vendor report with no title and no
  *      code got absorbed into the disclosure above it.
  *   2. A NEW header title starts a document. Its brand carries forward onto
  *      the following untitled pages, which is how a branded packet marks its
@@ -537,7 +537,7 @@ function footerNameChanged(prev, next) {
  *      cannot be one document. The reverse does not hold - one envelope
  *      routinely covers a whole packet - so this rule can only SPLIT, never
  *      merge. It came from the audit pass disputing the page 24-25 span on the
- *      Beverly Glen packet: "Page 1 (envelope BF4376FE) is the SNAPNHD
+ * A past deal packet: "Page 1 (envelope BF4376FE) is the SNAPNHD
  *      Natural Hazard Disclosure Statement ... Page 2 (different envelope
  *      3BE121DE) is a separate booklet receipt". It was right, the strips had
  *      merged them, and the banner saying so was being deliberately ignored.
@@ -546,7 +546,7 @@ function footerNameChanged(prev, next) {
  * A DECLARED LENGTH OUTRANKS THE ABSENCE OF AGREEMENT, NOT POSITIVE
  * DISAGREEMENT. When a document has printed "PAGE 1 OF n" it has told us it
  * owns the next n-1 pages, so a bare code change or an unnamed page inside
- * that span does not break it - Beverly Glen page 12, "FHDA PAGE 2 OF 2",
+ * that span does not break it - a past deal page 12, "FHDA PAGE 2 OF 2",
  * started a second one-page FHDA for exactly that reason. But a declaration
  * describes the FORM, not the DELIVERY, and the two differ constantly: page 19
  * of that same packet is page 1 of a 3-page property report whose other two
@@ -596,7 +596,7 @@ function documentsFromStrips(rows) {
     // A single-page C.A.R. form states "PAGE 1 OF 1", which declares no span
     // but is still unambiguously a start.
     if (r.carCode && r.m === 1 && !insideDeclaredSpan()) { start(r, 'car-page-1'); continue; }
-    // A SECTION HEADING IS NOT A DOCUMENT TITLE. Page 43 of the Beverly Glen
+    // A SECTION HEADING IS NOT A DOCUMENT TITLE. Page 43 of the a past deal
     // packet sets "ACKNOWLEDGMENT" a quarter of the way down, above the
     // signature lines, continuing the affiliated-business disclosure that
     // began on page 42 - and both pages print the same document name in the
@@ -622,7 +622,7 @@ function documentsFromStrips(rows) {
         const who = disputed.carCode || disputed.title || 'the document above';
         // Worded from each document's own point of view. One note for both
         // halves read as if the SECOND document were the short one, which on
-        // 834 Victoria Ln put "DIA declared 3 pages and only got 1" on the
+        // A past deal put "DIA declared 3 pages and only got 1" on the
         // ESD that followed it.
         disputed.notes.push(`a titled page starts at page ${p}, but this document declared `
           + `${disputed.declaredLength} pages and only got ${disputed.pages.length}`);

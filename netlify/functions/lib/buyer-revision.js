@@ -10,7 +10,7 @@ const { PDFDocument } = require('pdf-lib');
 const { unlockPdf } = require('./pdf-repair');
 const { buildMime } = require('./mime');
 
-// A duplex reads as a number range ("4180 - 4182 Sunnyslope Ave", 2026-10-23)
+// A duplex reads as a number range ("100 - 102 Example Ave", 2026-10-23)
 // while her folder and email subjects use the first number: search by that.
 const streetOf = (address) => String(address || '').split(',')[0].trim().replace(/^(\d+)\s*[-–&]\s*\d+\s+/, '$1 ');
 const GMAIL_MAX_RAW = 25 * 1024 * 1024;
@@ -25,7 +25,7 @@ const STREET_WORDS = {
   north: 'n', south: 's', east: 'e', west: 'w',
 };
 const DIRECTIONS = new Set(['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']);
-/** "Deer Trail, Yucca Valley" and "Deer Trl" -> "deer trl yucca valley" / "deer trl". */
+/** "Example Trail, Exampleville" and "Example Trl" -> "example trl exampleville" / "example trl". */
 const streetKey = (text) => String(text || '').toLowerCase().replace(/[^a-z0-9#]+/g, ' ').trim().split(/\s+/).map((w) => STREET_WORDS[w] || w).join(' ');
 /** The word Drive is searched by: the street's own name, never "N" or the type. */
 const nameWord = (rest) => String(rest).split(/[\s,]+/).find((w) => w.length > 1 && !DIRECTIONS.has(w.toLowerCase())) || rest;
@@ -51,13 +51,13 @@ async function findSentPackage(gmail, address) {
  */
 async function findDealFolder(drive, address) {
   const street = streetOf(address);
-  // The number, then the rest of the street: "4180 Sunnyslope Ave" finds
-  // "4180 Sunnyslope Ave, ..." and also a folder named "4180-4182 Sunnyslope Ave".
-  // The street type in either spelling (2073 Deer Trl, 2026-10-29: the folder
-  // said "Trail"), so Drive is searched by the street's NAME word, not "Deer Trl".
+  // The number, then the rest of the street: "100 Example Ave" finds
+  // "100 Example Ave, Exampleville..." and also a folder named "100 Example Avenue".
+  // The street type in either spelling (2026-10-29: the documents said "Trl", the
+  // folder said "Trail"), so Drive is searched by the street's NAME word, not "Example Trl".
   const m = street.match(/^(\d+)\s+(.+)$/);
-  // A direction is not part of the folder's name (5132 Townsend, 2026-12-02: the documents said "5132 N Townsend
-  // Ave", the folder is "5132 Townsend", and the package was neither saved nor filled). Dropped on both sides.
+  // A direction is not part of the folder's name (2026-12-02: the documents said "100 N Example Ave", the
+  // folder is "100 Example Ave", and the package was neither saved nor filled). Dropped on both sides.
   const DIR = /^\s*(?:n|s|e|w|north|south|east|west)\.?\s+/i;
   const rest = (m ? m[2] : street).replace(DIR, '');
   const want = streetKey(rest);
@@ -76,7 +76,7 @@ async function findDealFolder(drive, address) {
     return { folder: folders[0], files: await drive.listChildren(folders[0].id, { excludeFolders: true }), seen };
   }
   /*
-    SEVERAL SAME-NAMED FOLDERS (2073 Deer Trl, 2026-10-29: the package was
+    SEVERAL SAME-NAMED FOLDERS (2026-10-29: the package was
     neither saved nor filled though the folder sat in 00 ESCROW). The live
     deal is the one under an agent's 00 ESCROW or 00 ACTIVE; a copy in
     CANCELLED, CLOSED or anywhere else is not it. Exactly one live copy wins.
@@ -99,7 +99,7 @@ async function findDealFolder(drive, address) {
  *
  * DAMAGED FILES. About one seller packet in six has broken internal object
  * references, and pdf-lib cannot copy their pages ("Expected instance of
- * PDFDict, but got instance of undefined"; 1222 N Kings Rd #8, 2026-10-22, the
+ * PDFDict, but got instance of undefined"; 100 Example Ave, 2026-10-22, the
  * Amendment to Prior Disclosure and the RFR). pdfjs reads them fine, so with
  * `render` (the intake's pdfjs page renderer) such a file's pages are rendered
  * as images and added instead; `rebuilt` names them for the check note.

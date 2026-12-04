@@ -1,7 +1,7 @@
 // netlify/functions/lib/email-triage.js
 //
 // WHAT GOES IN THE EMAIL TO THE LISTING SIDE, AND HOW IT READS (Megan,
-// 2026-12-02, after 231 S Orchard Dr's 16-bullet email: "this response in
+// 2026-12-02, after a past deal's 16-bullet email: "this response in
 // general is PSYCHOTIC"). The audit is untouched and still finds everything.
 // This step only decides what is ASKED, groups it, and writes it.
 //
@@ -85,7 +85,7 @@ function bucketOf(f) {
   if (f.issue === 'answer_contradicts_package' && conflictsWithOtherForm(f) && !String(f.should_be || '').trim()) return ['glance', 'two forms disagree: confirm which is right before asking'];
   if (f.issue === 'yes_no_explanation' && POINTED_ELSEWHERE.test(String(f.reason || '')) && Number(f.pass_total || 0) >= 2 && !(Number(f.pass_count || 0) * 2 > Number(f.pass_total || 0)))
     return ['hold', 'the seller answered it by pointing to another document'];
-  // A checked box with its own detail left blank is asked (Megan, 15408 Sutton / 8301 Rayford, 2026-11-24: "220V with no location"; tests/deals).
+    // A checked box with its own detail left blank is asked (Megan, 15408 Sutton / a past deal, 2026-11-24: "220V with no location"; tests/deals).
   if (f.issue === 'detail_incomplete' && /\b(left\s+)?blank\b|\bnot\s+(filled|given|stated|provided)\b|\bno\s+location\b/i.test(txt(f))) return ['must', ''];
   if ((f.issue === 'explanation_unclear' || f.issue === 'detail_incomplete') && !MATERIAL.test(txt(f))) return ['auto', 'an explanation is there; it just could say more: never asked'];
   // A seller form left unsigned is always asked, whatever the review called it (2506 Westminster: "the TDS and its addendum are not signed" was held as minor; tests/deals).
@@ -108,7 +108,7 @@ function bucketOf(f) {
   if (f.issue === 'unanswered' && NOT_YET.test(String(f.seller_wrote || ''))) return ['hold', 'the seller wrote why it cannot be answered yet'];
   /*
     BLANK ANSWERS ARE ALWAYS ASKED, whatever the review called them (5132
-    Townsend, 2026-12-02: FHDS 2C(4), (5), (6) "left blank; please answer" was
+    A past deal, 2026-12-02: FHDS 2C(4), (5), (6) "left blank; please answer" was
     held as "a small discrepancy"; Megan: "it also missed these blank
     responses", and she sent "2C (4) - (6), (11), (12): missing responses").
     NOT "page N is missing": the same review said TDS page 3 was not in the
@@ -173,7 +173,7 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [], auto
   const sheets = new Map();
   for (const v of verify) {
     if (!v) continue;
-    // NOT THE SFLS square-footage note (Megan, 2026-10-12: "we can take off the SFLS red notes"; the old box skipped it, the rewrite forgot, 9828 Easton 2026-12-02).
+    // NOT THE SFLS square-footage note (Megan, 2026-10-12: "we can take off the SFLS red notes"; the old box skipped it, the rewrite forgot, 100 Example Ave 2026-12-02).
     if (/^\s*sfls\b|square\s+footage/i.test(String(v.item || ''))) continue;
     if (v.auto) {
       if (v.auto === 'attachment') { attachments++; auto.push({ item: String(v.item || 'Item').trim(), why: 'cites an attachment that is not in the package: never asked' }); } else auto.push({ item: String(v.item || 'Item').trim(), why: v.auto });
@@ -185,7 +185,7 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [], auto
       continue;
     }
     const note = String(v.short || v.note || '').trim();
-    // The first sentence, never cut after "No." ("Addendum No. ONE" left "SPQ 8A: Addendum No.", 9828 Easton, 2026-12-02).
+    // The first sentence, never cut after "No." ("Addendum No. ONE" left "SPQ 8A: Addendum No.", 100 Example Ave, 2026-12-02).
     // A possible addendum match keeps its whole line, Megan's wording: <doc> says '<quote>'. Confirm it covers this. (2026-12-02)
     const whole = /confirm it covers this\.?$/i.test(note);
     const first = whole ? note : note.split(/(?<!\b(?:No|Nos|Sec|St|Dr|Ave|approx|e\.g|i\.e|vs)\.)(?<=[.!?])\s+(?=[A-Z])/)[0] || note;
@@ -290,7 +290,7 @@ function checkBody(body, topics) {
     for (const f of t.items) {
       // A fixed-wording ask (the ADU header box) is named by what it is about, not by its item label.
       /*
-        THE ITEM'S CODE, NOT ITS WHOLE LABEL (5132 Townsend, 2026-12-02: the
+      THE ITEM'S CODE, NOT ITS WHOLE LABEL (100 Example Ave, 2026-12-02: the
         writer failed twice and the plain wording went out, because "TDS II A
         220 Volt Wiring" and "seller signature" were looked for word for word).
         "II A", "6D", "13B(2)", "Section I", "APN"; a signature item by "sign".
@@ -346,7 +346,7 @@ function plainBody(firstName, topics) {
     for (const f of t.items) {
       if (f.issue === 'missing_form') { lines.push(`- ${f.form}`); continue; }
       const r = ref(f) || f.form;
-      // The item said once (Megan, 12273 Donald Reed, 2026-10-22: "these all say the section twice"): "SPQ 6G: 6G is marked" -> "SPQ 6G: marked".
+      // The item said once (Megan, 2026-10-22: "these all say the section twice"): "SPQ 6G: 6G is marked" -> "SPQ 6G: marked".
       const item = String(f.item || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const said = item ? String(f.reason || '').trim().replace(new RegExp(`^(?:${String(f.form || '').trim()}\\s+)?${item}\\b[\\s:,-]*`, 'i'), '') : String(f.reason || '').trim();
       // "SPQ 7C (ongoing maintenance) is marked Yes..." reads as a sentence; anything else is "SPQ 7C: ...".

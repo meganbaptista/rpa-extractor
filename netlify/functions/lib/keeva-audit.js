@@ -23,7 +23,7 @@ function auditSummary({ payload, address, job, effects }) {
     stillNeeded: lines(payload.still_needed_lines || payload.still_needed_text && String(payload.still_needed_text).split(', ').join('\n')),
     outdated: lines(payload.outdated_versions_lines),
     flags: lines(payload.response_flags_lines),
-    // A link that could not be opened goes first: the still-needed list may be wrong (17834 Porto Marina).
+    // A link that could not be opened goes first: the still-needed list may be wrong.
     verify: [...(payload.link_unread_warning ? [payload.link_unread_warning] : []), ...lines(payload.verify_lines)],
     draftMade: Boolean(effects && effects.draft && !/^held/.test(String(effects.draft))),
   };
@@ -66,7 +66,7 @@ async function keevaSide(store, address) {
 }
 
 /*
-  THE DISCLOSURE CHECKLIST, ASKED OF KEEVA (Megan, 2026-12-02, 5132 Townsend):
+  THE DISCLOSURE CHECKLIST, ASKED OF KEEVA (Megan, 2026-12-02):
   a Keeva-only escrow has no row on the Process Street audit-list sheet, so the
   audit stopped with "No audit list". Keeva's deal-side answers with the deal's
   own disclosure checklist (?list=1), same key: { list, keevaOnly } with the

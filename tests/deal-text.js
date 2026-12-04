@@ -24,7 +24,7 @@ const SKIP_DIRS = new Set(['node_modules', '.netlify', 'local', 'tests', 'checks
 const EXT = /\.(js|cjs|mjs|ts|html|json|toml)$/;
 const SKIP_FILES = new Set(['package-lock.json']);
 
-const SUFFIX = '(?:St|Street|Ave|Avenue|Blvd|Boulevard|Dr|Drive|Rd|Road|Ln|Lane|Way|Pl|Place|Ct|Court|Ter|Terrace|Cir|Circle|Pkwy|Hwy)';
+const SUFFIX = '(?:St|Street|Ave|Avenue|Blvd|Boulevard|Dr|Drive|Rd|Road|Ln|Lane|Way|Pl|Place|Ct|Court|Ter|Terrace|Cir|Circle|Pkwy|Hwy|Trl|Trail|Pkwy|Sq|Loop|Row|Walk|Path)';
 // "533 Lincoln Blvd", "2238 W 28th St", "1222 N Kings Rd", "20371 Bluffside" is caught by the names list.
 const STREET = new RegExp(`\\b\\d{2,6}(?:-\\d{1,6})?\\s+(?:[NSEW]\\.?\\s+)?(?:\\d{1,3}(?:st|nd|rd|th)|[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)?)\\s+${SUFFIX}\\b`, 'g');
 

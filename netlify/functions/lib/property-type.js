@@ -6,7 +6,7 @@
  * high or very high fire hazard severity zone. That is wrong for a condominium:
  * the unit owner owns no ground, and vegetation management on the common area
  * belongs to the association, so a "No" there is the CORRECT answer even deep
- * inside a fire zone. Confirmed on 1345 N Hayworth Ave #5, West Hollywood.
+ * inside a fire zone. Confirmed on a past deal, West Hollywood.
  *
  * WHY NOT THE HOA FLAG: fetchDealContext already reads `hasHoa` from the master
  * sheet, and keying off that would be easier. It would also be wrong in the

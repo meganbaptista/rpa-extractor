@@ -389,7 +389,7 @@ async function markRead(id) {
 // The disclosure pipeline is triggered by a FILE appearing in Drive, so it has
 // no idea which email thread the package came from. Searching the mailbox for
 // the property address would be guesswork: a subject line might say "902
-// Beverly Glen", "1333 S. Beverly Glen #902" or nothing at all.
+// A past deal", "100 Example Ave" or nothing at all.
 //
 // Megan's answer, and it is the right one: "Maybe we label the email something
 // that claude can find that thread?" A label is a DEFINITE statement that this
@@ -403,11 +403,11 @@ async function markRead(id) {
  * actually write addresses in a subject line.
  *
  * Just the house number and the first word of the street, and NOT as a quoted
- * phrase. A quoted phrase in Gmail matches contiguous words, so "1333 Beverly"
- * would never match "1333 S Beverly Glen" - the directional sits between them.
+ * phrase. A quoted phrase in Gmail matches contiguous words, so "100 Example"
+ * would never match "100 S Example Blvd" - the directional sits between them.
  * Unquoted, Gmail ANDs the terms, which matches every way a person writes it:
- * "1333 S Beverly Glen #902", "1333 Beverly Glen Blvd", "Disclosures 1333
- * Beverly". The label already restricts the search to disclosure threads, so
+ * "100 S Example Blvd #902", "100 Example Blvd", "Disclosures 100
+ * Example". The label already restricts the search to disclosure threads, so
  * two distinctive terms are enough on their own.
  *
  * The directional is dropped rather than kept for the same reason - half of

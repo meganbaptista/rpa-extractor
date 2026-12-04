@@ -31,7 +31,7 @@ async function sentReply(gmail, record) {
     && !(m.labelIds || []).includes('DRAFT'));
   if (ours.length) return { at: Number(ours[0].internalDate), text: ours[0].newestText || ours[0].bodyText || '', where: 'same thread' };
   /*
-    NOT IN THAT THREAD: the email the job read may be a forward (5132 Townsend,
+  NOT IN THAT THREAD: the email the job read may be a forward (
     2026-12-03: Megan forwarded the listing side's email to herself to run it,
     then replied in the original thread). Her Sent mail within 7 days naming the
     house number and street, the first one after the draft.
@@ -95,7 +95,7 @@ async function compareDue({ store, gmail, now = Date.now(), budgetMs = 20000, lo
 }
 
 /**
- * A record for a job made BEFORE records were kept (Townsend, Easton): built
+ * A record for a job made BEFORE records were kept: built
  * from its stored payload. The held and glance lines carry only their summary
  * text, so buckets are best-effort.
  */
@@ -113,7 +113,7 @@ function recordFromPayload(job, payload) {
       written: !/WORDING COULD NOT BE WRITTEN/.test(payload.chase_email_body || ''),
       glance: lines(payload.needs_glance_lines), held: lines(payload.held_back_lines), auto: lines(payload.auto_resolved_lines),
     },
-    // When the email step finished (the draft's moment), not when the job last changed: Townsend's reply at 5:55 PM
+    // When the email step finished (the draft's moment), not when the job last changed: 100 Example Ave reply at 5:55 PM
     // came before the job's final update and was read as "no reply yet" (2026-12-03).
     createdAt: (job.steps && job.steps.finish && job.steps.finish.finishedAt) || job.createdAt,
   });

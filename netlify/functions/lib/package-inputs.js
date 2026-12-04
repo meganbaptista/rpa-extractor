@@ -3,7 +3,7 @@
 // What the buyer package needs to know about the DEAL, read from Megan's live
 // compliance Doc (the same Doc the compliance writer keeps). Pure.
 //
-//   COMPLIANCE AUDIT LIST | 2647 E Wilson Ave, Orange, CA 92867
+// COMPLIANCE AUDIT LIST | a past deal, Orange, CA 92867
 //   BROKER SYSTEM UPLOAD PLATFORM: COMPASS BUSINESS TRACKER
 //   PURCHASE DOCUMENTS
 //   * BRBC - followed up
@@ -14,7 +14,7 @@
 //   wantedCodes    the DISCLOSURES lines' leading codes (the template drop-in
 //                  allowlist decides which of these we may add ourselves)
 //   contractItems  the PURCHASE DOCUMENTS lines still open: if one comes back
-//                  inside the disclosures (Stillwater: FHDA, WFA, MCA, SIDE ABA)
+// inside the disclosures (: FHDA, WFA, MCA, SIDE ABA)
 //                  it is filed as "FX - <line>" instead of going in the package
 //   brokerage      the buyer agent's brokerage: the "Brokerage Affiliate
 //                  Disclosures - <firm>" line, else the platform line's first word

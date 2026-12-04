@@ -22,7 +22,7 @@
 //     contract items at the end
 //   - never two copies of the same form
 //
-// The map's spans are not always right (5733 E Stillwater #2: a 1-page text
+// The map's spans are not always right (100 Example Ave: a 1-page text
 // overflow addendum was mapped as 7 pages, swallowing part of a report). Known
 // C.A.R. forms are capped at their real length; the rest becomes an
 // unidentified block (placed with the seller's documents, warned).
@@ -31,7 +31,7 @@
 // What a form IS, from its code or title.
 
 /*
-  THE ORDER (Megan, 2026-11-05, 1120 S Lucerne: "it should be seller
+  THE ORDER (Megan, 2026-11-05: "it should be seller
   disclosures, then AVID, then supplemental disclosures, advisories and broker
   disclosures"; the WCMD and the booklet receipt had come before the AVID):
   the AVIDs follow the seller's TDS/SPQ directly, ahead of the seller's
@@ -52,7 +52,7 @@ const KNOWN_LEN = { TOA: 1, ADM: 1, APD: 1, WCMD: 1, WHSD: 1, SFLS: 1, PSD: 1, S
 
 const ADDITIONAL_FORM_CODES = new Set(['FHDS', 'SFLS', 'PSD', 'LPD', 'WCMD', 'WHSD', 'TA', 'SOLAR', 'WBSA', 'RCSD', 'RCSD-S', 'ESD', 'SPRP', 'EQ', 'SWPI']);
 const ADVISORY_CODES = new Set(['MCA', 'SBSA', 'WFDA', 'BHAA', 'DIA', 'FHDA', 'WFA', 'AC', 'AAA', 'PVOH', 'RPOA', 'SVRA', 'ABA', 'BIA', 'HOA', 'DBD']);
-// AS = the seller's FIRPTA affidavit of non-foreign status (86 Dornoch: it sat
+// AS = the seller's FIRPTA affidavit of non-foreign status (100 Example Ave: it sat
 // with the advisories); escrow items go at the end, pointed out.
 const CONTRACT_CODES = new Set(['RFR', 'BIE', 'BIW', 'SPT', 'BUO', 'SXA', 'FIRPTA', 'QS', 'AS', 'CR', 'NBP', 'ADM']);
 
@@ -67,7 +67,7 @@ const RX = {
   wildfireReport: /wildfire (?:risk |disclosure )?report|fire risk report/i,
   /*
     A CITY'S OWN RESALE DISCLOSURE: Burbank's Retrofit Upon Resale certificate
-    and ordinance summary (Edelyn, 231 S Orchard Dr, 2026-12-02: "Burbank disc
+    and ordinance summary (Edelyn, 2026-12-02: "Burbank disc
     added to seller reports"). In the package with the local forms, never a
     seller report. (A 9A city report is still its own attachment: cityReport.)
   */
@@ -80,19 +80,19 @@ const RX = {
   */
   cityReport: /\b9a\b(?!\s*[:.]?\s*(?:are you|is the|has|have))|report of residential (?:property|building) records|residential property report|residential (?:resale|building) (?:report|record)|pre-?sale (?:inspection )?report|city report|presale report|certificate of (?:compliance|occupancy)\b.*\bcity\b|ladbs/i,
   homeInspection: /home inspection|property inspection report|pre-?listing inspection|general inspection/i,
-  // Old city permit pages carry no word "permit" (747 Robinson St): "Application for the Erection of Frame Buildings", "For Department Use Only".
+  // Old city permit pages carry no word "permit" (100 Example St): "Application for the Erection of Frame Buildings", "For Department Use Only".
   report: /\binvoice\b|change\s+order|audit\s+trail|application for the erection|for department use only|\bsewer\b|report|inspection|estimate|proposal|letter|permit|termite|wood destroying|work order|improvement|photo|remediation|mitigation|restoration|warranty|invoice\/order|association disclosure|hoa|certificate|clearance/i,
   listingBrokerage: /affiliated business|business arrangement disclosure|hold harmless|mold disclosure|local area disclosure|brokerage|realty|real estate|sotheby|compass|coldwell|keller|truline|carolwood|seven gables/i,
   mlsOrProfile: /property details|property profile|\bmls\b|listing (?:report|detail)|vendor enhanced/i,
   /*
-    A REPORT'S OWN SECTIONS, INSIDE A COMBINED FILE (747 Robinson St,
+  A REPORT'S OWN SECTIONS, INSIDE A COMBINED FILE (100 Example St,
     2026-12-01: one 128-page PDF carried the NHD report and the prelim after
     the forms, and both went out with the seller's paperwork). Strong titles
     start a run; weak ones only join a run they touch.
   */
   nhdSection: /flood,? fire (?:&|and) tax|natural hazard disclosure report summary|explanations and notices|city\/county hazard disclosure|mello-?roos|1915 bond act|breakdown of the .*property tax|supplemental property tax|naturally occurring asbestos|2013 energy efficiency/i,
   nhdWeak: /environmental report|notice of database disclosure|mold addendum|terms and conditions/i,
-  // The vendor's own header on every page of its report (747 Robinson St p83:
+  // The vendor's own header on every page of its report (100 Example St p83:
   // myNHD's "Notice of Database Disclosure" read as a seller's form).
   nhdVendorPage: /mynhd|disclosure source|first american natural hazard|jcp-?lgs|snapnhd|property i\.?d\.?\s+natural hazard|report number:?[\s\S]{0,80}subject property/i,
   prelimSection: /^\s*schedule\s*"?[ab]"?\b|list of printed exceptions|informational notes|preliminary (?:title )?report\b(?!.*advisory)/i,
@@ -130,23 +130,23 @@ function classify(unit) {
   if (ADDITIONAL_FORM_CODES.has(code) || RX.eqDisclosure.test(name) || RX.bookletReceipt.test(name)) return { section: SECTION.FORMS, kind: code || 'FORM' };
   if (CONTRACT_CODES.has(code)) return { section: SECTION.OTHER, kind: code };
   // Contract documents from the purchase-agreement audit come back signed with
-  // the disclosures (5733 E Stillwater #2: FHDA, WFA, the brokerage ABA, MCA).
+  // the disclosures (: FHDA, WFA, the brokerage ABA, MCA).
   // Only a signature check can say they are fully executed: kept, and flagged.
   if (code === 'FHDA' || code === 'WFA') return { section: SECTION.ADVISORIES, order: 1, kind: code, warn: `${code} is a purchase-agreement document: if it came back fully signed, file it as "FX - ${code}" and take it out of the package` };
   if (ADVISORY_CODES.has(code)) return { section: SECTION.ADVISORIES, order: 1, kind: code };
   // A brokerage's own square footage form ("SQUARE FOOTAGE, LOT SIZE AND
-  // BEDROOM/BATH COUNT ADVISORY AND DISCLOSURE", 26012 Lucerne) is the SFLS.
+  // BEDROOM/BATH COUNT ADVISORY AND DISCLOSURE", 100 Example Ave) is the SFLS.
   if (!code && /square\s+footage/i.test(name)) return { section: SECTION.FORMS, kind: 'SFLS' };
   if (RX.mlsOrProfile.test(name)) return { kind: 'MLS_PROFILE' };   // follows the SFLS it backs up
   if (!code && RX.listingBrokerage.test(name) && !RX.report.test(name)) return { section: SECTION.ADVISORIES, order: 0, kind: 'LISTING_BROKERAGE' };
-  // An advisory that names a report is still an advisory (747 Robinson St,
+  // An advisory that names a report is still an advisory (
   // 2026-12-01: "BUYER PRELIMINARY TITLE REPORT (PTR) ADVISORY" went out with
   // the seller's paperwork), and so is the C.A.R. acknowledgment that the
   // seller or tenant secures their belongings.
   if (!code && (/\badvisory\b/i.test(name) || /acknowledg\w*\s+of\s+obligation|secure and protect personal belongings/i.test(name)) && !RX.homeInspection.test(name)) return { section: SECTION.ADVISORIES, order: 1, kind: 'ADVISORY' };
   if (!code && RX.cityDisclosure.test(name)) return { section: SECTION.FORMS, kind: 'CITY_DISCLOSURE' };
   if (!code && RX.report.test(name)) return { section: SECTION.REPORTS, kind: 'REPORT' };
-  // A form with no C.A.R. code still says what it is (26012 Lucerne): an
+  // A form with no C.A.R. code still says what it is: an
   // "... Advisory" goes with the advisories, a "... Disclosure (Notice)" with
   // the additional forms, never the seller's documents.
   if (!code && /\badvisory\b/i.test(name)) return { section: SECTION.ADVISORIES, order: 1, kind: 'ADVISORY' };
@@ -190,7 +190,7 @@ function classifyFile(file) {
   if (RX.cityReport.test(name) || RX.cityReport.test(first)) return { attach: 'City Report' };
   // By its first page's title too: "3345RubioC_PIDReport_4197582.pdf" opens
   // with "Residential NHD Report with Environmental Hazards & Forms".
-  // ...and by the vendor (26012 Lucerne, 2026-10-28: "..._FANHD.pdf", First
+  //...and by the vendor (2026-10-28: "..._FANHD.pdf", First
   // American, whose first page is "Residential Resale Disclosure").
   const NHD_VENDOR = /\bnhd\b|natural hazard|fanhd|mynhd|snapnhd|disclosure\s*source|\bjcp\b|property\s*id/i;
   const NHD_FIRST = /\bnhd\b.*report|natural hazard.*report|residential resale disclosure|property disclosure summary/i;
@@ -216,7 +216,7 @@ function classifyFile(file) {
 function planPackage(input) {
   const out = { units: [], attachments: [], leftOut: [], warnings: [] };
   const longPages = input.longReportPages || 20;
-  // Wrong-property files, extras, or pages inside a file (5733 E Stillwater #2:
+  // Wrong-property files, extras, or pages inside a file (:
   // the NHD report AND the NHD statement inside the combined PDF were for 5722).
   const wrongAll = (input.flags || {}).wrongProperty || [];
   const wrong = new Map(wrongAll.filter((w) => w.n != null && !w.pages).map((w) => [w.n, w.why]));
@@ -228,10 +228,10 @@ function planPackage(input) {
     for (const p of w.good || []) goodPages.add(`${w.n}:${p}`);
   }
   // Whole files (or extras) that repeat pages already in another delivered file
-  // (5733 E Stillwater #2: four separate attachments were copies of pages inside
+  // (: four separate attachments were copies of pages inside
   // the combined PDF). Found by the assembler's text comparison; placed once.
   /*
-    NEVER A DUPLICATE OF A STATE BOOKLET (2238 W 28th St, 2026-11-24): the
+  NEVER A DUPLICATE OF A STATE BOOKLET (2026-11-24): the
     booklets are never in the package, and the earthquake booklet prints a
     blank copy of the Residential Earthquake Risk Disclosure Statement, so the
     seller's signed one was "already in the package once" and the buyer never
@@ -258,15 +258,15 @@ function planPackage(input) {
   const dupFiles = new Map(((input.flags || {}).duplicates || []).filter((x) => x.n != null && !bookletPage(x.ofN, x.pages) && !differentForms(x.n, x.ofN)).map((x) => [x.n, x.of]));
   const dupExtras = new Map(((input.flags || {}).duplicates || []).filter((x) => x.key != null).map((x) => [x.key, x.of]));
   const dupList = (input.flags || {}).duplicates || [];
-  // Pages that are only signature lines (Stillwater p100: the termite work
+  // Pages that are only signature lines (a past deal p100: the termite work
   // order's "X____ BUYER" lines, mapped onto the next document): they stay with
   // the document before them.
   const tails = new Set(((input.flags || {}).tails || []).map((t) => `${t.n}:${t.page}`));
   // Purchase-agreement documents the contract audit was waiting on, found in the
-  // delivery (Stillwater: FHDA, WFA, our brokerage's ABA, MCA, all fully signed):
+  // delivery (: FHDA, WFA, our brokerage's ABA, MCA, all fully signed):
   // filed as "FX - <name>" at the top of the deal folder, never in the package.
   const fxPages = new Map();
-  // ONLY when confirmed fully signed (signed: true). 86 Dornoch (2026-10-26):
+  // ONLY when confirmed fully signed (signed: true). A past deal (2026-10-26):
   // both AAAs were open contract items but still waiting on OUR buyer's
   // signature, and filing them FX would have kept them from the buyer. Not
   // confirmed = kept in the package for signature, with a warning.
@@ -275,7 +275,7 @@ function planPackage(input) {
     for (const p of f.pages) (f.signed === true ? fxPages : fxOpen).set(`${f.n}:${p}`, f.name);
   }
   // First words of untitled pages (the assembler's text read): a page the map
-  // could not title can still say what it is (86 Dornoch p54: "I found the
+  // could not title can still say what it is (a past deal p54: "I found the
   // booklet, The Homeowner's Guide ..." = the booklet receipt).
   const firstText = (input.flags || {}).firstText || {};
   out.fx = [];
@@ -330,7 +330,7 @@ function planPackage(input) {
     }
     // MERGE what the map split: consecutive pieces of the same titled document
     // (Wilson's permit report came back as 4), and an unidentified run that
-    // sits right next to a report (Stillwater's restoration report pages 31-36
+    // sits right next to a report (a past deal's restoration report pages 31-36
     // before its photo report 37-61) joins that report.
     const norm = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const isReport = (u) => !u.code && RX.report.test(u.name || '');
@@ -341,7 +341,7 @@ function planPackage(input) {
       const sameDoc = touching && !a.code && !b.code && norm(a.name) && norm(a.name) === norm(b.name);
       const blankThenReport = touching && isBlank(a) && isReport(b);
       const reportThenBlank = touching && isReport(a) && isBlank(b);
-      // A termite company's work order belongs to its report (Stillwater p99).
+      // A termite company's work order belongs to its report (100 Example Ave p99).
       const workOrder = touching && /termite|wood destroying/i.test(a.name || '') && /work order/i.test(b.name || '');
       if (sameDoc || blankThenReport || reportThenBlank || workOrder) {
         units.splice(i, 2, { name: isBlank(a) ? b.name : a.name, code: '', pages: [...a.pages, ...b.pages], merged: blankThenReport || reportThenBlank || workOrder });
@@ -351,7 +351,7 @@ function planPackage(input) {
     }
 
     // A STATE BOOKLET'S CHAPTERS are mapped as their own documents (4180
-    // Sunnyslope, 2026-10-23: the earthquake guide came back as "Homeowner's
+    // 2026-10-23: the earthquake guide came back as "Homeowner's
     // Guide" + "Is your home bolted to its foundation?" + 9 more), and they went
     // into the package as unknown documents. Everything touching a booklet that
     // has no C.A.R. code and is not itself a form (the Residential Earthquake
@@ -371,7 +371,7 @@ function planPackage(input) {
       i++;
     }
 
-    // REPORT RUNS INSIDE THE FILE (747 Robinson St): the NHD report's and the
+    // REPORT RUNS INSIDE THE FILE: the NHD report's and the
     // prelim's sections, attached separately as one file each, as a whole
     /*
       WHAT IDENTIFY READ, WHERE THE MAP COULD NOT (plain facts, 2026-12-03).
@@ -522,10 +522,10 @@ function planPackage(input) {
         continue;
       }
       // Pages the map ran PAST a form's usual length, right after the seller's
-      // TDS/SPQ chain, are their attachments (86 Dornoch p14-15: foundation
+      // TDS/SPQ chain, are their attachments (a past deal p14-15: foundation
       // drawings after the SPQ's overflow addendum). A run that is really a
-      // separate report was already merged into it above (Stillwater).
-      // ...and so are the pages past an SFLS (231 S Orchard Dr, 2026-12-02: "SFLS attachment added to seller reports").
+      // separate report was already merged into it above.
+      //...and so are the pages past an SFLS (2026-12-02: "SFLS attachment added to seller reports").
       const pastSeller = c.kind === 'UNKNOWN' && u.split && /past its/.test(u.split) && prev && (prev.section === SECTION.SELLER || prev.kind === 'SFLS' || prev.code === 'SFLS');
       if ((c.kind === 'ADDENDUM' || c.kind === 'MLS_PROFILE' || pastSeller || (c.kind === 'UNKNOWN' && u.split && prev && prev.kind === 'REPORT')) && prev) {
         // Overflow / addenda / the SFLS's backing printouts / the tail of a report stay with what they follow.
@@ -559,7 +559,7 @@ function planPackage(input) {
     if (fc && fc.leave) { out.leftOut.push({ what: x.name, why: fc.leave }); continue; }
     if (fc && fc.attach) { out.attachments.push({ name: fc.attach, src: x.src || { type: 'extra', key: x.key } }); continue; }
     // The booklet's signature page kept as its own file ("6 of 6 - Homeowner's
-    // Guide - Signature.pdf", 20701 Schoolcraft) is the booklet RECEIPT: an
+    // Guide - Signature.pdf", 100 Example Ave) is the booklet RECEIPT: an
     // additional form, closing that section, not a seller report.
     if (/\b6\s*(?:_|-)?\s*of\s*(?:_|-)?\s*6\b|signature/i.test(x.name) && (RX.booklet.test(x.name) || RX.bookletReceipt.test(x.name))) {
       out.units.push({ section: SECTION.FORMS, order: 0, kind: 'CIA', code: '', label: x.name.replace(/\.pdf$/i, ''), src: x.src || { type: 'extra', key: x.key }, pages: null, file: x.name, seq: out.units.length });
@@ -592,7 +592,7 @@ function planPackage(input) {
   }
 
   /*
-    THE SELLER'S PAPERWORK, TOGETHER AND OUT (Megan, 1120 Pan Ct, 2026-11-04:
+  THE SELLER'S PAPERWORK, TOGETHER AND OUT (Megan, 100 Example Ct, 2026-11-04:
     "we dont want even a 100 disclosure pckage to overwhelm the client"). One
     estimate is short, but a dozen of them, a contract and photos made 126
     pages inline, and the team pulled them out by hand and renumbered the
@@ -605,7 +605,7 @@ function planPackage(input) {
     Homeowner's Guide - Signature.pdf") is the booklet RECEIPT, which the
     buyer signs: an additional form, never paperwork.
   */
-  // Also a file named as the hazard / booklet receipt ("35_-_Hazard_Receipt - need Buyer.pdf", 1120 S Lucerne).
+  // Also a file named as the hazard / booklet receipt ("35_-_Hazard_Receipt - need Buyer.pdf", 100 Example Ave).
   const receiptFile = (f) => (/\b6\s*(?:_|-)?\s*of\s*(?:_|-)?\s*6\b/i.test(f) && (RX.booklet.test(f) || RX.bookletReceipt.test(f))) || /(hazard|booklet)[\s_-]*receipt/i.test(f);
   for (const u of out.units.filter((v) => v.section === SECTION.REPORTS && v.file && receiptFile(v.file))) {
     u.section = SECTION.FORMS; u.kind = 'CIA'; u.label = u.file.replace(/\.pdf$/i, '');
@@ -674,7 +674,7 @@ function planPackage(input) {
     if (u.kind === 'NHD_STATEMENT') return 0;
     if (u.kind === 'FHDS') return 1;
     if (u.kind === 'SFLS' || u.kind === 'PROFILE' || u.kind === 'MLS' || u.kind === 'LISTING_PROFILE') return 2 + (u.kind === 'SFLS' ? 0 : u.kind === 'PROFILE' || u.kind === 'LISTING_PROFILE' ? 0.1 : 0.2);
-    // The booklet acknowledgement closes the additional forms (her Stillwater order).
+    // The booklet acknowledgement closes the additional forms (her a past deal order).
     if (u.kind === 'CIA' || /consumer information acknowledg/i.test(u.label || '')) return 4;
     return 3;
   };
@@ -691,7 +691,7 @@ function planPackage(input) {
 
 /**
  * A better name for a separate seller report than the map's page title: what
- * the delivered copies of the same pages were called (Stillwater: the map said
+ * the delivered copies of the same pages were called (: the map said
  * "Photo Report" for pages that came separately as "Mitigation Letter" and
  * "Roman Restoration"; Megan named it "Restoration Report").
  */
@@ -812,7 +812,7 @@ function guideSections(units) {
     has(SECTION.FORMS) ? 'Supplemental Disclosures' : '',
   ].filter(Boolean));
   groups[3].label = has(SECTION.OURS) ? (has(SECTION.ADVISORIES) ? 'California Advisories and Brokerage Disclosures' : 'Brokerage Disclosures') : 'California Advisories';
-  // NEVER "Other documents" (Megan, 86 Dornoch, 2026-10-26: "absolutely not do
+  // NEVER "Other documents" (Megan, 100 Example Ave, 2026-10-26: "absolutely not do
   // we say that to a buyer"). Name what is there.
   groups[4].label = otherLabel(units.filter((u) => u.section === SECTION.OTHER));
   return groups.filter((g) => g.secs.some(has)).map((g) => ({ sections: g.secs, label: g.label }));

@@ -45,7 +45,7 @@ const range = (r) => (r && r.from ? (r.to && r.to !== r.from ? `Pages ${r.from} 
  * Returns { html, filled: { seller, avid }, warnings: [] }.
  */
 /**
- * PAGE GUIDE MODE (Megan, 2026-10-22: the Oletha email's "Here is how the
+ * PAGE GUIDE MODE (Megan, 2026-10-22: the a past deal email's "Here is how the
  * package is organized:" list is what she wants, in plain English). Replaces
  * the Zap's three placeholder lines ("Pages 1 - X ...", "Pages X - X ...",
  * "The remainder of the PDF package ...") with the guide, then the optional
@@ -58,7 +58,7 @@ const range = (r) => (r && r.from ? (r.to && r.to !== r.from ? `Pages ${r.from} 
  */
 /**
  * "Seller Report - Restoration Report.pdf" -> "Seller Report - Restoration Report";
- * "Preliminary Title Report - 5733 E Stillwater ..., CA 92869.pdf" -> "Preliminary Title Report".
+ * "Preliminary Title Report - 100 Example Ave..., CA 92869.pdf" -> "Preliminary Title Report".
  * The address is in the subject already.
  */
 function attachmentLabel(filename, address) {
@@ -124,7 +124,7 @@ function fillWithGuide(html, { guide, totalPages, stillToCome = [], reportsLink 
   const parts = [`<b>What's in the package:</b><ul>${items}</ul>`];
   const todo = (stillToCome || []).map((x) => String(x || '').trim()).filter(Boolean);
   if (todo.length) parts.push(stillToComeList(todo));
-  // THE SEPARATE ATTACHMENTS, NAMED (Megan, 5733 E Stillwater #2, 2026-10-23:
+  // THE SEPARATE ATTACHMENTS, NAMED (Megan, 2026-10-23:
   // "dont we need to address the 3 seller reports attached? same with prelim?").
   const files = (attached || []).map((x) => String(x || '').trim()).filter(Boolean);
   if (files.length) parts.push(`<b>Also attached as separate files:</b><ul>${files.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`);
@@ -246,7 +246,7 @@ function fillBuyerEmail(html, opts = {}) {
   }
 
   /**
-   * NO AVID YET (12273 Donald Reed, 2026-10-22: "we dont have our clients avid
+   * NO AVID YET (2026-10-22: "we dont have our clients avid
    * yet"; the listing side's had not arrived either). avid: { pending: true }
    * removes the whole "Pages X - X is the Agent Visual Inspection ..." line
    * instead of leaving a placeholder; the caller lists the AVIDs as still to come.
@@ -287,7 +287,7 @@ function fillBuyerEmail(html, opts = {}) {
   }
   if (extra.length) {
     // Which layout: whichever comes FIRST after the sentence, a line break or
-    // the end of a paragraph. 12273 Donald Reed's draft is <br>-separated but
+    // the end of a paragraph. A past deal's draft is <br>-separated but
     // wrapped in one outer <div>, so the paragraph rule put the lines after the
     // DocuSign sentence at the very end.
     const at = out.search(/The\s+remainder\s+of\s+the\s+PDF\s+package/i);
@@ -367,7 +367,7 @@ function buildRevisionEmail({ greeting, changes, forms, totalPages, stillToCome 
   const parts = [
     `<div>${esc(String(greeting).trim())}</div><br>`,
     '<div>The seller has sent over a few updates to their disclosures. The revised pages are attached:</div>',
-    // Two changes on the same page read as one line (1222 N Kings Rd #8: both
+    // Two changes on the same page read as one line (: both
     // fixes on the one-page amendment gave "Pages 1:" twice).
     mergeSamePage(changes).map(line).join(''),
     '<br>',
@@ -389,7 +389,7 @@ function mergeSamePage(changes) {
 }
 
 // An AMENDMENT adds to the questionnaire rather than replacing its pages
-// (Megan, 2026-10-22, 1222 N Kings Rd #8: "This amendment updates the seller's
+// (Megan, 2026-10-22: "This amendment updates the seller's
 // disclosures in the package I sent earlier.").
 function closingLine(forms) {
   const amend = forms.filter((f) => /amendment/i.test(f));

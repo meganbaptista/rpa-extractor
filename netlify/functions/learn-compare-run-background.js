@@ -1,7 +1,7 @@
 // netlify/functions/learn-compare-run-background.js
 //
-// PART 2, ON DEMAND, FOR ONE JOB (Megan, 2026-12-02: "run them on the Townsend
-// and Easton deals (stored drafts only, no email sent)").
+// PART 2, ON DEMAND, FOR ONE JOB (Megan, 2026-12-02: "run them on the 100 Example Ave
+// and a past deal deals (stored drafts only, no email sent)").
 //
 //   POST /.netlify/functions/learn-compare-run-background  { "job": "<jobId>", "nonce": "<the job's nonce>" }
 //

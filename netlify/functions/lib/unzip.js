@@ -181,7 +181,7 @@ const INFLATABLE_EXT = /\.(?:pdf|zip)$/i;
 // excludeNonDisclosureFolders; OFF by default so other callers are untouched).
 //
 // A Dropbox folder for one deal is organised for the deal, not for a disclosure
-// audit. 1428 El Paso Dr shared 105MB across Seller Disclosures, Seller Reports,
+// audit. A past deal shared 105MB across Seller Disclosures, Seller Reports,
 // Buyer Reports, Receipts, "Provident Title Company - Prelim and Permits",
 // NHD + 9A and Tesla Solar Lease. After the name blocklist that still left 42
 // PDFs and 55.8MB, about ten times a normal delivery, which is a cost and
@@ -227,7 +227,7 @@ const PRIOR_TRANSACTION_FOLDER_PATTERNS = [
 //
 // Two ways to get this wrong, both caught by checks/vintage-partition.js:
 //
-//   A CALIFORNIA STREET NUMBER LOOKS LIKE A YEAR. "2019 Maple Ave" is a property
+// A CALIFORNIA STREET NUMBER LOOKS LIKE A YEAR. "2024 Example Ave" is a property
 //   folder, and a loose year pattern excluded the entire deal's disclosures. So the
 //   segment must be the year ALONE, or the year plus a transaction word - never a
 //   year followed by anything else.
@@ -246,7 +246,7 @@ function isPriorYearSegment(dir) {
 }
 
 // A seller's explanation sheet is routinely filed in whatever folder the agent
-// had open — 1428 El Paso Dr has "Letter from Buyer #1 + Seller Explanation and
+// had open — a past deal has "Letter from Buyer #1 + Seller Explanation and
 // Receipts.pdf". Losing one of those is the exact failure this pipeline spent a
 // morning fixing, so a name like this overrides the folder every time.
 const RESCUE_NAME = /explanation|addendum|disclosure|\bspq\b|\btds\b|\bavid\b/i;

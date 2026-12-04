@@ -3,7 +3,7 @@
 // HARD CONSISTENCY RULES ON THE SELLER'S PROCESS STREET ANSWERS (listing side).
 //
 // Megan, 2026-10-22: "we aren't flagging the same, which we should be because
-// TCs now are flagging my disclosures as incorrect." 1131 Alta Loma Rd #415, a
+// TCs now are flagging my disclosures as incorrect." 100 Example Ave, a
 // condo: the seller answered TDS C2 and SPQ 15D (features shared with
 // neighbors, such as walls) No, the listing review asked only about SPQ 7A, and
 // the buyer's TC (Matthew Bauer, 2026-10-19) sent both back: "should be YES

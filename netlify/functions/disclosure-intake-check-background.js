@@ -86,7 +86,7 @@ const MAX_UNZIP_TOTAL_BYTES = 120 * 1024 * 1024;
 // anything much past that is a folder nobody meant to send us for a disclosure
 // audit, and buffering it is how this function dies with no useful log line.
 const MAX_FETCH_BYTES = 160 * 1024 * 1024;
-// A WHOLE-FOLDER ZIP may be bigger (17834 Porto Marina, 2026-11-23: 178.6MB, of
+// A WHOLE-FOLDER ZIP may be bigger (2026-11-23: 178.6MB, of
 // which ONE geology report in "Receipt for reports" was 154MB; the disclosures
 // were 25MB). Its bulk is never inflated: collectPdfs skips report folders and
 // oversized entries from the zip index. Only the compressed bytes are held.
@@ -227,7 +227,7 @@ function applyAvidRule(result, received) {
 //   Residential Earthquake Risk Disclosure Statement (Homeowner's Guide to Earthquake Safety)
 //
 // Those two strings share not one word, so reconcile left the list item
-// outstanding on 3499 Beverly Glen (2026-09-14) while the signed, executed form
+// outstanding on a past deal (2026-09-14) while the signed, executed form
 // sat in the package and identify had already named it. Deterministic, like
 // applyAvidRule, so a shorthand the model has not been shown cannot chase a form
 // that already arrived.
@@ -247,7 +247,7 @@ function applyAvidRule(result, received) {
 // The signed one-page "Natural Hazard Disclosure Statement" is what her
 // "NHD Statement" line asks for, and IDENTIFY_PROMPT deliberately names that
 // page "NHD Receipt" (it is the signature/acknowledgment page). The two names
-// never met, so on 20701 Schoolcraft (2026-10-23) "NHD_Stmnt.pdf" sat in the
+// never met, so on a past deal (2026-10-23) "NHD_Stmnt.pdf" sat in the
 // email while the reply asked for the NHD Statement. Deterministic, like
 // applyAvidRule. The full multi-page NHD report alone does NOT satisfy it.
 // ----------------------------------------------------------------------------
@@ -488,7 +488,7 @@ function monthsSince(ms, nowMs) {
 // A SELLER WHO HAS NOTHING TO DO WITH THIS DEAL.
 //
 // The date was originally the ONLY gate, on the reasoning that trusts, LLCs and
-// "as Trustee" suffixes make name matching a coin flip. 28935 Palos Verdes Dr E
+// "as Trustee" suffixes make name matching a coin flip. 100 Example Dr E
 // on 2026-09-17 disproved that: every current form read "Lindsay Mclain, Ryan
 // Mclain" signed 8/12/2026, and the prior sale's ESD read "Wood Family Trust"
 // with NO signature date on it at all. Nothing to compare on the one axis being
@@ -656,7 +656,7 @@ function partitionByVintage(received, nowMs) {
 }
 
 /*
-  TENANT LEASE PAPERWORK IS NOT A PREVIOUS SALE (135 S Vendome, 2026-10-29).
+  TENANT LEASE PAPERWORK IS NOT A PREVIOUS SALE (2026-10-29).
   A tenant-occupied sale ships the leases and their attachments: signed years
   ago, sometimes by the owners under a slightly different name. They read as
   "historical" by age or party, and the email told the agent "some of the
@@ -793,7 +793,7 @@ function blobsConfig(name) {
 }
 
 // Address -> stable key. Lowercase, drop punctuation, collapse whitespace, and
-// trim a trailing unit so "937 N Granada Ave, Alhambra CA 91801" lines up across
+// trim a trailing unit so "100 Example Ave, Alhambra CA 91801" lines up across
 // emails that format it slightly differently.
 function normalizeAddress(addr) {
   return String(addr || '')
@@ -804,7 +804,7 @@ function normalizeAddress(addr) {
 }
 
 // Tolerant address match: exact normalized, else same street number + 5-digit
-// zip (so "937 N Granada Ave" and "937 N Granada Avenue ... 91801" line up).
+// zip (so "100 Example Ave" and "100 Example Avenue... 91801" line up).
 function addrTokens(addr) {
   const n = normalizeAddress(addr);
   return { n, num: (n.match(/^\d+/) || [''])[0], zip: (n.match(/\b(\d{5})\b/) || [, ''])[1] };
@@ -1096,7 +1096,7 @@ const BOOKLET_NAME = /(homeowner'?s?\s*guide|environmental\s*hazards?|earthquake
 //   - receipt / acknowledgment — the booklet RECEIPT is a presence check on the
 //     audit list. "Receipt for Links to Booklets" matches BOOKLET_NAME and must
 //     still reach the model.
-//   - "6 of 6" / "signature": the booklet's signature page (20701 Schoolcraft,
+// - "6 of 6" / "signature": the booklet's signature page (100 Example Ave,
 //     2026-10-23: "6 of 6 - Homeowner's Guide - Signature.pdf" was skipped as
 //     the booklet, so the Earthquake Booklet Receipt was chased while it sat
 //     in the email).
@@ -1104,7 +1104,7 @@ const BOOKLET_NAME = /(homeowner'?s?\s*guide|environmental\s*hazards?|earthquake
 //     "Homeowner's Guide to Earthquake Safety (form).pdf" was the Residential
 //     Earthquake Risk Disclosure Statement, skipped unread, then asked for).
 // A file NAMED for the TDS or SPQ is always read, whatever else its name says
-// (5063 O Sullivan, 2026-11-30: "SPQ, TDS and Seller Invoices.pdf" was skipped
+// (2026-11-30: "SPQ, TDS and Seller Invoices.pdf" was skipped
 // whole for "invoice", so the seller's answers were never reviewed).
 const NEVER_BLOCK = /(\btds\b|\bspq\b|transfer\s*disclosure|property\s*questionnaire|\bavid\b|agent\s*visual\s*inspection|buyer'?s?\s*inspection\s*(advisory|waiver)|inspection\s*(advisory|waiver)|\bbia\b|\bbiw\b|receipt|acknowledg|signature|\b6\s*(?:_|-)?\s*of\s*(?:_|-)?\s*6\b|\(\s*form\s*\)|risk\s*disclosure|disclosure\s*statement)/i;
 
@@ -1113,8 +1113,8 @@ const BOOKLET_MAX_FORM_PAGES = 4;
 
 /*
   A FILE SKIPPED FOR ITS NAME IS LOOKED INSIDE FIRST, FOR FREE (Megan,
-  2026-11-30, after 5063 O Sullivan's "SPQ, TDS and Seller Invoices.pdf"). The
-  name rule had been fooled three times (Schoolcraft's "6 of 6 - Signature",
+  2026-11-30, after a past deal's "SPQ, TDS and Seller Invoices.pdf"). The
+  name rule had been fooled three times (a past deal's "6 of 6 - Signature",
   St. Ives' "(form)", Sullivan's "Invoices"). Its pages' TEXT LAYER is read
   here, on this server, with no model call; a seller disclosure form's title
   on any page means the file is read after all. A file with no readable text
@@ -1228,7 +1228,7 @@ async function loadDocuments(documents, report = null) {
   const out = [];
   // A skipped file's bytes ride along NON-ENUMERABLY (never serialised into a
   // record or payload), so the job can still file it for the buyer package:
-  // 5733 E Stillwater #2 (2026-10-23) skipped two home inspections and a
+  // A past deal (2026-10-23) skipped two home inspections and a
   // termite report by name and kept no copy, so Megan had to fetch them.
   const skip = (name, reason, info = false, buf = null) => {
     if (!Array.isArray(report)) return;
@@ -1454,7 +1454,7 @@ const IDENTIFY_PROMPT =
 // downstream trades a guaranteed fix for an unguaranteed one.
 //
 // Anything added to this prompt must be re-measured against rule (c) on 3499
-// Beverly Glen (~/Downloads/Disclosures.pdf) before it ships.
+// A past deal (~/Downloads/Disclosures.pdf) before it ships.
 // ----------------------------------------------------------------------------
 const ANSWER_REVIEW_PROMPT =
   'These PDFs are a buyer-side disclosure delivery (one combined packet and/or several single-form PDFs). Review the ' +
@@ -1538,7 +1538,7 @@ const ANSWER_REVIEW_PROMPT =
   'NEVER invent an addendum entry. You may only raise "explanation_on_addendum" for a sub-item whose ITEM NUMBER ' +
   'actually appears on the sheet: if the sheet lists entries 5, 7, 8, 11, 13 and 14, then SPQ 6G has NO entry ' +
   '(there is no 6). Do not stretch a numbered entry to cover a sub-item it does not address;\n' +
-  // ADDENDA READ BY MEANING (Megan, 2026-12-02, after 9828 Easton: "when a package has any addendum, the audit
+  // ADDENDA READ BY MEANING (Megan, 2026-12-02, after a past deal: "when a package has any addendum, the audit
   // reads it by meaning ... Never treat a possible match as settled, and never invent a quote").
   '(b2a) ADDENDA READ BY MEANING. Many sellers explain their Yes answers on an addendum (ADM, "Addendum No. ONE", ' +
   'TOA, a typed explanations page) in plain sentences WITHOUT item numbers ("The roof leaked in 2023 and was ' +
@@ -2283,7 +2283,7 @@ const hasQaTitle = (text) => QA_TITLE_PATTERNS.some((re) => re.test(text.slice(0
 // Choose the Q&A pages to audit from the text layer. Returns { usable, pages, selection }.
 // usable=false means the text layer can't be trusted → caller runs Path B (image classifier).
 /**
- * THE EARTHQUAKE GUIDE BOOKLET IS NOT A SELLER'S FORM (10323 Dunkirk, 2026-10-02).
+ * THE EARTHQUAKE GUIDE BOOKLET IS NOT A SELLER'S FORM (100 Example Ave, 2026-10-02).
  *
  * The "Homeowner's Guide to Earthquake Safety" prints a BLANK Residential
  * Earthquake Risk Disclosure Statement as one of its pages, followed by one
@@ -2292,7 +2292,7 @@ const hasQaTitle = (text) => QA_TITLE_PATTERNS.some((re) => re.test(text.slice(0
  * seller-answered question, took pages 13-24 of the 39-page booklet, and the
  * review chased the listing agent for all 11 items "left unanswered" - while
  * the filled, separately delivered statement sat in the other batch with 0
- * flags. Same trap as the vendor-bundled blank FHDS (3499 Beverly Glen).
+ * flags. Same trap as the vendor-bundled blank FHDS.
  *
  * The booklet is recognised by its RUNNING HEADER on many pages: the filled
  * statement carries that header too, but on one page, so it is never mistaken
@@ -2332,7 +2332,7 @@ function eqStatementLayout(texts) {
 }
 
 /**
- * THE SELLER'S OWN ADDENDUM (135 S Vendome, 2026-10-29). Not a C.A.R. form: a
+ * THE SELLER'S OWN ADDENDUM (100 Example Ave, 2026-10-29). Not a C.A.R. form: a
  * typed "Addendum to the Transfer Disclosure Statement and Seller's Property
  * Questionnaire" carrying every "see addendum" explanation. The picker knew
  * C.A.R. forms, the Text Overflow Addendum and question pages, so it took page
@@ -2343,7 +2343,7 @@ function eqStatementLayout(texts) {
  */
 const RX_SELLER_ADDENDUM_HEAD = /\b(?:addendum|explanations?)\b.{0,80}?\b(?:transfer\s+disclosure|seller['\u2019]?s?\s+property\s+questionnaire|TDS|SPQ|disclosures?)\b|\b(?:TDS|SPQ|seller['\u2019]?s?)\s*(?:\/\s*(?:TDS|SPQ)\s*)?(?:disclosure\s+)?(?:addendum|explanations?)\b/i;
 /*
-  ...AND BY ITS ITEM LINES (31 Portalon Ct, 2026-11-24). "Addendum to the Seller
+...AND BY ITS ITEM LINES (2026-11-24). "Addendum to the Seller
   Questionnaire (C.AR. Form SPG, Revised 6/26)": no "Property", a typo'd "SPG",
   a "C.A.R. Form" in the heading (which used to disqualify it), a text layer
   that reads "Ques=onnaire", and pages 2-3 with no heading at all ("5. SPG
@@ -2360,7 +2360,7 @@ function isSellerAddendum(text) {
   const carPage = /\(?\s*PAGE\s+\d+\s+OF\s+\d+\s*\)?/i.test(t) && /C\.?A\.?R\.?\s+Form/i.test(t);
   if (carPage) return false;
   if (RX_ADDENDUM_TO_SELLER.test(head)) return true;
-  // THE 7F LIST (8301 Rayford, 2026-11-24): "List of Improvements and Permits (Pursuant to Cal. Civ. Code
+  // THE 7F LIST (2026-11-24): "List of Improvements and Permits (Pursuant to Cal. Civ. Code
   // § 1102.6h)" is what SPQ 7F's "See attached" points to; skipped, the review said no attachment existed.
   if (/\blist\s+of\s+improvements\b|\bimprovements\s+and\s+permits\b|\b1102\.6\s*h\b/i.test(head)) return true;
   if (RX_SELLER_ADDENDUM_HEAD.test(head) && !/C\.?A\.?R\.?\s+Form/i.test(head)) return true;
@@ -2533,7 +2533,7 @@ async function classifyQAPagesWindowed(buffer, pageCount, name, only = null) {
 //   status 'failed' — could not read/render the document at all (logged loud, never silent)
 /**
  * A PAGE WITH NO TEXT LAYER IS A SCAN, and on a scan the review is reading pen
- * marks. 20371 Bluffside (2026-10-02): a wet-signed SPQ/TDS/FHDS scanned to PDF.
+ * marks. A past deal (2026-10-02): a wet-signed SPQ/TDS/FHDS scanned to PDF.
  * The review read 7A's Yes as 7B's (each item's boxes sit on its SECOND line),
  * called 6H a plain Yes when both boxes carry a mark, and said TDS Section III
  * was missing when the agent had completed and signed it. On digital pages the
@@ -2542,7 +2542,7 @@ async function classifyQAPagesWindowed(buffer, pageCount, name, only = null) {
  */
 const SCAN_PAGE_TEXT_MIN = 150;
 /*
-  E-SIGNATURE STAMPS ARE NOT PAGE TEXT (3175 Sunburst, 2026-11-24). The SPQ and
+  E-SIGNATURE STAMPS ARE NOT PAGE TEXT (2026-11-24). The SPQ and
   TDS arrived as flattened images whose only text was the signing platform's
   stamps ("BM-SIGNED 8f000... 11/23/26 04:58 PM PST Package ID: DFBB..."), 174
   characters: just over the scan line, so they were neither read as text nor
@@ -2577,7 +2577,7 @@ async function renderQAPageImages(buffer, name, opts = {}) {
       qaNums = a.pages;
       selection = `${name}: ${a.selection}`;
       /**
-       * A MIXED DOCUMENT: MOSTLY DIGITAL, PART SCANNED. 20371 Bluffside re-run
+       * A MIXED DOCUMENT: MOSTLY DIGITAL, PART SCANNED. A past deal re-run
        * (2026-10-09) arrived as one 51-page PDF: a 36-page digital package plus
        * the 14-page wet-signed SPQ/TDS/FHDS scan. 70% of pages had text, so the
        * text layer was "usable" and the text selector picked 2 pages; the
@@ -2620,7 +2620,7 @@ async function renderQAPageImages(buffer, name, opts = {}) {
   }
 
   /*
-    THE SAFETY NET (3175 Sunburst, 2026-11-24): every page the delivery's map
+  THE SAFETY NET (2026-11-24): every page the delivery's map
     found to be a question-and-answer form (TDS, SPQ, FHDS, ...) is reviewed,
     whatever the picker above decided. The map had the SPQ at 37-41 and the
     TDS at 42-44; the picker read 3, 4, 9, 32, 33 and the email chased none of
@@ -2691,7 +2691,7 @@ async function renderQAPageImages(buffer, name, opts = {}) {
 /**
  * A FORM AND ITS OVERFLOW PAGES ARE NEVER SPLIT ACROSS REVIEW REQUESTS.
  *
- * 10423 Oletha (2026-10-22, a Compass Glide packet): batching packed pages by
+ * A past deal (2026-10-22, a Compass Glide packet): batching packed pages by
  * size alone and cut between the TDS (pp81-83) and its two Text Overflow
  * Addenda (pp84-85). The TDS was reviewed without its explanations, and every
  * "See overflow paragraph 1/2" became "the package has no TDS overflow
@@ -2810,7 +2810,7 @@ function addendumKey(item) {
 // actually corresponds to the sub-item's number. If it does not, the flag is DOWNGRADED to
 // yes_no_explanation, which chases the seller. Default to asking.
 /**
- * HOW SELLERS LABEL THE SHEET. 931 Chautauqua (2026-10-09) wrote "Paragraph C,
+ * HOW SELLERS LABEL THE SHEET. A past deal (2026-10-09) wrote "Paragraph C,
  * Line 1" and "Line 4 & 5" for TDS C1, C4, C5; the model cited "Line 1", whose
  * key came out "LINE", never "C", so a real explanation was rejected and
  * chased. Words like Paragraph / Line / Letter / Item are dropped, and on the
@@ -2826,7 +2826,7 @@ function citeKey(form, x) {
 const citeNumbers = (x) => (citeClean(x).match(/\d+/g) || []).map(Number);
 
 /**
- * A TDS ENTRY CAN NAME ITS OWN SECTION. 10423 Oletha (2026-10-22, a Glide
+ * A TDS ENTRY CAN NAME ITS OWN SECTION. A past deal (2026-10-22, a Glide
  * packet): the overflow addendum numbers its entries "1) II.B. Explanation of
  * Defects" and "2) II.C.". citeKey files a bare TDS number under Section C, so
  * entry 1 became "C", the four Section B defects found no "B" entry, and the
@@ -2887,7 +2887,7 @@ function validateAddendumFlags(flags, entries) {
     // explanation sheets live among the other 52. The model is blind here, not
     // overreaching, so downgrading to yes_no_explanation turns "I could not see it"
     // into "the seller never wrote it" and chases them for signed work. That is the
-    // 3499 Beverly Glen failure: nine items downgraded with "entries seen: none".
+    // A past deal failure: nine items downgraded with "entries seen: none".
     // Route to VERIFY, where a human can open the whole package.
     if (!entries.length) {
       console.warn(`[disclosure-intake] ${ref}: cites an explanation on a separate sheet, but NO `
@@ -2918,7 +2918,7 @@ function validateAddendumFlags(flags, entries) {
 // is wrong the moment one delivery carries MORE THAN ONE copy of the form. A
 // vendor NHD / Wildfire report bundles a BLANK FHDS as an attachment: when its
 // batch runs first it answers "no" and the signed copy's "yes" is thrown away.
-// That is how 3499 Beverly Glen logged fhds=no with a fully completed, signed
+// That is how a past deal logged fhds=no with a fully completed, signed
 // FHDS sitting in the package.
 //
 // Complete-somewhere-in-the-package is the truth, so a "yes" from ANY batch wins.
@@ -3010,7 +3010,7 @@ async function reviewAnswers(docs) {
 
   /**
    * A SCANNED FORM IS REVIEWED WITH THE TYPED EXPLANATIONS THAT ANSWER IT.
-   * 931 Chautauqua (2026-10-09): a wet-signed TDS/SPQ scan in one file, and the
+   * A past deal (2026-10-09): a wet-signed TDS/SPQ scan in one file, and the
    * seller's typed "Attachment to Sellers' Written Disclosures" (every Yes
    * explained, by paragraph and letter) in another. Scanned pages are batched
    * apart from digital ones, so the scan was read without the sheet and 26 Yes
@@ -3019,7 +3019,7 @@ async function reviewAnswers(docs) {
    * scanned batch, and validate its addendum claims.
    */
   // Whole DOCUMENT, not page by page: the sheet's last page is narrative with no
-  // "Paragraph"/"Letter" markers (Chautauqua p5), and a TA or AAA mentions
+  // "Paragraph"/"Letter" markers (one deal's page 5), and a TA or AAA mentions
   // "addendum" without being one. A document is a sheet when a page of it says so.
   const RX_EXPL_SHEET = /attachment\s+to\s+sellers?['\u2019]?|seller['\u2019]?s?\s+explanations?|explanations?\s+(sheet|addendum|to)|questionnaire\s+explanations|written\s+disclosures\s+dated/i;
   const docOf = (img) => String(img.name || '').replace(/\s+qa-p\d+$/, '');
@@ -3122,7 +3122,7 @@ async function reviewAnswers(docs) {
 // ----------------------------------------------------------------------------
 // TWO REVIEW PASSES, UNIONED — because ONE pass silently drops real findings.
 //
-// Measured on 3499 Beverly Glen, four runs over a byte-identical packet: the
+// Measured on a past deal, four runs over a byte-identical packet: the
 // answer review returned 1, 8, 9 and 8 flags. The genuine TDS finding (operating
 // condition marked No while "built-in BBQ" is written on the explanation line)
 // appeared in only TWO of the four. A real defect on a document the buyer signs
@@ -3265,7 +3265,7 @@ function compareNatural(a, b) {
 // Array.sort is stable in Node, so two flags on the same form AND item keep the
 // order the review reported them in.
 /**
- * A SELLER FORM WITH NO SELLER SIGNATURE (10323 Dunkirk, 2026-10-02).
+ * A SELLER FORM WITH NO SELLER SIGNATURE (2026-10-02).
  *
  * The earthquake statement arrived with every box answered and the seller's
  * line holding only a typed "Carol Ann Walsh, Trustee": no signature, no date.
@@ -3287,7 +3287,7 @@ function compareNatural(a, b) {
  */
 // NOT the AVID: it is the agent's form, and its own text says the seller's
 // initials "are not required but can be used as evidence" of receipt. 10323
-// Dunkirk (2026-10-09) listed it as unsigned with the initials right there.
+// A past deal (2026-10-09) listed it as unsigned with the initials right there.
 const SELLER_SIGNED_CODES = new Set(['TDS', 'SPQ', 'ESD', 'FHDS', 'LPD', 'WCMD', 'WHSD', 'SBSA', 'SFLS', 'MCA', 'NHD']);
 const SELLER_SIGNED_NAMES = [/earthquake\s+risk\s+disclosure\s+statement/i];
 const sellerSignatureChase = () => String(process.env.SELLER_SIGNATURE_CHASE || '').toLowerCase() === 'true';
@@ -3295,7 +3295,7 @@ const sellerSignatureChase = () => String(process.env.SELLER_SIGNATURE_CHASE || 
 /** "Residential Earthquake Risk Disclosure Statement (..., 2020 Edition)" -> one family. */
 function formFamily(f) {
   const code = String((f && f.code) || '').trim().toUpperCase().replace(/[\s-]+(LA|BA)$/, '');
-  // ONE EARTHQUAKE STATEMENT, MANY NAMES. 10323 Dunkirk (2026-10-09) listed the
+  // ONE EARTHQUAKE STATEMENT, MANY NAMES. A past deal (2026-10-09) listed the
   // same unsigned statement three times: by its full name, as "ERD" and as
   // "HGES" (the guide it ships inside).
   if (/^(ERD|HGES|RERDS|HGES-?ERD)$/.test(code) || /earthquake\s+risk\s+disclosure\s+statement/i.test(String((f && f.name) || ''))) {
@@ -3329,7 +3329,7 @@ function unsignedSellerForms(forms) {
 }
 
 /**
- * "ESD" ON AN EARTHQUAKE QUESTION IS THE WRONG FORM. On 10323 Dunkirk the
+ * "ESD" ON AN EARTHQUAKE QUESTION IS THE WRONG FORM. On 100 Example Ave the
  * review labelled the Residential Earthquake Risk Disclosure Statement's items
  * "ESD 1" ... "ESD 7" (Earthquake Safety Disclosure, presumably), which is the
  * code of the Exempt Seller Disclosure - a different form with none of these
@@ -3368,7 +3368,7 @@ function routeUnconfirmedFlags(allFlags, opts = {}) {
       || f.issue === 'explanation_possible_match' || f.issue === 'addendum_possible_match_dup' || f.issue === 'duplicate_form_copy') continue;
     /*
       ONE READ SAID "NO EXPLANATION", THE OTHER DID NOT, AND THE PACKAGE HAS AN
-      OVERFLOW ADDENDUM (Edelyn, 231 S Orchard Dr, 2026-12-02: TDS II A asked
+      OVERFLOW ADDENDUM (Edelyn, 2026-12-02: TDS II A asked
       for, "Explanation in TOA"). A typed page too: the disagreement itself is
       the doubt. To VERIFY, not to the listing agent.
     */
@@ -3386,7 +3386,7 @@ function routeUnconfirmedFlags(allFlags, opts = {}) {
     const blank3A = /\b3\s*\(?a\b[^.;]{0,40}\b(not|no|un)\w*\s*(marked|checked|selected|answered|completed)/i.test(text)
       || /\b3\s*\(?a\b[^.;]{0,20}\b(blank|empty)/i.test(text);
     // Rule 8, narrowed (Megan, 2026-12-02): when 3A says the property IS subject to a local ordinance and no 3C
-    // option is chosen, that is a real finding (9828 Easton), never the 3B(1)/3C(1) default.
+    // option is chosen, that is a real finding, never the 3B(1)/3C(1) default.
     const isSubject3A = /\b3\s*\(?a\b[^.;]{0,80}\bis\s+subject\b|\bproperty\s+is\s+subject\b|\bIS subject\b/i.test(text) && !/\bis\s+not\s+subject\b/i.test(text);
     if (/fhds/i.test(String(f.form || '')) && about3BC && nothingChosen && !blank3A && !isSubject3A) {
       f.original_issue = f.issue;
@@ -3395,16 +3395,16 @@ function routeUnconfirmedFlags(allFlags, opts = {}) {
       continue;
     }
     // A BLANK WRITTEN FIELD is as legible on a scan as on a digital page: 1747
-    // Haynes's TDS "AS OF (DATE)" really was empty and was held back for nothing.
+    // A past deal's TDS "AS OF (DATE)" really was empty and was held back for nothing.
     // Kept in the chase when the claim is about a blank and says nothing about
     // which box a mark is in.
     const blankWrittenField = /\b(left\s+)?blank\b|\bempty\b|not\s+filled|no\s+date\b/i.test(text)
       && !/\bcheck(ed|box)?\b|\bmark(ed|s)?\b|\bbox(es)?\b|\byes\b|\bno\b(?!\s+date)|\bselect(ed)?\b/i.test(text);
     /**
-     * A QUESTION WITH NO MARK AT ALL is legible on a scan too. 931 Chautauqua
+     * A QUESTION WITH NO MARK AT ALL is legible on a scan too. A past deal
      * (2026-10-09): SPQ 6A, 6B and 6K were genuinely unanswered, both review
      * passes said so, and all three went to VERIFY, which Megan does not read,
-     * so they vanished. The Bluffside errors that started this rule were about
+     * so they vanished. The a past deal errors that started this rule were about
      * WHICH box a mark sat in; "no mark in either box" has no box to misplace.
      * Chased when every pass agreed; a one-pass reading still goes to VERIFY.
      */
@@ -3412,16 +3412,16 @@ function routeUnconfirmedFlags(allFlags, opts = {}) {
     // TDS SECTION III WITH NO BOX CHECKED goes to the agent, not the check
     // list (Megan, 2026-10-09: "I do want the section III item about the AVID
     // to have a checkbox at the very least"). Still only when every pass agreed:
-    // on 20371 Bluffside a one-off reading called a completed Section III blank.
+    // on a past deal a one-off reading called a completed Section III blank.
     const agreedSectionIII = isTdsSectionIII(f) && readsAgree(f);
-    // A YES WITH NO EXPLANATION ANYWHERE, every pass agreeing. 931 Chautauqua
+    // A YES WITH NO EXPLANATION ANYWHERE, every pass agreeing. A past deal
     // TDS C9 (major damage, marked Yes; the seller's sheet explains Lines 1,
-    // 4 & 5 and 11 only) sat in the check list; Bluffside SPQ 6G was the same
+    // 4 & 5 and 11 only) sat in the check list; a past deal SPQ 6G was the same
     // and Megan sent it. Reliable now that scanned pages are read WITH the
     // typed sheet: what is left is a Yes nothing explains.
     const agreedUnexplained = f.issue === 'yes_no_explanation' && readsAgree(f);
     /*
-      EXPLAINED ON THE OTHER FORM ONLY (Megan, 2026-11-24, 3175 Sunburst, her
+    EXPLAINED ON THE OTHER FORM ONLY (Megan, 2026-11-24, her
       option #2): SPQ 15D marked Yes with its own line blank, the shared wall
       and fence explained only on TDS C2. One read said "no explanation", the
       other "explanation misplaced", so it went to VERIFY and the agent was
@@ -3443,7 +3443,7 @@ function routeUnconfirmedFlags(allFlags, opts = {}) {
 /**
  * THE CHASE LINES, IN MEGAN'S VOICE (2026-10-02).
  *
- * A listing agent on 2781 Westshire replied "Is she putting this through AI or
+ * A listing agent on a past deal replied "Is she putting this through AI or
  * something?" to a list of seven lines that each read "Marked No; however, the
  * property is in a homeowners association (Hollywoodland Homeowners
  * Association). The response should be revised to Yes." Two things gave it
@@ -3484,7 +3484,7 @@ function reviseLineFor(f) {
   const why = reasonOf(f);
   const marked = f.marked || 'No';
   /**
-   * SAY THE ITEM ONCE. 12273 Donald Reed (2026-10-22): every line read
+   * SAY THE ITEM ONCE. A past deal (2026-10-22): every line read
    * "SPQ 6G: 6G is marked Yes ...", "SPQ 10B: 10B (mold ...) is marked Yes".
    * Megan: "these all say the section twice". When the reason itself opens
    * with the item, it is joined to the reference instead of repeated:
@@ -3504,7 +3504,7 @@ function reviseLineFor(f) {
   if (f.issue === 'unanswered') return line(why || 'this one was left blank', 'Could the seller answer it?');
   if (f.issue === 'explanation_unclear') return line(why || 'the explanation is a little unclear', 'Could the seller clarify?');
   /**
-   * THE SELLER DID EXPLAIN IT, ON THE WRONG LINE. 2781 Westshire (2026-10-09):
+   * THE SELLER DID EXPLAIN IT, ON THE WRONG LINE. A past deal (2026-10-09):
    * the 7A alterations sat on the item 8 line, and 15E's explanation was
    * labeled D. Asking for "a short explanation" of something already explained
    * reads as a machine; saying where it is and suggesting the fix does not.
@@ -3573,7 +3573,7 @@ function joinRefs(flags) {
  * of those is its own ask. Order follows the first flag of each group.
  */
 /**
- * EVERY "IT IS IN AN HOA" LINE IS ONE QUESTION. 2781 Westshire: the seller names
+ * EVERY "IT IS IN AN HOA" LINE IS ONE QUESTION. 100 Example Ave: the seller names
  * Hollywoodland Homeowners Association, and TDS C12/C14, SPQ 6G/14A/14C and
  * SPQ 14D/14F each came out as its own "is in an HOA, so mark Yes" line. That
  * one fact, repeated, is what the agent read as AI, and it may not even hold:
@@ -3598,7 +3598,7 @@ function hoaQuestion(flags) {
 }
 
 /**
- * AN EXPLANATION THAT SAYS WHAT HAPPENED IS AN ANSWER. 2781 Westshire re-run
+ * AN EXPLANATION THAT SAYS WHAT HAPPENED IS AN ANSWER. A past deal re-run
  * (2026-10-09): SPQ 11D "rodent extermination by exterminator" was chased for
  * not saying when, or which exterminator. The SPQ does not ask that, and to an
  * agent who had already asked whether this was AI it is the nitpick that
@@ -3610,7 +3610,7 @@ const RX_NO_DETAIL = /\b(no|without\s+(a|the|any))\s+(date|year|vendor|company|c
 /**
  * SPQ 7E (BUILT BEFORE 1978) NEEDS AN EXPLANATION ONLY WHEN 7E(1) OR 7E(2) IS
  * YES, i.e. renovations disturbed lead paint. Megan, 2026-10-09: "we dont need
- * an explanation if the following are No". 1747 Haynes chased a plain Yes. The
+ * an explanation if the following are No". 100 Example Ave chased a plain Yes. The
  * prompt says so (b5); this drops a 7E flag whose reason does not say (1) or
  * (2) is Yes.
  */
@@ -3631,13 +3631,13 @@ function isMirrorDefectMismatch(f) {
   const here = `${f.form || ''} ${f.item || ''}`;
   const there = `${f.other_form || ''} ${f.source || ''} ${f.reason || ''}`;
   const isSpq8A = (t) => /\bspq\b[^a-z0-9]*8\s*a\b|\bspq\s+8a\b/i.test(t);
-  // 5733 E Stillwater #2 (2026-10-23): the review wrote "TDS B is marked No", no
+  // A past deal (2026-10-23): the review wrote "TDS B is marked No", no
   // "II", and the mismatch went to the agent. Section B on its own counts.
   const isTdsIIB = (t) => /\btds\b.{0,20}(section\s+)?(ii|2)\s*\(?b\)?\b/i.test(t) || /\btds\s+(?:section\s+)?b\b/i.test(t);
   /**
    * TDS C1 IS NOT SPQ 10B. C1 asks about an environmental HAZARD on the property
    * now; 10B asks about any mold problem PAST or present. A remediated past mold
-   * issue makes 10B Yes and C1 legitimately No. 12273 Donald Reed (2026-10-22):
+   * issue makes 10B Yes and C1 legitimately No. A past deal (2026-10-22):
    * "TDS C1 is marked No, which does not match SPQ (On SPQ 10B ...)". Megan: "I
    * dont agree". An unexplained 10B Yes is still chased under its own rule.
    */
@@ -3663,7 +3663,7 @@ function isMirrorDefectMismatch(f) {
  * SPQ 19B IS NEVER CHASED. It is the "(IF CHECKED) ADDITIONAL COMMENTS: the
  * attached addendum contains an explanation" box. When the addenda are in the
  * package the seller has done the substance, and asking them to tick the box
- * is noise. 10423 Oletha (2026-10-22): "SPQ 19B is marked blank, but Text
+ * is noise. A past deal (2026-10-22): "SPQ 19B is marked blank, but Text
  * Overflow Addendum No. 1 through No. 5 ... is in the package. Could you update
  * it to Yes?" - Megan: the incorrect note. 2506 Westminster raised it too.
  */
@@ -3698,13 +3698,13 @@ const isCondoBrushFlag = (f, brushExempt) => !!brushExempt && !!f && /^spq$/i.te
 
 /**
  * SPQ 6H (insurance claims) EXPLAINED BY A CLAIM, LAWSUIT OR SETTLEMENT.
- * 12273 Donald Reed (2026-10-22): "6H is marked Yes but no insurance claim is
+ * A past deal (2026-10-22): "6H is marked Yes but no insurance claim is
  * described; the item 6 explanation describes only a settled landlord and
  * tenant lawsuit". Megan: "i think that is the insurance claim". The seller
  * explained it; the review read "insurance claim" too literally. Routed to
  * CHECK BEFORE SENDING, not chased.
  */
-// 2026-10-23, Donald Reed again: the strip of the question's own title ran to
+// 2026-10-23, a past deal again: the strip of the question's own title ran to
 // the next period, and the review wrote ONE long sentence ("6H (insurance
 // claims within the past 5 years) is marked Yes, but the only item 6
 // explanation describes a settled landlord and tenant lawsuit ..."), so the
@@ -3717,7 +3717,7 @@ const isClaimExplained6H = (f) => !!f && (f.issue === 'yes_no_explanation' || f.
   && /\b(lawsuit|suit|litigation|claim|settle\w*|damages)\b/i.test(String(f.reason || '').replace(RX_6H_TITLE, ''));
 
 /**
- * A MARKED QUESTION WITH A BLANK FOLLOW-UP IS ANSWERED. 12273 Donald Reed
+ * A MARKED QUESTION WITH A BLANK FOLLOW-UP IS ANSWERED. A past deal
  * (2026-10-22): "SPQ 9A and 11D were left unanswered" - both marked Yes; blank
  * were 9A's federal-flood follow-up (not flood relief) and 11D's "when and by
  * whom" line (explanation covers it). Megan: "both are answered". Prompt rule
@@ -3847,7 +3847,7 @@ function mergeForms(a, b) {
 // A listing side's NHD / Wildfire vendor report ships BLANK copies of the FHDS
 // and the DSDT as attachments. Those are templates, not the seller's form, but
 // the answer review sees a real FHDS with empty sections and correctly reports
-// it empty. On 3499 Beverly Glen (2026-09-14) that put two lines into the chase
+// it empty. On a past deal (2026-09-14) that put two lines into the chase
 // email, "the FHDS is present but Section 2 / Section 3 is not completed", while
 // the SIGNED FHDS sat complete in the disclosure packet, in a different
 // document, raising no flag at all. Nothing hallucinated: the model reviewed a
@@ -3879,7 +3879,7 @@ const RX_SECTION_ITEM = /^\s*(?:section|paragraph)\b/i;
 // explanation sheets and renovation lists a Yes answer points to are usually in
 // the other 52. So when the review says "the explanation refers to an attached
 // renovations list that is not in the package", it is reporting what it could
-// see and drawing a conclusion it has no standing to draw. On 3499 Beverly Glen
+// see and drawing a conclusion it has no standing to draw. On a past deal
 // that produced seven chase lines for explanations the seller had written and
 // signed, all sitting in the packet on pages nobody rendered.
 //
@@ -3894,12 +3894,12 @@ const RX_SECTION_ITEM = /^\s*(?:section|paragraph)\b/i;
 // validateAddendumFlags emits after checking real addendum entries.
 // ----------------------------------------------------------------------------
 const RX_CITES_ATTACHMENT = /\b(?:attach(?:ed|ment|ments)|addendum|addenda|exhibit|supplement|renovations?\s+list|improvements?\s+list|separate\s+(?:sheet|page|list))\b/i;
-// "no attachment is in the package", "permit copies are missing" (8301 Rayford, 2026-11-24): a SEE ATTACHED the
+// "no attachment is in the package", "permit copies are missing" (100 Example Ave, 2026-11-24): a SEE ATTACHED the
 // review could not find goes to VERIFY, never the email (Megan: "you kept flagging it as missing but it wasn't").
 const RX_ASSERTS_ABSENT = /\bnot\s+(?:in\b|included|attached|present|enclosed|found|part\s+of)|\b(?:is|are)\s+missing\b|\bwas\s+not\s+(?:included|attached|provided|sent)\b|\bcannot\s+be\s+found\b|\bnowhere\s+in\b|\bno\s+(?:attachment|attached\s+\w+|list|addendum|sheet)\b[^.;]{0,100}\b(?:is|was|in|found|included|provided)\b/i;
-// ({0,100}: 5132 Townsend 2026-12-02, "no attachment describing the energy or water efficiency work is in the package" ran past 40.)
+// ({0,100}: A past deal 2026-12-02, "no attachment describing the energy or water efficiency work is in the package" ran past 40.)
 
-// "NO C.A.R. FORM SOLAR IS INCLUDED" WHEN IT IS (2643 34th St, 2026-11-02:
+// "NO C.A.R. FORM SOLAR IS INCLUDED" WHEN IT IS (100 Example St, 2026-11-02:
 // SPQ 8B chased for a SOLAR form that was in the package, and the same review
 // flagged six of its items). Identify saw the form, so the claim is wrong.
 // Returns the form code the flag says is missing when the package has it.
@@ -3934,7 +3934,7 @@ function c8WithoutItsSubject(flag) {
 
 /*
   C8 IS THE EXTERIOR GROUNDS (Megan, 2026-11-24: "I wouldn't consider C8 to
-  match 10A, I think C8 is more like exterior grounds"). 8855 St Ives on 11/5:
+  match 10A, I think C8 is more like exterior grounds"). 100 Example Ave on 11/5:
   the reason named BOTH the SPQ 10A water intrusion into the garage AND the
   drainage corrections, passed on the word "drainage", and the email asked
   about the garage water; she cut it. On 11/7 the same fact, worded as the
@@ -4051,7 +4051,7 @@ function combineIdentifyReview(idr, ans) {
 /**
  * Across the WHOLE delivery: is there an earthquake statement outside a guide
  * booklet? If so, every booklet's blank copy is skipped. Decided before the
- * documents are batched, because on 10323 Dunkirk the booklet and the filled
+ * documents are batched, because on a past deal the booklet and the filled
  * statement landed in different batches and neither batch could see the other.
  * The page texts are kept on each doc so the answer review does not extract
  * them a second time. Only multi-page PDFs are read: the picker reviews short
@@ -4241,7 +4241,7 @@ function mergeBatchResults(batches, outcomes) {
 // Step 2 — reconcile the accumulated received set against the deal's audit list.
 // Opus matches shorthand to forms and reasons about conditional/"if any" items.
 // ----------------------------------------------------------------------------
-// The codes Megan's compliance lists use. 12273 Donald Reed (2026-10-23): the
+// The codes Megan's compliance lists use. 100 Example Ave (2026-10-23): the
 // model called BHAA "not a standard CAR form code" in CHECK BEFORE SENDING.
 const LIST_CODE_GLOSSARY = [
   'BHAA = Buyer\'s Homeowners\' Association Advisory', 'WFDA = Wildfire Disaster Advisory', 'MCA = Market Conditions Advisory',
@@ -4335,7 +4335,7 @@ const BULLET = /^[•\-]\s+/;
 /**
  * "CHECK BEFORE SENDING", AT THE TOP OF THE DRAFT. Megan, 2026-10-09: she does
  * not read the VERIFY section of the report, so everything routed there was
- * effectively dropped (Bluffside SPQ 6G, Chautauqua SPQ 6A/6B/6K before that
+ * effectively dropped (a past deal SPQ 6G, a past deal SPQ 6A/6B/6K before that
  * fix). The VERIFY items now open the draft itself, in a red box she deletes
  * before sending, so they are in front of her every time and still never reach
  * the agent unless she chooses to keep one. One line per item: the item and the
@@ -4347,7 +4347,7 @@ function checkBeforeSending(verify, clean = (x) => x) {
     return one.length > 220 ? `${one.slice(0, 217).trim()}...` : one;
   };
   /**
-   * EXPLAINED ON THE SELLER'S SHEET IS ONE LINE, NOT TWENTY-TWO. 931 Chautauqua
+   * EXPLAINED ON THE SELLER'S SHEET IS ONE LINE, NOT TWENTY-TWO. 100 Example Ave
    * (2026-10-09): the box listed every Yes the typed sheet explains, one
    * identical line each, and buried the four that needed a look. They are the
    * good outcome (each was a false "no explanation" before), so they share one
@@ -4448,7 +4448,7 @@ async function sendCallback(callbackUrl, payload) {
  * " Amy" for "Hi Amy,", from the sender's display name; '' when it is not a
  * person's first name we can trust (an address, an office, empty), so the
  * draft falls back to "Hi," for Megan to finish. Megan, 2026-10-09: her sent
- * Bluffside reply opened "Hi Amy,"; the draft opened "Hi,".
+ * A past deal reply opened "Hi Amy,"; the draft opened "Hi,".
  */
 function greetName(name) {
   const raw = String(name || '').replace(/["<].*$/, '').trim();
@@ -4457,7 +4457,7 @@ function greetName(name) {
   // Letters in any alphabet: "Edelyn Bi\u00f1as", "Jos\u00e9".
   if (!/^\p{L}[\p{L}'\u2019-]{1,}$/u.test(first || '')) return '';
   // OUR OWN NAME IS NOT THE RECIPIENT. The trigger reads the thread's newest
-  // message, and on 2781 Westshire that was Megan's own reply, so the draft
+  // message, and on a past deal that was Megan's own reply, so the draft
   // would have opened "Hi Megan,". Signer + DISCLOSURE_OWN_NAMES (comma list of
   // first names, e.g. "megan,belle") are never greeted.
   // The router's ROSTER is the team (Edelyn, who handles buyer disclosures,
@@ -4468,7 +4468,7 @@ function greetName(name) {
     .map((x) => String(x || '').trim().split(/\s+/)[0].toLowerCase()).filter(Boolean);
   if (own.includes(first.toLowerCase())) return '';
   // A company in the display name ("Truline Disclosures", "ABC Realty") is not
-  // a person to greet (10323 Dunkirk, 2026-10-09: "Hi Truline,").
+  // a person to greet (2026-10-09: "Hi Truline,").
   if (/\b(realty|real\s+estate|properties|property|group|team|escrow|title|disclosures?|inc|llc|corp|company|homes|services|transactions?|coordinat\w*|office|admin|brokerage|associates|partners)\b\.?/i.test(raw)) return '';
   const OFFICE = /^(the|team|truline|escrow|compass|coldwell|keller|sotheby|christie|redfin|realty|re\/max|remax|office|info|admin|transaction|tc)$/i;
   if (OFFICE.test(first)) return '';
@@ -4585,7 +4585,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   // "SPQ 17G: Yes, high fire brush clearance SPQ present; confirm 17G: marked No, but
   // the property is in a high fire hazard area, so it should be Yes."
   //
-  // Megan's wording (86 Dornoch, 2026-10-26): ONE question, no "Please ..."
+  // Megan's wording (100 Example Ave, 2026-10-26): ONE question, no "Please..."
   // second sentence. reasonOf() cuts everything from ". Please" on, which
   // left the line as "SPQ 17G: The property is marked as a high fire hazard
   // area," and nothing else. And it asks the seller to CONFIRM, not to change
@@ -4599,14 +4599,14 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   const ctxVerify = [];
   const hasFlag = (re) => (Array.isArray(responseFlags) ? responseFlags : []).some((f) => re.test(`${f.form || ''} ${f.item || ''} ${f.reason || ''}`));
   /*
-    A YEAR BUILT OF THIS YEAR OR LATER IS NOT TRUSTED (1120 S Lucerne Blvd,
+  A YEAR BUILT OF THIS YEAR OR LATER IS NOT TRUSTED (
     2026-11-05: the deal said 2026, the seller had filled out the earthquake
     risk statement for an older home, and the email told them to change SPQ 7E
     to No). A typo of the current year reads as brand new, so it is a question
     for the team, never a correction sent to the seller.
   */
   if (ctx.yearBuilt && ctx.yearBuilt >= new Date(opts.now || Date.now()).getFullYear() && sev === 'yes' && !hasFlag(/7e/i)) {
-    // keep: a question for a person, never read off as "marked Yes as expected" by the loop below (1120 S Lucerne; tests/deals).
+  // keep: a question for a person, never read off as "marked Yes as expected" by the loop below (100 Example Ave; tests/deals).
     ctxVerify.push({ keep: true, item: 'SPQ 7E', note: `answered Yes (built before 1978), but the deal says year built ${ctx.yearBuilt}. Check the year built on the deal before asking the seller to change it` });
   } else if (ctx.yearBuilt && sev && !hasFlag(/7e/i)) {
     if (ctx.yearBuilt >= 1978 && sev === 'yes') {
@@ -4706,7 +4706,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   // ----------------------------------------------------------------------------
   // A FORM THAT NEVER ARRIVED IS A REQUEST, NOT A VERIFICATION.
   //
-  // 28935 Palos Verdes Dr E, 2026-09-17. The compliance list's only FHDS line is
+  // A past deal E, 2026-09-17. The compliance list's only FHDS line is
   // phrased as an instruction to check something: "FHDS w. Boxes Checked in Sec 2
   // and YES Checked in Sec 3". Reconcile filed it under verify, the FHDS reading
   // came back "na" because there was no FHDS in the package to read, and the
@@ -4847,7 +4847,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
    * ONE ITEM, ONE VERDICT. When one review pass found a sub-item's explanation
    * on the seller's sheet and the other did not, the union kept both, and the
    * same TDS C1 showed as "explained" and "not explained" side by side (931
-   * Chautauqua). A validated sheet explanation wins over a "no explanation"
+   * A past deal). A validated sheet explanation wins over a "no explanation"
    * reading of the same item that not every pass made.
    */
   const explainedOnSheet = new Set((Array.isArray(responseFlags) ? responseFlags : [])
@@ -4887,11 +4887,11 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 
   // FHDS 3B(1) and 3C(1) HAVE NO CHECKBOX: they are what applies when no other
   // box in 3B / 3C is checked. "No 3C option selected" therefore describes a
-  // valid form (20371 Bluffside: 3A "is NOT", nothing else checked = 3C(1), the
+  // valid form (: 3A "is NOT", nothing else checked = 3C(1), the
   // correct pairing). The review does not know that, and telling it would mean
   // more prompt text, which has displaced a real rule before. So: VERIFY.
   /*
-    ONE QUESTION, ONE LINE (231 S Orchard Dr, 2026-12-02: "TDS II A" and "TDS
+  ONE QUESTION, ONE LINE (2026-12-02: "TDS II A" and "TDS
     II A Not in operating condition", the same Yes asked twice; Edelyn: "Not
     sure which part was marked Yes"). A flag whose item is the start of a
     longer item's, same form and issue, is that one: the longer is kept.
@@ -4907,7 +4907,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     }
   }
   const hasAddendum = presentCodes.has('TOA') || presentCodes.has('ADM') || presentCodes.has('APD');
-  // A "no explanation" from one read for a question the other read MATCHED on an addendum is dropped before any routing: the match is what a person checks (tests/deals/easton-possible-match).
+  // A "no explanation" from one read for a question the other read MATCHED on an addendum is dropped before any routing: the match is what a person checks (tests/deals/100 Example Ave-possible-match).
   const quoteKey = (f) => `${String(f.form || '').trim().toUpperCase()}|${String(f.item || '').trim().toUpperCase()}`;
   const matched = new Set(allFlags.filter((f) => f && f.issue === 'explanation_possible_match').map(quoteKey));
   for (const f of allFlags) {
@@ -4915,7 +4915,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   }
   const { fhdsDefault, scanUnconfirmed } = routeUnconfirmedFlags(allFlags, { hasAddendum });
   /*
-    ADDENDA READ BY MEANING (Megan, 2026-12-02, after 9828 Easton; review rule
+  ADDENDA READ BY MEANING (Megan, 2026-12-02, after a past deal; review rule
     b2a). A Yes the review matched to an addendum sentence is a POSSIBLE match:
     it goes to "Needs a human glance" with the sentence word for word, never to
     the agent and never as settled. A "no explanation" for the same question
@@ -4930,7 +4930,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     const quote = String(f.quote || '').trim().replace(/^["'\u2018\u201c]+|["'\u2019\u201d]+$/g, '');
     verify.push({
       item: [f.form, f.item].filter(Boolean).join(' ') || 'this item',
-      // A lead-in quoted alone (ends at a colon) is not shown as the match: the list under it is what to read (Megan, 2026-12-02, Easton 7A).
+      // A lead-in quoted alone (ends at a colon) is not shown as the match: the list under it is what to read (Megan, 2026-12-02, a past deal 7A).
       short: !quote ? `${doc} may explain it. Confirm it covers this.`
         : /:\s*$/.test(quote) ? `${doc} has a list that may cover this ("${quote.replace(/:\s*$/, '')}"). Read the items under it and confirm it covers this.`
           : `${doc} says '${quote}'${/[.!?]$/.test(quote) ? '' : '.'} Confirm it covers this.`,
@@ -4942,7 +4942,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     A REVIEW FROM BEFORE ADDENDA WERE READ BY MEANING (stored reviews, no
     review_version): it never offered possible matches, so with an addendum in
     the package each "Yes, no explanation" is a glance, never a chase (Edelyn,
-    9828 Easton, 2026-12-02: "Explanations provided in ADM1"). A current review
+    A past deal, 2026-12-02: "Explanations provided in ADM1"). A current review
     only says "no explanation" after finding no plausible sentence, so its
     flag is a seller question.
   */
@@ -4963,7 +4963,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   }
   /**
    * 17F/17G (BRUSH CLEARANCE) ON A CONDO IS NEVER CHASED, whatever the review
-   * compares it with. 5733 E Stillwater Ave #2 (2026-10-23): "SPQ 17G is marked
+   * compares it with. A past deal (2026-10-23): "SPQ 17G is marked
    * No, which does not match FHDS (Section 3A ... vegetation management
    * ordinance)". The condo exemption above covered only the fire-zone check.
    * Megan's rule: the association, not the unit owner, clears the brush.
@@ -5201,7 +5201,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   ));
   /**
    * "NEED B" IS OURS. This check runs for the BUYER side, so a checklist line
-   * waiting on the buyer's signature (2781 Westshire: "NHD Receipt Signed -
+   * waiting on the buyer's signature (100 Example Ave: "NHD Receipt Signed -
    * NEED B") is ours to get, not the listing side's. It stays on our list and
    * out of the email. "NEED BA" (buyer's agent) is ours too.
    */
@@ -5306,7 +5306,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   */
   /*
     THE EMAIL, TRIAGED, GROUPED AND WRITTEN IN HER VOICE (lib/email-triage,
-    Megan 2026-12-02, after 231 S Orchard Dr). Only the must-asks go in, under
+    Megan 2026-12-02, after a past deal). Only the must-asks go in, under
     at most 5 bold topics with a checklist under each; the rest is held back
     and listed, with what needs a human glance, in the red box above the draft.
     The audit above is untouched.

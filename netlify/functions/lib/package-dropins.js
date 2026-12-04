@@ -18,7 +18,7 @@
 //   - The "Blank AAA AC ABA" file, whatever agency forms it holds.
 //   - Our brokerage's pages from the template, matching the BUYER agent's
 //     brokerage, unless our buyer already signed them with the offer (a
-//     "(NEED S)" file: Stillwater's Side/Anvil forms).
+// "(NEED S)" file: 100 Example Ave Side/Anvil forms).
 //   - Standard forms the compliance list wants that the listing side did not
 //     send: from the template, EXCEPT the DIA (never). The LPD is really the
 //     listing side's to give, so it is noted for Megan.
@@ -48,7 +48,7 @@ const TEMPLATE_OK = new Set(['BHAA', 'LPD', 'WFDA', 'SBSA']);
 
 // Template forms that are C.A.R. standards (anything else on the template,
 // after the C.A.R. forms, is the brokerage's own pages or local area forms).
-// (4180 Sunnyslope: "SAN FERNANDO VALLEY LOCAL AREA DISCLOSURE ADVISORY" was
+// (one deal: "SAN FERNANDO VALLEY LOCAL AREA DISCLOSURE ADVISORY" was
 // taken for brokerage pages.) Local area forms are the listing side's to send:
 // never added from the template (her approved Wilson package left it out).
 const LOCAL_AREA = /local area disclosure|addendum to seller property questionnaire/i;
@@ -94,7 +94,7 @@ function planDropIns({ dealFiles = [], template = null, deliveredCodes = [], wan
   if (avid) dropIns.ourAvid = { type: 'drive', id: avid.id, name: avid.name };
 
   // Agency forms file. Never two copies: when the listing side already sent
-  // the same form (86 Dornoch: their AAA naming OUR agents, seller-signed),
+  // the same form (: their AAA naming OUR agents, seller-signed),
   // ours is not added. What the file holds is read from its page titles.
   const agency = pickFile(pdfs, /^blank\s+(aaa|ac|aba)\b/i);
   const agencyCodes = agency && agency.codes && agency.codes.length ? [...new Set(agency.codes)] : agency && agency.texts ? [
@@ -160,7 +160,7 @@ function planDropIns({ dealFiles = [], template = null, deliveredCodes = [], wan
     }
     // Forms our buyer already signed with the offer are filed "FX - SBSA" (or
     // "NS - FHDA" while short a signature): never a second blank copy to sign
-    // (20701 Schoolcraft, 2026-10-23: FX - SBSA was in the deal folder).
+    // (2026-10-23: FX - SBSA was in the deal folder).
     const signedCodes = new Map();
     for (const f of pdfs) {
       const m = String(f.name || '').match(/^(?:fx|ns)\s*-\s*([A-Za-z]{2,6}(?:-[A-Za-z]{1,2})?)\b/i);
@@ -193,7 +193,7 @@ function planDropIns({ dealFiles = [], template = null, deliveredCodes = [], wan
 }
 
 /**
- * THE SAME BROKERAGE ON BOTH SIDES (Megan, 2026-11-05, 1120 S Lucerne Blvd:
+ * THE SAME BROKERAGE ON BOTH SIDES (Megan, 2026-11-05:
  * "the listing agent is compass and so are we on the buyer side, so we didn't
  * need to add the duplicate compass disclosures into the disclosures PDF,
  * since they were already there"). When the listing side's delivery already

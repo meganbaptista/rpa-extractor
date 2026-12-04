@@ -126,7 +126,7 @@ function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 // "unaccounted-for signer" flags.
 //
 // TEST 3 -- PER-PAGE PASS + QC DE-SCOPE (current change, prompt only):
-// The Westshire run produced a false hedge: seller per-page footer initials
+// The a past deal run produced a false hedge: seller per-page footer initials
 // flagged "do not clearly appear" on RPA pages 4-14, when the "SL" DocuSign
 // initials are in fact crisp on every footer. Root cause: in a single
 // holistic read of a ~30-page packet the model never resolved the footer band
@@ -226,7 +226,7 @@ function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 //
 // TEST 6 -- N2 ENUMERATED TRANSCRIPTION + DATE DISAMBIGUATION (current
 // change, prompt only):
-// The Santa Monica run (SCO #1 dated 5/31, property 1020 19th St #6) missed
+// The Santa Monica run (SCO #1 dated 5/31, property a past deal) missed
 // a blank top-right Date field on SCO #1. The audit prose read "Header is
 // complete: Counter No. 1, dated 05/31/2026, property/buyer/seller lines
 // all filled" -- the model demonstrably ran the N2 check but got the
@@ -282,7 +282,7 @@ function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 //       "and/or assignee" (and variants) in the signature is a defect title
 //       and many lenders/title companies reject it -- but parity sees a buyer
 //       signature and passes it.
-//       NARROWED 2026-12-01 (Megan, 5132 Townsend: "the buyer signed correct,
+// NARROWED 2026-12-01 (Megan: "the buyer signed correct,
 //       the printed and/or assignee is fine"): only the signature MARK is
 //       judged; a printed name beside it carrying "and/or assignee" passes.
 //
@@ -695,7 +695,7 @@ exports.handler = async function (event) {
 
     // COUNTER-CHAIN CONSISTENCY, in code over the model's transcription:
     // a counter for a different buyer, a "dated" that is not the document it
-    // counters, a countered counter missing from the packet (10724 Wilshire
+    // counters, a countered counter missing from the packet (a past deal
     // #803, 2026-09-30). Folds its findings into the structured audit and
     // sets issues_found. See lib/counter-chain.js.
     const chain = applyCounterChain(auditPart);

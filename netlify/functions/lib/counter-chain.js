@@ -4,7 +4,7 @@
 // THIS purchase agreement? Plain code over what the audit transcribed - the
 // model reads, this compares.
 //
-// Why this exists (10724 Wilshire Blvd #803, 2026-09-30). The agent sent an
+// Why this exists (2026-09-30). The agent sent an
 // SMCO #1 written to a DIFFERENT buyer's offer: "The Jonathan Brownleader
 // Living Trust", countering a purchase agreement "dated 09/18/2026", while
 // this RPA is from Taher Babapour and Masoumeh Taz, prepared 09/19/2026. The
@@ -27,7 +27,7 @@
 //   C7  a counter attaching an "Addendum No. __" that is not in the packet
 // Any hit makes the audit "issues_found" (Megan, 2026-09-30).
 //
-// 3637 Loadstone (2026-10-01) is why C2 no longer gives up on a header it
+// A past deal (2026-10-01) is why C2 no longer gives up on a header it
 // cannot read. SCO #2 checked neither box and gave "dated 09/04/2026"; the
 // faithful transcription of an unchecked line is "BLANK", which counterRef
 // read as "OTHER" and C2 skipped, so the more honestly the model copied the
@@ -255,7 +255,7 @@ function checkCounterChain(transcription) {
           `${label(c)} is written for a different property ("${c.property}"). Please confirm and send the correct counter offer.`,
         );
       } else {
-        // Same street, different ZIP: SCO #1 and #2 on 3637 Loadstone gave
+        // Same street, different ZIP: SCO #1 and #2 on a past deal gave
         // 91360 (Thousand Oaks) for a Sherman Oaks 91403 property.
         const za = zipOf(rpa.property);
         const zb = zipOf(c.property);
@@ -288,7 +288,7 @@ function checkCounterChain(transcription) {
         // An unchecked SCO is a counter to the RPA on its face; when its date
         // is a buyer counter's, the box was what got missed.
         // Whether the model wrote "BLANK" or the form's printed default
-        // ("Purchase Agreement" - what it wrote on the live Loadstone run),
+        // ("Purchase Agreement" - what it wrote on the live 100 Example Ave run),
         // a seller counter that comes after a buyer counter and gives a date
         // that is not the RPA's has almost certainly lost its box.
         const isSellerCounter = sideOf(formOf(c)) === 'seller';
@@ -333,7 +333,7 @@ function checkCounterChain(transcription) {
           const targetDate = isoDate(target.date);
           // The number points at a counter written AFTER this one, and another
           // of that form carries the date it gives: the number is wrong (or
-          // was blank and got filled in), so say which one it means. Loadstone
+          // was blank and got filled in), so say which one it means. A past deal
           // BCO #3: blank SCO number, "dated September 7" = SCO #2, and SCO #3
           // is dated 09/30, the day after BCO #3.
           const byDate = sameForm.find((o) => o !== target && isoDate(o.date) === dated);
@@ -379,7 +379,7 @@ function checkCounterChain(transcription) {
     // C6 - "I/WE accept ... SUBJECT TO THE ATTACHED ... COUNTER OFFER No. __".
     // The reply has to come AFTER this counter and from the other side.
     //
-    // ONLY A BOX THE MODEL SAYS IS CHECKED. On the first live Loadstone run
+    // ONLY A BOX THE MODEL SAYS IS CHECKED. On the first live a past deal run
     // the model copied SCO #3's own header ("Buyer Counter Offer No. 3") into
     // its acceptance, whose box is empty, and the check accused a clean
     // signature. The transcription now carries `checked`; the old plain-string
@@ -435,7 +435,7 @@ function checkCounterChain(transcription) {
   }
 
   // C5 - the same side twice in a row. Legitimate when a later counter revives
-  // an expired one (Loadstone's BCO #3 does, in its own terms), which this
+  // an expired one (a past deal's BCO #3 does, in its own terms), which this
   // check cannot read, so it asks rather than asserts.
   const order = chronological(counters);
   for (let i = 1; i < order.length; i++) {

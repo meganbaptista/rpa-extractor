@@ -221,7 +221,7 @@ async function routeCore(message, labelNames = [], deps = {}) {
   }
 
   // BRANCH B — A COMPLETED PURCHASE AGREEMENT ON A DEAL ALREADY IN ESCROW ->
-  // Allana (contract audit). Megan, 2026-10-10 (26207 Ingleside Way): "we are
+  // Allana (contract audit). Megan, 2026-10-10: "we are
   // already in escrow and its a contract". Being on the deals sheet (side
   // known from the sheet or a side tag) is what "already in escrow" means; a
   // contract for a deal NOT on the sheet is a new file and stays Belle's.

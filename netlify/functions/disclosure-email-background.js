@@ -14,7 +14,7 @@
 // THE THREAD IS FOUND BY LABEL, not by guessing. The pipeline is triggered by
 // a FILE appearing in Drive and has no idea which email brought it, and
 // searching the mailbox for a property address is guesswork - a subject line
-// might read "902 Beverly Glen", "1333 S. Beverly Glen #902" or nothing at
+// might read "100 Example Ave", "100 Example Avenue, Exampleville" or nothing at
 // all. Megan: "Maybe we label the email something that claude can find that
 // thread?" A label is a definite statement, made by the person who knows. The
 // address only picks between threads that already carry it.

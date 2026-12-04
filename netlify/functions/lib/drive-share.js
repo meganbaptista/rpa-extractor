@@ -3,7 +3,7 @@
 // GOOGLE DRIVE SHARE LINKS IN A DISCLOSURE EMAIL, read as Megan's own Google
 // account (the intake's Drive login, lib/drive.js).
 //
-// 135 S Vendome (2026-10-28): the listing side sent "the Google Drive Link with
+// A past deal (2026-10-28): the listing side sent "the Google Drive Link with
 // the Seller Disclosures, Lease Agreements, RFR with past reports/invoices, NHD
 // and Prelim Title Report". Drive FOLDER links were not read at all (they
 // cannot be fetched without a login), so the run saw only the offer papers,

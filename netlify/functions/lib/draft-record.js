@@ -60,14 +60,14 @@ function codesIn(line, headingForm = '', whole = false) {
   for (const m of lead.matchAll(/\b(\d{1,2}[A-Z](?:\(\d+\))?)(?![A-Za-z])/g)) if (!run || !m[1].startsWith(run[1])) add(m[1].replace(/\s+/g, ''));
   for (const m of lead.matchAll(/\b([A-C]\d{1,2})\b/g)) add(m[1]);
   if (/\bAPN\b|parcel number/i.test(lead)) add('APN');
-  // A signature item names a signature line ("seller signature", "not signed", "sign and date"), not "the signed receipt" (9828 Easton).
+  // A signature item names a signature line ("seller signature", "not signed", "sign and date"), not "the signed receipt" (100 Example Ave).
   if (/\bsignature\b|\bnot\s+(?:been\s+)?signed\b|\bsign and date\b/i.test(lead) && !out.size) add('SELLER SIGNATURE');
   return [...out];
 }
 
 /*
   THE FORM A "STILL OUTSTANDING" BULLET ASKS FOR, as a sentence or a name
-  (9828 Easton: "Please send over the NHD Statement when you have it." and
+  (: "Please send over the NHD Statement when you have it." and
   "NHD Statement" are the same ask): the words of the form, filler dropped.
 */
 function formName(text) {
@@ -100,7 +100,7 @@ function parseEmail(text) {
   for (const raw of lines) {
     const line = raw.replace(/ /g, ' ');
     if (!line.trim()) { last = null; continue; }
-    // A wrapped bullet: Gmail's plain text breaks long lines and indents the rest (5132 Townsend's sent reply read as "reworded").
+    // A wrapped bullet: Gmail's plain text breaks long lines and indents the rest (100 Example Ave sent reply read as "reworded").
     if (last && !BULLET.test(line) && /^\s+\S/.test(line)) { last.text = norm(`${last.text} ${line}`); continue; }
     if (BULLET.test(line)) {
       const t = norm(line.replace(BULLET, ''));

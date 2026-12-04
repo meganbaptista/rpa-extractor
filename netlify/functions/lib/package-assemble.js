@@ -4,13 +4,13 @@
 // planner (lib/package-plan.js) decides where every page goes; this builds it:
 //
 //   1. findDuplicates / findWrongProperty: the two facts the planner cannot
-//      know from form titles, found by comparing page TEXT. 5733 E Stillwater
+// know from form titles, found by comparing page TEXT. A past deal
 //      #2 (2026-10-23): four separate attachments repeated pages already inside
 //      the combined PDF, and the NHD report AND the NHD statement inside the
 //      combined PDF were for 5722, not 5733.
 //   2. buildPdf: the package and each separate attachment, pages copied as they
 //      are. A damaged file pdf-lib cannot copy is rendered as images instead
-//      (1222 N Kings Rd #8). NEVER compressed: pypdf compression blanked pages
+//. NEVER compressed: pypdf compression blanked pages
 //      on 2647 E Wilson and REMOVED SIGNATURES on 6051 Scenic.
 //   3. checks: every output page rendered; a near-blank page whose source page
 //      had words is a problem. Size: Gmail takes 25MB after encoding (raw x
@@ -75,7 +75,7 @@ function scrambled(text) {
 
 /*
   HOW MUCH OF PAGE a IS FOUND IN PAGE b. Measured against a's OWN size (2238 W
-  28th St, 2026-11-24): divided by the smaller page, a nearly blank booklet page
+  A past deal, 2026-11-24): divided by the smaller page, a nearly blank booklet page
   (just the zipForm footer, 29 phrases, printed on every form) "matched" the
   SFLS, the earthquake statement, WCMD, the booklet receipt and the NSF at 93%,
   they were left out as duplicates of a booklet that is itself never in the
@@ -113,7 +113,7 @@ function findDuplicates(sources, { threshold = 0.8 } = {}) {
   /*
     TEXT ON SEVERAL DIFFERENT FILES IS NOT EVIDENCE (901 Malcolm, 2026-11-30).
     Its zipForm pages had no readable form text (a font with no letter map),
-    only the office footer: "City Living Realty 2316 Union Ave ... 901 Malcolm
+    only the office footer: "City Living Realty 100 Example Ave... 901 Malcolm
     David Raposa Authentisign". Every form carried it, so the MCA was "92% in
     the SBSA", the WFA "91% in the WCMD", the SFLS and DBD "in the WHSD", and
     all four left the buyer's package. A phrase found in three or more files
@@ -169,8 +169,8 @@ function findDuplicates(sources, { threshold = 0.8 } = {}) {
 }
 
 /**
- * Pages that name a DIFFERENT house number on the deal's street (Stillwater:
- * "5722 E Stillwater" on a 5733 deal). Only reports and statements that name
+ * Pages that name a DIFFERENT house number on the deal's street ("102 Example
+ * Ave" in a package for 100 Example Ave). Only reports and statements that name
  * the property are judged; a page with the right number anywhere on it is
  * fine (a neighbour mentioned in passing is not a wrong report).
  * Returns planner flags: [{ n | key, pages, why }] (pages = every page of the
@@ -208,7 +208,7 @@ function findWrongProperty(sources, address) {
       ...(s.n != null ? { n: s.n } : { key: s.key }),
       // `good`: pages that DO name our number. The planner judges each
       // document: wrong only if none of its pages names us (3345 Rubio: a
-      // contamination site at "3200 Rubio Canyon Road" on page 68 of a report
+      // contamination site at "100 Example Road" on page 68 of a report
       // that names 3345 on 31 pages).
       ...(whole ? {} : { pages: bad.map((b) => b.num), good: (s.texts || []).filter((t) => [...String(t.text || '').matchAll(rx)].some((x) => x[1] === num)).map((t) => t.num) }),
       why: `it is for ${other} ${m[2]}, not ${num} ${m[2]}`,
@@ -219,7 +219,7 @@ function findWrongProperty(sources, address) {
 
 /**
  * Pages that are only signature lines: under 20 words of text, all signature
- * words, AND near-empty when rendered. The look matters: Stillwater p100 has
+ * words, AND near-empty when rendered. The look matters: A past deal p100 has
  * only "X____ BUYER" tags in its text layer, but it is the scanned first page
  * of the HOA disclosure statement (14% ink) and must not join the termite
  * report. With no renderer nothing is moved. Returns [{ n, page }].
@@ -256,7 +256,7 @@ function findTailCandidates(sources) {
  * in the delivery. items = [{ code: 'FHDA' }, { code: 'ABA', brokerage: 'Side', name: 'FX - SIDE ABA' }]
  * (from the deal's compliance list). An ABA counts only when its first page
  * names OUR brokerage (the listing brokerage's ABA is a disclosure: Seven
- * Gables, Stillwater p88). Returns planner flags: [{ n, pages, name }].
+ * Gables, a past deal p88). Returns planner flags: [{ n, pages, name }].
  */
 const FX_TITLES = {
   FHDA: /fair housing and discrimination/i,
@@ -324,7 +324,7 @@ async function buildPdf(parts, deps) {
       const { buf } = await unlockPdf(await deps.getBytes(part.src));
       let doc = null;
       // A file can LOAD and still have a broken page tree, so that even counting
-      // its pages throws "Expected instance of PDFDict" (20701 Schoolcraft,
+      // its pages throws "Expected instance of PDFDict" (100 Example Ave,
       // 2026-10-23): treat it as damaged here, so it is rebuilt from images.
       try { doc = await PDFDocument.load(buf, { ignoreEncryption: true }); doc.getPageCount(); } catch { doc = null; }
       cache.set(k, { buf, doc });
@@ -457,7 +457,7 @@ async function rerenderPages(bytes, pageNumbers, deps) {
 
 /**
  * Replace the given output pages with images of their ORIGINAL pages. For a
- * page pdf-lib copied without its content (20701 Schoolcraft, 2026-10-23: the
+ * page pdf-lib copied without its content (2026-10-23: the
  * wildfire advisory came out blank, its original reads fine). Keeps `sources`.
  */
 async function repairFromSource(built, pageNumbers, deps) {

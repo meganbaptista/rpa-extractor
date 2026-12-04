@@ -27,7 +27,7 @@ const { auditSummary, postToKeeva } = require('./keeva-audit');
 
 /**
  * Share links in an email body: Dropbox files/folders, Google Drive files AND
- * FOLDERS (2026-10-29, 135 S Vendome: a Drive folder link was not read at all).
+ * FOLDERS (2026-10-29: a Drive folder link was not read at all).
  * The HTML body first, because Gmail hard-wraps the plain body and splits a
  * 140-character Dropbox URL across lines (see disclosure-intake-share-links).
  * A Drive link carries `drive` ({ kind, id, resourceKey }): the load step opens
@@ -36,7 +36,7 @@ const { auditSummary, postToKeeva } = require('./keeva-audit');
  * be fetched.
  */
 /*
-  A SIGNATURE'S OWN LINKS ARE NOT DISCLOSURES (4145 Creciente, 2026-11-23):
+  A SIGNATURE'S OWN LINKS ARE NOT DISCLOSURES (100 Example Ave, 2026-11-23):
   Compass TCs sign off with "Download or bookmark our Agent Support Directory",
   a Google Drive file Keeva cannot open, so the review held the draft for a
   link that was never the package. A link whose words are about support,
@@ -107,7 +107,7 @@ async function load(ctx) {
         const thread = await gmail.getThreadMessages(msg.threadId);
         const found = rc.findCorrectionsEmail(thread, msg);
         if (!found) {
-          // LATER REPLIES WITH THE FILES (135 S Vendome, 2026-10-28): the label
+          // LATER REPLIES WITH THE FILES (2026-10-28): the label
           // sat on the forwarded acceptance email, and the listing side's
           // disclosures came as a REPLY in the same thread (a Drive link), so the
           // run read only the purchase contract and called every disclosure
@@ -126,8 +126,8 @@ async function load(ctx) {
           revision = { correctionsId: found.msg.id, correctionsDate: (found.msg.headers && found.msg.headers.date) || '', items: split.seller, ours: split.ours };
           // EVERY listing-side reply with files since her corrections email, up
           // to this one: corrections often come in more than one email (12273
-          // Donald Reed, 2026-10-23: two emails, one thread), and a re-sent form
-          // supersedes the earlier copy (1222 N Kings Rd #8). The check sees
+          // A past deal, 2026-10-23: two emails, one thread), and a re-sent form
+          // supersedes the earlier copy. The check sees
           // them all, each file labelled with its reply's time.
           const since = Number(found.msg.internalDate);
           replies = thread.filter((m) => !(m.labelIds || []).includes('SENT') && Number(m.internalDate) > since
@@ -192,7 +192,7 @@ async function load(ctx) {
     j.archives = report.filter((r) => r.info);
     j.extras = extras;
     // A share link that could not be opened: the run never saw those files.
-    // ANY share link, not only Drive (17834 Porto Marina, 2026-11-23: a link
+    // ANY share link, not only Drive (2026-11-23: a link
     // that would not download held VLQ, SFLS, MCA and SBSA, and the review
     // listed all four as still needed).
     j.linkUnread = [
@@ -291,7 +291,7 @@ async function identify(ctx, i) {
 
 async function review(ctx, i) {
   const docs = await batchDocs(ctx, i);
-  // The map's question-and-answer forms are always reviewed (3175 Sunburst: the picker skipped the SPQ and TDS).
+  // The map's question-and-answer forms are always reviewed (100 Example Ave: the picker skipped the SPQ and TDS).
   const map = (await J.getOut(ctx.store, ctx.job.id, 'map').catch(() => null)) || {};
   const lite = (await J.getOut(ctx.store, ctx.job.id, 'plan')) || [];
   const qa = (ctx.core.QA_FORM_CODES) || new Set(['TDS', 'SPQ', 'ESD', 'FHDS', 'LPD', 'WCMD', 'WHSD', 'SFLS']);
@@ -330,7 +330,7 @@ async function review(ctx, i) {
 
 /*
   THE "ADDITIONAL DWELLING UNITS" HEADER BOX, NAMED SO THE AGENT CAN FIND IT
-  (Megan, 2026-11-24, 2238 W 28th St: "i dont mind chasing it, but there is no
+  (Megan, 2026-11-24: "i dont mind chasing it, but there is no
   reference to what question they need to change"). The review called it
   "additional dwelling units" and "ADU box" (two lines for one box) and asked
   for "Yes" on a checkbox. It becomes ONE ask on the page 1 box: check it.
@@ -338,7 +338,7 @@ async function review(ctx, i) {
 const isHeaderAduBox = (f) => {
   const item = String((f && f.item) || '');
   const why = String((f && f.reason) || '');
-  // "Additional units" too (231 S Orchard Dr, 2026-12-02: "TDS Additional units, and SPQ Additional units are marked blank").
+  // "Additional units" too (100 Example Dr, 2026-12-02: "TDS Additional units, and SPQ Additional units are marked blank").
   return /additional (?:dwelling )?units?\b|\badus?\b\s*box/i.test(item) || (/\badus?\b|additional dwelling/i.test(item + ' ' + why) && /header box/i.test(why));
 };
 
@@ -361,9 +361,9 @@ function aduHeaderBox(f) {
 
   C. SPQ 7F, AS THE FORM READS (Megan, 2026-11-24, with the form: Notes 1 and 2
   apply only "If yes to F(1)"):
-    - 7F Yes with F(1) No: nothing to ask (8855 St Ives);
+  - 7F Yes with F(1) No: nothing to ask;
     - a date inside the 7F explanation is never questioned ("purchased 12/3/2026"
-      after an 11/5/2026 signing, St Ives: a typo, not a chase);
+    after an 11/5/2026 signing: a typo, not a chase);
     - Note 2's permit copies are there when the package holds a permits file
       (Winnetka sent "Permits.pdf" and was still asked for copies).
   Notes 1 and 2 themselves, when F(1) is Yes, are still asked.
@@ -394,7 +394,7 @@ function answeredElsewhere(flags, fileNames = []) {
     const why = String(f.reason || '');
     if (f.issue === 'yes_no_explanation' && onAddendum.has(keyOfItem(f))) return false;
     /*
-      E. A BHAA IS NOT AN HOA (Megan, 2026-11-24, 25732 Via Viento: SPQ 14A chased
+    E. A BHAA IS NOT AN HOA (Megan, 2026-11-24: SPQ 14A chased
       because "a Buyers Homeowners' Association Advisory is included in the
       package"). The BHAA goes to every buyer, HOA or not. A flag resting on it
       alone is dropped; real evidence (HOA documents, dues, CC&Rs, the prelim, a
@@ -416,7 +416,7 @@ function answeredElsewhere(flags, fileNames = []) {
       const afterBut = why.split(/\bis\s+checked\s+but\b/i)[1] || '';
       if (own && afterBut.toLowerCase().includes(own.split(/[\s(]/)[0])) return false;
     }
-    // FHDS 2C(3) against 2B(6)'s gutter covers: "not worth asking" (Megan, 2026-11-24, 8855 St Ives).
+    // FHDS 2C(3) against 2B(6)'s gutter covers: "not worth asking" (Megan, 2026-11-24, 100 Example Ave).
     if (/^fhds$/i.test(String(f.form || '').trim()) && /^2\s*C\s*\(?\s*3\s*\)?$/i.test(String(f.item || '').trim()) && /gutter/i.test(why)) return false;
     if (/\bBHAA\b|buyers?['\u2019]?\s+home\s*owners?['\u2019]?\s+association\s+advisory/i.test(why)
       && !/\bdues\b|cc&?rs\b|\bprelim|hoa\s+(?:documents?|docs|statement|demand|certificate)|marked\s+yes|answered\s+yes|\bis\s+yes\b/i.test(why)) return false;
@@ -452,7 +452,7 @@ async function mergeStoredBatches({ core, docs, lite, getOut, log = () => {}, no
     }
     if (!idr) { outcomes.push({ ok: false, err: new Error('identify gave up') }); continue; }
     // An earlier sale's forms (signed over a year ago) are not this seller's
-    // answers: their review flags are dropped (2643 34th St, the 2018 TDS).
+    // answers: their review flags are dropped (the 2018 TDS).
     if (rev && Array.isArray(rev.responseFlags) && core.historicalFormCodes) {
       const old = core.historicalFormCodes(idr.forms, now);
       const keep = rev.responseFlags.filter((f) => !old.has(String((f && f.form) || '').trim().toUpperCase()));
@@ -509,7 +509,7 @@ async function finish(ctx) {
 
   const deliver = async (payload) => {
     // A LINK WE COULD NOT OPEN: what it held was never read, so the "still
-    // needed" list may name forms that were sent (17834 Porto Marina). Said
+    // needed" list may name forms that were sent (100 Example Ave). Said
     // first, on the card and in Keeva, before the list.
     if ((job.linkUnread || []).length) {
       const warn = `A link in the email could not be opened, so its files were NOT reviewed. Anything listed as still needed may be in that link: check it before requesting. (${job.linkUnread.join('; ')})`;
@@ -536,7 +536,7 @@ async function finish(ctx) {
     }
     // A DRIVE LINK WE COULD NOT OPEN means the files were never read, so
     // "everything is missing" is wrong: no request goes to the agent; Megan is
-    // told why instead (135 S Vendome, 2026-10-28, drafted a 15-item request).
+    // told why instead (2026-10-28, drafted a 15-item request).
     if (!effects.draft && (job.linkUnread || []).length) {
       await ctx.alert(`intake-link-unread:${job.id}`,
         `${address}: a link in the listing side's email could not be opened, so its files were not reviewed and no request was drafted. ${job.linkUnread.join('; ')}. Share it with your account, or download the files and send them to yourself (or drop them in the deal's "Disclosures to Review" folder).`);
@@ -783,7 +783,7 @@ async function revdraft(ctx) {
     const built = buildRevisionEmail({ greeting, ...inputs, totalPages: pdf.pages });
     const notes = [];
     let banner = '';
-    // Several replies with revisions in one thread (1222 N Kings Rd #8: a 3:17
+    // Several replies with revisions in one thread (: a 3:17
     // reply with one seller's signature, a 3:39 reply signed by both). Megan:
     // the older draft says it is superseded; a newer one says what it replaces.
     try {
@@ -830,7 +830,7 @@ async function revdraft(ctx) {
     const note = rc.checkNoteHtml({ verdicts: verdicts.concat(rev.items.filter((v) => contractNs.has(v.n))), correctionsDate: job.revision.correctionsDate, extra: notes, banner });
     const html = ctx.signature.withSignature(note + (built.html || ''), await ctx.signature.liveSignature(gmail));
     // Named like her deal folder: the address read from the forms can drop
-    // the "St" (20701 Schoolcraft, 2026-10-26).
+    // the "St" (100 Example Ave, 2026-10-26).
     const dealForName = live && address ? await R.findDealFolder(ctx.drive, address).catch(() => null) : null;
     const pdfName = `Revised Disclosures - ${(dealForName && dealForName.folder && dealForName.folder.name) || address || 'unknown address'}.pdf`;
 

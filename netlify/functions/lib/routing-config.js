@@ -136,7 +136,7 @@ const SENDER_ROUTING = {
 const SUBJECT_ROUTING = [
   {
     // DocuSign seller-signing envelope, e.g.
-    // "Fwd: Reminder: [Electronic Version] Seller Disclosure Package | 1419 Pacific St…".
+    // "Fwd: Reminder: [Electronic Version] Seller Disclosure Package | 100 Example St…".
     // The seller signing their own disclosure package is ALWAYS the seller-side
     // workflow -> Ethan, even when the deal-list has us on the buyer side (a stale
     // row or a prior transaction on the same property). Per Megan: this subject is
@@ -146,7 +146,7 @@ const SUBJECT_ROUTING = [
     note: 'DocuSign seller disclosure package (signing) -> seller side',
   },
   {
-    // "New Listing 1153-1155 S Crescent Heights Blvd LA 90035" — an agent
+    // "New Listing 100 Example Blvd LA 90035" — an agent
     // bringing us a new listing. BELLE owns new-listing/new-file intake and
     // sets the file up before it reaches Megan. The classifier kept routing
     // these to Megan because the body asks HER directly ("would you be

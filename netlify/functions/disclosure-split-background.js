@@ -97,7 +97,7 @@ function blobsConfig(name) {
 //
 // It sent the whole packet to one model call and asked for the complete split
 // map AND a per-form signature audit in one response. That held until a packet
-// got long: on the 65-page 1333 S Beverly Glen delivery it returned 28 forms
+// got long: on the 65-page a past deal delivery it returned 28 forms
 // covering 73 of 110 pages and quietly stopped accounting for the rest, losing
 // the cooperating broker's disclosures and the buyer agent's AVID. The answer
 // was plausible and incomplete, and coverage was an implicit property of it, so
@@ -413,7 +413,7 @@ function formLabel(form) {
   /**
    * TWO BOOKLET RECEIPTS IN ONE PACKAGE IS NORMAL, so they cannot share a name.
    *
-   * 1333 S Beverly Glen carried both: the standard C.A.R. receipt on page 25
+   * A past deal carried both: the standard C.A.R. receipt on page 25
    * (printed twice on one sheet, a buyer block above a seller block) and
    * Christie's own "Receipt for Links to Booklets" on page 32. Both are
    * genuinely booklet receipts, the audit correctly named them both
@@ -443,7 +443,7 @@ function formLabel(form) {
    *
    * A delivery routinely carries three brokerages' affiliated business
    * disclosures, all printed from the same C.A.R.-less template and all
-   * therefore filing under the same name - on 1333 S Beverly Glen that gave
+   * therefore filing under the same name - on a past deal that gave
    * her "Affiliated Business Arrangement Disclosure Statement - NeedReview"
    * and the same again as "(2)", with no way to tell which firm's was which
    * without opening both.
@@ -691,7 +691,7 @@ exports.handler = async function (event) {
     //
     // THIS USED TO BE ONE CALL. The whole packet went to the model with a
     // prompt asking for the complete split map AND a per-form signature audit
-    // in one response. On the 65-page 1333 S Beverly Glen delivery that
+    // in one response. On the 65-page a past deal delivery that
     // returned 28 forms covering 73 of 110 pages, with the cooperating
     // broker's disclosures and the buyer agent's AVID simply missing - a
     // plausible, incomplete answer, and nothing in it said so. Coverage was an
@@ -819,7 +819,7 @@ exports.handler = async function (event) {
        * Unsorted guard below. The page left no file and no warning anybody
        * would see: a console line in a background function.
        *
-       * Megan hit it on 700 S Abel St, 2026-09-23: "the AI run missed the
+       * Megan hit it on a past deal, 2026-09-23: "the AI run missed the
        * Earthquake Booklet Receipt FX which was in this PDF, but didn't get
        * placed in the Google Drive so I had to go back and manually grab it."
        * There was no Unsorted file either, which is how we know the page was
@@ -842,7 +842,7 @@ exports.handler = async function (event) {
        *
        * FX is the only status a coordinator acts on without opening the file,
        * so it is the one that has to be checkable after the fact. Two
-       * affiliated business disclosures on 1333 S Beverly Glen filed as FX
+       * affiliated business disclosures on a past deal filed as FX
        * with the sellers' lines blank, and nothing in the log said which lines
        * had been seen - so the diagnosis needed the original PDF and a page
        * render. One line per FX form fixes that, and only for FX: printing it
@@ -917,7 +917,7 @@ exports.handler = async function (event) {
      * SENT IT, not a tidy folder.
      *
      * Megan expects this never to happen - "nobody would send documents out of
-     * sequence" - and the 1333 S Beverly Glen package did it twice anyway. The
+     * sequence" - and the 100 Example Ave package did it twice anyway. The
      * pages are joined so the file is right, but the condition is surfaced on
      * its own rather than folded in with the span caveats, because the action
      * it calls for is different: the other notes are for her, this one is for
@@ -943,7 +943,7 @@ exports.handler = async function (event) {
      * AN INCOMPLETE SPLIT HAS TO REACH A PERSON.
      *
      * Megan, 2026-09-23: "we need to notify somehow that there was an error."
-     * The Earthquake Booklet Receipt was lost silently on 700 S Abel St and
+     * The Earthquake Booklet Receipt was lost silently on a past deal and
      * the only trace was a console line in a background function - which is
      * the same as no trace. A page that produced no file is a form nobody has,
      * and downstream the compliance Doc will simply go on saying it is still

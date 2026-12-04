@@ -119,7 +119,7 @@ function withoutLeadingFirm(text) {
  * "San Fernando Local Area Disclosures" and the association's form "San
  * Fernando Valley Local Area Disclosure and Advisory" (filed under SOUTHLAND
  * REGIONAL ASSOCIATION OF REALTORS®) never matched: different word order, a
- * firm in front (14322 Dickens St, 2026-10-15). Both now key to the region.
+ * firm in front (2026-10-15). Both now key to the region.
  */
 const LAD_REGIONS = [
   ['san-fernando', /san\s+fernando/i], ['orange-county', /orange\s+county/i],

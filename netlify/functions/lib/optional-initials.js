@@ -7,7 +7,7 @@
 // initialing is fine; anything in between is flagged as missing initials so
 // the team gets it initialed (or the stray initials struck).
 //
-// Why (3131 Michelson Dr #406, 2026-11-21): the seller initialed paragraph 31
+// Why (2026-11-21): the seller initialed paragraph 31
 // and both buyer boxes were blank. One audit flagged it; a second audit of
 // the same contract read the same blanks ("Buyer boxes empty, Seller MEM")
 // and excused them: "Buyer declining to initial arbitration is a valid

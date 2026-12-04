@@ -87,8 +87,8 @@ async function buildForJob(ctx, deps = {}) {
   const keevaInputs = await (deps.keevaInputs || require('./keeva-audit').keevaPackageInputs)(store, address).catch((err) => { ctx.log(`Keeva compliance list not read: ${err.message}`); return null; });
   if (keevaInputs && keevaInputs.keevaOnly) inputs = keevaInputs.inputs;
   else try {
-    // The address as her sheet row may write it: a duplex "4180 - 4182 ..."
-    // uses the first number; "Valencia (Santa Clarita)" (26012 Lucerne) may be
+    // The address as her sheet row may write it: a duplex "100 - 102 ..."
+    // uses the first number; "Valencia (Santa Clarita)" may be
     // either city.
     const variants = [address, address.replace(/^(\d+)\s*[-–&]\s*\d+\s+/, '$1 ')];
     const paren = address.match(/,\s*([^,(]+?)\s*\(([^)]+)\)\s*,/);
@@ -167,7 +167,7 @@ async function buildForJob(ctx, deps = {}) {
     x.pages = texts.length;
     sources.push({ key: x.key, name: x.name, texts });
   }
-  // Same brokerage on both sides: theirs is already in the delivery, ours is not added again (1120 S Lucerne, 2026-11-05).
+  // Same brokerage on both sides: theirs is already in the delivery, ours is not added again (2026-11-05).
   D.dropDeliveredBrokerage(drop, sources.flatMap((s) => s.texts || []), inputs.brokerage);
   for (const r of drop.reports) { extras.push(r); sources.push({ key: r.key, name: r.name, texts: dealTexts.get(r.src.id) || [] }); }
   const assembleDeps = { getBytes, pageTexts: core.pdfPageTexts, render: core.renderPagesAsImages, pageCount: core.pdfPageCount };
@@ -199,8 +199,8 @@ async function buildForJob(ctx, deps = {}) {
   }
 
   const plan = P.planPackage({ files, extras, dropIns: drop.dropIns, flags, identified, priorSale });
-  // Named like her deal folder ("4180 Sunnyslope Ave, ..." even when the audit
-  // read the duplex as "4180 - 4182 ...").
+  // Named like her deal folder ("100 Example Ave, ..." even when the audit
+  // read the duplex as "100 - 102 Example Ave ...").
   const built = await A.assemble(plan, assembleDeps, { address: deal.folder ? deal.folder.name : address });
   return { plan, built, drop, inputs, deal, flags };
 }
@@ -311,7 +311,7 @@ async function packageStep(ctx) {
   try {
     /*
       A TRIAL RUN NEVER DELIVERS (2026-10-29): a shadow intake job, or one
-      marked packageMode 'shadow' to show a package again (2073 Deer Trl),
+      marked packageMode 'shadow' to show a package again,
       makes the trial draft even while packages are live, never touching the
       deal folder or the buyer's draft.
     */

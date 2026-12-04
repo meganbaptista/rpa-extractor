@@ -66,7 +66,7 @@ async function jobIdToRun(store, messageId, mode) {
     if (cur.job.status === 'running') return '';
     // A FAILED job is never re-run on its own. Its label used to stay on, so
     // every pass read "finished + labelled = re-labelled on purpose" and ran
-    // the whole job again: 20701 Schoolcraft (2026-10-23) ran 6 times per email,
+    // the whole job again: A past deal (2026-10-23) ran 6 times per email,
     // all failing the same way (no compliance list row). A live failure now
     // takes the label off (disclosure-intake-job-step-background); re-adding
     // it is the deliberate re-run. Here: still labelled after a failure means
