@@ -35,13 +35,17 @@ const CANDIDATES = {
         + 'are mentioned: (1) A NEW ESCROW IS ALWAYS BELLE\'S: opening escrow, the escrow intro, '
         + '"New Escrow", "accepted offer", the fully executed contract and counters being SENT or '
         + 'ATTACHED to open the file, and escrow asking for the fully executed contract to open. '
-        + '(2) A COPY of a contract or counter that is already signed (e.g. "please send the fully '
-        + 'executed RPA", "can I get the buyer-signed SCO1") is a document copy: Belle. (3) A '
+        + '(2) A COPY of the RPA or a counter that is already signed (e.g. "please send the fully '
+        + 'executed RPA", "can I get the buyer-signed SCO1") is a document copy: Belle. This is '
+        + 'ONLY the RPA and counters: a signed page or copy of an after-acceptance document (a '
+        + 'cancellation, addendum, amendment, RR) stays Jill\'s, see (4). (3) A '
         + 'message that only MENTIONS a counter (e.g. "awaiting the counter offer") and asks our '
         + 'team for nothing does not route to Allana. (4) A CHANGE to the contract AFTER acceptance '
         + '(an addendum, amendment, AOAA / vesting, RR, contingency removal, ETA, price or credit '
-        + 'change, cancellation) stays Jill\'s, even on a thread that began with counters; when '
-        + 'one email carries both, the after-acceptance change decides: Jill.',
+        + 'change, cancellation) stays Jill\'s, even on a thread that began with counters, and even '
+        + 'when escrow is only asking for a signed page or a copy of it (e.g. "please send the '
+        + 'seller-signed page of the cancellation"); when one email carries both, the '
+        + 'after-acceptance change decides: Jill.',
       Jill: ' NOT JILL\'S: counter offers (SCO / BCO / SMCO / MCO) and getting the original RPA or '
         + 'a counter signed or executed. That is the contract being FORMED -> Allana. Jill owns '
         + 'changes made AFTER acceptance.',
