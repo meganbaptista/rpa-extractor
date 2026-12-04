@@ -1978,6 +1978,36 @@ const QA_THUMB_SCALE = 0.7;                 // stage A: small thumbnails, just e
 // sharpness at all; it just cost memory (a factor in the OOM) and tokens. 1.9 lands at
 // ~1505px: under the cap, so it reaches the model at full fidelity, un-downscaled.
 const QA_HIRES_SCALE = 1.9;
+
+/*
+  SHARPER SCANS (Megan, 2026-12-03: "Stay at 2, sharper scans"). A whole page can
+  never reach the model larger than 1568px on its long edge, so a scanned page is
+  sent as its TOP and BOTTOM halves instead (overlapping, so no question is cut in
+  two), each rendered as wide as the cap allows: about 35% sharper marks. Never
+  split left/right, which would part a question from its Yes/No boxes. Scanned
+  pages only; typed pages are unchanged. OFF unless a trial asks (sharp=1) or the
+  job store's meta/sharp-scans says {"on":true}. Falls back to the whole page if
+  the crop cannot be made.
+*/
+let SHARP_SCANS = false;
+function setSharpScans(on) { SHARP_SCANS = Boolean(on); }
+const SHARP_SCALE = 2.56;     // 1568px / a 612pt Letter page width
+const SHARP_OVERLAP = 0.1;    // each half runs 10% past the middle
+async function sharpHalves(buffer, pageNumber) {
+  const [big] = await renderPagesAsImages(buffer, [pageNumber], SHARP_SCALE);
+  if (!big) return null;
+  const { createCanvas, loadImage } = require('@napi-rs/canvas');
+  const img = await loadImage(Buffer.from(big.base64, 'base64'));
+  const w = img.width; const h = img.height;
+  const half = Math.ceil(h * (0.5 + SHARP_OVERLAP));
+  const out = [];
+  for (const top of [0, h - half]) {
+    const c = createCanvas(w, half);
+    c.getContext('2d').drawImage(img, 0, top, w, half, 0, 0, w, half);
+    out.push(c.toBuffer('image/png').toString('base64'));
+  }
+  return out;
+}
 const QA_MAX_RENDER_PAGES = 60;             // pages classified per window (thumbnail working-set cap)
 const QA_MAX_REVIEW_PAGES = 150;            // hard cap on Q&A pages sent to the review; overflow logged, not dumped
 const QA_MAX_BATCH_B64 = 18 * 1024 * 1024;  // keep each review request well under the 32MB cap
@@ -2678,11 +2708,18 @@ async function renderQAPageImages(buffer, name, opts = {}) {
     console.log(`[disclosure-intake] ${name}: ${scannedPages.length} rendered page(s) are scans with no text layer `
       + `(pages ${scannedPages.join(', ')}); their mark-reading findings go to VERIFY`);
   }
+  const images = [];
+  for (const p of hi) {
+    const base = { name: `${name} qa-p${p.pageNumber}`, scanned: isScanned(p.pageNumber), text: ((pageTexts || []).find((t) => t.num === p.pageNumber) || {}).text || '' };
+    if (SHARP_SCANS && base.scanned) {
+      const halves = await sharpHalves(buffer, p.pageNumber).catch((e) => { console.warn(`[disclosure-intake] ${name} p${p.pageNumber}: sharper halves failed (${e.message}); whole page sent`); return null; });
+      if (halves) { for (const b64 of halves) images.push({ ...base, base64: b64, half: true }); continue; }
+    }
+    images.push({ ...base, base64: p.base64 });
+  }
+  if (SHARP_SCANS && images.some((x) => x.half)) console.log(`[disclosure-intake] ${name}: scanned pages sent as sharper top and bottom halves`);
   return {
-    images: hi.map((p) => ({
-      name: `${name} qa-p${p.pageNumber}`, base64: p.base64, scanned: isScanned(p.pageNumber),
-      text: ((pageTexts || []).find((t) => t.num === p.pageNumber) || {}).text || '',
-    })),
+    images,
     selection: scannedPages.length ? `${selection} [scanned: ${scannedPages.join(',')}]` : selection,
     status: 'ok',
   };
@@ -2987,7 +3024,7 @@ async function reviewAnswers(docs) {
   const reviewedPages = {};
   for (const img of qaImages) {
     const m = String(img.name || '').match(/^(.*) qa-p(\d+)$/);
-    if (m) (reviewedPages[m[1]] = reviewedPages[m[1]] || []).push(Number(m[2]));
+    if (m && !(reviewedPages[m[1]] || []).includes(Number(m[2]))) (reviewedPages[m[1]] = reviewedPages[m[1]] || []).push(Number(m[2]));   // a page sent as two halves counts once
   }
   if (!qaImages.length) {
     // No Q&A images. For a delivery with no seller-answered pages (an RPA packet, an NHD-only
@@ -5450,7 +5487,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 // convention. Netlify only reads exports.handler, so this is inert in production -
 // and the vintage bands decide whether a disclosure counts at all, which is not a
 // thing to leave provable only by deploying and emailing a package at it.
-module.exports._internal = { readsAgree, itemCode, reviewFlagKey, unionReviewFlags, priorSalePages, applyTdsSectionIIIRule, c8WithoutItsSubject, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
+module.exports._internal = { sharpHalves, readsAgree, itemCode, reviewFlagKey, unionReviewFlags, priorSalePages, applyTdsSectionIIIRule, c8WithoutItsSubject, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, isMirrorDefectMismatch, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
 
 // The audit, for the job pipeline (lib/intake-job.js + disclosure-intake-job-*).
 // Same functions the handler below uses, so the two paths cannot drift.
@@ -5461,7 +5498,7 @@ module.exports.core = {
   pdfPageTexts, normalizeAddress, blobsConfig, STATE_STORE, CALLBACK_URL_ENV, EMPTY_KEY_ANSWERS,
   // The plain facts (2026-12-03): the switch, and the prior-sale pages the review skips.
   setPlainFacts, plainFactsOn, priorSalePages,
-  setReviewPasses, reviewPasses,
+  setReviewPasses, reviewPasses, setSharpScans,
   // For Google Drive folder links (lib/drive-share.js): the same limits and name rules as a zip.
   isBlockedName, MAX_DOC_BYTES, MAX_UNZIP_TOTAL_BYTES,
 };
