@@ -62,4 +62,16 @@ ok('myNHD disagreeing with 3A goes to a person, never asked', () => {
   const outZone = fhdsDecisions(box({ a3: 'IS', c3: [3] }), deal({ localZone: 'OUT' }));
   assert.ok(outZone.glance.some((g) => /myNHD shows no local fire zone/.test(g.why)));
 });
+ok('the reads must agree: a box one read saw and the other did not goes to a person, never the email', () => {
+  const { combineFhdsReads } = require('../netlify/functions/lib/fhds-rules');
+  const reads = [box({ a3: 'IS', c3: [] }), box({ a3: 'blank', c3: [] })];
+  const d = fhdsDecisions(combineFhdsReads(reads), deal());
+  assert.ok(!d.asks.some((x) => /^3A|^3C/.test(x.item)), d.asks.map((x) => x.item).join(','));
+  assert.ok(d.glance.some((g) => /two reads of the form disagree/.test(g.why)));
+  const agree = combineFhdsReads([box({ a3: 'IS', c3: [] }), box({ a3: 'IS', c3: [] })]);
+  assert.ok(fhdsDecisions(agree, deal()).asks.some((x) => /no 3C option/.test(x.reason)), 'both reads agree: asked');
+  const lines = combineFhdsReads([box({ unmarked_2c: [4, 5] }), box({ unmarked_2c: [4] })]);
+  const dl = fhdsDecisions(lines, deal());
+  assert.ok(dl.asks.some((x) => /^2C\(4\)$/.test(x.item)) && dl.glance.some((g) => /2C\(5\)/.test(g.item)), 'line both saw asked, line one saw to a person');
+});
 console.log(`\nall ${n} fhds checks pass`);

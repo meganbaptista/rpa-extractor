@@ -22,6 +22,32 @@
 //   A fact the deal cannot supply (year built, fire zone) makes the ask a
 //   "Needs a human glance", never a guess either way.
 
+/*
+  THE READS MUST AGREE (2026-12-03, measured on a past deal: one read saw 3A as
+  IS, the other as blank, and the first read decided). Each field counts only
+  when every read that reported the FHDS gives the same answer; a field they
+  disagree on is marked uncertain, and its asks go to "Needs a human glance".
+*/
+function combineFhdsReads(reads) {
+  const rs = (reads || []).filter((r) => r && typeof r === 'object');
+  if (rs.length <= 1) return rs[0] || null;
+  const norm = (v) => (Array.isArray(v) ? parts(v).sort().join(',') : String(v || '').toUpperCase().replace(/\s+/g, ' ').trim());
+  const out = { uncertain: [] };
+  for (const k of ['box_2010', 'a3', 'b3', 'c3']) {
+    const vals = new Set(rs.map((r) => norm(r[k])));
+    out[k] = rs[0][k];
+    if (vals.size > 1) out.uncertain.push(k);
+  }
+  // Unmarked lines: asked only where every read saw them unmarked; the rest are uncertain.
+  for (const k of ['unmarked_2b', 'unmarked_2c']) {
+    const lists = rs.map((r) => parts(r[k]));
+    out[k] = lists[0].filter((n) => lists.every((l) => l.includes(n)));
+    const some = [...new Set(lists.flat())].filter((n) => !out[k].includes(n));
+    if (some.length) out[`${k}_uncertain`] = some;
+  }
+  return out;
+}
+
 const parts = (list) => (Array.isArray(list) ? list : []).map((x) => String(x || '').replace(/[^0-9]/g, '')).filter(Boolean);
 
 /**
@@ -34,8 +60,14 @@ function fhdsDecisions(fhds, deal) {
   const out = { asks: [], glance: [], stillNeeded: [] };
   if (!fhds || typeof fhds !== 'object') return out;
   // No "need" in anything the email may quote (Megan's rule for her emails).
-  const ask = (item, reason) => out.asks.push({ form: 'FHDS', item, issue: 'unanswered', marked: 'blank', reason, fhds_rule: true });
+  const ask0 = (item, reason) => out.asks.push({ form: 'FHDS', item, issue: 'unanswered', marked: 'blank', reason, fhds_rule: true });
   const glance = (item, why) => out.glance.push({ item: `FHDS ${item}`, why });
+  // A field the reads disagree on is never asked: a person checks it.
+  const unsure = new Set((fhds && fhds.uncertain) || []);
+  const fieldsOf = (item) => (/^3A/.test(item) ? ['a3'] : /^3C/.test(item) ? ['a3', 'b3', 'c3'] : /^Section 2/.test(item) ? ['box_2010'] : []);
+  const ask = (item, reason) => (fieldsOf(item).some((f) => unsure.has(f))
+    ? glance(item, `${reason}; the two reads of the form disagree here, so check the form before asking`)
+    : ask0(item, reason));
   const fire = deal.highFire;
   const year = Number(deal.yearBuilt) || null;
   const tds = deal.tds === true;
@@ -49,6 +81,8 @@ function fhdsDecisions(fhds, deal) {
     if (fire === true) ask('Section 2', `the property was built in ${year}, so the paragraph 2 box "Property is built on or after January 1, 2010" should be checked (2B and 2C then stay blank)`);
     else if (fire === null) glance('Section 2', `built in ${year}: the "built on or after January 1, 2010" box is not checked; confirm the fire zone before asking`);
   }
+  const unsureLines = [...parts(fhds.unmarked_2b_uncertain).map((n) => `2B(${n})`), ...parts(fhds.unmarked_2c_uncertain).map((n) => `2C(${n})`)];
+  if (unsureLines.length && !box2010 && fire !== false && pre2010 !== false) glance(unsureLines.join(', '), `${unsureLines.join(', ')} may be unmarked (only one read of the form saw it): check before asking`);
   if (unmarked.length && !box2010) {
     if (fire === true && pre2010 === true) ask(unmarked.join(', '), `neither Yes nor No is marked on ${unmarked.length > 1 ? 'these lines' : 'this line'}; could the seller mark ${unmarked.length > 1 ? 'each one' : 'it'} Yes or No (an explanation is not required)`);
     else if (fire !== false && pre2010 !== false) glance(unmarked.join(', '), `${unmarked.join(', ')} not marked; whether Section 2 applies depends on ${fire === null ? 'the fire zone' : ''}${fire === null && pre2010 === null ? ' and ' : ''}${pre2010 === null ? 'the year built' : ''}: confirm before asking`);
@@ -76,8 +110,8 @@ function fhdsDecisions(fhds, deal) {
     const boxes = clash.map((c) => `3C(${c})`).join(' and ');
     const who = String(deal.localZone || '').toUpperCase() === 'OUT' ? 'the seller and myNHD' : 'the seller';
     const line = `FHDS: Per ${who}, property does not have local area management, so please have the seller revisit their ${boxes} checkmark${clash.length > 1 ? 's' : ''}. I think they could have left 3C(1) as default since there is no local ordinance.`;
-    if (fire === true) out.asks.push({ form: 'FHDS', item: '3C', issue: 'answer_contradicts_package', reason: line, fixed_line: line, fhds_rule: true });
-    else say('3C', line);
+    if (fire === true && !['a3', 'c3'].some((f) => unsure.has(f))) out.asks.push({ form: 'FHDS', item: '3C', issue: 'answer_contradicts_package', reason: line, fixed_line: line, fhds_rule: true });
+    else glance('3C', `${line} (${fire === true ? 'the two reads of the form disagree here' : 'confirm the property is in a high fire zone'}: check before asking)`);
   }
   // MyNHD's local zone disagrees with 3A: a report against a form (standing rule 9), so a person looks; never asked.
   const zone = String(deal.localZone || '').toUpperCase();
@@ -95,4 +129,4 @@ function fhdsDecisions(fhds, deal) {
 /** A review flag about the FHDS that these rules now decide (completeness of sections 2/3, an explanation for a Yes). */
 const isFhdsFlag = (f) => f && /^fhds$/i.test(String(f.form || '').trim()) && !f.fhds_rule;
 
-module.exports = { fhdsDecisions, isFhdsFlag };
+module.exports = { fhdsDecisions, isFhdsFlag, combineFhdsReads };

@@ -2960,7 +2960,11 @@ function mergeKeyAnswers(acc, next) {
   }
   acc.fhds = mergeFhdsAnswer(acc.fhds, next.fhds);
   if ((!acc.tds_section_iii || acc.tds_section_iii === 'na') && next.tds_section_iii && next.tds_section_iii !== 'na') acc.tds_section_iii = next.tds_section_iii;
-  if (!acc.fhds_boxes && next.fhds_boxes) acc.fhds_boxes = next.fhds_boxes;
+  // The FHDS boxes from every read, combined so a box counts only when the reads agree (lib/fhds-rules combineFhdsReads).
+  if (next.fhds_boxes) {
+    acc.fhds_reads = [...(acc.fhds_reads || []), next.fhds_boxes];
+    acc.fhds_boxes = require('./lib/fhds-rules').combineFhdsReads(acc.fhds_reads);
+  }
   return acc;
 }
 
