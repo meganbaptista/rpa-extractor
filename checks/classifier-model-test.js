@@ -80,7 +80,13 @@ const msg = { id: 'm1', threadId: 't1', headers: { subject: 'Re: escrow docs', f
 
   // 4. Rule test.
   const candidates = require(fns + 'lib/candidate-rules');
-  const [candId, cand] = Object.entries(candidates.CANDIDATES)[0];
+  // A fixture candidate, so the check does not depend on which real rules are under test.
+  const candId = 'check-fixture';
+  candidates.CANDIDATES[candId] = {
+    title: 'Check fixture', roster: { Allana: ' CHECK-FIXTURE-MARKER: counter offers are Allana\'s.' },
+    filter: 'jill-allana', mustInclude: { '1a00000000000abc': 'Allana' },
+  };
+  const cand = candidates.CANDIDATES[candId];
   const marker = Object.values(cand.roster)[0].trim().slice(0, 40);
   sent.length = 0;
   const ruleRun = { id: 'rr', baseline: cfg.CLASSIFIER.model, models: [], variants: [

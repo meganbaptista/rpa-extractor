@@ -196,10 +196,11 @@ const ROSTER = [
       + 'CDA, a QUESTION about a CDA, and a request to have an agent reimbursed through the '
       + 'CDA at closing. (A finished CDA merely being delivered as an attachment by '
       + 'commission finance is still NO_TAG — see the no-tag rules.) '
-      + 'Any email that STATES, CONFIRMS, or CHANGES a specific closing date (e.g. "we can '
-      + 'close Friday", "set to close on the 30th", a close-date revision, or an escrow '
+      + 'Any email that STATES or CONFIRMS a specific closing date (e.g. "we can '
+      + 'close Friday", "set to close on the 30th", or an escrow '
       + 'closing audit response with a changed close date) — so Belle can verify or update '
-      + 'the close date in Process Street. RLA / residential listing agreement / new listing, listing '
+      + 'the close date in Process Street. NOT BELLE\'S: an ETA, close date extension or '
+      + 'amendment that MOVES the close date is Jill\'s (Megan, 2026-12-04). RLA / residential listing agreement / new listing, listing '
       + 'agreement received. NEW LISTING / NEW DEAL INTAKE is Belle\'s, including an agent '
       + 'ANNOUNCING a new listing or new deal and ASKING WHETHER WE ARE AVAILABLE to take it '
       + 'on / start working with them (e.g. "I have a new listing — would you be available to '
@@ -235,7 +236,11 @@ const ROSTER = [
       + 'AFTER sale / leaseback / rentback), SIP (seller in possession / leaseback / '
       + 'rentback), and IOA (Interim Occupancy Agreement — buyer in possession before close). '
       + 'SIP IS ALWAYS JILL\'S, never Megan\'s lease lane, whatever the thread is called '
-      + '(even a "Purchase Contract Audit" or escrow thread that turns to the SIP).',
+      + '(even a "Purchase Contract Audit" or escrow thread that turns to the SIP).'
+      // Megan, 2026-12-04, after four rule tests (classifier-model-test page).
+      + ' NOT JILL\'S: counter offers (SCO / BCO / SMCO / MCO) and getting the original RPA or '
+      + 'a counter signed or executed. That is the contract being FORMED -> Allana. Jill owns '
+      + 'changes made AFTER acceptance, including an ETA or amendment that moves the close date.',
   },
   {
     name: 'Ethan',
@@ -297,7 +302,37 @@ const ROSTER = [
       + 'pre-qualification / pre-approval / approval letters and PROOF OF FUNDS (POF / '
       + 'prequal) — including a POF/pre-approval package, or a request to forward or send '
       + "the buyer's pre-approval letter and/or proof of funds. \"Completed: "
-      + 'Please DocuSign — Missed Initials on Purchase Agreement".',
+      + 'Please DocuSign — Missed Initials on Purchase Agreement". '
+      // Megan, 2026-12-04, after four rule tests (classifier-model-test page).
+      + 'COUNTER OFFERS AND MISSING SIGNATURES ON THE OFFER: a counter offer of any kind '
+      + '(SCO = Seller Counter Offer, BCO = Buyer Counter Offer, SMCO = Seller Multiple Counter '
+      + 'Offer, MCO, "Counter Offer #1", "Completed: Counter Offer ...") being sent, returned, or '
+      + 'missing a signature or initials, and a request to get the RPA or a counter signed or '
+      + 'fully executed (e.g. "SCO1 needs the buyer", "BCO1 is missing the buyer\'s signature", '
+      + '"please have the seller sign the RPA"). This holds when an escrow officer is the one '
+      + 'asking, including in a reply on a new-escrow thread: the NEWEST message decides. "SCO" '
+      + 'here is a COUNTER OFFER, never an escrow instruction. NOT ALLANA\'S, even when counters '
+      + 'are mentioned: (1) A NEW ESCROW IS ALWAYS BELLE\'S: opening escrow, the escrow intro, '
+      + '"New Escrow", "accepted offer", the fully executed contract and counters being SENT or '
+      + 'ATTACHED to open the file, and escrow asking for the fully executed contract to open. '
+      + 'An agent SENDING OVER the signed RPA and counters for a deal we do not have open yet '
+      + '(the first we hear of it, e.g. "counter, etc.", "here is the offer and counter") is the '
+      + 'new file: Belle. Escrow asking us to sign the BROKER pages of the RPA (page 16 / 17, '
+      + 'the escrow acknowledgement or real estate brokers section) is opening-package work: '
+      + 'Belle. Allana gets it only when something is missing a signature or initials, or a '
+      + 'counter is still going back and forth. (2) A COPY of the RPA or a counter that is '
+      + 'already signed (e.g. "please send the fully executed RPA", "can I get the buyer-signed '
+      + 'SCO1") is a document copy: Belle. This is ONLY the RPA and counters: a signed page or '
+      + 'copy of an after-acceptance document (a cancellation, addendum, amendment, RR) stays '
+      + 'Jill\'s, see (4), even when a lender asks. It is also not a copy request when the signed '
+      + 'RPA or counter is sent back on a PURCHASE CONTRACT AUDIT thread: audits are Allana\'s, '
+      + 'so that stays Allana. (3) A message that only MENTIONS a counter (e.g. "awaiting the '
+      + 'counter offer") and asks our team for nothing does not route to Allana. (4) A CHANGE to '
+      + 'the contract AFTER acceptance (an addendum, amendment, AOAA / vesting, RR, contingency '
+      + 'removal, ETA, price or credit change, cancellation) stays Jill\'s, even on a thread that '
+      + 'began with counters, and even when escrow is only asking for a signed page or a copy of '
+      + 'it (e.g. "please send the seller-signed page of the cancellation"); when one email '
+      + 'carries both, the after-acceptance change decides: Jill.',
   },
   {
     name: 'Megan',
@@ -420,8 +455,18 @@ const ROUTING_NOTES = [
   'NEW LISTING / NEW DEAL INTAKE goes to BELLE FIRST, even when the email is addressed to Megan by name and asks for HER availability ("Hi Megan — I have a new listing, would you be available to start working with me on this?"). Belle opens and sets up every new file before it reaches Megan. Being addressed to Megan is NOT a routing signal here; the ask is a new file. Route to MEGAN only when there is NO specific deal — a general inquiry about our services, pricing, or capacity from someone not bringing a listing — or when the thread is a LEASE (Megan owns the whole lease file). A phone-call request to Megan is still Megan.',
   'Leases: CAR form "LR" -> Megan; but RLAS / SIP (leaseback or seller-in-possession after sale) -> Jill.',
   'Milestone receipts count only when in the NEWEST message (EMD received, funded, recorded/closed) and route to Belle; the same words quoted from an older message do not.',
-  'Loan emails are NO_TAG: a lender LOAN-STATUS / progress update (underwriting, approval, conditions, appraisal progress, "loan update"), the physical loan DOCS arriving, buyer signing loan docs / scheduling the signing, and appraisal scheduling. Only a stated/changed closing date (-> Belle) or a direct ask of our team gets routed.',
+  'Loan emails are NO_TAG: a lender LOAN-STATUS / progress update (underwriting, approval, conditions, appraisal progress, "loan update"), the physical loan DOCS arriving, buyer signing loan docs / scheduling the signing, and appraisal scheduling. Only a stated/confirmed closing date (-> Belle), an extension or change of a contingency, inspection or deadline (-> Jill, see the deadline note), or a direct ask of our team gets routed.',
   'CLOSE DATE beats the loan-docs no-tag: if an email states or confirms a specific closing date (e.g. "loan docs are coming so we can close Friday"), route to Belle to verify/update Process Street — do NOT mark it NO_TAG just because it also mentions loan docs arriving. Only a pure loan-docs-arriving note with no close date stays NO_TAG.',
+  // Megan, 2026-12-04: "never clear an email that extends, postpones or changes a
+  // contingency, inspection or deadline, even if it asks nothing of us. Those go to Jill."
+  'NEVER CLEAR A DEADLINE CHANGE: an email that EXTENDS, POSTPONES, RESCHEDULES or CHANGES a '
+    + 'contingency, an inspection, or any deadline or timeline (e.g. "the inspection is pushed to '
+    + 'next week", "we will need more time on the loan contingency", "extensions to follow") goes '
+    + 'to JILL, even when it asks nothing of our team and even when it arrives as a loan or '
+    + 'status update. This overrides every no-tag rule. Booking a FIRST inspection with no '
+    + 'change to any date is still inspection scheduling (no tag). An ETA or amendment that '
+    + 'MOVES THE CLOSE DATE is Jill\'s too; Belle keeps emails that only STATE or CONFIRM a '
+    + 'closing date ("we close Friday", "we are recorded").',
 ];
 
 // ---------------------------------------------------------------------------
