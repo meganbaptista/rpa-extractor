@@ -85,7 +85,10 @@ function compare(base, other) {
   return 'otherPerson';
 }
 
-const hits = (a, who) => String(a || '').split(/\s*\+\s*/).includes(who);
+// Exact match, pairs included: "Jill+Belle" is right only for a "Jill+Belle" case,
+// and a "Jill" case answered "Jill+Belle" is wrong (Belle got a label she should not).
+const people = (x) => String(x || '').split(/\s*\+\s*/).filter(Boolean).sort().join('+');
+const hits = (a, who) => people(a) === people(who);
 
 function report(run, results) {
   const threshold = cfg.CLASSIFIER.confidenceThreshold;

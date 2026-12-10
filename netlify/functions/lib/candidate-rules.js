@@ -16,6 +16,71 @@ const CANDIDATES = {
   // went LIVE 2026-12-04 after four test runs: its text is now in
   // routing-config.js (Allana, Jill and Belle handles, and the last ROUTING_NOTE).
 
+  'close-date-jill-belle': {
+    title: 'An email that moves the close date gets Jill AND Belle (two labels)',
+    // Megan, 2026-12-10: "Jill keeps the paperwork (ETAs, amendments, and escrow or
+    // lender notes with a new close date) through to the finish, but Belle updates
+    // the close date in Process Street. So any email that moves a close date should
+    // also reach Belle. Don't add a new label." The router already applies both
+    // labels of a PAIRS answer; PAIRS is empty today, so this adds the first one.
+    pairs: [{
+      name: 'Jill+Belle',
+      members: ['Jill', 'Belle'],
+      when: 'The email MOVES THE CLOSE DATE: an ETA, close date extension or close-date '
+        + 'amendment (sent, returned, signed or completed), or an escrow officer or lender '
+        + 'saying closing will now be on a different date. Jill keeps the paperwork; Belle '
+        + 'updates the close date in Process Street. NOT for an email that only states or '
+        + 'confirms the close date already set (Belle alone), and NOT for a contingency, '
+        + 'inspection or loan-contingency extension that leaves the close date alone (Jill alone).',
+    }],
+    // Exact text changes to the live rulebook (roster handles and notes), so the
+    // test runs the same words that would go live.
+    edits: [
+      ['closing audit response with a changed close date)',
+        'closing audit response confirming the close date)'],
+      ['NOT BELLE\'S: an ETA, close date extension or amendment that MOVES the close date is '
+        + 'Jill\'s (Megan, 2026-12-04).',
+        'An email that MOVES the close date (an ETA, a close date extension or amendment, or an '
+        + 'escrow or lender note giving a new close date) is Jill+Belle: Jill keeps the paperwork, '
+        + 'Belle updates the date (Megan, 2026-12-10).'],
+      ['including an ETA or amendment that moves the close date.',
+        'including an ETA or amendment that moves the close date (that email also reaches Belle: '
+        + 'Jill+Belle).'],
+      ['An ETA or amendment that MOVES THE CLOSE DATE is Jill\'s too; Belle keeps emails that only '
+        + 'STATE or CONFIRM a closing date',
+        'An email that MOVES THE CLOSE DATE (an ETA, a close date extension or amendment, or an '
+        + 'escrow or lender note giving a new close date) is Jill+Belle: Jill keeps the paperwork, '
+        + 'Belle updates the date in Process Street. Belle alone keeps emails that only STATE or '
+        + 'CONFIRM a closing date'],
+      ['an extension or change of a contingency, inspection or deadline (-> Jill, see the deadline note)',
+        'an extension or change of a contingency, inspection or deadline (-> Jill, see the deadline '
+        + 'note), a new close date (-> Jill+Belle)'],
+    ],
+    // Not just close-date mail: 1 in 5 of everything else too, to catch the pair
+    // being used to hedge.
+    filter: 'close-date-plus',
+    mustInclude: {
+      // Moves the close date: both.
+      '1a2439c0dba3f6f2': 'Jill+Belle', // escrow: lender pushing closing to 12/11
+      '1a253123a897632f': 'Jill+Belle', // ETA for COE to 12/16
+      '1a2531f10855d845': 'Jill+Belle', // request to extend COE to Dec 17
+      '1a257a5cd8541451': 'Jill+Belle', // completed Close Date Extension
+      '1a25765157ef2814': 'Jill+Belle', // asks us to prepare an ETA moving COE
+      '1a25cfb8fe99026f': 'Jill+Belle', // escrow: will not record, now early next week
+      '1a25d3930163dfa0': 'Jill+Belle', // push out the closing date, "on or before"
+      // Other deadlines, close date unchanged: Jill alone.
+      '1a2583189cbebfcc': 'Jill', // completed Loan Contingency Extension
+      '1a25b79f25f25303': 'Jill', // completed Contingency Extension
+      '1a252a789ee4c84f': 'Jill', // contingency removal reminder
+      '1a2529fe2450d7f8': 'Jill', // RRRR#1
+      // Close date only confirmed / closed: Belle alone.
+      '1a25821316031dc8': 'Belle', // ESCROW CLOSED
+      // Loan updates with no date change: still cleared.
+      '1a25144a8decfd6b': 'NO_TAG', // appraisal is in
+      '1a25173b32c255e2': 'NO_TAG', // clear to close
+    },
+  },
+
   'unsure-topic-owners': {
     title: 'Owners for the recurring UNSURE topics (Megan, 2026-12-04)',
     // In the 30 days to 12-04, 220 emails came back UNSURE ("fits no lane").
@@ -71,14 +136,36 @@ function rosterWith(id) {
   return cfg.ROSTER.map((p) => (c.roster[p.name] ? { ...p, handles: p.handles + c.roster[p.name] } : p));
 }
 
-/** The classify() options for a candidate: roster, notes and no-tag rules with its additions. */
+/**
+ * Apply a candidate's exact `edits` ([find, replace] pairs) to a list of strings.
+ * Every find must match exactly once across the list, or this throws: a rule
+ * test must never quietly run without the change it claims to test.
+ */
+function applyEdits(texts, edits, used) {
+  return texts.map((t) => edits.reduce((acc, [find, repl], i) => {
+    if (!acc.includes(find)) return acc;
+    used[i] = (used[i] || 0) + 1;
+    return acc.split(find).join(repl);
+  }, t));
+}
+
+/** The classify() options for a candidate: roster, notes, no-tag rules and pairs with its changes. */
 function rulebookFor(id) {
   const c = CANDIDATES[id] || {};
-  return {
-    roster: rosterWith(id),
-    notes: [...cfg.ROUTING_NOTES, ...(c.notes || [])],
-    noTagRules: [...cfg.NO_TAG_RULES, ...(c.noTag || [])],
+  const edits = c.edits || [];
+  const used = {};
+  const roster = rosterWith(id);
+  const handles = applyEdits(roster.map((p) => p.handles), edits, used);
+  const out = {
+    roster: roster.map((p, i) => (handles[i] === p.handles ? p : { ...p, handles: handles[i] })),
+    notes: applyEdits([...cfg.ROUTING_NOTES, ...(c.notes || [])], edits, used),
+    noTagRules: applyEdits([...cfg.NO_TAG_RULES, ...(c.noTag || [])], edits, used),
+    pairs: [...cfg.PAIRS, ...(c.pairs || [])],
   };
+  edits.forEach(([find], i) => {
+    if (used[i] !== 1) throw new Error(`candidate ${id}: edit ${i + 1} matched ${used[i] || 0} times, not once: "${find.slice(0, 60)}"`);
+  });
+  return out;
 }
 
 // Emails the sample is drawn from, by the shadow-log record.
@@ -91,6 +178,8 @@ const FILTERS = {
     const na = c.assignee === 'UNSURE' || Number(c.confidence) < cfg.CLASSIFIER.confidenceThreshold;
     return na || oneIn(r.messageId, 3);
   },
+  'close-date-plus': (r) => /\b(ETA|extension|extend|close date|COE|close of escrow|closing|push(ed)?|postpon)/i
+    .test(`${r.subject || ''} ${(r.classifier && r.classifier.reason) || ''}`) || oneIn(r.messageId, 5),
   'jill-allana': (r) => /^(Jill|Allana)$/.test(String((r.classifier && r.classifier.assignee) || ''))
     || /\b(counter|SCO|BCO|SMCO|MCO|RPA|purchase agreement|purchase contract)\b/i.test(String(r.subject || '')),
 };

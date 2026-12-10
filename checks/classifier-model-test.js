@@ -120,6 +120,21 @@ const msg = { id: 'm1', threadId: 't1', headers: { subject: 'Re: escrow docs', f
   const liveSystem = sent[0].system[0].text;
   assert.strictEqual(liveSystem, pc._internal.buildSystem(cfg.ROSTER, cfg.ROUTING_NOTES, cfg.NO_TAG_RULES, cfg.PAIRS), 'live rulebook byte-identical');
   sent.length = 0;
+
+  // A candidate with a pair and exact-text edits: only its column offers Jill+Belle
+  // and carries the edited words; the live rulebook keeps the old words.
+  sent.length = 0;
+  await bg._internal.testOne({ messageId: 'm1', subject: 's' }, { ...ruleRun, variants: [ruleRun.variants[0], { label: 'new', model: cfg.CLASSIFIER.model, candidate: 'close-date-jill-belle' }] }, labels);
+  const enums = sent.map((x) => JSON.stringify(x.tools || x.tool || x));
+  assert.deepStrictEqual(enums.map((t) => t.includes('Jill+Belle')), [false, true], 'only the candidate column can answer Jill+Belle');
+  assert.deepStrictEqual(sent.map((x) => x.system[0].text.includes('Belle updates the date in Process Street')), [false, true]);
+  assert.ok(sent[0].system[0].text.includes('Belle keeps emails that only STATE or CONFIRM'), 'live words unchanged in the first column');
+  assert.ok(!sent[1].system[0].text.includes('NOT BELLE\'S: an ETA'), 'the old Belle sentence is gone from the candidate column');
+  candidates.CANDIDATES['bad-edit'] = { title: 'x', edits: [['this text is not in the rulebook', 'y']], mustInclude: {} };
+  assert.throws(() => candidates.rulebookFor('bad-edit'), /matched 0 times/);
+  delete candidates.CANDIDATES['bad-edit'];
+  console.log('PASS pair candidate: Jill+Belle and the edited words reach only its column; an edit that does not match stops the run');
+  sent.length = 0;
   const keepNA = candidates.FILTERS[c2.filter];
   assert.ok(keepNA({ messageId: 'aaa1', classifier: { assignee: 'UNSURE', confidence: 0.4 } }));
   assert.ok(keepNA({ messageId: 'aaa1', classifier: { assignee: 'Belle', confidence: 0.55 } }));
