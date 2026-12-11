@@ -88,10 +88,27 @@ const GLANCE = /\b(check|confirm|verify|look at|spot-?check|before requesting|ma
 const txt = (f) => `${(f && f.form) || ''} ${(f && f.item) || ''} ${(f && f.reason) || ''} ${(f && f.other_form) || ''} ${(f && f.document) || ''}`;
 const ref = (f) => [f && f.form, f && f.item].filter(Boolean).join(' ').trim();
 
+/*
+  A BLANK TDS SECTION III IS ALWAYS ASKED (Megan, 2026-12-11: "always ask for a
+  blank TDS Section III to be marked"; first said 2026-10-09). It is the listing
+  agent's own section: one of its three boxes must be checked. It was held as
+  "a small discrepancy". Only when the boxes are said to be blank: a claim that
+  page 3 is not in the package is not this (Megan, 2026-12-02), and a scan the
+  reads disagree on goes to a person before it gets here.
+*/
+const SECTION_III_LINE = 'TDS Section III (Agent\'s Inspection Disclosure): none of the boxes are checked. Could the listing agent check one (usually "See attached AVID")?';
+const isBlankSectionIII = (f) => {
+  if (!f || !/^tds$/i.test(String(f.form || '').trim()) || !/\bsection\s*(?:iii|3)\b|^iii$/i.test(String(f.item || '').trim())) return false;
+  const why = String(f.reason || '');
+  if (/\bpages?\b[^.;]{0,60}\b(?:not|missing|only)\b|\bonly\b[^.;]{0,20}\bpages?\b|\bnot\s+(?:included|in the package)\b/i.test(why)) return false;
+  return f.issue === 'unanswered' || /\b(?:none|no|neither|not|blank|empty|unchecked|unmarked|incomplete)\b/i.test(why);
+};
+
 /** One finding: 'must' or 'hold', with the reason a held one is held. */
 function bucketOf(f) {
   if (!f) return ['hold', ''];
   if (f.fixed_line) return ['must', ''];
+  if (f.route !== 'glance' && isBlankSectionIII(f)) return ['must', ''];
   // Routed to a person by a rule before this one (a date after signing, 2026-12-03).
   if (f.route === 'glance') return ['glance', f.route_why || 'check before asking'];
   if (MLS.test(txt(f)) && !/\b(SPQ|TDS)\b/.test(String(f.other_form || ''))) return ['auto', 'an MLS mismatch: never asked'];
@@ -182,7 +199,7 @@ const headingAt = (name) => { const i = HEADING_ORDER.indexOf(name); return i < 
 function rankOf(name, items) {
   if (name === MISSING) return 0;
   if (name === 'Current versions') return 1;
-  if (items.some((f) => MATERIAL.test(txt(f)))) return 2;
+  if (items.some((f) => MATERIAL.test(txt(f)) || isBlankSectionIII(f))) return 2;
   if (items.some((f) => f.issue === 'answer_contradicts_package')) return 3;
   if (items.some((f) => f.issue === 'unanswered')) return 4;
   return 5;
@@ -474,7 +491,7 @@ function briefOf(topics) {
     findings: t.items.map((f) => (f.issue === 'missing_form' ? { form: formParts(f.form).name, issue: f.issue, ...(formParts(f.form).note ? { note: formParts(f.form).note } : {}) } : {
       ref: ref(f) || f.form,
       issue: f.issue,
-      detail: humanAddendum(String(f.reason || '').trim()),
+      detail: isBlankSectionIII(f) ? SECTION_III_LINE : humanAddendum(String(f.reason || '').trim()),
       ...(/^(yes|no|checked)$/i.test(String(f.should_be || '').trim()) ? { should_be: String(f.should_be).trim() } : {}),
       ...(f.other_form ? { other_form: f.other_form } : {}),
       ...(f.document ? { document: humanAddendum(f.document) } : {}),
@@ -504,6 +521,7 @@ function softWords(text) {
 /** A finding in the backup wording: what is off and the fix, the question said once, no ask on the end. */
 function plainLine(f) {
   if (f.fixed_line) return f.fixed_line;
+  if (isBlankSectionIII(f)) return SECTION_III_LINE;
   const form = String(f.form || '').trim();
   const item = String(f.item || '').trim();
   const rx = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

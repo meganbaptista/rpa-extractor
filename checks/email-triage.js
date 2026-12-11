@@ -137,6 +137,19 @@ assert.ok(/^Hi Jeremy! Thank you so much for sending these over\./.test(T.plainB
   assert.ok(/Exhaust/.test(asks('TDS', ['II A 220 Volt Wiring', 'II A Exhaust Fan(s)'], ['II A: the 220 volt wiring location is blank.'])), 'one II A item does not stand for another');
   assert.ok(/audit/.test(asks('SPQ', ['6D'], ['6D was caught by our automated review.'])), 'never about us');
 }
+// A blank TDS Section III is always asked (Megan, 2026-12-11).
+{
+  const iii = (reason, extra = {}) => T.triage({ flags: [{ form: 'TDS', item: 'Section III', issue: 'verify_mismatch', reason, ...extra }] });
+  const blank = iii("the TDS is present but Section III (the listing agent's Inspection Disclosure) has none of its three boxes checked; please have the listing agent complete Section III and resend the TDS");
+  assert.strictEqual(blank.topics.length, 1, 'none of the boxes checked: asked');
+  assert.ok(/Could the listing agent check one/.test(T.plainBody('Sam', blank.topics)));
+  assert.strictEqual(iii('Section III is left blank', { issue: 'unanswered' }).topics.length, 1, 'left blank: asked');
+  assert.strictEqual(iii('only TDS pages 1 and 2 of 3 are in the package, so Section III cannot be reviewed; please resend page 3').topics.length, 0, 'a "page 3 is missing" claim is not a blank Section III');
+  assert.strictEqual(iii('TDS page 3 of 3 is not included in the package, so Section III cannot be confirmed').topics.length, 0);
+  const good3 = `${T.openerFor('Sam')}\n\n**TDS**\n- Section III: no box is checked. Could the listing agent mark one?\n\n${T.SIGN_OFF}`;
+  assert.strictEqual(T.checkBody(good3, blank.topics), '');
+  assert.ok(/Section III/.test(T.checkBody(good3.replace('Section III: no', 'No'), blank.topics)), 'the written email may not drop it');
+}
 // The backup wording asks once, in the opening line (Megan, 2026-12-11), and says the fix.
 {
   const plain = T.plainBody('Sam', t.topics);

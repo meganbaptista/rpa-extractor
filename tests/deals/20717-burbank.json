@@ -1,6 +1,6 @@
 {
  "deal": "20717 Burbank Blvd",
- "rule": "Megan 2026-12-11: SPQ 7D was explained on the seller's typed Addendum to SPQ, which sat in the other review batch; a 'no explanation' from a batch that never saw the addendum goes to the glance list, never the email",
+ "rule": "Megan 2026-12-11: SPQ 7D was explained on the seller's typed Addendum to SPQ, which sat in the other review batch; a 'no explanation' from a batch that never saw the addendum goes to the glance list, never the email; a blank TDS Section III is always asked",
  "date": "2026-12-11",
  "source": "stored job j_1a263258262776b5",
  "address": "20717 Burbank Blvd, Woodland Hills, CA 91367",
@@ -808,7 +808,8 @@
  "expect": {
   "email": [
    "SPQ 7B",
-   "SPQ 8E(2)"
+   "SPQ 8E(2)",
+   "TDS Section III"
   ],
   "notInEmail": [
    "SPQ 7D",
