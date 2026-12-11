@@ -63,6 +63,8 @@ ok('an unchecked TDS II A box is an answer, whatever the wording; asked only wit
   assert.strictEqual(u(tds('II A Garbage Disposal', 'the Garbage Disposal box is not checked while the Dishwasher box is')), true);
   assert.strictEqual(u(tds('II A Sump Pump', 'Sump Pump is left blank')), true);
   assert.strictEqual(u(tds('II A Pool/Spa Heater', 'Pool is checked but the Pool/Spa Heater and its type (Gas/Solar/Electric) are left blank.')), true, 'its own Gas/Solar/Electric words are not the SOLAR form');
+  assert.strictEqual(u(tds('II A Pool', 'Pool is checked but the Pool/Spa Heater type (Gas/Solar/Electric) is left blank')), true, 'the same thing filed under "Pool" (2026-12-11)');
+  assert.strictEqual(u(tds('II A Pool', 'Pool/Spa Heater is checked but its type is left blank')), false, 'the heater IS checked: its type is asked');
   // Still asked.
   assert.strictEqual(u(tds('II A 220 Volt Wiring', '220 Volt Wiring is checked, but the location is blank')), false, 'a checked box with its own detail blank');
   assert.strictEqual(u(tds('II A Water Heater', 'the Water Heater box is not checked, but SPQ 13 lists a water heater')), false, 'another form says it exists');

@@ -147,5 +147,16 @@ async function runOne(file) {
   const dealCheck = ratchet(dealText);
   realLog(`\n${dealCheck.line}`);
   if (process.argv.includes('--verbose')) for (const h of dealText) realLog(`        - ${h.file}:${h.line} "${h.text}"${h.comment ? ' (comment)' : ''}`);
-  process.exit(failed || pkgFailed || !dealCheck.ok ? 1 : 0);
+  // THE EMAIL'S OWN CHECKS (Megan, 2026-12-11: "make sure it sticks"): short form names pass, grouped by form, asked once, addenda beside their forms.
+  let checksFailed = 0;
+  if (!only.length) {
+    realLog('');
+    for (const c of ['email-triage', 'form-conditions', 'addendum-batching']) {
+      const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, '..', 'checks', `${c}.js`)], { encoding: 'utf8' });
+      if (r.status !== 0) checksFailed++;
+      realLog(`${r.status === 0 ? 'PASS' : 'FAIL'}  check: ${c}`);
+      if (r.status !== 0) realLog(String(r.stderr || r.stdout).split('\n').filter((l) => !/^\[/.test(l)).slice(0, 12).map((l) => `        ${l}`).join('\n'));
+    }
+  }
+  process.exit(failed || pkgFailed || checksFailed || !dealCheck.ok ? 1 : 0);
 })();

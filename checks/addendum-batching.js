@@ -2,7 +2,7 @@
 //
 // A seller's addendum is reviewed beside the form it explains, whatever its file
 // is called.   node checks/addendum-batching.js
-// 20717 Burbank (2026-12-11): 18 files, so two batches. "ADDENDUM_TO_SPQ.pdf"
+// A past deal (2026-12-11): 18 files, so two batches. "ADDENDUM_TO_SPQ.pdf"
 // went in the first and the SPQ in the second; SPQ 7D was asked for although the
 // addendum said the rooms were painted.
 

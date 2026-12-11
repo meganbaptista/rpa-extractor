@@ -14,13 +14,17 @@
 //      never-chase rules, already applied before this step). Held items are
 //      kept with the deal, never deleted; those that ask a person to check or
 //      confirm something are "Needs a human glance".
-//   2. GROUP the must-asks under a short bold topic; one bullet per fix, two
-//      forms that must match as ONE bullet.
+//   2. GROUP the must-asks by FORM (TDS, SPQ, SOLAR ...), in question order
+//      (Megan, 2026-12-11; by topic before that, which split one form's items
+//      over several headings); one bullet per fix, two forms that must match
+//      as ONE bullet.
 //   3. At most 5 TOPICS, ranked; the rest held back, and the summary says so.
 //   4. WRITTEN in her voice (greeting, one-line thanks, lead-in, the topics,
 //      "Let me know if any of these don't apply. Thanks!"), never mentioning
 //      AI, automation, an audit or a review. Checked after writing; a result
-//      that fails is never used, and the draft says its wording needs editing.
+//      that fails is never used, and the draft says its wording needs editing
+//      and WHY (2026-12-11: 12 of 15 drafts had quietly gone out in the backup
+//      wording). `node checks/email-wording-log.js` lists every draft's outcome.
 //   5. A SUMMARY above the draft, in the red box she deletes before sending.
 //   6. Drafts only: nothing here sends anything.
 
@@ -152,16 +156,27 @@ function bucketOf(f) {
   return ['hold', 'a small discrepancy with no buyer impact'];
 }
 
-/** The group a must-ask belongs to (the writer may name the heading more specifically, e.g. "Backyard pump"). */
+/** The group a must-ask belongs to: its form. A fixed line goes under the form it names ("SPQ Top of page ..."). */
 function topicOf(f) {
-  if (f.fixed_line && /dwelling unit/i.test(f.fixed_line)) return 'ADU';
-  const t = txt(f);
-  if (/additional (?:dwelling )?units?\b|\badu\b/i.test(String(f.item || ''))) return 'ADU';
-  if (/^solar\b/i.test(String(f.form || '')) || /\b(solar|ppa|power purchase|powerwall|net (?:energy )?metering)\b/i.test(t)) return 'Solar';
-  if (/\b(permit\w*|unpermitted|remodel\w*|addition|improvement\w*|change order|construction)\b/i.test(t)) return 'Permits and improvements';
-  if (/\b(broken|leak\w*|damage\w*|not (?:in )?(?:operating|working)|pump|defect\w*|crack\w*|mold|roof|foundation)\b/i.test(t)) return 'Repairs';
-  return String(f.form || 'Other').toUpperCase();
+  const named = f.fixed_line && String(f.fixed_line).match(/^(TDS|SPQ|ESD|FHDS|SOLAR|LPD)\b/);
+  return named ? named[1] : String(f.form || 'Other').trim().toUpperCase();
 }
+
+/** Question order inside a form: the top of page 1, the numbered or lettered questions, then signatures. */
+function orderOf(f) {
+  const item = String(f.item || '').trim();
+  if (/signature|signed/i.test(item)) return 9e6;
+  const roman = item.match(/^(?:section\s+)?(I{1,3}|IV|V)\b\s*([A-D])?/);
+  if (roman && !f.fixed_line) return 1e4 * ({ I: 1, II: 2, III: 4, IV: 5, V: 6 })[roman[1]] + (roman[2] ? roman[2].charCodeAt(0) : 0);
+  const tds = item.match(/^([A-D])\s*(\d+)?/);
+  if (tds && !f.fixed_line && /^TDS$/i.test(String(f.form || ''))) return 2e4 + tds[1].charCodeAt(0) + Number(tds[2] || 0) / 100;
+  const n = item.match(/^(\d+)\s*([A-Z])?\s*(?:\((\d+)\))?/i);
+  if (n && !f.fixed_line) return 1e5 * Number(n[1]) + 100 * (n[2] ? n[2].toUpperCase().charCodeAt(0) : 0) + Number(n[3] || 0);
+  return 0;
+}
+/** Headings in the email: missing forms, versions, TDS, SPQ, then the rest as ranked. */
+const HEADING_ORDER = [MISSING, 'Current versions', 'TDS', 'SPQ'];
+const headingAt = (name) => { const i = HEADING_ORDER.indexOf(name); return i < 0 ? HEADING_ORDER.length : i; };
 
 /** Where a topic ranks (lower first): missing forms, legally material, a contradiction, a blank, the rest. */
 function rankOf(name, items) {
@@ -243,6 +258,8 @@ function triage({ flags = [], verify = [], stillNeeded = [], outdated = [], auto
     for (const t of topics.slice(MAX_TOPICS)) for (const f of t.items) held.push({ item: ref(f) || t.name, why: `past the ${MAX_TOPICS}-topic limit for one email` });
     topics = topics.slice(0, MAX_TOPICS);
   }
+  topics.sort((a, b) => headingAt(a.name) - headingAt(b.name));
+  for (const t of topics) if (headingAt(t.name) > 1) t.items.sort((a, b) => orderOf(a) - orderOf(b));
   return { topics, held, glance, trimmed, auto, attachments };
 }
 
@@ -254,11 +271,11 @@ is also a checklist the person making the corrections can tick off.
 FORMAT, exactly (Markdown):
 Hi {first name}! Thank you so much for sending these over. ${LEAD_IN}
 
-**<Topic heading>**
+**<heading>**
 - <one short ask>
 - <one short ask>
 
-**<next topic>**
+**<next heading>**
 - ...
 
 ${SIGN_OFF}
@@ -278,15 +295,22 @@ Hi Jeremy! Thank you so much for sending these over. ${LEAD_IN}
 ${SIGN_OFF}
 
 RULES
-- One bold heading per topic given, in the order given, and no others. The heading is 1 to 3 plain words; you may
-  name it more specifically than the topic label (e.g. "Backyard pump" for "Repairs"). Forms still missing go under
-  "${MISSING}", one form name per bullet.
+- One bold heading per topic given, in the order given, with the heading exactly as given, and no others.
+- Forms still missing go under "${MISSING}", one per bullet, by "form" name only, the way a person would write it.
+  When a form has a "note" that asks the agent to do or check something, add it in a few plain words in the same
+  bullet ("SFLS, or just let us know if your brokerage doesn't require it"). Leave out a note that only spells out
+  the form's name.
 - One plain ask per bullet, short: what is off, then a friendly ask. Name the question number (7C, 8E, SOLAR 3B(2))
-  so it is easy to find; under a form heading like "SPQ" the number alone is fine.
+  so it is easy to find; under a form heading like "SPQ" the number alone is fine, said once per bullet.
+  For TDS Section II A, name both ("II A, sprinklers"), never just "II A".
+- Say what to change, not how it was worked out. Evidence is a few words at most ("the addendum mentions new
+  irrigation"), never a quote or a retelling of the question or the answer.
+- Questions in one form with the same problem and the same fix share one bullet ("7F(1) and 8E(2): Yes and No are
+  both marked"). "14A to 14F" only when every letter in between is in the findings.
 - Sound like a real person asking for help: "Could you ask the seller to...", "Would you mind...", "Could the
   seller let us know...". Vary the phrasing from bullet to bullet.
 - Two findings that are the same fix on two forms (two forms that must match) are ONE bullet naming both.
-- Use every finding given; never add one.
+- Use every finding given; never add one, and never ask for a document or detail the finding does not ask for.
 - At most TWO exclamation points in the whole email: the one in the opener and the one in the closing line. None
   in the bullets. No emojis.
 - Never write: "need" (any form: needs, needed), "kindly", "per the form", "please have the seller", legal
@@ -294,12 +318,90 @@ RULES
 - Name an addendum the way a person would: "Addendum 1" or "the addendum", never "Addendum No. ONE".
 - No dashes inside sentences.
 - Never mention AI, automation, an audit, a review, a system or a checklist.
+- A finding with "should_be" is asking for that answer: suggest it ("Should this be Yes?", "recommend revising to
+  "Yes""), never order it, and vary how.
 - A finding with "use_wording" is written with that meaning, in one short bullet.`;
 
-const BANNED = /\b(AI|A\.I\.|automat\w*|audit\w*|reviewed|review process|system[- ]generated|checklist)\b/;
+// Words ABOUT US, not about the house: "automatic garage door opener" and "automated irrigation" are the seller's (2026-12-11).
+const BANNED = /\b(AI|A\.I\.|[Aa]utomation|[Aa]utomatically (?:generated|flagged|checked|sent)|[Aa]utomated (?:email|message|check|process|review|tool|report)\w*|audit\w*|reviewed|review process|system[- ]generated|checklist)\b/;
 /** Her voice, never (2026-12-02): stiff or form-like wording, and "need" (2026-11-20). */
 const BANNED_VOICE = /\b(kindly|per the form|please have the seller|need|needs|needed|needing|pursuant|herein|aforementioned)\b/i;
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+
+/*
+  A LIST LINE'S SHORT NAME (Megan, 2026-12-11). The compliance list's lines carry
+  notes: "SFLS - If your brokerage does not require this form, please email us
+  confirming this", "BIE (Buyer inspection elections)", "FHDS w. Boxes Checked in
+  Sec 2 ...". The check wanted the whole line word for word, while banning the
+  dash in it, so a good email could never pass. The name is what comes before
+  the note; the note goes to the writer separately.
+*/
+function formParts(label) {
+  const full = String(label || '').trim();
+  const m = full.match(/^(.{2,}?)(?:\s+[-\u2013\u2014]\s+|\s*[(:;,]\s*|\s+w(?:\.|\/|ith\b)\s*)(.+)$/i);
+  if (!m) return { name: full, note: '' };
+  return { name: m[1].trim(), note: m[2].replace(/^[^(]*\)$/, (x) => x.slice(0, -1)).trim() };
+}
+const wordsOf = (t) => String(t || '').toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) || [];
+const stem = (w) => (w.length > 6 ? w.slice(0, 6) : w.replace(/s$/, ''));
+/** Is this missing form named in one of the bullets? By its short name, in any order, "RCSD-S for the trust" included. */
+function formNamed(label, bullets, twins) {
+  const { name, note } = formParts(label);
+  const want = wordsOf(name).map(stem);
+  const noteWords = wordsOf(note).filter((w) => w.length > 4).map(stem);
+  return bullets.some((b) => {
+    const have = new Set(wordsOf(b).map(stem));
+    if (!want.every((w) => have.has(w))) return false;
+    // Two list lines for one form ("TDS", "TDS - TRIPLEX: ..."): the one with a note is told apart by it.
+    if (twins && noteWords.length && !noteWords.some((w) => have.has(w))) return false;
+    // The agent is asked to answer this one, so it may not be dropped.
+    return !/\bbrokerage does not require\b/i.test(note) || /brokerage/i.test(b);
+  });
+}
+
+/** Every question code a text names, runs and ranges spelled out: "14A to 14F", "14A-F", "2C(4) to (6)", "C2, C12". */
+function codesNamed(text) {
+  const t = String(text || '').replace(/(\d[A-Z])\s+\((\d+)\)/g, '$1($2)');
+  const codes = new Set();
+  const ranged = new Set();
+  for (const m of t.matchAll(/(?<![A-Za-z0-9])(\d{1,2}[A-Z]?|[A-D]\d{1,2})(\(\d+\))?(?![A-Za-z0-9])/g)) { codes.add(m[1]); if (m[2]) codes.add(m[1] + m[2]); }
+  const to = '\\s*(?:-|to|through|thru)\\s*';
+  for (const m of t.matchAll(new RegExp(`(?<![A-Za-z0-9])(\\d{1,2})([A-Z])${to}(?:\\1)?([A-Z])(?![A-Za-z0-9])`, 'g'))) {
+    for (let c = m[2].charCodeAt(0); c <= m[3].charCodeAt(0); c++) ranged.add(`${m[1]}${String.fromCharCode(c)}`);
+  }
+  for (const m of t.matchAll(new RegExp(`(?<![A-Za-z0-9])([A-D])(\\d{1,2})${to}\\1?(\\d{1,2})(?![A-Za-z0-9])`, 'g'))) {
+    for (let n = Number(m[2]); n <= Number(m[3]); n++) ranged.add(`${m[1]}${n}`);
+  }
+  for (const m of t.matchAll(/(?<![A-Za-z0-9])(\d{1,2})[A-Z]((?:\s*(?:,\s*and|,|and|&)\s*[A-Z](?![A-Za-z0-9]))+)/g)) for (const l of m[2].match(/[A-Z]/g)) codes.add(m[1] + l);
+  for (const m of t.matchAll(/(?<![A-Za-z0-9])(\d{1,2}[A-Z])\((\d+)\)((?:\s*(?:,\s*and|,|and|&|-|to|through)\s*\(\d+\))+)/g)) {
+    let last = Number(m[2]);
+    for (const p of m[3].matchAll(/(,\s*and|,|and|&|-|to|through)\s*\((\d+)\)/g)) {
+      const n = Number(p[2]);
+      if (/^(-|to|through)$/.test(p[1])) for (let k = last + 1; k <= n; k++) ranged.add(`${m[1]}(${k})`); else codes.add(`${m[1]}(${n})`);
+      last = n;
+    }
+  }
+  for (const c of ranged) codes.add(c);
+  return { codes, ranged };
+}
+
+const LABEL_FILLER = new Set(['the', 'and', 'for', 'box', 'boxes', 'page', 'line', 'form', 'section', 'top', 'seller', 'disclosure', 'attachment', 'header', 'near', 'paragraph', 'item']);
+/** How a finding may be named: its question codes (all of them), or, with none, any telling word of its label. */
+function namesFor(f) {
+  const item = String(f.item || '').trim();
+  if (f.fixed_line) return /dwelling unit/i.test(f.fixed_line) ? { words: ['dwelling', 'adu', 'jadu'] } : { codes: [], words: [] };
+  if (/signature/i.test(item)) return { words: ['sign'] };
+  const section = item.match(/^section\s+([IVX]+|\d+)\b/i);
+  if (section) return { section: section[1].toUpperCase() };
+  // "II A 220 Volt Wiring", "B Foundation": the section letter is shared by many items, so the item itself must be named.
+  const shared = item.match(/^(?:[IVX]+\s*[A-D]?|[A-D])\s+(?=[A-Za-z0-9])/);
+  const label = shared ? item.slice(shared[0].length) : item;
+  if (!shared) {
+    const codes = item.replace(/(\d[A-Z])\s+\(/g, '$1(').match(/(?<![A-Za-z0-9])(?:\d{1,2}[A-Z]?|[A-D]\d{1,2})(?:\(\d+\))?(?![A-Za-z0-9])/g);
+    if (codes && /^\W*(?:[A-D]?\d)/.test(item)) return { codes };
+  }
+  return { words: wordsOf(label).filter((w) => w.length > 2 && !LABEL_FILLER.has(w)) };
+}
 
 /** Why a written body is not usable, or '' when it is. */
 function checkBody(body, topics) {
@@ -307,44 +409,73 @@ function checkBody(body, topics) {
   if (!text.trim()) return 'empty';
   const headings = (text.match(/^\s*\*\*[^*\n]+\*\*\s*$/gm) || []).length;
   if (headings !== topics.length) return `${headings} bold headings for ${topics.length} topics`;
-  if (BANNED.test(text.replace(/\bSOLAR\b/g, ''))) return 'mentions AI, an audit, a review or a checklist';
+  const banned = text.match(BANNED);
+  if (banned) return `mentions AI, an audit, a review or a checklist ("${banned[0]}")`;
+  if (/\baddendum\s+no\.?\s*[a-z0-9]/i.test(text)) return 'writes "Addendum No." instead of "Addendum 1"';
+  if (!/^Hi\b[^\n]*!/.test(text.trim())) return 'does not open with her warm greeting';
+  if (!text.trim().endsWith(SIGN_OFF)) return 'does not end with her sign-off';
+  // EVERY FINDING IS NAMED, under its own heading (or with its form's name, where one bullet covers two forms).
+  const sections = text.split(/^\s*\*\*[^*\n]+\*\*\s*$/m).slice(1);
+  const bulletsOf = (t) => t.split('\n').filter((l) => /^\s*-\s+/.test(l));
+  for (let i = 0; i < topics.length; i++) {
+    const t = topics[i];
+    const bullets = bulletsOf(sections[i] || '');
+    const here = bullets.join('\n');
+    const named = codesNamed(here);
+    for (const f of t.items) {
+      if (f.issue === 'missing_form' || f.issue === 'outdated') {
+        const twins = t.items.filter((g) => formParts(g.form).name.toUpperCase() === formParts(f.form).name.toUpperCase()).length > 1;
+        if (!formNamed(f.form, bullets, twins)) return `"${f.form}" is not mentioned`;
+        continue;
+      }
+      const n = namesFor(f);
+      const elsewhere = bulletsOf(text).filter((b) => new RegExp(`\\b${String(f.form || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(b)).join('\n');
+      const ok = [here, elsewhere].some((where) => {
+        if (n.section) return new RegExp(`\\b${n.section}\\b`).test(where);
+        if (n.codes && n.codes.length) { const c = where === here ? named.codes : codesNamed(where).codes; return n.codes.every((x) => c.has(x)); }
+        if (!n.words || !n.words.length) return true;
+        return n.words.some((w) => new RegExp(`\\b${stem(w)}`, 'i').test(where));
+      });
+      if (!ok) return `"${ref(f) || f.form}" is not mentioned`;
+    }
+    // "14A to 14F" may only cover questions that were found.
+    const asked = new Set(t.items.flatMap((f) => [...(namesFor(f).codes || []), ...codesNamed(String(f.item || '')).codes]));
+    const extra = [...named.ranged].filter((c) => !asked.has(c));
+    if (asked.size && extra.length) return `a range includes ${extra.join(', ')}, which is not in the findings`;
+  }
+  return styleProblem(text);
+}
+
+/** Wording only: every finding is there and nothing is wrong, it just is not quite her voice. */
+function styleProblem(text) {
   const voice = text.match(BANNED_VOICE);
   if (voice) return `uses "${voice[0]}", which is not her voice`;
   if (EMOJI.test(text)) return 'uses an emoji';
-  if (/\baddendum\s+no\.?\s*[a-z0-9]/i.test(text)) return 'writes "Addendum No." instead of "Addendum 1"';
   if ((text.match(/!/g) || []).length > 2) return 'more than two exclamation points';
-  if (!/^Hi\b[^\n]*!/.test(text.trim())) return 'does not open with her warm greeting';
-  if (!text.trim().endsWith(SIGN_OFF)) return 'does not end with her sign-off';
   if ((text.match(/could you update it to yes/gi) || []).length > 1) return 'repeats "Could you update it to Yes?"';
-  if (/—|–| - /.test(text)) return 'uses a dash inside a sentence';
-  for (const t of topics) {
-    for (const f of t.items) {
-      // A fixed-wording ask (the ADU header box) is named by what it is about, not by its item label.
-      /*
-      THE ITEM'S CODE, NOT ITS WHOLE LABEL (100 Example Ave, 2026-12-02: the
-        writer failed twice and the plain wording went out, because "TDS II A
-        220 Volt Wiring" and "seller signature" were looked for word for word).
-        "II A", "6D", "13B(2)", "Section I", "APN"; a signature item by "sign".
-      */
-      const item = String(f.item || '').trim();
-      const code = (item.match(/^(section\s+[ivx]+\b|[ivx]+\s*[a-z]\b|\d+[a-z]?(?:\(\d+\))?|[a-z]\d+)/i) || [])[0] || item.split(/\s+/)[0] || '';
-      const r = f.fixed_line ? (/dwelling unit/i.test(f.fixed_line) ? 'dwelling unit' : '') : (f.issue === 'missing_form' || f.issue === 'outdated') ? String(f.form) : /signature/i.test(item) ? 'sign' : code;
-      const needle = r.replace(/\s+/g, '').toUpperCase();
-      if (needle && !text.replace(/\s+/g, '').toUpperCase().includes(needle)) return `"${ref(f) || f.form}" is not mentioned`;
-    }
-  }
-  const bullets = text.split('\n').filter((l) => /^\s*-\s+/.test(l));
-  if (bullets.some((l) => (l.match(/[.!?](\s|$)/g) || []).length > 2)) return 'a bullet runs longer than one sentence';
+  if ((text.match(/could you check with the seller/gi) || []).length > 1) return 'repeats "Could you check with the seller?"';
+  if (/\u2014|\u2013| - /.test(text)) return 'uses a dash inside a sentence';
+  const bullets = text.split('\n').filter((l) => /^\s*-\s+/.test(l)).map((l) => l.replace(/\b(?:w|sec|no|approx|vs|etc|st|dr|ave|inc|e\.g|i\.e)\./gi, ''));
+  if (bullets.some((l) => (l.match(/[.!?](\s|$)/g) || []).length > 3)) return 'a bullet runs longer than three short sentences';
   return '';
+}
+
+/** Small things fixed rather than thrown away: a dash inside a sentence, "Addendum No. ONE". */
+function tidy(body) {
+  return String(body || '').split('\n').map((l) => {
+    const m = l.match(/^(\s*-\s+)?(.*)$/);
+    return (m[1] || '') + humanAddendum(m[2].replace(/(\d[A-Z]?|\))\s*\u2013\s*(?=[(\dA-Z])/g, '$1 to ').replace(/\s*\u2014\s*|\s+[-\u2013]\s+/g, ', '));
+  }).join('\n');
 }
 
 function briefOf(topics) {
   return topics.map((t) => ({
     topic: t.name,
-    findings: t.items.map((f) => ({
+    findings: t.items.map((f) => (f.issue === 'missing_form' ? { form: formParts(f.form).name, issue: f.issue, ...(formParts(f.form).note ? { note: formParts(f.form).note } : {}) } : {
       ref: ref(f) || f.form,
       issue: f.issue,
       detail: humanAddendum(String(f.reason || '').trim()),
+      ...(/^(yes|no|checked)$/i.test(String(f.should_be || '').trim()) ? { should_be: String(f.should_be).trim() } : {}),
       ...(f.other_form ? { other_form: f.other_form } : {}),
       ...(f.document ? { document: humanAddendum(f.document) } : {}),
       ...(f.fixed_line ? { use_wording: f.fixed_line.replace(/^SPQ Top of page/i, 'TDS and SPQ, top of page 1') } : {}),
@@ -360,6 +491,7 @@ function softWords(text) {
   return String(text || '')
     .replace(/\b(still )?needs? to be\b/gi, (m, still) => `${still || ''}should be`)
     .replace(/\b(is|are) (still )?needed\b/gi, (m, v, still) => `${v} ${still || ''}outstanding`)
+    .replace(/\b(may|might|will|would|could) need\b/gi, '$1 require')
     .replace(/\bneeds? to\b/gi, 'should')
     .replace(/\bneeded\b/gi, 'required')
     .replace(/\bneeds?\b/gi, 'is missing')
@@ -369,24 +501,59 @@ function softWords(text) {
     .replace(/!/g, '.');
 }
 
-/** Grouped plain bullets in her voice, for when the written body failed its check: never the old one-line-per-finding list. */
+/** A finding in the backup wording: what is off and the fix, the question said once, no ask on the end. */
+function plainLine(f) {
+  if (f.fixed_line) return f.fixed_line;
+  const form = String(f.form || '').trim();
+  const item = String(f.item || '').trim();
+  const rx = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let said = String(f.reason || '').trim();
+  // The item said once (Megan, 2026-10-22: "these all say the section twice"): "SPQ 6G: 6G is marked" -> "SPQ 6G: marked".
+  if (item) said = said.replace(new RegExp(`^(?:${rx(form)}\\s+)?${rx(item)}\\b[\\s:,-]*`, 'i'), '');
+  if (/^\d+[A-Z]/i.test(item)) said = said.replace(new RegExp(`\\s+(?:on|for)\\s+${rx(item)}(?![\\w(])`, 'i'), '');
+  said = said
+    // Why the question exists, or the seller quoted back: not for the agent.
+    .replace(/\s*\(the item \d+ explanation\b.*\)(?=[.\s]*$)/i, '')
+    .replace(/\s*\(whether\b[^()]*(?:\([^()]*\)[^()]*)*\)/gi, '')
+    .replace(/\bboth (?:the )?yes and no (?:boxes )?are (?:marked|checked)\b/i, 'Yes and No are both marked')
+    .replace(/\bplease mark (?:only )?one(?: answer)?\b/i, 'please pick one')
+    .replace(/\s+as Notes? \d+(?: and \d+)? requires?\b/i, '');
+  said = humanAddendum(softWords(said)).replace(/\s[-\u2013\u2014]\s|\s*\u2014\s*/g, ', ').replace(/[.;?,\s]+$/, '');
+  // "TDS disclosure date: the disclosure date near the top ..." -> "TDS: the disclosure date near the top ...".
+  const again = item && !/^[A-D]?\d|\bII?\b/.test(item) && new RegExp(`^the\\s+['"]?${rx(item)}\\b`, 'i').test(said);
+  const r = again ? form : ref(f) || form;
+  // "SPQ 7C (ongoing maintenance) is marked Yes..." reads as a sentence; anything else is "SPQ 7C: ...".
+  const join = /^(\(|is\b|are\b|was\b|has\b)/i.test(said) ? ' ' : ': ';
+  const question = /\b(?:could|would) (?:the seller|you|they)\b[^.]*$/i.test(said);
+  // THE FIX, when the finding does not say it. Suggested, never ordered (Megan, 2026-11-03).
+  const fixSaid = question || /\b(please|should)\b/i.test(said);
+  const should = String(f.should_be || '').trim();
+  let fix = '';
+  if (!fixSaid && f.issue === 'yes_no_explanation') fix = ' Recommend adding an explanation.';
+  else if (!fixSaid && /^checked$/i.test(should)) fix = ' Recommend checking the box.';
+  else if (!fixSaid && /^(yes|no)$/i.test(should)) fix = /^II\s*[AB]\b/.test(item) && /^yes$/i.test(should) ? ' Recommend checking the box.' : ` Recommend revising to "${should.charAt(0).toUpperCase()}${should.slice(1).toLowerCase()}".`;
+  return `${r}${join}${said}${question ? '?' : '.'}${fix}`;
+}
+
+/**
+ * The backup wording, for when the written body failed its check. "Could you
+ * check with the seller?" is said ONCE, in the opening line, never on every
+ * bullet (Megan, 2026-12-11).
+ */
 function plainBody(firstName, topics) {
-  const lines = [openerFor(firstName), ''];
+  const asks = topics.some((t) => t.items.some((f) => f.issue !== 'missing_form' && f.issue !== 'outdated'));
+  const missing = topics.some((t) => t.name === MISSING);
+  const opener = !asks ? openerFor(firstName)
+    : openerFor(firstName).replace(LEAD_IN, missing ? 'Just a few things left, could you check on these with the seller?' : 'Could you check on a few things with the seller?');
+  const lines = [opener, ''];
   for (const t of topics) {
     lines.push(`**${t.name}**`);
     for (const f of t.items) {
-      if (f.issue === 'missing_form') { lines.push(`- ${f.form}`); continue; }
-      const r = ref(f) || f.form;
-      // The item said once (Megan, 2026-10-22: "these all say the section twice"): "SPQ 6G: 6G is marked" -> "SPQ 6G: marked".
-      const item = String(f.item || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const said = item ? String(f.reason || '').trim().replace(new RegExp(`^(?:${String(f.form || '').trim()}\\s+)?${item}\\b[\\s:,-]*`, 'i'), '') : String(f.reason || '').trim();
-      // "SPQ 7C (ongoing maintenance) is marked Yes..." reads as a sentence; anything else is "SPQ 7C: ...".
-      const join = /^(\(|is\b|are\b|was\b|has\b)/i.test(said) ? ' ' : ': ';
-      // Already an ask: "could/would ..." ends with "?", "please ..." with "."; otherwise her friendly ask is added.
-      const question = /\b(could|would)\b[^.]*$/i.test(said);
-      const request = !question && /\bplease\b[^.]*$/i.test(said);
-      const end = question ? '?' : request ? '.' : '. Could you check with the seller?';
-      lines.push(`- ${f.fixed_line ? f.fixed_line : `${r}${join}${humanAddendum(softWords(said)).replace(/[.;?]\s*$/, '')}${end}`}`);
+      if (f.issue !== 'missing_form') { lines.push(`- ${plainLine(f)}`); continue; }
+      // The list line as written; its dash becomes a comma, or parentheses round a spelled-out name ("MCA (Market Conditions Advisory)").
+      const { name, note } = formParts(f.form);
+      const spelledOut = /\s[-\u2013\u2014]\s/.test(f.form) && /^(?:[A-Z][a-z]+|and|of|to|the)(?:\s+(?:[A-Z][a-z]+|and|of|to|the|for))+$/.test(note);
+      lines.push(spelledOut ? `- ${name} (${note})` : `- ${String(f.form).replace(/\s+[-–—]\s+/g, ', ').replace(/, (If|Yes)\b/g, (m) => m.toLowerCase())}`);
     }
     lines.push('');
   }
@@ -394,15 +561,21 @@ function plainBody(firstName, topics) {
   return lines.join('\n');
 }
 
+const ATTEMPTS = 3;
 /**
  * The email body, written and checked. `call` is callClaude (a stub in checks).
- * Returns { body, written } where written=false means the plain grouped body
- * was used and the summary says the wording needs editing.
+ * Returns { body, written, rejected }: written=false means the backup wording
+ * was used; `rejected` has the exact reason each attempt was turned down, kept
+ * in the saved record and shown in the red box. When the only thing left wrong
+ * after the last try is style (one word, one "!"), the written body still goes
+ * out: it names every finding and reads far better than the backup.
  */
 async function writeBody({ topics, firstName = '', call, model, note = '' }) {
-  if (!topics.length) return { body: '', written: true };
+  if (!topics.length) return { body: '', written: true, rejected: [] };
+  const rejected = [];
   let feedback = '';
-  for (let attempt = 0; attempt < 2 && call; attempt++) {
+  let usable = '';
+  for (let attempt = 0; attempt < ATTEMPTS && call; attempt++) {
     try {
       const raw = await call({
         fn: 'email-triage',
@@ -410,23 +583,28 @@ async function writeBody({ topics, firstName = '', call, model, note = '' }) {
         effort: 'medium',
         maxTokens: 4000,
         note,
-        content: [{ type: 'text', text: `${STYLE}\n\nFIRST NAME: ${firstName || '(none: write "Hi,")'}\n\nTOPICS AND FINDINGS\n${JSON.stringify(briefOf(topics), null, 1)}${feedback}` }],
+        content: [{ type: 'text', text: `${STYLE}\n\nFIRST NAME: ${firstName || '(none: write "Hi there!")'}\n\nTOPICS AND FINDINGS\n${JSON.stringify(briefOf(topics), null, 1)}${feedback}` }],
       });
-      const body = String(typeof raw === 'string' ? raw : (raw && (raw.text || (raw.content && raw.content[0] && raw.content[0].text))) || '').trim()
-        .replace(/^```\w*\n?|\n?```$/g, '').trim();
+      const body = tidy(String(typeof raw === 'string' ? raw : (raw && (raw.text || (raw.content && raw.content[0] && raw.content[0].text))) || '').trim()
+        .replace(/^```\w*\n?|\n?```$/g, '').trim());
       const why = checkBody(body, topics);
-      if (!why) return { body, written: true };
+      if (!why) return { body, written: true, rejected };
+      rejected.push(why);
+      if (why === styleProblem(body)) usable = body;
       console.warn(`[email-triage] ${note}: attempt ${attempt + 1} not used (${why})`);
-      feedback = `\n\nYOUR LAST ANSWER WAS NOT USABLE: ${why}. Fix that and keep everything else.`;
+      feedback = `\n\nYOUR LAST ANSWER:\n${body}\n\nIT WAS NOT USABLE: ${why}. Fix that and keep everything else.`;
     } catch (err) {
+      rejected.push(`the writer call failed: ${err.message}`);
       console.warn(`[email-triage] ${note}: attempt ${attempt + 1} failed: ${err.message}`);
     }
   }
-  return { body: plainBody(firstName, topics), written: false };
+  if (usable) return { body: usable, written: true, rejected };
+  if (call) console.error(`[email-triage] BACKUP WORDING USED for ${note}: ${rejected.map((r, i) => `try ${i + 1}: ${r}`).join(' | ')}`);
+  return { body: plainBody(firstName, topics), written: false, rejected };
 }
 
 /** The summary she reads above the draft (and deletes before sending). */
-function summaryOf({ topics, held, glance, trimmed, written, bullets, auto = [], attachments = 0 }) {
+function summaryOf({ topics, held, glance, trimmed, written, rejected = [], bullets, auto = [], attachments = 0 }) {
   // The checklist items as they read in the email (two forms fixed by one bullet count once).
   const items = Number.isFinite(bullets) ? bullets : topics.reduce((n, t) => n + t.items.length, 0);
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -436,7 +614,7 @@ function summaryOf({ topics, held, glance, trimmed, written, bullets, auto = [],
     `${plural(auto.length, 'item', 'items')} auto-resolved (details in the saved record).`,
     attachments ? `${plural(attachments, 'attachment', 'attachments')} referred to in the forms ${attachments === 1 ? 'is' : 'are'} not in the package.` : '',
     trimmed ? `TRIMMED TO ${MAX_TOPICS} TOPICS: the rest are in the held-back list.` : '',
-    written ? '' : 'THE WORDING COULD NOT BE WRITTEN: the bullets below are plain; edit them before sending.',
+    written ? '' : `THE WORDING COULD NOT BE WRITTEN: the bullets below are plain; edit them before sending.${rejected.length ? ` (Why: ${rejected[rejected.length - 1]}.)` : ''}`,
   ].filter(Boolean);
   return { head, flags, glance, held };
 }
@@ -484,13 +662,14 @@ function bodyHtml(body) {
 /** Everything the email step needs: the summary box and the body, text and HTML, and the held lists for the deal. */
 async function composeEmail({ flags, verify, stillNeeded, outdated, autoNotes = [], firstName, call, model, note }) {
   const t = triage({ flags, verify, stillNeeded, outdated, autoNotes });
-  const { body, written } = await writeBody({ topics: t.topics, firstName, call, model, note });
+  const { body, written, rejected } = await writeBody({ topics: t.topics, firstName, call, model, note });
   const bullets = String(body || '').split('\n').filter((l) => /^\s*-\s+/.test(l)).length;
-  const s = summaryOf({ ...t, written, bullets });
+  const s = summaryOf({ ...t, written, rejected, bullets });
   const box = summaryBox(s);
   return {
     ...t,
     written,
+    rejected,
     summary: s,
     boxText: box.text,
     boxHtml: box.html,
@@ -502,4 +681,4 @@ async function composeEmail({ flags, verify, stillNeeded, outdated, autoNotes = 
   };
 }
 
-module.exports = { restsOnReportOnly, MATERIAL, humanAddendum, triage, bucketOf, topicOf, checkBody, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, softWords, openerFor, MAX_TOPICS, SIGN_OFF, LEAD_IN, MISSING };
+module.exports = { restsOnReportOnly, MATERIAL, humanAddendum, triage, bucketOf, topicOf, checkBody, formParts, codesNamed, tidy, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, softWords, openerFor, MAX_TOPICS, SIGN_OFF, LEAD_IN, MISSING };

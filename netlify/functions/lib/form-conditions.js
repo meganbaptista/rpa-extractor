@@ -88,6 +88,8 @@ function uncheckedTdsBoxIsAnAnswer(f) {
   const own = String(f.item || '').replace(/^II\s*A\s*[,:-]?\s*/i, '').trim();
   const head = own.split(/[\s(]/)[0];
   if (!head) return false;
+  // Filed under "Pool" or "Spa", but the blank is the heater's, a box of its own (2026-12-11): same answer, unless the heater IS checked.
+  if (/^(?:pool|hot tub|spa)\b/i.test(own) && /\bpool\/spa heater\b[^.]*\bblank\b/i.test(why) && !/\bpool\/spa heater\b[^.]{0,30}\b(?:is|was)\s+(?:checked|marked)\b/i.test(why)) return true;
   const at = why.toLowerCase().indexOf(head.toLowerCase());
   if (at < 0) return false;
   const after = why.slice(at, at + 160);

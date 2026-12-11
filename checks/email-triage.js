@@ -34,8 +34,10 @@ const verify = [
 
 const t = T.triage({ flags, verify });
 const names = t.topics.map((x) => x.name);
-assert.deepStrictEqual(names.slice().sort(), ['ADU', 'Repairs', 'Solar'].sort(), `topics: ${names.join(', ')}`);
-const solar = t.topics.find((x) => x.name === 'Solar').items.map((f) => `${f.form} ${f.item}`);
+// BY FORM, in question order (Megan, 2026-12-11; Solar / Repairs / ADU headings before).
+assert.deepStrictEqual(names, ['SPQ', 'SOLAR'], `topics: ${names.join(', ')}`);
+assert.deepStrictEqual(t.topics[0].items.map((f) => f.item), ['Additional units', '5B', '13E'], 'page 1 first, then question order');
+const solar = t.topics.flatMap((x) => x.items).map((f) => `${f.form} ${f.item}`);
 for (const r of ['SPQ 5B', 'SOLAR 3B(2)', 'SOLAR 3H', 'SOLAR 5D']) assert.ok(solar.includes(r), `Solar asks ${r}`);
 // Two forms that disagree with no fix the review can name go to a person (Megan, 2026-12-03: "When two forms conflict, send it to the glance list").
 assert.ok(!solar.includes('SOLAR 5C') && t.glance.some((g) => /SOLAR 5C/.test(g.item)), 'SOLAR 5C against the SPQ addendum: a glance, not an ask');
@@ -66,24 +68,21 @@ assert.ok(T.summaryOf({ ...many, written: true }).flags.some((f) => /TRIMMED TO 
 // The writer's checks.
 const good = `Hi Alex! Thank you so much for sending these over. ${T.LEAD_IN}
 
-**ADU**
-- TDS and SPQ, top of page 1 (above section 1): could the seller check the additional dwelling units box, since the property has a permitted ADU?
+**SPQ**
+- Top of page 1 (above section 1): could the seller check the additional dwelling units box, since the property has a permitted ADU?
+- SPQ 5B is marked No, but the solar change order is in the package. Could the seller take another look?
+- SPQ 13E is marked No while 6L mentions the broken pump. Could the seller mark 13E Yes with a quick note?
 
-**Solar**
-- SPQ 8B says nothing is owed, but SOLAR 5C lists $619 a month under the PPA. Could the seller correct whichever one is off?
+**SOLAR**
 - SOLAR 3B(2): the net energy metering box was left blank. Would you mind asking the seller to mark it?
 - SOLAR 5D: the box for whether payments vary is blank. Could the seller fill that in?
 - SOLAR 3H: the system details are still blank. Could the seller add them?
-- SPQ 5B is marked No, but the solar change order is in the package. Could the seller take another look?
-
-**Backyard pump**
-- SPQ 13E is marked No while 6L mentions the broken pump. Could the seller mark 13E Yes with a quick note?
 
 ${T.SIGN_OFF}`;
 assert.strictEqual(T.checkBody(good, t.topics), '', 'a good body passes');
 assert.ok(/audit/.test(T.checkBody(good.replace('Thank you so much for sending these over.', 'The audit found these.'), t.topics)), 'never mentions an audit');
 assert.ok(/not mentioned/.test(T.checkBody(good.replace('SOLAR 5D: ', ''), t.topics)), 'every finding is named');
-assert.ok(/headings/.test(T.checkBody(good.replace('**ADU**\n', ''), t.topics)), 'one heading per topic');
+assert.ok(/headings/.test(T.checkBody(good.replace('**SOLAR**\n', ''), t.topics)), 'one heading per topic');
 assert.ok(/sign-off/.test(T.checkBody(good.replace(T.SIGN_OFF, 'Thanks!'), t.topics)), 'her sign-off');
 // Her voice (Megan, 2026-12-02): warm opener, at most two exclamation points, no emojis, none of the stiff phrases, never "need".
 assert.ok(/warm greeting/.test(T.checkBody(good.replace(/^Hi Alex! /, 'Hello Alex. '), t.topics)), 'opens warm');
@@ -99,15 +98,72 @@ assert.strictEqual(T.softWords('the system details still need to be filled in'),
 assert.ok(!/\bneed/i.test(T.plainBody('Jeremy', [{ name: T.MISSING, items: [{ form: 'NHD Statement', issue: 'missing_form' }] }, { name: 'SPQ', items: [{ form: 'SPQ', item: '7C', issue: 'yes_no_explanation', reason: '7C needs an explanation' }] }])), 'the plain body never says need');
 assert.ok(/^Hi Jeremy! Thank you so much for sending these over\./.test(T.plainBody('Jeremy', [])), 'the plain body opens warm');
 
+/*
+  SHORT FORM NAMES PASS (Megan, 2026-12-11: 12 of 15 drafts since 12-07 went out
+  in the backup wording because the list's whole line had to be in the email).
+  Each: the compliance list's line, then ways a person writes it.
+*/
+{
+  const withForms = (labels, bullets) => T.checkBody(`${T.openerFor('Sam')}\n\n**${T.MISSING}**\n${bullets.map((b) => `- ${b}`).join('\n')}\n\n${T.SIGN_OFF}`,
+    [{ name: T.MISSING, items: labels.map((form) => ({ form, item: '', issue: 'missing_form' })) }]);
+  const SHORT = [
+    ['BIE (Buyer inspection elections)', 'BIE'],
+    ['SFLS - If your brokerage does not require this form, please email us confirming this', "SFLS, or just let us know if your brokerage doesn't require it"],
+    ['FHDS w. Boxes Checked in Sec 2 and YES Checked in Sec 3', 'FHDS, with the Section 2 boxes checked and Yes in Section 3'],
+    ['FHDS - built 2010 or later, check that box in Sec 2, leave 2B + 2C blank, YES Checked in Sec 3', 'FHDS (built after 2010, so just that box in Section 2)'],
+    ['RCSD-S Trust, please verify RPA sec. 34 for entity section to be filled out', 'RCSD-S for the trust'],
+    ['RCSD-S LLC - Yes, please verify RPA sec. 34 for Entity section to be filled out', 'RCSD-S for the LLC'],
+    ['SPQ 7E: Yes, property built prior to 1978', 'SPQ, with 7E marked Yes'],
+    ['MCA - Market Conditions Advisory', 'MCA'],
+    ['VLQ - Seller Vacant Land Questionnaire', 'VLQ'],
+    ['Earthquake Booklet Receipt', 'Earthquake booklet receipt'],
+    ['NHD Statement', 'Signed NHD Statement'],
+  ];
+  for (const [label, short] of SHORT) assert.strictEqual(withForms([label], [short]), '', `"${short}" is enough for "${label}"`);
+  assert.ok(/not mentioned/.test(withForms(['NHD Statement', 'LA AVID'], ['NHD Statement'])), 'a form left out still fails');
+  assert.ok(/not mentioned/.test(withForms(['NHD Statement'], ['NHD Receipt'])), 'a different form is not it');
+  assert.ok(/not mentioned/.test(withForms([SHORT[1][0]], ['SFLS'])), 'the brokerage question may not be dropped');
+  assert.ok(/not mentioned/.test(withForms(['TDS', 'TDS - TRIPLEX: 1 TDS for each unit or ALL units'], ['TDS'])), 'two lines for one form are told apart');
+}
+// Findings: ranges, TDS II A items by name, and words about the house (2026-12-11).
+{
+  const asks = (form, items, bullets, issue = 'unanswered') => T.checkBody(`${T.openerFor('Sam')}\n\n**${form}**\n${bullets.map((b) => `- ${b}`).join('\n')}\n\n${T.SIGN_OFF}`,
+    [{ name: form, items: items.map((item) => ({ form, item, issue, reason: 'left blank' })) }]);
+  assert.strictEqual(asks('SPQ', ['14A', '14B', '14C', '14D'], ['14A to 14D are blank. Could the seller answer those?']), '', 'a range names them all');
+  assert.ok(/not in the findings/.test(asks('SPQ', ['14A', '14D'], ['14A to 14D are blank.'])), 'a range may not add a question');
+  assert.strictEqual(asks('SPQ', ['7F(1)', '8E(2)'], ['7F(1) and 8E(2): Yes and No are both marked.']), '');
+  assert.ok(/7A/.test(asks('SPQ', ['7A', '17A'], ['17A is blank.'])), '17A is not 7A');
+  assert.strictEqual(asks('TDS', ['II A Automatic Garage Door Opener', 'II A Sprinklers', 'disclosure date'], ['The date at the top of page 1 is blank.', 'The automatic garage door opener count is blank.', 'The addendum mentions automated irrigation, so the sprinklers box should be checked.']), '', '"automatic" and "automated" about the house are fine');
+  assert.ok(/Exhaust/.test(asks('TDS', ['II A 220 Volt Wiring', 'II A Exhaust Fan(s)'], ['II A: the 220 volt wiring location is blank.'])), 'one II A item does not stand for another');
+  assert.ok(/audit/.test(asks('SPQ', ['6D'], ['6D was caught by our automated review.'])), 'never about us');
+}
+// The backup wording asks once, in the opening line (Megan, 2026-12-11), and says the fix.
+{
+  const plain = T.plainBody('Sam', t.topics);
+  assert.strictEqual((plain.match(/with the seller\?/g) || []).length, 1, 'asked once');
+  assert.ok(!/could you check with the seller/i.test(plain), 'never on a bullet');
+  const both = T.plainBody('Sam', [{ name: 'SPQ', items: [{ form: 'SPQ', item: '7F(1)', issue: 'verify_mismatch', reason: 'Both Yes and No are marked on 7F(1); please mark one.' }, { form: 'SPQ', item: '7B', issue: 'answer_contradicts_package', should_be: 'Yes', reason: "an explanation is provided, so this should be marked Yes (the item 7 explanation 'A,B) See Addendum' references 7B)." }] }]);
+  assert.ok(/- SPQ 7F\(1\): Yes and No are both marked; please pick one\.\n/.test(both), both);
+  assert.ok(/- SPQ 7B: an explanation is provided, so this should be marked Yes\.\n/.test(both), both);
+}
+
 (async () => {
   const ok = await T.composeEmail({ flags, verify, firstName: 'Alex', call: async () => good, note: 'check' });
   assert.strictEqual(ok.written, true);
-  assert.ok(/3 topics and 7 checklist items in this email, \d+ items held back\./.test(ok.summary.head), ok.summary.head);
+  assert.ok(/2 topics and 6 checklist items in this email, \d+ items held back\./.test(ok.summary.head), ok.summary.head);
   assert.ok(/Needs a human glance/.test(ok.boxText) && /auto-resolved/.test(ok.boxText), 'summary lists the glance items and the auto-resolved count');
-  assert.ok(/<strong>Solar<\/strong>/.test(ok.bodyHtml) && /<li/.test(ok.bodyHtml), 'bold headings and bullets in HTML');
+  assert.ok(/<strong>SOLAR<\/strong>/.test(ok.bodyHtml) && /<li/.test(ok.bodyHtml), 'bold headings and bullets in HTML');
   const bad = await T.composeEmail({ flags, verify, firstName: 'Alex', call: async () => 'Here is the audit result.', note: 'check' });
   assert.strictEqual(bad.written, false, 'a failed writer is never used');
   assert.ok(/WORDING COULD NOT BE WRITTEN/.test(bad.boxText), 'and the summary says so');
-  assert.ok(/\*\*Solar\*\*/.test(bad.bodyText) && !/Could you update it to Yes/.test(bad.bodyText), 'the plain body is still grouped');
-  console.log('email-triage: Orchard asks 3 topics, holds the MLS and wording items, glances the checks, caps at 5, checks the wording');
+  assert.ok(/\*\*SOLAR\*\*/.test(bad.bodyText) && !/Could you update it to Yes/.test(bad.bodyText), 'the plain body is still grouped');
+  // The exact reason is kept, shown and logged (Megan, 2026-12-11).
+  assert.ok(bad.rejected.length === 3 && /bold headings/.test(bad.rejected[0]), 'every try and its reason');
+  assert.ok(/Why: 0 bold headings/.test(bad.boxText), 'the red box says why');
+  const down = await T.composeEmail({ flags, verify, firstName: 'Alex', call: async () => { throw new Error('529 overloaded'); }, note: 'check' });
+  assert.ok(!down.written && /529 overloaded/.test(down.rejected[0]), 'a failed call is a reason too');
+  // Only style left wrong after the last try: the written body is still better than the backup.
+  const styled = await T.composeEmail({ flags, verify, firstName: 'Alex', call: async () => good.replace('quick note?', 'quick note if they need to?'), note: 'check' });
+  assert.ok(styled.written && /not her voice/.test(styled.rejected[0]), 'style alone never costs her the written email');
+  console.log('email-triage: Orchard asks 2 forms, holds the MLS and wording items, glances the checks, caps at 5, checks the wording');
 })().catch((e) => { console.error('FAIL', e.message); process.exit(1); });
