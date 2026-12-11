@@ -4971,12 +4971,28 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     the agent and never as settled. A "no explanation" for the same question
     from the other read is dropped, the match is what a person checks.
   */
+  /*
+    SHORT ADDENDUM NAME in the red glance lines (Megan, 2026-12-11): a long
+    all-caps title repeated on every line is noise. Any addendum shows as
+    "Addendum", keeping its number ("Addendum 1"); the saved note keeps the
+    full title.
+  */
+  const shortDocName = (name) => {
+    const s = String(name || '').trim();
+    if (!/addend/i.test(s) || /^the addendum$/i.test(s)) return s;
+    const words = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+    const m = s.match(/\b(?:addendum|adm|no\.?|number|#)\s*#?\s*(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/i);
+    const num = m ? (words[m[1].toLowerCase()] || m[1]) : '';
+    const base = /text\s+overflow/i.test(s) ? 'Text Overflow Addendum' : 'Addendum';
+    return num ? `${base} ${num}` : base;
+  };
   const possible = allFlags.filter((f) => f && f.issue === 'explanation_possible_match');
   const seenMatch = new Set();
   for (const f of possible) {
     if (seenMatch.has(quoteKey(f))) continue;
     seenMatch.add(quoteKey(f));
-    const doc = String(f.document || '').trim() || 'The addendum';
+    const doc = shortDocName(f.document) || 'The addendum';
+    const fullDoc = String(f.document || '').trim() || 'the addendum';
     const quote = String(f.quote || '').trim().replace(/^["'\u2018\u201c]+|["'\u2019\u201d]+$/g, '');
     verify.push({
       item: [f.form, f.item].filter(Boolean).join(' ') || 'this item',
@@ -4984,7 +5000,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
       short: !quote ? `${doc} may explain it. Confirm it covers this.`
         : /:\s*$/.test(quote) ? `${doc} has a list that may cover this ("${quote.replace(/:\s*$/, '')}"). Read the items under it and confirm it covers this.`
           : `${doc} says '${quote}'${/[.!?]$/.test(quote) ? '' : '.'} Confirm it covers this.`,
-      note: `a possible match on ${doc}, NOT settled and NOT put in the email. Confirm it covers this Yes before sending; `
+      note: `a possible match on ${fullDoc}, NOT settled and NOT put in the email. Confirm it covers this Yes before sending; `
         + 'if it does not, ask the seller for an explanation.' + (quote ? ` It says: "${quote}"` : ''),
     });
   }
@@ -5006,7 +5022,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
       f.issue = 'addendum_unconfirmed';
       verify.push({
         item: [f.form, f.item].filter(Boolean).join(' ') || 'this item',
-        short: `check ${addendumName} explains it before asking (not sent)`,
+        short: `check ${shortDocName(addendumName)} explains it before asking (not sent)`,
         note: `the package has ${addendumName}, where sellers often explain their Yes answers without item numbers, so this was NOT put in the email. `
           + `Check the addendum before requesting anything. The review reported: "${String(f.reason || '').trim()}"`,
       });
