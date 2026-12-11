@@ -2374,6 +2374,32 @@ function isSellerAddendum(text) {
   return RX_ADDENDUM_ITEM_LINE.test(t);
 }
 
+/**
+ * IS THIS WHOLE FILE AN ADDENDUM THAT EXPLAINS OTHER FORMS? (Megan, 2026-12-11.)
+ * Judged by what the pages say, never by the file name: the seller's own typed
+ * addendum, a Text Overflow Addendum or an ADM. Sellers often add no item
+ * numbers, so the review has to read it beside the form it explains. A file
+ * that also holds a seller question form (a combined packet) is not one.
+ */
+const ADDENDUM_FORM_CODES = new Set(['ADM', 'TOA']);
+const EXPLANATION_SHEET_MAX_PAGES = 8;
+function isAddendumFile(pageTexts) {
+  const pages = (pageTexts || []).map((t) => String(t || ''));
+  if (!pages.length || pages.length > EXPLANATION_SHEET_MAX_PAGES) return false;
+  const explains = (t) => isSellerAddendum(t) || isOverflowAddendum(t) || ADDENDUM_FORM_CODES.has(formCodeOf(t));
+  const isQuestionForm = (t) => !explains(t) && QA_FORM_CODES.has(formCodeOf(t));
+  return pages.some(explains) && !pages.some(isQuestionForm);
+}
+
+/** The same question asked of a form identify listed: ADM, TOA, APD, or a seller's own addendum to the TDS/SPQ. */
+function isAddendumForm(f) {
+  const code = String((f && f.code) || '').trim().toUpperCase();
+  if (/^(ADM|TOA|APD)$/.test(code)) return true;
+  if (QA_FORM_CODES.has(code)) return false;
+  return /\b(?:SPQ|TDS)\b.*\bADDENDUM\b|\bADDENDUM\b.*\b(?:SPQ|TDS)\b/.test(code.replace(/[-_]/g, ' '))
+    || RX_ADDENDUM_TO_SELLER.test(String((f && f.name) || ''));
+}
+
 function selectQAPagesFromText(texts, pageCount, opts = {}) {
   if (!isTextLayerUsable(texts)) return { usable: false, pages: [], selection: '' };
   const byNum = new Map(texts.map((p) => [p.num, p.text]));
@@ -3036,7 +3062,10 @@ async function reviewAnswers(docs) {
   // "addendum" without being one. A document is a sheet when a page of it says so.
   const RX_EXPL_SHEET = /attachment\s+to\s+sellers?['\u2019]?|seller['\u2019]?s?\s+explanations?|explanations?\s+(sheet|addendum|to)|questionnaire\s+explanations|written\s+disclosures\s+dated/i;
   const docOf = (img) => String(img.name || '').replace(/\s+qa-p\d+$/, '');
-  const sheetDocs = new Set(qaImages.filter((img) => !img.scanned && RX_EXPL_SHEET.test(img.text || '')).map(docOf));
+  // Files that are addenda and nothing else: their text also goes to any DIGITAL request their pages did not fit in (2026-12-11).
+  const addendumDocs = [...new Set(qaImages.map(docOf))].filter((doc) => isAddendumFile(
+    qaImages.filter((img) => !img.scanned && docOf(img) === doc).map((img) => img.text)));
+  const sheetDocs = new Set([...addendumDocs, ...qaImages.filter((img) => !img.scanned && RX_EXPL_SHEET.test(img.text || '')).map(docOf)]);
   const sheetText = qaImages
     .filter((img) => !img.scanned && sheetDocs.has(docOf(img)) && String(img.text || '').trim())
     .map((img) => `[${img.name}]\n${String(img.text).trim()}`)
@@ -3058,6 +3087,18 @@ async function reviewAnswers(docs) {
       source: { type: 'base64', media_type: 'image/png', data: img.base64 },
     }));
     const isScanBatch = batches[i].every((img) => img.scanned);
+    if (!isScanBatch) {
+      const here = new Set(batches[i].map((img) => img.name));
+      const unseen = qaImages.filter((img) => !img.scanned && !here.has(img.name) && addendumDocs.includes(docOf(img)) && String(img.text || '').trim());
+      if (unseen.length) {
+        content.push({
+          type: 'text',
+          text: 'ADDENDUM IN THIS SAME PACKAGE (typed, not among the images above). It IS in the package: read it exactly as rules '
+            + '(b2) and (b2a) describe before raising yes_no_explanation, and list its entries in "addendum_entries".\n\n'
+            + unseen.map((img) => `[${img.name}]\n${String(img.text).trim()}`).join('\n\n').slice(0, 30000),
+        });
+      }
+    }
     if (isScanBatch && (sheetText || carriedEntries.length)) {
       content.push({
         type: 'text',
@@ -4022,6 +4063,7 @@ async function markEqBookletStatements(docs) {
       const texts = await pdfPageTexts(buf);
       if (!texts.length) continue;
       if (texts.length > QA_REVIEW_ALL_MAX_PAGES) d._texts = texts;
+      d._isAddendum = isAddendumFile(texts.map((p) => p.text));   // see isExplanationSheet
       const eq = eqStatementLayout(texts);
       if (eq.standaloneStatementPages.length) standalone = true;
       if (eq.standaloneStatementPages.length) stmtByDoc.push({ d, pages: eq.standaloneStatementPages });
@@ -4076,11 +4118,13 @@ async function markEqBookletStatements(docs) {
 // So carry these sheets into EVERY batch. They run one or two pages, and the duplicate tokens
 // cost far less than sending a seller a list of questions they already answered.
 //
-// LIMITATION: detection is by filename ("... Explanations ...", which is what sellers and their
-// agents actually title these). A sheet named something else is not detected and the old split
-// behaviour applies to it.
+// Detected by what the file SAYS (isAddendumFile, set by markEqBookletStatements, which reads every
+// document's text before batching) or by a file name with "explanation" in it. By name alone
+// (until 2026-12-11) a typed "Addendum to SPQ" was left in the other batch, and the review asked the
+// seller to explain a Yes the addendum explained. A SCANNED addendum has no text to read: only its
+// name can place it, and markUnseenAddendum below catches the rest.
 const EXPLANATION_SHEET_MAX_B64 = 4 * 1024 * 1024;
-const isExplanationSheet = (d) => /explanation/i.test(String(d.name || ''))
+const isExplanationSheet = (d) => (d._isAddendum === true || /explanation/i.test(String(d.name || '')))
   && (d.base64 || '').length <= EXPLANATION_SHEET_MAX_B64;
 
 async function identifyFormsChunked(docs) {
@@ -4139,6 +4183,29 @@ async function planBatches(docs) {
   return batches;
 }
 
+/**
+ * A REVIEW THAT NEVER SAW THE ADDENDUM CANNOT SAY NOTHING EXPLAINS A YES
+ * (Megan, 2026-12-11). Addenda are carried into every batch; when one could
+ * not be (a scan with a plain file name, a stored review from before), a TDS or
+ * SPQ "no explanation" from a batch without it is marked here, and goes to
+ * "Needs a human glance" instead of the listing agent.
+ */
+function markUnseenAddendum(perBatch) {
+  const addenda = perBatch.map((b) => (b.forms || []).filter(isAddendumForm));
+  perBatch.forEach((b, i) => {
+    if (addenda[i].length) return;
+    const elsewhere = addenda.flat();
+    if (!elsewhere.length) return;
+    // The seller's own addendum is the likelier place; an ADM or TOA is named otherwise.
+    const best = elsewhere.find((f) => !/^(ADM|TOA|APD)$/i.test(String(f.code || ''))) || elsewhere[0];
+    for (const f of b.flags || []) {
+      if (f && f.issue === 'yes_no_explanation' && /^(TDS|SPQ)$/i.test(String(f.form || '').trim())) {
+        f.addendum_unseen = String(best.name || '').replace(/\s*\([^)]*\)\s*$/, '').trim() || 'the addendum';
+      }
+    }
+  });
+}
+
 // outcomes[i] = { ok: true, r } (identifyAndReview's shape) or { ok: false, err }.
 function mergeBatchResults(batches, outcomes) {
   let allForms = [], address = '', dropped = [], responseFlags = [];
@@ -4182,6 +4249,7 @@ function mergeBatchResults(batches, outcomes) {
     if (r.dropped && r.dropped.length) dropped = dropped.concat(r.dropped);
     console.log(`[disclosure-intake] identify batch ${i + 1}/${batches.length} (${batches[i].length} doc[s]): ${r.forms.length} form(s), ${(r.responseFlags || []).length} response flag(s)`);
   }
+  markUnseenAddendum(perBatch);
   const contested = markContestedSectionFlags(perBatch);
   if (contested.length) {
     console.log(`[disclosure-intake] ${contested.length} section flag(s) contested by a second copy of `
@@ -4928,11 +4996,12 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     only says "no explanation" after finding no plausible sentence, so its
     flag is a seller question.
   */
-  if (hasAddendum) {
-    const addendumName = (currentForms.find((f) => /^(ADM|TOA|APD)$/i.test(String((f && f.code) || ''))) || {}).name || 'the addendum';
+  if (hasAddendum || allFlags.some((f) => f && f.addendum_unseen)) {
+    const packageAddendum = (currentForms.find((f) => /^(ADM|TOA|APD)$/i.test(String((f && f.code) || ''))) || {}).name || 'the addendum';
     for (const f of allFlags) {
     // TDS and SPQ only: the addenda explain those forms' answers. SOLAR 3H stays a seller question (Megan, 2026-12-02; tests/deals/231-s-orchard).
-      if (!f || f.issue !== 'yes_no_explanation' || Number(f.review_version) >= 2 || !/^(TDS|SPQ)$/i.test(String(f.form || '').trim())) continue;
+      if (!f || f.issue !== 'yes_no_explanation' || (Number(f.review_version) >= 2 && !f.addendum_unseen) || !/^(TDS|SPQ)$/i.test(String(f.form || '').trim())) continue;
+      const addendumName = f.addendum_unseen || packageAddendum;
       f.original_issue = f.issue;
       f.issue = 'addendum_unconfirmed';
       verify.push({
@@ -5432,7 +5501,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 // convention. Netlify only reads exports.handler, so this is inert in production -
 // and the vintage bands decide whether a disclosure counts at all, which is not a
 // thing to leave provable only by deploying and emailing a package at it.
-module.exports._internal = { offItsSubject, keptToItsSubject, readsAgree, itemCode, reviewFlagKey, unionReviewFlags, priorSalePages, applyTdsSectionIIIRule, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, pairNeverAsked, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
+module.exports._internal = { isAddendumFile, isAddendumForm, planBatches, markUnseenAddendum, offItsSubject, keptToItsSubject, readsAgree, itemCode, reviewFlagKey, unionReviewFlags, priorSalePages, applyTdsSectionIIIRule, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, pairNeverAsked, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
 
 // The audit, for the job pipeline (lib/intake-job.js + disclosure-intake-job-*).
 // Same functions the handler below uses, so the two paths cannot drift.
