@@ -67,7 +67,8 @@ const rules = (ms) => ms.map((m) => `${m.rule}: ${m.section}`);
 const condo = { hoa: 'Yes', c2: 'No', c3: 'No', c12: 'Yes', c12x: 'HOA', c13: 'Yes', '6g': 'Yes', '6gx': "It's a condo building.", '14b': 'Yes', '14bx': 'HOA', '14d': 'Yes', '14dx': 'HOA', '14e': 'No', '15d': 'No', '15e': 'No', '15ex': '‹C3: Please describe here:›' };
 const m415 = run(condo);
 ok('#415: shared walls asks about both C2 and 15D, nothing else', rules(m415), ['sharedWalls: TDS C2; SPQ 15D']);
-ok('#415: the ask names both forms in plain words', /Transfer Disclosure Statement and the Seller Property Questionnaire/.test(m415[0].ask), true);
+// Sellers do not know the forms (Megan, 2026-12-11): the ask says what the question is about.
+ok('#415: the ask names no form and no number, and recommends Yes', [/TDS|SPQ|Transfer Disclosure|Questionnaire|C2|15D/.test(m415[0].ask + m415[0].emailHeading), /features shared with neighbors/.test(m415[0].ask), /"Yes"/.test(m415[0].ask)], [false, true, true]);
 ok('#415: the review does not drop it (matched by section)', review.materialHasMandate([{ section: 'TDS C2' }], m415[0]), true);
 ok('a single-family home with C2 + 15D No is fine', rules(run(condo, '11545 Dona Cecilia Dr, Studio City, CA 91604').filter((x) => x.rule !== 'hoaConsistency')), []);
 ok('a condo answered Yes is fine', rules(run({ ...condo, c2: 'Yes', c2x: 'Walls', '15d': 'Yes', '15dx': 'Walls' })), []);
@@ -85,8 +86,9 @@ ok('HOA property with 14D No -> asked to be Yes', rules(run({ ...condo, c2: 'Yes
 // SHORT AND GROUPED (Megan, 2026-10-29: "this email is very wordy"): no quoted question text.
 {
   const m = run({ ...condo, c2: 'Yes', c2x: 'Walls', '15d': 'Yes', '15dx': 'Walls', '14d': 'No', '14dx': '', c12: 'No', c12x: '' }).find((x) => x.rule === 'hoaConsistency');
-  ok('HOA ask: one sentence, numbers grouped by form on bullet lines, the suggested explanation',
-    m.ask, 'Since the property is part of an HOA, I would recommend we change these to "Yes":\n\u2022 SPQ 14D\n\u2022 TDS C12\nFor the explanation you can write: "Buyer to review HOA documents in escrow."');
+  ok('HOA ask: no question numbers (the link opens to them), the count, the suggested explanation',
+    m.ask, 'Since the property is part of an HOA, I would recommend changing the 2 HOA questions answered "No" to "Yes". For the explanation you can write: "Buyer to review HOA documents in escrow."');
+  ok('HOA section still carries the codes for the TC and the link', m.section, 'SPQ 14D; TDS C12');
   ok('HOA heading carries no question numbers (they are in the bullets)', m.emailHeading, 'HOA questions');
   const named = run({ ...condo, c2: 'Yes', c2x: 'Walls', '15d': 'Yes', '15dx': 'Walls', '14d': 'No', '14dx': '', '14bx': 'Beverlywood HOA' }).find((x) => x.rule === 'hoaConsistency');
   ok('the HOA by name when the seller wrote it', /part of Beverlywood HOA, I would recommend/.test(named.ask), true);
@@ -111,6 +113,9 @@ ok('Yes/No is read strictly ("N/A" is not "No")', [R.yesNo('N/A'), R.yesNo('No')
 // Every ask goes to the seller: no em dashes (Megan's rule for her emails).
 const all = [m415, run({ c2: 'Yes', c2x: 'Fences', '15d': 'No', '15dx': 'Fences' }, 'x'), run({ ...condo, '14d': 'No' }), run({ '7a': 'Yes' }, 'x'), run({ '11a': 'No', '11ax': 'dog' }, 'x')].flat();
 ok('no em dashes in any ask', all.some((m) => /—/.test(m.ask + m.why + m.emailHeading)), false);
+ok('no form names or question numbers in any heading or ask (sellers do not know the forms)',
+  all.filter((m) => /\b(?:TDS|SPQ)\b|Transfer Disclosure|Property Questionnaire|\b[A-Z]\d{1,2}\b|\b\d{1,2}[A-Z]\b/.test(`${m.emailHeading} ${m.ask.replace(/"[^"]*"/g, '')}`)).map((m) => m.rule), []);
+ok('every heading starts with its topic (Keeva drops an unchecked item by its topic)', all.filter((m) => !m.emailHeading.startsWith(m.topic)).map((m) => m.rule), []);
 
 
 // Missing property details + 7E vs Year Built (her form's real wording, 2026-10-23).

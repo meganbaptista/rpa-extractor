@@ -29,6 +29,11 @@
 // question by POSITION in the form (the explanation field follows its
 // question), never by code alone.
 //
+// THE WORDS GO TO THE SELLER (Megan, 2026-12-11: "we have to talk to them
+// like they have NO idea what they are doing and also dont know anything about
+// real estate forms"). Headings and asks carry no form names or question
+// numbers; `section` keeps the codes for the TC and for reopening the link.
+//
 // Input: `ordered`, the form's fields in form order with their answers:
 //   [{ id, label, value }]   value '' when unanswered
 // Each rule returns a mandate for the review (see disclosure-review-background)
@@ -111,10 +116,10 @@ function sharedWalls(qs, address) {
     topic: 'Shared walls',
     section: no.join('; '),
     sectionRx: /\bC\s*2\b|15\s*D/i,
-    emailHeading: `Shared walls (${no.join(', ')})`,
+    emailHeading: 'Shared walls',
     seller_wrote: 'No',
     why: 'The property is a unit in a building that shares walls with neighboring units, so a "No" reads as incorrect and the buyer\'s side will send it back.',
-    ask: `I noticed you answered "No" to the property sharing features in common with adjoining owners, such as walls, fences and driveways${both ? ' (on both the Transfer Disclosure Statement and the Seller Property Questionnaire)' : ''}. Since the unit shares walls with the neighboring units, this would typically be a "Yes". Could we update ${both ? 'these' : 'this'} to "Yes" and note the shared walls?`,
+    ask: `Since the unit shares walls with the neighboring units, I would recommend changing the answer about features shared with neighbors (walls, fences and driveways) to "Yes". For the explanation you can write: "Shared walls with the neighboring units."`,
     keyword: /shar\w* (?:features|walls)|walls, fences/i,
   };
 }
@@ -136,14 +141,14 @@ function mirrorMismatch(qs) {
   const cap = (x) => x[0].toUpperCase() + x.slice(1);
   return {
     rule: 'mirrorMismatch',
-    topic: 'Answers that differ between the two forms',
+    topic: 'Answers that should match',
     section: hits.map((h) => `TDS ${h.a}; SPQ ${h.b}`).join('; '),
     sectionRx: new RegExp(hits.map((h) => `\\b${h.a}\\b|${h.b.replace(/(\d+)([A-Z])/, '$1\\s*$2')}`).join('|'), 'i'),
-    emailHeading: `Answers that differ between the two forms (${hits.map((h) => `TDS ${h.a}, SPQ ${h.b}`).join('; ')})`,
+    emailHeading: 'Answers that should match',
     seller_wrote: hits.map((h) => `TDS ${h.a} ${cap(h.ansA)}, SPQ ${h.b} ${cap(h.ansB)}`).join('; '),
     why: 'The Transfer Disclosure Statement and the Seller Property Questionnaire ask the same question here, and different answers are sent back by the buyer\'s side.',
-    ask: hits.map((h) => `The Transfer Disclosure Statement (${h.a}) and the Seller Property Questionnaire (${h.b}) both ask about ${h.about}, and they are answered "${cap(h.ansA)}" and "${cap(h.ansB)}". Which answer is correct, so we can make them match?`).join(' '),
-    keyword: /differ between the two forms|make them match/i,
+    ask: hits.map((h) => `Two questions ask about ${h.about}: one is answered "${cap(h.ansA)}" and the other "${cap(h.ansB)}". Which is right, so we can make them match?`).join(' '),
+    keyword: /should match|make them match/i,
   };
 }
 
@@ -184,7 +189,9 @@ function hoaConsistency(qs, fields) {
     seller_wrote: 'No',
     why: `The property is in an HOA (${signals[0]}), so these HOA questions should be "Yes"; a "No" contradicts the rest of the disclosures.`,
     // Her own wording (2026-10-29, the Beverlywood email she revised and sent).
-    ask: `Since the property is part of ${hoaName || 'an HOA'}, I would recommend we change ${no.length === 1 ? 'this' : 'these'} to "Yes":\n${codeBullets(no.map((x) => x.code))}\nFor the explanation you can write: "Buyer to review HOA documents in escrow."`,
+    // No question numbers (Megan, 2026-12-11: sellers do not know the forms);
+    // the link opens straight to these questions.
+    ask: `Since the property is part of ${hoaName || 'an HOA'}, I would recommend changing ${no.length === 1 ? 'the HOA question answered "No"' : `the ${no.length} HOA questions answered "No"`} to "Yes". For the explanation you can write: "Buyer to review HOA documents in escrow."`,
     keyword: /HOA questions|part of an HOA/i,
   };
 }
@@ -200,14 +207,14 @@ function yesNoExplanation(qs) {
   const list = missing.map((q) => locator(q.code));
   return {
     rule: 'yesNoExplanation',
-    topic: 'Yes answers without an explanation',
+    topic: 'Explanations left blank',
     section: list.join('; '),
     sectionRx: new RegExp(`(${missing.map((q) => q.code.replace(/(\d+)([A-Z])/, '$1\\s*$2')).join('|')})\\b`, 'i'),
-    emailHeading: 'A few "Yes" answers need a short explanation',
+    emailHeading: 'Explanations left blank',
     seller_wrote: 'Yes (no explanation)',
     why: 'Every "Yes" needs its own explanation; the buyer\'s side sends back a Yes with a blank explanation.',
-    ask: `${missing.length === 1 ? 'This is' : 'These are'} answered "Yes" with the explanation left blank. Could you add a few words for ${missing.length === 1 ? 'it' : 'each'}?\n${codeBullets(missing.map((q) => q.code))}`,
-    keyword: /need a short explanation|explanation was left blank/i,
+    ask: `${missing.length === 1 ? 'One answer is' : `${missing.length} answers are`} marked "Yes" with the explanation box left blank. Could you add a few words to ${missing.length === 1 ? 'it' : 'each'}?`,
+    keyword: /explanation box left blank/i,
   };
 }
 
@@ -217,15 +224,16 @@ function explainedButNo(qs) {
   const list = odd.map((q) => locator(q.code));
   return {
     rule: 'explainedButNo',
-    topic: 'Explanation written for a "No" answer',
+    topic: 'Answers that may be "Yes"',
     section: list.join('; '),
     sectionRx: new RegExp(`(${odd.map((q) => q.code.replace(/(\d+)([A-Z])/, '$1\\s*$2')).join('|')})\\b`, 'i'),
-    emailHeading: 'Answers that may need to be "Yes"',
+    emailHeading: 'Answers that may be "Yes"',
     seller_wrote: 'No (with an explanation)',
     why: 'A seller writes an explanation only when the answer is Yes, so a No with an explanation reads as a mismarked box.',
     // One bullet each, with a few words of what the seller wrote, so they know which answer is meant.
-    ask: `${odd.length === 1 ? 'This is' : 'These are'} answered "No" but ${odd.length === 1 ? 'has' : 'have'} an explanation written. Should ${odd.length === 1 ? 'it' : 'they'} be "Yes"?\n${odd.map((q) => `\u2022 ${locator(q.code)}: "${short(q.explains.map((e) => e.value).filter((v) => !isEmptyExplanation(v)).join(' '), 50)}"`).join('\n')}`,
-    keyword: /may need to be "Yes"|but wrote an explanation/i,
+    // Their own words, not the question number, so they know which one is meant.
+    ask: `${odd.length === 1 ? 'You wrote an explanation here, but the answer above it is "No". Should it be "Yes"?' : 'You wrote an explanation for these, but the answers above them are "No". Should they be "Yes"?'}\n${odd.map((q) => `\u2022 "${short(q.explains.map((e) => e.value).filter((v) => !isEmptyExplanation(v)).join(' '), 50)}"`).join('\n')}`,
+    keyword: /may be "Yes"|Should (?:it|they) be "Yes"/i,
   };
 }
 
@@ -269,7 +277,7 @@ function detailsMissing(ordered) {
     topic: 'Property details',
     section: 'TDS II A',
     sectionRx: /\bII\s*A\b|220|exhaust|fireplace|roof|water heater/i,
-    emailHeading: 'A few property details',
+    emailHeading: 'Property details',
     seller_wrote: '(blank)',
     why: 'The Transfer Disclosure Statement prints these details, and the buyer\'s side sends back blank lines.',
     ask: `A few property details were left blank: ${serial(missing)}. Could you fill ${missing.length === 1 ? 'that' : 'those'} in? If you're not sure, "Unknown" is fine.`,
@@ -291,10 +299,10 @@ function yearBuilt7E(qs, fields) {
     topic: 'Built before 1978',
     section: 'SPQ 7E',
     sectionRx: /\b7\s*E\b/i,
-    emailHeading: 'Built before 1978 (SPQ 7E)',
+    emailHeading: 'Built before 1978',
     seller_wrote: q.answer === 'yes' ? 'Yes' : 'No',
     why: `The property was built in ${year}, so the before-1978 answer reads as a mistake (it also decides whether a lead-based paint disclosure is required).`,
-    ask: `The property records show it was built in ${year}, so the question about whether the property was built before 1978 would be "${want}". Could we update it to "${want}"?`,
+    ask: `The property records show it was built in ${year}, so the question about whether it was built before 1978 would be "${want}". I would recommend changing it to "${want}".`,
     keyword: /built before 1978/i,
   };
 }

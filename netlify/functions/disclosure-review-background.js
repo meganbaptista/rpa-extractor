@@ -41,6 +41,7 @@ const { callClaude: callClaudeShared } = require('./lib/claude');
 const { isBrushClearanceExempt } = require('./lib/property-type');
 const { sellerAnswerMandates } = require('./lib/seller-answer-rules');
 const { parseRequestBody } = require('./lib/parse-body');
+const { sellerEmail } = require('./lib/seller-voice');
 
 // Opus 4.8 — materiality is liability-sensitive judgment; use the top tier
 // (same quality bar as the signature audit). Adaptive thinking is configured in
@@ -273,13 +274,13 @@ function fireBrushMandate(fields, propertyAddress) {
     return {
       topic: 'Fire hazard and brush clearance',
       section: 'SPQ 17G',
-      emailHeading: 'Fire hazard and brush clearance (SPQ 17G)',
+      emailHeading: 'Fire hazard and brush clearance',
       seller_wrote: 'No',
       // A QUESTION, not a push to Yes (Megan, 2026-10-27, same as the buyer
       // side: "in my experience orange county does not have annual brush
       // clearance"). The seller confirms; "No" can be right.
       why: 'The property is in a High Fire Hazard area, so a buyer may ask whether annual brush clearance is required.',
-      ask: 'The property is marked as a high fire hazard area, can you please confirm you are not required to complete annual brush clearance?',
+      ask: 'The property is in a high fire hazard area. Could you confirm you are not required to do annual brush clearance?',
       keyword: /brush clearance|high fire hazard/i,
       sectionRx: /17\s*g/i,
     };
@@ -327,7 +328,7 @@ function buildReviewPrompt(fields, ctx) {
 
   const mandates = Array.isArray(ctx.mandates) ? ctx.mandates.filter(Boolean) : [];
   const mandateBlock = mandates.length
-    ? `\nMANDATORY ITEMS (flagged by a deterministic consistency rule — you MUST include EACH as a "material" finding AND as its own topic in the seller email, using the provided question text closely; do NOT down-tier, reword away, or omit them):\n${mandates.map((m) => `- Topic "${m.topic}" (locator ${m.section}); the seller answered "${m.seller_wrote}". Group it in the email under a "${m.emailHeading}:" heading (that heading exactly, nothing added to it), and under it copy this text EXACTLY as written, keeping its line breaks and its "\u2022" bullet lines:\n${m.ask}\n`).join('\n')}\n`
+    ? `\nMANDATORY ITEMS (flagged by a deterministic consistency rule — you MUST include EACH as a "material" finding AND as its own topic in the seller email, using the provided question text closely; do NOT down-tier, reword away, or omit them):\n${mandates.map((m) => `- Topic "${m.topic}" (locator ${m.section}); the seller answered "${m.seller_wrote}". Its "topic" is "${m.topic}". Put it in the email as its own item under a "${m.emailHeading}:" heading (that heading exactly, nothing added to it), and under it copy this text EXACTLY as written, keeping its line breaks and any "\u2022" bullet lines:\n${m.ask}\n`).join('\n')}\n`
     : '';
 
   return `You are an expert California real estate transaction coordinator on the LISTING side, reviewing a seller's completed disclosure answers${where} BEFORE they are finalized for signature. Forms involved are the seller-narrative disclosures (TDS, SPQ and its addendum, ESD, CSPQ, VLQ) — the parts where the seller writes explanations.
@@ -349,12 +350,13 @@ Tier EVERY finding into exactly one of:
 
 Be calibrated: most answers are fine. Only call something "material" if a careful buyer's agent would genuinely push on it. It is normal for a packet to have just one to three material items, sometimes zero.
 
-ANSWERS THAT DO NOT MATCH: when a finding is that one answer contradicts another or the seller's own explanation (an explanation describes an event, but the box for it is No), the "ask" and the email MUST say plainly which answers should change and to what, naming EACH one with its locator, as well as asking for any details. Example (14951 Camarosa): the seller explained that insurance paid for smoke remediation after the Palisades fire, but TDS C9 was No. Write: "Since insurance paid for smoke remediation after the fire, TDS C9 and SPQ 6H and 9A should be answered Yes to match. Could you update those, and share a few details (roughly when it was done, what work was performed, and whether it is fully complete)?" Never only "make sure the fire-damage question lines up": name the answers and say Yes or No. Only name answers that really should change; if one is already right, leave it out.
+ANSWERS THAT DO NOT MATCH: when a finding is that one answer contradicts another or the seller's own explanation (an explanation describes an event, but the box for it is No), the "section" names EACH answer that should change with its locator (for the team), and the "ask" and the email say plainly, in everyday words, which answers should change and to what, plus any details wanted. Example: the seller explained that insurance paid for smoke cleanup after a fire, but the fire damage and insurance claim questions are No. Write: "You mentioned insurance paid for smoke cleanup after the fire, but answered "No" where it asks about fire damage and insurance claims. I would recommend changing those to "Yes" so they match. Could you also share roughly when the work was done and whether it is fully complete?" Never only "make sure the fire-damage question lines up": say which answers, by what they ask about, and Yes or No. Only name answers that really should change; if one is already right, leave it out.
 
 Then write a SHORT, friendly clarification email to the seller that includes ONLY the material items, grouped by topic. Plain and warm, and easy to digest for a seller who may be 60+ (Megan, 2026-10-29: "this email is very wordy can we come up with something easier to digest?").
-SHAPE (Megan's own template, 2026-10-29, the Beverlywood email she revised and sent): after the greeting, this opening line EXACTLY: "Thanks for getting your disclosures together. I had just one thing I wanted to confirm with you before we send everything out, and it is an easy one." (with more than one topic: "Thanks for getting your disclosures together. I had just a few things I wanted to confirm with you before we send everything out, and they are easy ones."). Then each topic: its heading, then ONE or TWO plain sentences saying exactly what to change or add. When several questions need the same change, list their numbers grouped by form on bullet lines ("\u2022 SPQ 6G, 14A and 14F" then "\u2022 TDS C12 and C14"). NEVER quote or paraphrase a question's own wording in parentheses; the seller finds each question by its number. After the last topic, this closing line EXACTLY: "That is all I needed. Just let me know and we will get these finalized." and then "Thanks!".
+SHAPE (Megan's own template, 2026-10-29, with her 2026-12-11 change): after the greeting, this opening line EXACTLY: "Thanks for getting your disclosures together. I had just one thing I wanted to confirm with you before we send everything out, and it is an easy one." (with more than one topic: "Thanks for getting your disclosures together. I had just a few things I wanted to confirm with you before we send everything out, and they are easy ones."). Then each topic as its own item: a heading of 2 to 5 plain words and a colon, which is the finding's "topic" word for word (e.g. "Shared fence:", "Water and drainage:", never "Answers that differ between the two forms:"), then on the next line ONE or TWO plain sentences: what they wrote, where it does not line up in everyday words ("where it asks about water coming into the house"), and what you recommend ("I would recommend changing that to "Yes" so they match."). When it helps, give them the words: For the explanation you can write: "...". Do not number the items; numbers are added after. After the last topic, this closing line EXACTLY: "That is all I needed. Just let me know and we will get these finalized." and then "Thanks!".
+SELLERS DO NOT KNOW THE FORMS (Megan, 2026-12-11: "we have to talk to them like they have NO idea what they are doing and also dont know anything about real estate forms"): in the email and in every "ask", NEVER a form's name or abbreviation (TDS, SPQ, Transfer Disclosure Statement, Seller Property Questionnaire), NEVER a question number (C8, 15D, 7A), never "the forms", "both forms", "duplicate", "section" or "need". Name a question by what it asks about. The link in the email opens straight to the questions. Write to a capable adult: never explain what a disclosure or a form is.
 GREETING: open with a greeting on its own line addressed to the sellers by FIRST name only, e.g. "Hi Chase and Kelly,". Use only the first names of the people listed under SELLERS below (join two with "and", three or more with commas and a final "and"). If a seller is a trust, estate, or other entity, use its short name or just "Hi there,". NEVER address the email to an agent, a team, the brokerage, or a property address.
-SECTION REFERENCES: for each topic in the email, put its locator in parentheses right after the topic heading, e.g. "Drainage (TDS C8):", so the seller and the listing team can find the exact question. Exception: a MANDATORY ITEM keeps its given heading exactly; its question numbers are already in its bullet lines. Use the same form-from-code mapping described under LOCATOR. If a finding has no locator, omit the parentheses for that one.
+NO LOCATORS IN THE EMAIL: headings carry no parentheses and no codes. The team sees each finding's "section" separately.
 LINE BREAKS: do NOT hard-wrap text. Write each paragraph (the greeting, the intro, each topic's question, the closing) as ONE continuous line with no line breaks inside it — let the email client wrap it. Use a single newline only between a topic heading and its question, between the bullet lines of a list ("\u2022 ..."), and after the last bullet line; a blank line (two newlines) only to separate blocks. Never break a sentence across lines.
 CRITICAL STYLE RULE: do NOT use em dashes (the "—" character) anywhere in the email or your output; use periods, commas, or parentheses instead. SIGN-OFF: close the email with exactly "Thanks!" on its own line and nothing after it. Do NOT use "Warm regards", "Best", a team name, or any signature block.
 
@@ -366,11 +368,11 @@ ${qa}
 Respond with ONLY a single JSON object (no markdown fences, no prose before or after) of this shape:
 {
   "overall_status": "clarifications_recommended" | "looks_complete",
-  "material": [ { "topic": "short label", "section": "form + question locator, e.g. 'TDS C8' or 'SPQ 18E' (empty string if none)", "seller_wrote": "the seller's words", "why": "one short sentence on the risk, 15 words or fewer", "ask": "the question to the seller, in plain words a seller understands, in TWO parts: (1) name the conflict and RECOMMEND the fix (a recommendation the seller may decline, never an order: 'We'd recommend revising that answer to Yes so it matches.'), calling the forms 'the Transfer Disclosure Statement' and 'the Seller Property Questionnaire' and quoting or paraphrasing the question, e.g. 'On the Transfer Disclosure Statement you mentioned water pools on the driveway in heavy rain, but on the Seller Property Questionnaire you answered No to past or present water intrusion. We'd recommend revising that answer to Yes so it matches.'; (2) then 'Also,' and the extra detail in one sentence, e.g. 'Also, where exactly does it pool, and has water ever reached the house, garage, or ADU?'. When nothing needs changing, skip part 1. NEVER form codes or question numbers ('SPQ 10A', 'TDS C8'): the seller does not know them; the TC sees the codes separately. No legal phrasing"" } ],
+  "material": [ { "topic": "2 to 5 plain words a seller understands; it is also the item's heading in the email, word for word", "section": "form + question locator, e.g. 'TDS C8' or 'SPQ 18E' (empty string if none)", "seller_wrote": "the seller's words", "why": "one short sentence on the risk, 15 words or fewer", "ask": "the question to the seller, in plain words a seller understands, in TWO parts: (1) name the conflict and RECOMMEND the fix (a recommendation the seller may decline, never an order: 'We'd recommend revising that answer to Yes so it matches.'), naming each question by what it asks about, never by a form's name, e.g. 'You mentioned water pools on the driveway in heavy rain, but answered "No" where it asks about water coming into the house. I would recommend changing that to "Yes" so they match.'; (2) then 'Also,' and the extra detail in one sentence, e.g. 'Also, where exactly does it pool, and has water ever reached the house, garage, or ADU?'. When nothing needs changing, skip part 1. NEVER form names, form codes or question numbers ('SPQ 10A', 'TDS C8', 'the Seller Property Questionnaire'): the seller does not know them; the TC sees the codes separately. No legal phrasing" } ],
   "minor": [ { "topic": "...", "section": "locator or empty string", "note": "one sentence" } ],
   "internal": [ { "topic": "...", "section": "locator or empty string", "note": "one sentence for the team" } ],
   "email_subject": "subject line, no em dashes",
-  "email_body": "the full seller email. Greeting addressed to the sellers by first name, material items only, each topic heading followed by its (locator), no em dashes. If there are no material items, a one-line note that everything looked complete."
+  "email_body": "the full seller email. Greeting addressed to the sellers by first name, material items only, each under its plain heading, no form names or question numbers, no em dashes. If there are no material items, a one-line note that everything looked complete."
 }`;
 }
 
@@ -587,6 +589,21 @@ exports.handler = async function (event) {
         emailBody = insertBeforeSignoff(emailBody, `${m.emailHeading}:\n${m.ask}`);
       }
     }
+    // THE SELLER'S EMAIL, CHECKED BY CODE (Megan, 2026-12-11): numbered items, no
+    // form names or question numbers. A failed check gets one rewrite, then plain
+    // lines from the findings (lib/seller-voice.js). Nothing to ask: left as written.
+    let emailSource = 'review';
+    if (material.length) {
+      const fixed = new Map(mandates.map((m) => [m.topic, m]));
+      const items = material.map((x) => {
+        const m = fixed.get(x.topic);
+        return m ? { heading: m.emailHeading, ask: m.ask, fixed: true } : { heading: x.topic, ask: x.ask, seller_wrote: x.seller_wrote };
+      });
+      const checked = await sellerEmail({ body: emailBody, sellerNames, items, call: callClaudeShared, model: MODEL, address: propertyAddress });
+      emailBody = checked.body;
+      emailSource = checked.source;
+      if (checked.why) console.warn(`[disclosure-review] seller email from ${checked.source}: ${checked.why}`);
+    }
     // A detected inconsistency always means clarifications are recommended.
     const overallStatus = mandates.length ? 'clarifications_recommended' : (review.overall_status || 'reviewed');
 
@@ -606,6 +623,7 @@ exports.handler = async function (event) {
       email_subject: review.email_subject || `Quick clarifications on your disclosures${propertyAddress ? ` for ${propertyAddress}` : ''}`,
       email_body: emailBody,
       email_body_html: renderEmailHtml(emailBody),
+      email_source: emailSource,
       ps_comment: psComment,
       findings: { material, minor, internal },
     };
