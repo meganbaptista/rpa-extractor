@@ -41,7 +41,7 @@ const { callClaude: callClaudeShared } = require('./lib/claude');
 const { isBrushClearanceExempt } = require('./lib/property-type');
 const { sellerAnswerMandates } = require('./lib/seller-answer-rules');
 const { parseRequestBody } = require('./lib/parse-body');
-const { sellerEmail } = require('./lib/seller-voice');
+const { sellerEmail: writeSellerEmail } = require('./lib/seller-voice');
 
 // Opus 4.8 — materiality is liability-sensitive judgment; use the top tier
 // (same quality bar as the signature audit). Adaptive thinking is configured in
@@ -599,7 +599,7 @@ exports.handler = async function (event) {
         const m = fixed.get(x.topic);
         return m ? { heading: m.emailHeading, ask: m.ask, fixed: true } : { heading: x.topic, ask: x.ask, seller_wrote: x.seller_wrote };
       });
-      const checked = await sellerEmail({ body: emailBody, sellerNames, items, call: callClaudeShared, model: MODEL, address: propertyAddress });
+      const checked = await writeSellerEmail({ body: emailBody, sellerNames, items, call: callClaudeShared, model: MODEL, address: propertyAddress });
       emailBody = checked.body;
       emailSource = checked.source;
       if (checked.why) console.warn(`[disclosure-review] seller email from ${checked.source}: ${checked.why}`);
