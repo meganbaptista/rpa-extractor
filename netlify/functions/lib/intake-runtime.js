@@ -69,8 +69,16 @@ function blobs(name) {
 
 const jobStore = () => blobs(J.STORE_NAME);
 
-/** The write-then-read-back pause: needed only where conditions are ignored. */
-const verifyMs = () => (functionMode ? 0 : J.VERIFY_MS);
+/*
+  The write-then-read-back pause: ALWAYS, in both modes (2026-12-12). It used to
+  be 0 in function mode on the belief that conditional writes hold there, but the
+  poller's own probe (meta/conditions) says they do NOT: conditionsHeld:false in
+  function mode. With no pause, two overlapping kicks both claimed the same step,
+  and each runner kicked the next one, so a whole job ran twice (every
+  disclosure-intake / disclosure-strips call in pairs, ~$13 on 2026-12-11).
+  checks/intake-claim-guard.js keeps it that way.
+*/
+const verifyMs = () => J.VERIFY_MS;
 
 /**
  * Does a conditional write actually hold on this connection? Writes a probe key
