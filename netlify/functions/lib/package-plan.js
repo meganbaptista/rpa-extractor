@@ -192,8 +192,11 @@ function classifyFile(file) {
   // with "Residential NHD Report with Environmental Hazards & Forms".
   //...and by the vendor (2026-10-28: "..._FANHD.pdf", First
   // American, whose first page is "Residential Resale Disclosure").
-  const NHD_VENDOR = /\bnhd\b|natural hazard|fanhd|mynhd|snapnhd|disclosure\s*source|\bjcp\b|property\s*id/i;
-  const NHD_FIRST = /\bnhd\b.*report|natural hazard.*report|residential resale disclosure|property disclosure summary/i;
+  // ...and Property ID's MAX product (2026-12-11: file "<street>_PIDMAXReport_<n>.pdf",
+  // first page "RESIDENTIAL NHD"; it matched neither, so its 92 pages were
+  // planned section by section and the report went into the package in pieces).
+  const NHD_VENDOR = /\bnhd\b|natural hazard|fanhd|mynhd|snapnhd|disclosure\s*source|\bjcp\b|property\s*id|pid(?:max)?_?report/i;
+  const NHD_FIRST = /\bnhd\b.*report|natural hazard.*report|residential resale disclosure|property disclosure summary|^\s*(?:max\s+)?(?:residential|commercial)\s+nhd\b/i;
   if ((NHD_VENDOR.test(name) || NHD_FIRST.test(first)) && file.pages > 5) return { attach: 'Natural Hazard Disclosure Report', nhdReport: true };
   if (RX.booklet.test(name) && file.pages > 3) return { leave: 'state booklet (never in; the email links the booklets)' };
   return null;
@@ -304,7 +307,18 @@ function planPackage(input) {
     if (fc && fc.attach) {
       out.attachments.push({ name: fc.attach, src: { type: 'file', n: file.n } });
       account(file.n, range(file.pages), `attached separately (${fc.attach})`);
-      if (fc.nhdReport) nhdReport = file;
+      if (fc.nhdReport) {
+        /*
+          A whole-file NHD report skips the per-unit blank-statement check
+          below, so the same rule ("a blank form helps no one", 2026-12-03) is
+          applied here: when identify read the report's NHD statement /
+          signature page(s) and none carries a seller signature or name, no
+          statement page is pulled from this report into the package.
+        */
+        const spanLen = (s) => { const m = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(String(s || '')); return m ? Number(m[2] || m[1]) - Number(m[1]) + 1 : 99; };
+        const sig = ((input.identified || {})[file.n] || []).filter((f) => /\bnhd\b|natural hazard/i.test(`${f.code || ''} ${f.name || ''}`) && /receipt|statement|signature|acknowledg/i.test(`${f.code || ''} ${f.name || ''}`) && spanLen(f.pages) <= 3);
+        nhdReport = { ...file, unsignedStatement: sig.length > 0 && sig.every((f) => !String(f.signed || '').trim() && !String(f.seller || '').trim()) };
+      }
       continue;
     }
 
@@ -628,7 +642,7 @@ function planPackage(input) {
   // NHD statement: when none came separately, pull it out of the full report.
   if (!nhdStatementPlaced && nhdReport) {
     const st = (nhdReport.forms || []).find((f) => RX.nhdStatement.test(f.name || ''));
-    if (st && blankStatementPages.has(`${nhdReport.n}:${st.pages[0]}`)) out.warnings.push('the NHD statement page in the NHD report has no seller signature: not added; the signed NHD statement is still needed');
+    if (st && (nhdReport.unsignedStatement || blankStatementPages.has(`${nhdReport.n}:${st.pages[0]}`))) out.warnings.push('the NHD statement page in the NHD report has no seller signature: not added; the signed NHD statement is still needed');
     else if (st) out.units.push({ section: SECTION.FORMS, order: 0, kind: 'NHD_STATEMENT', code: '', label: 'Natural Hazard Disclosure Statement (from the NHD report)', src: { type: 'file', n: nhdReport.n }, pages: [st.pages[0]], file: nhdReport.name, seq: out.units.length });
     else out.warnings.push('no NHD statement page found in the NHD report: add it by hand');
   }
