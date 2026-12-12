@@ -310,7 +310,9 @@ exports.handler = async function(event) {
         await fetch(auditUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ jobId: auditJobId })  // No overrides — V1
+          // extractionJobId: the audit waits on the extraction started above
+          // instead of running a second one (lib/extraction-reuse.js, 2026-12-12).
+          body: JSON.stringify({ jobId: auditJobId, extractionJobId: jobId })  // No overrides — V1
         });
 
         console.log('submit: fanned out audit for extraction jobId=' + jobId + ', auditJobId=' + auditJobId);

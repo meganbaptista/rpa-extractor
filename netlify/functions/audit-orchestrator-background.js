@@ -7,7 +7,8 @@
 // execution ceiling (vs the ~26s proxy limit on synchronous functions). This
 // is where the long work lives.
 //
-// Invoked fire-and-forget by audit-submit.js with { jobId, overrides }.
+// Invoked fire-and-forget by audit-submit.js with { jobId, overrides }, and by
+// submit.js with { jobId, extractionJobId } (reuse that extraction, 2026-12-12).
 // The PDF is already in the shared extraction-payloads store under jobId.
 //
 // The chain:
@@ -30,6 +31,7 @@
 
 const { getStore } = require('@netlify/blobs');
 const { parseRequestBody } = require('./lib/parse-body');
+const { obtainExtraction } = require('./lib/extraction-reuse');
 console.log('[audit-orchestrator] @netlify/blobs loaded');
 // ============================================================================
 // INLINED HANDOFF MAPPER (permanent boundary logic)
@@ -276,7 +278,7 @@ function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 // ============================================================================
 async function readExtractionResult(jobsStore, jobId) {
   const rec = await jobsStore.get(jobId, { type: 'json' });
-  if (!rec) return { ready: false };
+  if (!rec) return { ready: false, missing: true };
   if (rec.status === 'failed' || rec.status === 'error') {
     return { ready: true, failed: true, error: rec.error || 'extraction failed' };
   }
@@ -391,41 +393,43 @@ exports.handler = async function (event) {
       console.error(`[audit-orchestrator] jobId=${jobId} Call B fan-out failed (non-fatal):`, e.message);
     }
 
-    // ----- Step 1: invoke extraction (existing extract-background) ----------
+    // ----- Step 1+2: the extraction (reused, or our own) --------------------
+    // From submit.js, extractionJobId names the extraction the review page
+    // already started on this same PDF: wait on that one instead of paying for a
+    // second (2026-12-12). If it fails, times out or has no record, run our own
+    // as before. audit-submit.js sends no extractionJobId and always runs its own.
+    // See lib/extraction-reuse.js.
     await writeStage('extraction');
-    console.log(`[audit-orchestrator] jobId=${jobId} invoking extraction`);
-
     const extractUrl = proto + '://' + host + '/.netlify/functions/extract-background';
-
-    try {
-      await fetch(extractUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ jobId }),
-      });
-    } catch (e) {
-      throw new Error('Failed to invoke extraction: ' + e.message);
-    }
-
-    // ----- Step 2: poll extraction-jobs for the result ---------------------
-    let extraction = null;
-    const MAX_WAIT_MS = 240000; // 4 min — comfortably inside the 15-min ceiling
-    const POLL_MS = 3000;
-    const started = Date.now();
-
-    while (Date.now() - started < MAX_WAIT_MS) {
-      await sleep(POLL_MS);
-      const r = await readExtractionResult(jobsStore, jobId);
-      if (r.ready) {
-        if (r.failed) throw new Error('Extraction failed: ' + r.error);
-        extraction = r.fields;
-        break;
+    const got = await obtainExtraction({
+      jobsStore,
+      jobId,
+      extractionJobId: body.extractionJobId || null,
+      read: readExtractionResult,
+      sleep,
+      startOwn: async () => {
+        console.log(`[audit-orchestrator] jobId=${jobId} invoking extraction`);
+        try {
+          await fetch(extractUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ jobId }),
+          });
+        } catch (e) {
+          throw new Error('Failed to invoke extraction: ' + e.message);
+        }
+      },
+      log: (m) => console.log(`[audit-orchestrator] jobId=${jobId} ${m}`),
+    });
+    const extraction = got.fields;
+    if (got.source === 'reused') {
+      // Our own extract-background never ran, so nothing deleted this job's
+      // shared payload copy (the audit reads its own copy in audit-payloads).
+      try { await extractionPayloadStore.delete(jobId); } catch (e) {
+        console.warn(`[audit-orchestrator] jobId=${jobId} payload cleanup failed (non-fatal): ${e.message}`);
       }
     }
-    if (!extraction) {
-      throw new Error('Extraction did not complete within 4 minutes');
-    }
-    console.log(`[audit-orchestrator] jobId=${jobId} extraction complete`);
+    console.log(`[audit-orchestrator] jobId=${jobId} extraction complete (${got.source}${got.reason ? ': ' + got.reason : ''})`);
 
     // ----- Step 3: PERMANENT BOUNDARY — handoff mapper ---------------------
     await writeStage('mapper');
