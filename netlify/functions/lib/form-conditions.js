@@ -182,13 +182,17 @@ const PAIRS_NEVER_ASKED = [
   { a: ['SPQ', '8A'], b: ['TDS', 'II B'], said: 'a bit too nit picky (2026-10-12)' },
   // Different questions: C1 is a hazard on the property now, 10B any mold past or present (a remediated past mold issue makes 10B Yes and C1 No).
   { a: ['TDS', 'C1'], b: ['SPQ', '10B'], said: 'I dont agree (2026-10-22)' },
+  // Different questions: 6J asks whether NON-COMPLIANT fixtures exist; a TDS II A box left unchecked (Water-Conserving
+  // Plumbing Fixtures) says nothing about compliance. Never asked, never on the glance list. bWhole: any II A box.
+  { a: ['SPQ', '6J'], b: ['TDS', 'II A'], bWhole: true, said: 'dont ask and dont put it in needs attention (2026-12-11)' },
 ];
 function pairNeverAsked(f) {
   if (!f) return false;
   const own = { form: String(f.form || '').trim().toUpperCase(), code: canonItem(f.form, f.item) };
   const cited = citedItems(`${f.other_form || ''} ${f.source || ''} ${f.reason || ''}`);
-  const is = (x, [form, item]) => x.form === form && x.code === canonItem(form, item);
-  return PAIRS_NEVER_ASKED.some((p) => (is(own, p.a) && cited.some((c) => is(c, p.b))) || (is(own, p.b) && cited.some((c) => is(c, p.a))));
+  // whole: the pair names a whole TDS section (II A), so any box in it ("II A Water-Conserving Plumbing Fixtures") matches.
+  const is = (x, [form, item], whole) => x.form === form && (x.code === canonItem(form, item) || (whole && x.code.startsWith(canonItem(form, item))));
+  return PAIRS_NEVER_ASKED.some((p) => (is(own, p.a, p.aWhole) && cited.some((c) => is(c, p.b, p.bWhole))) || (is(own, p.b, p.bWhole) && cited.some((c) => is(c, p.a, p.aWhole))));
 }
 
 module.exports = { PAIRS_NEVER_ASKED, pairNeverAsked, citedItems, ITEM_SUBJECTS, offItsSubject, keptToItsSubject, fhdsSection2BeyondAMark, FOLLOW_UP_ONLY_IF_YES, followUpNotOwed, subMarkedNo, EVERY_BUYER_GETS, restsOnlyOnEveryBuyerForm, uncheckedTdsBoxIsAnAnswer };
