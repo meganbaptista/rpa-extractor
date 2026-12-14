@@ -145,6 +145,12 @@ const lorem = (seed, n = 60) => Array.from({ length: n }, (_, i) => `word${seed}
   ok('brokerage forms signed with the offer are not added again', d2.dropIns.ourBrokerage.length, 0);
   ok('a filled AVID in the deal folder is added', d2.dropIns.ourAvid && d2.dropIns.ourAvid.id, 'av');
   ok('the NEED S file is not a seller report', d2.reports.some((r) => /NEED S/.test(r.name)), false);
+  // A firm name with an apostrophe (2026-12-14): "Sotheby's" finds "SOTHEBY'S DISCLOSURES.pdf", straight or curly.
+  for (const name of ["SOTHEBY'S DISCLOSURES.pdf", 'SOTHEBY\u2019S DISC.pdf', 'SOTHEBYS DISCLOSURES.pdf']) {
+    const dS = D.planDropIns({ dealFiles: [{ id: 'sd', name, pages: 4 }], deliveredCodes: [], wantedCodes: null, buyerBrokerage: "Sotheby's International Realty Inc" });
+    ok(`our firm file found with an apostrophe in the name: ${name}`, (dS.dropIns.ourBrokerage[0] || {}).src && dS.dropIns.ourBrokerage[0].src.id, 'sd');
+  }
+  ok('the firm word still needs "disc" in the name', D.planDropIns({ dealFiles: [{ id: 'x', name: "SOTHEBY'S MEMO.pdf", pages: 1 }], deliveredCodes: [], wantedCodes: null, buyerBrokerage: "Sotheby's" }).dropIns.ourBrokerage.length, 0);
   // 8855 St. Ives Drive (2026-11-05): a "(NEED S)" CONTRACT waiting on the seller is not our forms signed with the offer.
   const contractOnly = [{ id: 'c', name: 'CONTRACT (NEED S).pdf', pages: 3, texts: [{ num: 1, text: 'CALIFORNIA RESIDENTIAL PURCHASE AGREEMENT. Buyer Brokerage Firm Compass. California Association of REALTORS' }] }];
   const dSt = D.planDropIns({ dealFiles: dealFiles.concat(contractOnly), template, deliveredCodes: [], wantedCodes: null, buyerBrokerage: 'Side' });

@@ -35,6 +35,14 @@
 //   buyerBrokerage: 'Compass'
 // Output: { dropIns, reports, warnings, notes }
 
+/*
+  A FIRM NAME MATCHES WITH OR WITHOUT ITS APOSTROPHE (Megan, 2026-12-14): the
+  firm word is taken letters-only ("Sotheby's" -> "Sothebys"), so the file
+  name or page it is looked for in drops its apostrophes too. Before this,
+  "SOTHEBY'S DISCLOSURES.pdf" never matched and a Sotheby's buyer package went
+  without our brokerage's forms.
+*/
+const unApos = (v) => String(v || '').replace(/['\u2018\u2019`]/g, '');
 const OUR_OUTPUT = /^(disclosures - |audit disclosures|seller report - |buyer report - |fx - |fx\b|rfr\b|receipt for reports|natural hazard disclosure report - |preliminary title report - )/i;
 const REPORT = /termite|wood destroying|pest|inspection|permit|roof|sewer|chimney|mold|home warranty|restoration|mitigation|survey|report/i;
 const NOT_A_SELLER_REPORT = /prelim|title|natural hazard|\bnhd\b|escrow|\bemd\b|comm\b|commission|page 17|mls|property profile|realist|matrix|tax|trust|grant deed|vesting|buyer/i;
@@ -112,7 +120,7 @@ function planDropIns({ dealFiles = [], template = null, deliveredCodes = [], wan
   // The firm's first real word: "The Agency" -> "Agency" (3345 Rubio's
   // "AGENCY AFFILIATE DISCLOSURE.pdf" was missed matching on "The").
   const firmWord = String(buyerBrokerage || '').replace(/^\s*the\s+/i, '').split(/\s+/)[0];
-  const firmFile = firmWord ? pdfs.find((f) => new RegExp(`^${firmWord.replace(/[^A-Za-z0-9]/g, '')}\\b.*\\b(disc|disclosures?)\\b`, 'i').test(f.name || '')) : null;
+  const firmFile = firmWord ? pdfs.find((f) => new RegExp(`^${firmWord.replace(/[^A-Za-z0-9]/g, '')}\\b.*\\b(disc|disclosures?)\\b`, 'i').test(unApos(f.name))) : null;
 
   // Template: our brokerage pages + missing standard forms.
   /*
@@ -128,7 +136,7 @@ function planDropIns({ dealFiles = [], template = null, deliveredCodes = [], wan
   const holdsOurForms = (f) => (f.texts || []).some((t) => {
     const text = String(t.text || '').toLowerCase();
     if (/california association of realtors/.test(text)) return false;
-    return (firmWord && new RegExp(`\\b${firmWord.replace(/[^A-Za-z0-9]/g, '')}\\b`, 'i').test(text)) || brokerageTitles.some((title) => title.length > 8 && text.includes(title));
+    return (firmWord && new RegExp(`\\b${firmWord.replace(/[^A-Za-z0-9]/g, '')}\\b`, 'i').test(unApos(text))) || brokerageTitles.some((title) => title.length > 8 && text.includes(title));
   });
   const signedWithOffer = pdfs.filter((f) => /\(need s\)/i.test(f.name || '') && holdsOurForms(f));
   // The firm's own file counts with or without a template.
@@ -150,8 +158,8 @@ function planDropIns({ dealFiles = [], template = null, deliveredCodes = [], wan
       } else {
         const pagesOf = new Set(brokerage.flatMap((f) => f.pages));
         const word = new RegExp(`\\b${String(buyerBrokerage).split(/\s+/)[0].replace(/[^A-Za-z0-9]/g, '')}\\b`, 'i');
-        const named = buyerBrokerage && (brokerage.some((f) => word.test(f.name || ''))
-          || (template.texts || []).some((t) => pagesOf.has(t.num) && word.test(t.text || '')));
+        const named = buyerBrokerage && (brokerage.some((f) => word.test(unApos(f.name)))
+          || (template.texts || []).some((t) => pagesOf.has(t.num) && word.test(unApos(t.text))));
         if (buyerBrokerage && !named) warnings.push(`the template's brokerage pages do not name ${buyerBrokerage}: check they are the buyer agent's brokerage before sending`);
         const pages = brokerage.flatMap((f) => f.pages).sort((a, b) => a - b);
         // Each form kept with its pages, so one the listing side already sent can be left out on its own (dropDeliveredBrokerage).
@@ -217,7 +225,7 @@ function dropDeliveredBrokerage(drop, deliveredTexts, buyerBrokerage) {
   if (!firmWord || !drop || !drop.dropIns || !(drop.dropIns.ourBrokerage || []).some((b) => b.kind === 'brokerage')) return drop;
   const word = new RegExp(`\\b${firmWord}\\b`, 'i');
   // The delivered pages that are our firm's own (not C.A.R. forms).
-  const theirs = (deliveredTexts || []).map((t) => String((t && t.text) || '')).filter((text) => word.test(text) && !/california association of realtors/i.test(text)).map(squash);
+  const theirs = (deliveredTexts || []).map((t) => String((t && t.text) || '')).filter((text) => word.test(unApos(text)) && !/california association of realtors/i.test(text)).map(squash);
   if (!theirs.length) return drop;
   const notes = (drop.notes = drop.notes || []);
   const kept = [];
@@ -241,4 +249,4 @@ function dropDeliveredBrokerage(drop, deliveredTexts, buyerBrokerage) {
   return drop;
 }
 
-module.exports = { planDropIns, dropDeliveredBrokerage, range };
+module.exports = { planDropIns, dropDeliveredBrokerage, range, unApos };
