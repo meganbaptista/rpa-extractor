@@ -70,6 +70,10 @@ async function runOne(file) {
   hush();
   let payload = null;
   let err = null;
+  // WHICH COMPLIANCE LIST (2026-12-14): a test that gives keevaList and/or
+  // sheetList passes no list in, so the live choice between them is exercised.
+  const picksList = t.keevaList !== undefined || t.sheetList !== undefined;
+  let usedList = '';
   try {
     const clone = (x) => JSON.parse(JSON.stringify(x));
     const { merged } = await steps.mergeStoredBatches({
@@ -77,7 +81,7 @@ async function runOne(file) {
     });
     const received = core.mergeForms(t.priorReceived || [], merged.forms);
     await core.reconcileAndCallback(
-      t.address, received, t.auditList || 'TDS\nSPQ\nAVID', '', merged.responseFlags, merged.keyAnswers, '',
+      t.address, received, picksList ? '' : (t.auditList || 'TDS\nSPQ\nAVID'), '', merged.responseFlags, merged.keyAnswers, '',
       merged.dropped, merged.reviewIncomplete, t.senderName || '',
       {
         skipClaim: true,
@@ -87,6 +91,11 @@ async function runOne(file) {
         dealContext: t.dealContext || { yearBuilt: null, hasHoa: null, highFireHazard: null },
         formVersions: t.formVersions || [],
         deliver: async (p) => { payload = p; },
+        ...(picksList ? {
+          auditListFallback: async () => (t.keevaList === undefined || t.keevaList === null ? null : { list: t.keevaList, keevaOnly: false }),
+          fetchSheetList: async () => t.sheetList || '',
+          onAuditList: (text) => { usedList = text; },
+        } : {}),
       },
     );
   } catch (e) {
@@ -105,6 +114,9 @@ async function runOne(file) {
     for (const s of e.notInEmail || []) if (body.includes(s.toLowerCase())) fails.push(`email must NOT say "${s}"`);
     for (const s of e.glance || []) if (!glance.includes(s.toLowerCase())) fails.push(`"Needs a human glance" should list "${s}"`);
     for (const s of e.notInGlance || []) if (glance.includes(s.toLowerCase())) fails.push(`"Needs a human glance" must NOT list "${s}"`);
+    const listLines = usedList.split('\n').map((l) => l.trim().toLowerCase());
+    for (const s of e.list || []) if (!listLines.includes(s.toLowerCase())) fails.push(`the compliance list used should have the line "${s}"`);
+    for (const s of e.notInList || []) if (listLines.includes(s.toLowerCase())) fails.push(`the compliance list used must NOT have the line "${s}"`);
     for (const s of e.held || []) if (!held.includes(s.toLowerCase())) fails.push(`"Held back" should list "${s}"`);
     // Approved rules (2026-12-02): auto-resolved items are recorded, never shown; "shown" = in the email OR the glance list.
     const auto = String(payload.auto_resolved_lines || '').toLowerCase();
@@ -151,7 +163,7 @@ async function runOne(file) {
   let checksFailed = 0;
   if (!only.length) {
     realLog('');
-    for (const c of ['email-triage', 'form-conditions', 'addendum-batching', 'seller-answer-rules', 'seller-voice', 'intake-claim-guard', 'audit-reuse-extraction']) {
+    for (const c of ['email-triage', 'form-conditions', 'addendum-batching', 'seller-answer-rules', 'seller-voice', 'intake-claim-guard', 'audit-reuse-extraction', 'drive-share']) {
       const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, '..', 'checks', `${c}.js`)], { encoding: 'utf8' });
       if (r.status !== 0) checksFailed++;
       realLog(`${r.status === 0 ? 'PASS' : 'FAIL'}  check: ${c}`);

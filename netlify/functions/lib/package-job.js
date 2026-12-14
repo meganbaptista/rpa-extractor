@@ -81,11 +81,12 @@ async function buildForJob(ctx, deps = {}) {
   const side = await (deps.side || require('./deal-side').sideForDeal)(address, store);
   if (side !== 'buyer') return { skip: `not a buyer-side deal (${side || 'side unknown or dual'})` };
 
-  // The compliance list: KEEVA'S first on a Keeva-only deal (Megan, 2026-12-03:
-  // "its literally IN KEEVA"), her sheet's Doc otherwise, Keeva when the sheet has none.
+  // The compliance list: KEEVA'S on every deal it knows, Process Street deals
+  // too (Megan, 2026-12-14, the same rule as the intake's list); her sheet's
+  // Doc only when Keeva has no answer.
   let inputs = { brokerage: '', wantedCodes: null, contractItems: [] };
   const keevaInputs = await (deps.keevaInputs || require('./keeva-audit').keevaPackageInputs)(store, address).catch((err) => { ctx.log(`Keeva compliance list not read: ${err.message}`); return null; });
-  if (keevaInputs && keevaInputs.keevaOnly) inputs = keevaInputs.inputs;
+  if (keevaInputs) inputs = keevaInputs.inputs;
   else try {
     // The address as her sheet row may write it: a duplex "100 - 102 ..."
     // uses the first number; "Valencia (Santa Clarita)" may be

@@ -74,6 +74,18 @@ const tree = {
   const got2 = S.laterReplies([fwd, stef, chat, ours, labelled], fwd, 'megan@mytcconcierge.com', 'L').map((m) => m.id).join(',')
   ok('the reply with the Drive link is read; a chat reply, our own email and a reply that is its own run are not', got2, 's')
 
+  // THE DISCLOSURES CAME FIRST, THE REPORTS AS A LATER REPLY (2026-12-14): the run is on
+  // the newest email, so the earlier one with the disclosures PDF must be read too.
+  const me = 'tc@example.com'
+  const pkg = { id: 'p', internalDate: '100', headers: { from: 'Agent <agent@example.com>' }, labelIds: ['L'], attachments: [{ filename: 'Listing Disclosures.pdf' }] }
+  const ourAsk = { id: 'q', internalDate: '150', headers: { from: `TC <${me}>` }, labelIds: ['SENT'], attachments: [{ filename: 'Our Request.pdf' }] }
+  const sentNoFrom = { id: 'n', internalDate: '160', headers: { from: 'TC' }, labelIds: ['SENT'], attachments: [{ filename: 'Ours.pdf' }] }
+  const talk = { id: 't', internalDate: '170', headers: { from: 'Agent <agent@example.com>' }, labelIds: [], attachments: [], bodyText: 'sending shortly' }
+  const reports = { id: 'r', internalDate: '200', headers: { from: 'Agent <agent@example.com>' }, labelIds: [], attachments: [{ filename: 'Receipt for Reports.pdf' }] }
+  const after = { id: 'a', internalDate: '300', headers: { from: 'Agent <agent@example.com>' }, labelIds: [], attachments: [{ filename: 'Late.pdf' }] }
+  const got3 = S.earlierDeliveries([pkg, ourAsk, sentNoFrom, talk, reports, after], reports, me).map((m) => m.id).join(',')
+  ok('the earlier email with the disclosures is read; our own emails, a chat reply and a later email are not', got3, 'p')
+
   console.log(failed ? `\n${failed} check(s) FAILED` : '\nall drive-share checks pass');
   process.exit(failed ? 1 : 0);
 })();

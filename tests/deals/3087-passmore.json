@@ -1,0 +1,55 @@
+{
+ "deal": "3087 Passmore (REO, Process Street deal)",
+ "rule": "Megan 2026-12-14: an REO still asked for TDS/SPQ/Trust Advisory from the Process Street compliance Doc; Keeva's list (ESD, REO Advisory) leads on every deal Keeva knows",
+ "date": "2026-12-14",
+ "source": "job j_1a2682e35c375f41; both lists as read on 2026-12-14 (Process Street compliance Doc vs Keeva deal-side ?list=1)",
+ "address": "3087 Passmore Dr, Los Angeles, CA 90068",
+ "sheetList": "DIA\nTDS\nSPQ\nSPQ 17G: Yes, high fire brush clearance\nSFLS - 2,838 sqft sqft\nProperty Profile\nMLS CLIENT TO SIGN\nFHDS w. Boxes Checked in Sec 2 and YES Checked in Sec 3\nNHD Statement\nLA AVID\nBA AVID\nWHSD - Required for all The Beverly Hills Estates deals\nTrust Advisory\nRCSD-S Trust, please verify RPA sec. 34 for entity section to be filled out\nWCMD\nEarthquake Booklet Receipt\nMCA\nSBSA\nWFDA\nLos Angeles County Local Area Disclosures\nBrokerage Affiliate Disclosures (If any) - The Beverly Hills Estates\nReceipt for Reports (RFR)\nProperty Inspections or BIW\nTermite Inspection or BIW\nContingency Release(s)\nVP - once completed",
+ "keevaList": "DIA\nESD\nSFLS\nProperty Profile\nMLS Client to Sign\nEarthquake Booklet Receipt\nNHD Statement\nLA AVID\nBA AVID\nWCMD\nMCA\nSBSA\nWFDA\nWHSD\nREO Advisory\nBrokerage Affiliate Disclosures\nLos Angeles County Local Area Disclosures\nReceipt for Reports (RFR)\nProperty Inspections or BIW\nTermite Inspection or BIW\nContingency Release(s)\nVP - once completed",
+ "forms": [
+  {
+   "code": "RFR",
+   "name": "Receipt for Reports",
+   "revision": "12/25",
+   "signed": "12/11/2026",
+   "seller": ""
+  }
+ ],
+ "flags": [],
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [
+   "Receipt for Reports (RFR)"
+  ],
+  "still_needed": [
+   "ESD",
+   "REO Advisory"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "list": [
+   "ESD",
+   "REO Advisory",
+   "WHSD"
+  ],
+  "notInList": [
+   "TDS",
+   "SPQ",
+   "Trust Advisory",
+   "SPQ 17G: Yes, high fire brush clearance",
+   "FHDS w. Boxes Checked in Sec 2 and YES Checked in Sec 3"
+  ],
+  "email": [
+   "ESD",
+   "REO Advisory"
+  ],
+  "notInEmail": [
+   "TDS",
+   "SPQ",
+   "Trust Advisory"
+  ]
+ }
+}

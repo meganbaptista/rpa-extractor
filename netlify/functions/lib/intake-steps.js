@@ -77,6 +77,22 @@ function laterReplies(thread, msg, me, labelId) {
     && ((m.attachments || []).some(isPdfOrZip) || shareLinks(m.bodyHtml, m.bodyText).length > 0));
 }
 
+/**
+ * EARLIER EMAILS IN THE THREAD WITH FILES, from someone else (2026-12-14): the
+ * listing agent sent the disclosures PDF in one email, then the RFR, NHD and
+ * receipts as a reply an hour later. The watcher runs ONE audit per
+ * conversation, newest first, and its finish unlabels the whole thread, so the
+ * first email never got a run and the draft asked for every disclosure it
+ * held. Candidates only; load() drops any that already had a job of their own.
+ */
+function earlierDeliveries(thread, msg, me) {
+  return (thread || []).filter((m) => m.id !== msg.id
+    && Number(m.internalDate) < Number(msg.internalDate)
+    && !(m.labelIds || []).includes('SENT')
+    && !(me && String((m.headers && m.headers.from) || '').toLowerCase().includes(me))
+    && ((m.attachments || []).some(isPdfOrZip) || shareLinks(m.bodyHtml, m.bodyText).length > 0));
+}
+
 const isPdfOrZip = (a) => /\.(pdf|zip)$/i.test(a.filename || '')
   || /application\/(pdf|zip|x-zip|x-zip-compressed)/i.test(a.mimeType || '');
 
@@ -119,6 +135,17 @@ async function load(ctx) {
           if (later.length) {
             replies = [msg, ...later];
             ctx.log(`also reading ${later.length} later reply(ies) in the thread with files or a link: ${later.map((m) => (m.headers && m.headers.from) || m.id).join(', ')}`);
+          }
+          // And the EARLIER emails no run has audited (see earlierDeliveries).
+          // One that had its own job was already answered: not read again.
+          const earlier = [];
+          for (const m of earlierDeliveries(thread, msg, me)) {
+            const had = await J.readJob(store, J.jobIdFor(m.id)).catch(() => null);
+            if (!had) earlier.push(m);
+          }
+          if (earlier.length) {
+            replies = [...earlier, ...replies];
+            ctx.log(`also reading ${earlier.length} earlier email(s) in the thread that no run has audited: ${earlier.map((m) => `${(m.headers && m.headers.subject) || m.id} (${replyTime(m)})`).join(', ')}`);
           }
         }
         if (found) {
@@ -930,4 +957,4 @@ async function run(name, ctx) {
 }
 
 module.exports = {
-  isEarthquakeStatement, isHeaderAduBox, aduHeaderBox, answeredElsewhere, run, shareLinks, isPdfOrZip, laterReplies, mergeStoredBatches };
+  isEarthquakeStatement, isHeaderAduBox, aduHeaderBox, answeredElsewhere, run, shareLinks, isPdfOrZip, laterReplies, earlierDeliveries, mergeStoredBatches };

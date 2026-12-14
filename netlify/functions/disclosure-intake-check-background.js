@@ -4525,27 +4525,26 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 
   let listText = (auditList && String(auditList).trim()) || '';
   /*
-    WHICH LIST LEADS (Megan, 2026-12-02: "keeva has a full compliance list" /
-    "keep in mind we are still running deals through process street"). A
-    Keeva-only deal (kl_) uses Keeva's compliance list: its open disclosure
-    rows, the Complete and N/A ones left out. A Process Street deal keeps the
-    audit-list sheet it has always used; Keeva's list only when the sheet has
-    no row for it.
+    WHICH LIST LEADS: KEEVA, ON EVERY DEAL IT KNOWS (Megan, 2026-12-14,
+    replacing her 2026-12-02 rule that kept the audit-list sheet for Process
+    Street deals). A sale type corrected in Keeva after escrow opened (a trust
+    sale that turned out to be an REO) left the Process Street compliance Doc
+    asking for the TDS, SPQ and Trust Advisory while Keeva's list asked for the
+    ESD and REO Advisory. Keeva's open disclosure rows lead (Complete and N/A
+    left out); the sheet / Process Street Doc only when Keeva has no answer.
   */
   let keeva;
   if (!listText && typeof opts.auditListFallback === 'function') {
     keeva = await opts.auditListFallback(address).catch((err) => { console.warn(`[disclosure-intake] Keeva checklist unavailable for ${address}: ${err.message}`); return null; });
   }
   const keevaText = (k) => (k.list ? k.list : 'Nothing outstanding: every disclosure row is already Complete or N/A in Keeva.');
-  if (!listText && keeva && keeva.keevaOnly) {
-    listText = keevaText(keeva);
-    console.log(`[disclosure-intake] ${address}: Keeva-only deal, using Keeva's compliance list (${keeva.list ? keeva.list.split('\n').length : 0} open disclosure items)`);
-  }
-  if (!listText) listText = await fetchAuditListByAddress(address);
   if (!listText && keeva) {
     listText = keevaText(keeva);
-    console.log(`[disclosure-intake] ${address}: no sheet row, using Keeva's compliance list (${keeva.list ? keeva.list.split('\n').length : 0} open disclosure items)`);
+    console.log(`[disclosure-intake] ${address}: using Keeva's compliance list (${keeva.keevaOnly ? 'Keeva-only deal' : 'Process Street deal'}, ${keeva.list ? keeva.list.split('\n').length : 0} open disclosure items)`);
   }
+  // opts.fetchSheetList and opts.onAuditList: tests/run.js only (which list was used).
+  if (!listText) listText = await (opts.fetchSheetList || fetchAuditListByAddress)(address);
+  if (listText && typeof opts.onAuditList === 'function') opts.onAuditList(listText);
   if (!listText) throw new Error(`No audit list for "${address}" — pass auditList in the body, or add a matching row to the AUDIT_LIST_CSV_URL sheet.`);
   // Tests (tests/run.js) pass the stored reconcile answer instead of asking the model again.
   const result = opts.reconciled ? JSON.parse(JSON.stringify(opts.reconciled)) : await reconcile(listText, currentForms);
