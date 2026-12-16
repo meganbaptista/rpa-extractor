@@ -1,0 +1,277 @@
+{
+ "deal": "332 E Prospect Ct (Chula Vista)",
+ "rule": "Megan 2026-12-16: when a TDS and an SPQ question go together, name the other one ('The matching question SPQ 16A mentions ...')",
+ "date": "2026-12-16",
+ "source": "stored job j_1a27fc8fbbcb5982",
+ "address": "332 E Prospect Ct, Chula Vista, CA 91911",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "San Diego Mold Advisory"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "Disclosures - need B.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "332 E Prospect Ct, Chula Vista, CA 91911",
+    "forms": [
+     {
+      "code": "DIA",
+      "name": "Disclosure Information Advisory (For Sellers)",
+      "revision": "12/25",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "1-3"
+     },
+     {
+      "code": "AFBA",
+      "name": "Affiliated Business Arrangement Disclosure Statement (Side, Inc.)",
+      "revision": "",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "4-4"
+     },
+     {
+      "code": "AS",
+      "name": "Seller's Affidavit of Nonforeign Status (FIRPTA) and California Withholding",
+      "revision": "6/25",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "5-6"
+     },
+     {
+      "code": "AS",
+      "name": "Seller's Affidavit of Nonforeign Status (FIRPTA) and California Withholding",
+      "revision": "6/25",
+      "signed": "12/16/2026",
+      "seller": "Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "7-8"
+     },
+     {
+      "code": "AVID",
+      "name": "Agent Visual Inspection Disclosure",
+      "revision": "6/24",
+      "signed": "",
+      "seller": "",
+      "document": "Disclosures - need B.pdf",
+      "pages": "9-11"
+     },
+     {
+      "code": "EQ/EH Receipt",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Homeowner's Guide to Environmental Hazards and Earthquake Safety, Lead and HERS booklets)",
+      "revision": "9/10",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "12-12"
+     },
+     {
+      "code": "LAD",
+      "name": "Local Area Disclosures for San Diego County (Signature Page)",
+      "revision": "",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "13-13"
+     },
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum",
+      "revision": "6/26",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes, Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "14-15"
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "16-17"
+     },
+     {
+      "code": "NHD Receipt",
+      "name": "NHD Receipt (MyNHD Natural Hazard Disclosure Statement Signature/Acknowledgment Page)",
+      "revision": "",
+      "signed": "12/16/2026",
+      "seller": "",
+      "document": "Disclosures - need B.pdf",
+      "pages": "18-18"
+     },
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/26",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "19-33"
+     },
+     {
+      "code": "SFLS",
+      "name": "Square Footage and Lot Size Advisory and Disclosure",
+      "revision": "12/24",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "34-34"
+     },
+     {
+      "code": "SPQ",
+      "name": "Seller Property Questionnaire",
+      "revision": "6/26",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "38-42"
+     },
+     {
+      "code": "TDS",
+      "name": "Real Estate Transfer Disclosure Statement",
+      "revision": "6/24",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "43-45"
+     },
+     {
+      "code": "TOA",
+      "name": "Text Overflow Addendum No. 1",
+      "revision": "6/23",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes, Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "46-46"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "47-47"
+     },
+     {
+      "code": "WFDA",
+      "name": "Wildfire Disaster Advisory",
+      "revision": "12/25",
+      "signed": "",
+      "seller": "",
+      "document": "Disclosures - need B.pdf",
+      "pages": "48-49"
+     },
+     {
+      "code": "ESA",
+      "name": "Advisory Regarding Completing Documents Electronically",
+      "revision": "11/18",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "50-50"
+     },
+     {
+      "code": "NOTICES",
+      "name": "Notices (Side, Inc. Fictitious Business Names / Concierge Program)",
+      "revision": "3/22",
+      "signed": "12/16/2026",
+      "seller": "Robert A. Hughes; Marjorie A. Hughes",
+      "document": "Disclosures - need B.pdf",
+      "pages": "51-51"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [
+     {
+      "form": "TDS",
+      "item": "C11",
+      "issue": "answer_contradicts_package",
+      "discrepancy_type": "inconsistent",
+      "marked": "No",
+      "should_be": "Yes",
+      "reason": "the seller marked SPQ 16A Yes and explained there is a school playground right behind the property",
+      "other_form": "SPQ",
+      "document": "",
+      "source": "",
+      "addendum_item": "",
+      "quote": "",
+      "review_version": 2,
+      "pass_count": 2,
+      "pass_total": 2
+     }
+    ],
+    "keyAnswers": {
+     "spq_7e": "yes",
+     "hoa_any_no": "yes",
+     "fire_clearance": "no",
+     "fire_clearance_item": "17G",
+     "fhds": "na",
+     "tds_section_iii": "notes",
+     "fhds_boxes": null
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "Disclosures - need B.pdf: text-driven 13/51pp [14,15,34,38,39,40,41,42,43,44,45,46,47] +scan-classified 0/1 scanned pp [none] +mapped Q&A forms [35,36,37]"
+    ],
+    "reviewedPages": {
+     "Disclosures - need B.pdf": [
+      14,
+      15,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+     ]
+    }
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "TDS C11: the seller marked the matching question SPQ 16A Yes"
+  ],
+  "notInEmail": [],
+  "glance": []
+ }
+}

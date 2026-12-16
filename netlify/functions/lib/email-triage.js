@@ -305,6 +305,9 @@ Hi Jeremy! Thank you so much for sending these over. ${LEAD_IN}
 - LA AVID
 - Earthquake Booklet receipt
 
+**TDS**
+- C12: The matching question SPQ 14A mentions the monthly HOA dues. Should this be Yes so the two forms match?
+
 **SPQ**
 - 7C: marked Yes for ongoing maintenance, but the addendum doesn't say what the service is. Could the seller let us know what it covers?
 - 7D: painting in the last 12 months is marked Yes with no details. Would you mind asking the seller what was painted and when?
@@ -337,6 +340,8 @@ RULES
 - Never mention AI, automation, an audit, a review, a system or a checklist.
 - A finding with "should_be" is asking for that answer: suggest it ("Should this be Yes?", "recommend revising to
   "Yes""), never order it, and vary how.
+- A finding with "matching_question" names that question in these words, "The matching question SPQ 14A mentions
+  ..." (with the question it gives), never just "the SPQ mentions ...".
 - A finding with "use_wording" is written with that meaning, in one short bullet.`;
 
 // Words ABOUT US, not about the house: "automatic garage door opener" and "automated irrigation" are the seller's (2026-12-11).
@@ -402,6 +407,38 @@ function codesNamed(text) {
   return { codes, ranged };
 }
 
+/*
+  THE MATCHING QUESTION BY NAME (Megan, 2026-12-16). When a TDS question and an
+  SPQ question that go together disagree, the ask names the other form's
+  question, "The matching question SPQ 16A mentions ...", never just "the SPQ
+  mentions ...", so the agent can turn straight to it. Only question against
+  question, with the other one's number in the review's own finding: a TDS
+  Section II A box or Section II B is not a question with a twin.
+*/
+const QUESTION = { TDS: 'C\\s*\\.?\\s*\\d{1,2}', SPQ: '\\d{1,2}\\s*[A-Z](?:\\s*\\(\\s*\\d+\\s*\\))?' };
+const citedRx = (form) => new RegExp(`\\b${form}\\s*(?:section\\s+)?(?:II\\s*)?(?:(?:item|question)\\s+)?(${QUESTION[form]})(?![A-Za-z0-9])`, 'i');
+/** The other form's question this finding disagrees with ("SPQ 16A"), or ''. */
+function matchingQuestion(f) {
+  if (!f || f.fixed_line || f.issue !== 'answer_contradicts_package' || !/^(yes|no)$/i.test(String(f.should_be || '').trim())) return '';
+  const form = String(f.form || '').trim().toUpperCase();
+  const other = { TDS: 'SPQ', SPQ: 'TDS' }[form];
+  if (!other || !new RegExp(`\\b${other}\\b`, 'i').test(String(f.other_form || ''))) return '';
+  if (!new RegExp(`^(?:II\\s*)?${QUESTION[form]}$`, 'i').test(String(f.item || '').trim())) return '';
+  const m = citedRx(other).exec(String(f.other_form || '')) || citedRx(other).exec(String(f.reason || ''));
+  return m ? `${other} ${m[1].replace(/[\s.]+/g, '').toUpperCase()}` : '';
+}
+/** Wording only: a matching question the email does not call by name. */
+function matchingProblem(text, topics) {
+  const said = String(text || '').replace(/\s+/g, ' ').toUpperCase();
+  for (const t of topics) {
+    for (const f of t.items) {
+      const q = matchingQuestion(f);
+      if (q && !said.includes(`MATCHING QUESTION ${q}`)) return `${ref(f)} does not say "the matching question ${q}"`;
+    }
+  }
+  return '';
+}
+
 const LABEL_FILLER = new Set(['the', 'and', 'for', 'box', 'boxes', 'page', 'line', 'form', 'section', 'top', 'seller', 'disclosure', 'attachment', 'header', 'near', 'paragraph', 'item']);
 /** How a finding may be named: its question codes (all of them), or, with none, any telling word of its label. */
 function namesFor(f) {
@@ -460,7 +497,7 @@ function checkBody(body, topics) {
     const extra = [...named.ranged].filter((c) => !asked.has(c));
     if (asked.size && extra.length) return `a range includes ${extra.join(', ')}, which is not in the findings`;
   }
-  return styleProblem(text);
+  return wordingProblem(text, topics);
 }
 
 /** Wording only: every finding is there and nothing is wrong, it just is not quite her voice. */
@@ -476,6 +513,9 @@ function styleProblem(text) {
   if (bullets.some((l) => (l.match(/[.!?](\s|$)/g) || []).length > 3)) return 'a bullet runs longer than three short sentences';
   return '';
 }
+
+/** Style and the matching question's name: worth another try, never worth the backup wording. */
+const wordingProblem = (text, topics) => styleProblem(text) || matchingProblem(text, topics);
 
 /** Small things fixed rather than thrown away: a dash inside a sentence, "Addendum No. ONE". */
 function tidy(body) {
@@ -494,6 +534,7 @@ function briefOf(topics) {
       detail: isBlankSectionIII(f) ? SECTION_III_LINE : humanAddendum(String(f.reason || '').trim()),
       ...(/^(yes|no|checked)$/i.test(String(f.should_be || '').trim()) ? { should_be: String(f.should_be).trim() } : {}),
       ...(f.other_form ? { other_form: f.other_form } : {}),
+      ...(matchingQuestion(f) ? { matching_question: matchingQuestion(f) } : {}),
       ...(f.document ? { document: humanAddendum(f.document) } : {}),
       ...(f.fixed_line ? { use_wording: f.fixed_line.replace(/^SPQ Top of page/i, 'TDS and SPQ, top of page 1') } : {}),
     })),
@@ -537,6 +578,9 @@ function plainLine(f) {
     .replace(/\bplease mark (?:only )?one(?: answer)?\b/i, 'please pick one')
     .replace(/\s+as Notes? \d+(?: and \d+)? requires?\b/i, '');
   said = humanAddendum(softWords(said)).replace(/\s[-\u2013\u2014]\s|\s*\u2014\s*/g, ', ').replace(/[.;?,\s]+$/, '');
+  // "the seller marked SPQ 16A Yes" -> "the seller marked the matching question SPQ 16A Yes" (Megan, 2026-12-16).
+  const twin = matchingQuestion(f);
+  if (twin) said = said.replace(citedRx(twin.slice(0, 3)), `the matching question ${twin}`).replace(/\bthe (the matching question)/i, '$1');
   // "TDS disclosure date: the disclosure date near the top ..." -> "TDS: the disclosure date near the top ...".
   const again = item && !/^[A-D]?\d|\bII?\b/.test(item) && new RegExp(`^the\\s+['"]?${rx(item)}\\b`, 'i').test(said);
   const r = again ? form : ref(f) || form;
@@ -608,7 +652,7 @@ async function writeBody({ topics, firstName = '', call, model, note = '' }) {
       const why = checkBody(body, topics);
       if (!why) return { body, written: true, rejected };
       rejected.push(why);
-      if (why === styleProblem(body)) usable = body;
+      if (why === wordingProblem(body, topics)) usable = body;
       console.warn(`[email-triage] ${note}: attempt ${attempt + 1} not used (${why})`);
       feedback = `\n\nYOUR LAST ANSWER:\n${body}\n\nIT WAS NOT USABLE: ${why}. Fix that and keep everything else.`;
     } catch (err) {
@@ -699,4 +743,4 @@ async function composeEmail({ flags, verify, stillNeeded, outdated, autoNotes = 
   };
 }
 
-module.exports = { restsOnReportOnly, MATERIAL, humanAddendum, triage, bucketOf, topicOf, checkBody, formParts, codesNamed, tidy, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, softWords, openerFor, MAX_TOPICS, SIGN_OFF, LEAD_IN, MISSING };
+module.exports = { restsOnReportOnly, MATERIAL, humanAddendum, triage, bucketOf, topicOf, checkBody, formParts, codesNamed, matchingQuestion, tidy, writeBody, summaryOf, summaryBox, bodyHtml, composeEmail, plainBody, softWords, openerFor, MAX_TOPICS, SIGN_OFF, LEAD_IN, MISSING };

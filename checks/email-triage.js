@@ -160,7 +160,30 @@ assert.ok(/^Hi Jeremy! Thank you so much for sending these over\./.test(T.plainB
   assert.ok(/- SPQ 7B: an explanation is provided, so this should be marked Yes\.\n/.test(both), both);
 }
 
+// The matching question by name (Megan, 2026-12-16): "The matching question SPQ 16A mentions ...", never "the SPQ mentions ...".
+const twin = { form: 'TDS', item: 'C11', issue: 'answer_contradicts_package', should_be: 'Yes', other_form: 'SPQ', reason: 'the seller marked SPQ 16A Yes and explained there is a school playground right behind the property' };
+const twinBody = (line) => `${T.openerFor('Sam')}\n\n**TDS**\n- ${line}\n\n${T.SIGN_OFF}`;
+const vague = twinBody('C11: the SPQ mentions the school playground right behind the property. Should this be Yes so the two forms match?');
+const named = twinBody('C11: The matching question SPQ 16A mentions the school playground right behind the property. Should this be Yes so the two forms match?');
+{
+  const on = [{ name: 'TDS', items: [twin] }];
+  assert.strictEqual(T.checkBody(named, on), '', 'her wording passes');
+  assert.ok(/matching question SPQ 16A/.test(T.checkBody(vague, on)), 'the other question has to be named');
+  const q = (extra) => T.matchingQuestion({ ...twin, ...extra });
+  assert.strictEqual(q({ form: 'SPQ', item: '15D', other_form: 'TDS', reason: 'the seller marked TDS C2 Yes' }), 'TDS C2', 'the other way round');
+  assert.strictEqual(q({ other_form: 'SPQ 14A', reason: 'marked Yes there' }), 'SPQ 14A');
+  assert.strictEqual(q({ item: 'II A Sprinklers', reason: 'SPQ 13B is marked Yes' }), '', 'a Section II A box is not a question');
+  assert.strictEqual(q({ form: 'SPQ', item: '8A', other_form: 'TDS', reason: 'TDS Section II B marks Doors as defective' }), '', 'nor is Section II B');
+  assert.strictEqual(q({ form: 'SPQ', item: '17G', other_form: 'FHDS', reason: 'FHDS Section 3A' }), '', 'only TDS against SPQ');
+  assert.strictEqual(q({ reason: 'the seller discloses airport noise' }), '', 'no number in the finding, none made up');
+}
+
 (async () => {
+  let tries = 0;
+  const again = await T.composeEmail({ flags: [twin], firstName: 'Sam', call: async () => (tries++ ? named : vague), note: 'check' });
+  assert.ok(again.written && tries === 2 && again.bodyText === named, 'a vague line is written again');
+  const stuck = await T.composeEmail({ flags: [twin], firstName: 'Sam', call: async () => vague, note: 'check' });
+  assert.ok(stuck.written, 'but it never costs her the written email');
   const ok = await T.composeEmail({ flags, verify, firstName: 'Alex', call: async () => good, note: 'check' });
   assert.strictEqual(ok.written, true);
   assert.ok(/2 topics and 6 checklist items in this email, \d+ items held back\./.test(ok.summary.head), ok.summary.head);
