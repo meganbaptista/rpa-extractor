@@ -78,6 +78,7 @@ function checkSellerEmail(body) {
     // The seller's own words in quotes may hold anything ("unit 4B"); the rest may not.
     const own = withoutQuotes(item);
     if (FORM_NAMES.test(own)) return `it names a form in "${item.slice(0, 80)}"; say what the question is about instead`;
+    if (/\[[A-Z][A-Z-]+\]/.test(own)) return `it has a form in brackets in "${item.slice(0, 80)}"; leave it out`;
     if (QUESTION_CODE.test(own)) return `it has a question number in "${item.slice(0, 80)}"; say what the question is about instead`;
     for (const [rx, what] of BANNED) if (rx.test(own)) return `it uses ${what} in "${item.slice(0, 80)}"`;
     const words = item.split(/\s+/).length;

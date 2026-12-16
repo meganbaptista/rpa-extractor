@@ -143,5 +143,13 @@ ok('7E: built 1972, answered Yes -> fine', y7('1972', 'Yes'), null);
 ok('7E: no year built on file -> fine', y7('', 'No'), null);
 ok('new asks have no em dashes', /\u2014/.test(`${(dm({ v220: 'Yes', roof: '' }) || {}).ask}${(y7('1955', 'No') || {}).ask}`), false);
 
+// 1155 N Commonwealth (2026-12-16): the solar form's 3B(1) was called "SPQ 3B(1)", and the seller's link opened on the wrong question.
+const solarYes = [{ label: '1C: Approximate age of the solar power system?', value: 'Yes', form: 'solar' }, { label: '1C: Please explain here:', value: '', form: 'solar' }];
+ok("a solar question is named by its own form", R.yesNoExplanation(R.questions(solarYes)).section, 'SOLAR 1C');
+ok('no form sent (Process Street) -> named by its code, as before', R.yesNoExplanation(R.questions(solarYes.map(({ form, ...f }) => f))).section, 'SPQ 1C');
+const reviewPrompt = require('../netlify/functions/disclosure-review-background.js')._internal.buildReviewPrompt(
+  [{ label: '3B(1): what was the date of installation?', value: '2023', form: 'SOLAR' }, { label: '7B: Any alterations', value: 'No' }], {});
+ok('the review is told which form', reviewPrompt.includes('- [SOLAR] 3B(1): what was the date of installation?: 2023') && reviewPrompt.includes('- 7B: Any alterations: No'), true);
+
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nall seller-answer-rules checks pass');
 process.exit(failed ? 1 : 0);

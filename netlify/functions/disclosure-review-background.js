@@ -157,7 +157,9 @@ function normalizeField(item) {
     const raw = item.value != null ? item.value : (item.formFieldValue != null ? item.formFieldValue : item.answer);
     value = valueFromData(raw);
   }
-  return { label: String(label).trim(), value: String(value).trim() };
+  // Keeva says which form each question is on; Process Street does not.
+  const form = typeof item.form === 'string' ? item.form.trim().toUpperCase() : '';
+  return { label: String(label).trim(), value: String(value).trim(), ...(form ? { form } : {}) };
 }
 
 // ----------------------------------------------------------------------------
@@ -316,7 +318,7 @@ function insertBeforeSignoff(body, block) {
 // ----------------------------------------------------------------------------
 function buildReviewPrompt(fields, ctx) {
   const qa = fields
-    .map((f) => `- ${f.label}: ${f.value || '(blank)'}`)
+    .map((f) => `- ${f.form ? `[${f.form}] ` : ''}${f.label}: ${f.value || '(blank)'}`)
     .join('\n');
 
   const where = ctx.propertyAddress ? ` for ${ctx.propertyAddress}` : '';
@@ -338,6 +340,7 @@ Your ONE job: read the seller's answers below and flag explanations that a buyer
 Pair each "Yes" disclosure with its matching "Please explain here" answer (they share a code like C12, or a section like 7A). Judge each explanation for: vagueness (no where/when/extent), missing resolution (issue noted but not whether fixed/permitted), missing permits on improvements, missing dates, internal inconsistency across answers, and material facts that read as incomplete (water/drainage, soil/slope, active pest treatment, deaths, litigation, unpermitted work, neighbor disputes).
 
 LOCATOR: for EVERY finding, capture where it lives so the seller and the team can jump straight to it. The question labels carry a CODE but usually NOT the form name (e.g. the label reads "C8: Are you aware of any flooding, drainage, or grading problems?"). Derive the form from the code using this scheme, and do NOT guess the form just because a code's letter happens to resemble a form's initials:
+- FIRST, if the line starts with a form in brackets ("[SOLAR] 3B(1): ...", "[SWPI-Q] 3A: ..."), that IS the form: write the locator with it exactly ("SOLAR 3B(1)"), whatever the code looks like. Several forms number their questions the same way, and only the bracket tells them apart. The rules below are only for lines with no bracket. The brackets are for the "section" only, never for an "ask" or the email.
 - A code that is a LETTER followed by a number (C8, C12, A3, B2, ...) is a Transfer Disclosure Statement item (TDS Section II, the "Are you (Seller) aware of..." checklist). Write it as "TDS C8".
 - A code that STARTS WITH A NUMBER, usually with a trailing letter (10A, 18E, 7A, ...), is a Seller Property Questionnaire item. Write it as "SPQ 18E".
 - If the label itself names a form (TDS, SPQ, ESD, CSPQ, VLQ), use that name exactly as written. If a code fits neither pattern and the label names no form, give the bare code and do NOT invent a form.

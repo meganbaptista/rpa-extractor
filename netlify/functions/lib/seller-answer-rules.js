@@ -35,7 +35,7 @@
 // numbers; `section` keeps the codes for the TC and for reopening the link.
 //
 // Input: `ordered`, the form's fields in form order with their answers:
-//   [{ id, label, value }]   value '' when unanswered
+//   [{ id, label, value, form? }]   value '' when unanswered; form from Keeva
 // Each rule returns a mandate for the review (see disclosure-review-background)
 // or null.
 
@@ -76,6 +76,9 @@ const locator = (code) => (/^[A-Z]\d/.test(code) ? `TDS ${code}` : `SPQ ${code}`
  * The question text is never quoted: the seller finds each by its number.
  */
 const andList = (xs) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+// The question's own form when Keeva sent it: solar 1C is not "SPQ 1C"
+// (2026-12-16: a wrong form name reopened the wrong question for a seller).
+const locatorFor = (q) => (q.form ? `${q.form} ${q.code}` : locator(q.code));
 function codeBullets(codes) {
   const spq = codes.filter((c) => !/^[A-Z]\d/.test(c));
   const tds = codes.filter((c) => /^[A-Z]\d/.test(c));
@@ -92,7 +95,7 @@ function questions(ordered) {
     const last = out[out.length - 1];
     if (isExplainLabel(f.label) && last && !last.closed && last.code === code) { last.explains.push(f); continue; }
     if (last) last.closed = true;
-    out.push({ code, label: f.label, text: textOf(f.label), value: f.value, answer: yesNo(f.value), explains: [] });
+    out.push({ code, label: f.label, text: textOf(f.label), ...(f.form ? { form: String(f.form).toUpperCase() } : {}), value: f.value, answer: yesNo(f.value), explains: [] });
   }
   return out;
 }
@@ -204,7 +207,7 @@ function yesNoExplanation(qs) {
   const missing = qs.filter((q) => q.answer === 'yes' && q.explains.length && !NO_EXPLANATION_NEEDED.test(q.code)
     && !/operational/i.test(q.text) && q.explains.every((e) => isEmptyExplanation(e.value)));
   if (!missing.length) return null;
-  const list = missing.map((q) => locator(q.code));
+  const list = missing.map(locatorFor);
   return {
     rule: 'yesNoExplanation',
     topic: 'Explanations left blank',
@@ -221,7 +224,7 @@ function yesNoExplanation(qs) {
 function explainedButNo(qs) {
   const odd = qs.filter((q) => q.answer === 'no' && q.explains.some((e) => !isEmptyExplanation(e.value)));
   if (!odd.length) return null;
-  const list = odd.map((q) => locator(q.code));
+  const list = odd.map(locatorFor);
   return {
     rule: 'explainedButNo',
     topic: 'Answers that may be "Yes"',
