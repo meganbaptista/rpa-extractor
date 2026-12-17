@@ -78,6 +78,7 @@ async function runOne(file) {
     const clone = (x) => JSON.parse(JSON.stringify(x));
     const { merged } = await steps.mergeStoredBatches({
       core, docs: stored.docs, lite: stored.plan, getOut: async (k) => (stored.outs[k] ? clone(stored.outs[k]) : null), now,
+      sellersFor: async () => t.sellerNames || [],
     });
     const received = core.mergeForms(t.priorReceived || [], merged.forms);
     await core.reconcileAndCallback(
@@ -87,6 +88,7 @@ async function runOne(file) {
         skipClaim: true,
         plainLines: true,
         now,
+        sellerNames: t.sellerNames || [],
         reconciled: t.reconciled || { overall: 'complete', present: [], still_needed: [], verify: [], not_applicable: [], summary: '' },
         dealContext: t.dealContext || { yearBuilt: null, hasHoa: null, highFireHazard: null },
         formVersions: t.formVersions || [],
@@ -123,6 +125,12 @@ async function runOne(file) {
     for (const s of e.auto || []) if (!auto.includes(s.toLowerCase())) fails.push(`"auto-resolved" should record "${s}"`);
     for (const s of e.auto || []) if (glance.includes(s.toLowerCase()) || held.includes(s.toLowerCase())) fails.push(`"${s}" is auto-resolved, so it must NOT be in the red box`);
     for (const s of e.shown || []) if (!body.includes(s.toLowerCase()) && !glance.includes(s.toLowerCase())) fails.push(`"${s}" must be shown (in the email or Needs a human glance), not auto-resolved`);
+    // Forms set aside as a previous sale's (2026-12-16): recorded AND in the red box of the HTML draft, the copy she sees.
+    const aside = String(payload.set_aside_lines || '');
+    for (const s of e.setAside || []) if (!aside.toLowerCase().includes(s.toLowerCase())) fails.push(`"Set aside" should list "${s}"`);
+    if ((e.setAside || []).length && !/Set aside, not counted/.test(String(payload.chase_email_body_html || ''))) fails.push('the red box on the HTML draft should show what was set aside');
+    if (e.noSetAside === true && aside) fails.push(`nothing should be set aside, but: ${aside}`);
+    if (e.exempt && payload.exempt_seller !== e.exempt) fails.push(`exempt seller should read "${e.exempt}"`);
     // Nothing to ask: the reply is only the thank-you, with no bulleted asks.
     if (e.noEmail === true && /^\s*-\s+/m.test(emailBody(payload))) fails.push('there should be nothing to ask in the email');
     if (process.argv.includes('--show')) {

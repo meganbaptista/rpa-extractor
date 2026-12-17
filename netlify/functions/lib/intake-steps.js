@@ -335,7 +335,13 @@ async function review(ctx, i) {
   */
   if (ctx.core.priorSalePages) {
     const idr = await J.getOut(ctx.store, ctx.job.id, `identify:${i}`).catch(() => null);
-    const old = ctx.core.priorSalePages(idr && idr.forms, Date.now());
+    let old = ctx.core.priorSalePages(idr && idr.forms, Date.now());
+    // Old by age: is it this deal's own seller? Asked only when there is something to skip.
+    if (old.size) {
+      const at = ctx.canonicalAddress((idr && idr.propertyAddress) || ctx.job.source.propertyAddress || '');
+      const sellers = await require('./keeva-audit').keevaSellers(ctx.store, at, ctx.log);
+      if (sellers.length) old = ctx.core.priorSalePages(idr.forms, Date.now(), sellers);
+    }
     for (const d of docs) {
       const pages = old.get(d.name);
       if (!pages || !pages.length) continue;
@@ -478,11 +484,12 @@ const isEarthquakeStatement = (form) => /^(residential\s+)?(eq|earthquake)(\s+ri
  * statement, answered elsewhere, the ADU header box). Its own function so the
  * regression tests (tests/run.js) run exactly what live runs on a stored review.
  */
-async function mergeStoredBatches({ core, docs, lite, getOut, log = () => {}, now = Date.now() }) {
+async function mergeStoredBatches({ core, docs, lite, getOut, log = () => {}, now = Date.now(), sellersFor = async () => [] }) {
   const byN = new Map(docs.map((d) => [d.n, d]));
   const batches = lite.map((b) => b.map((x) => ({ name: byN.get(x.n).name })));
   const outcomes = [];
   const reviewed = {};
+  let sellers = null;
   for (let i = 0; i < lite.length; i++) {
     const idr = await getOut(`identify:${i}`);
     const rev = await getOut(`review:${i}`);
@@ -493,7 +500,11 @@ async function mergeStoredBatches({ core, docs, lite, getOut, log = () => {}, no
     // An earlier sale's forms (signed over a year ago) are not this seller's
     // answers: their review flags are dropped (the 2018 TDS).
     if (rev && Array.isArray(rev.responseFlags) && core.historicalFormCodes) {
-      const old = core.historicalFormCodes(idr.forms, now);
+      let old = core.historicalFormCodes(idr.forms, now);
+      if (old.size) {
+        if (!sellers) sellers = await sellersFor(idr.propertyAddress || '');
+        old = core.historicalFormCodes(idr.forms, now, sellers);
+      }
       const keep = rev.responseFlags.filter((f) => !old.has(String((f && f.form) || '').trim().toUpperCase()));
       if (keep.length < rev.responseFlags.length) log(`batch ${i + 1}: ${rev.responseFlags.length - keep.length} flag(s) on a prior sale's forms (${[...old].join(', ')}) dropped`);
       rev.responseFlags = keep;
@@ -526,7 +537,8 @@ async function finish(ctx) {
   }
 
   const lite = (await J.getOut(store, job.id, 'plan')) || [];
-  const { merged, reviewed } = await mergeStoredBatches({ core, docs: job.docs, lite, getOut: (k) => J.getOut(store, job.id, k), log: ctx.log });
+  const { merged, reviewed } = await mergeStoredBatches({ core, docs: job.docs, lite, getOut: (k) => J.getOut(store, job.id, k), log: ctx.log,
+    sellersFor: (addr) => require('./keeva-audit').keevaSellers(store, ctx.canonicalAddress(addr || job.source.propertyAddress || ''), ctx.log) });
 
   const address = ctx.canonicalAddress(merged.propertyAddress || job.source.propertyAddress || '');
   if (!address) throw new Error('could not read a property address from the documents');
@@ -614,6 +626,8 @@ async function finish(ctx) {
     {
       skipClaim: true,
       deliver,
+      // This deal's sellers: their own year-old forms are not a previous sale's.
+      sellerNames: await require('./keeva-audit').keevaSellers(store, address, ctx.log),
       // No row on the audit-list sheet (Keeva-only escrows): ask Keeva for the deal's disclosure checklist.
       auditListFallback: (addr) => require('./keeva-audit').keevaAuditList(store, addr),
       extraPayload: {

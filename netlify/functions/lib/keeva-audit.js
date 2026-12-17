@@ -104,4 +104,25 @@ async function keevaPackageInputs(store, address) {
   return { inputs: require('./package-inputs').fromKeeva(data.packageInputs), keevaOnly: /^kl_/.test(String(data.id)) };
 }
 
-module.exports = { auditSummary, postToKeeva, keevaSide, keevaAuditList, keevaPackageInputs };
+/**
+ * THE DEAL'S SELLERS, FROM KEEVA (2026-12-16): tells this seller's year-old
+ * disclosures from a previous sale's. [] when Keeva has no deal at that address
+ * yet, no seller on it, or cannot be asked: the age rule then stands alone.
+ */
+async function keevaSellers(store, address, log = console.log) {
+  try {
+    const conf = store ? await store.get('meta/keeva-audit', { type: 'json' }) : null;
+    const key = ((conf && conf.key) || process.env.KEEVA_AUDIT_KEY || '').trim();
+    if (!key || !address) return [];
+    const base = ((conf && conf.url) || process.env.KEEVA_AUDIT_URL || KEEVA_URL).trim().replace(/audit-result\/?$/, 'deal-side');
+    const res = await fetch(`${base}?address=${encodeURIComponent(address)}&sellers=1`, { headers: { 'x-keeva-audit-key': key } });
+    if (!res.ok) throw new Error(`Keeva answered ${res.status}`);
+    const data = await res.json();
+    return Array.isArray(data.sellerNames) ? data.sellerNames.map((n) => String(n || '').trim()).filter(Boolean) : [];
+  } catch (err) {
+    log(`Keeva's sellers not read for ${address}: ${err.message}`);
+    return [];
+  }
+}
+
+module.exports = { auditSummary, postToKeeva, keevaSide, keevaAuditList, keevaSellers, keevaPackageInputs };

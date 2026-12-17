@@ -1,0 +1,211 @@
+{
+ "deal": "400 St Cloud, Keeva names a different seller",
+ "rule": "a year-old package by someone who is not this deal's seller is still a previous sale's, even when a first name matches",
+ "date": "2026-12-17",
+ "source": "stored job j_1a2814e4cd3bc5d3 (with the seller Keeva will hold)",
+ "address": "400 St Cloud Rd, Los Angeles, CA 90077",
+ "senderName": "",
+ "auditList": "TDS\nSPQ\nAVID",
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [],
+  "still_needed": [
+   "ESD",
+   "WHSD",
+   "LPD",
+   "Trust Advisory",
+   "WCMD",
+   "SBSA",
+   "NHD Statement",
+   "LA AVID"
+  ],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "stored": {
+  "docs": [
+   {
+    "n": 0,
+    "name": "Seller Disclosures - 400 St Cloud.pdf"
+   }
+  ],
+  "plan": [
+   [
+    {
+     "n": 0,
+     "skipBooklet": false,
+     "skipPages": []
+    }
+   ]
+  ],
+  "outs": {
+   "identify:0": {
+    "propertyAddress": "400 St Cloud Road, Los Angeles, CA 90077",
+    "forms": [
+     {
+      "code": "TA",
+      "name": "Trust Advisory (For Properties Being Sold by the Trustee of a Trust)",
+      "revision": "6/25",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "1-2"
+     },
+     {
+      "code": "ESD",
+      "name": "Exempt Seller Disclosure",
+      "revision": "6/23",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "3-3"
+     },
+     {
+      "code": "SBSA",
+      "name": "Statewide Buyer and Seller Advisory",
+      "revision": "6/24",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "4-18"
+     },
+     {
+      "code": "MCA",
+      "name": "Market Conditions Advisory",
+      "revision": "6/24",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "19-20"
+     },
+     {
+      "code": "WHSD",
+      "name": "Water Heater and Smoke Alarm Statement of Compliance",
+      "revision": "12/23",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "21-21"
+     },
+     {
+      "code": "WCMD",
+      "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+      "revision": "6/24",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "22-22"
+     },
+     {
+      "code": "LPD",
+      "name": "Lead-Based Paint and Lead-Based Paint Hazards Disclosure, Acknowledgment and Addendum for Pre-1978 Housing Sales, Leases, or Rentals",
+      "revision": "12/24",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "23-24"
+     },
+     {
+      "code": "PTR Advisory",
+      "name": "Buyer Preliminary Title Report (PTR) Advisory (Compass)",
+      "revision": "6/22",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "25-25"
+     },
+     {
+      "code": "Water Advisory",
+      "name": "California Water Restrictions, Shortages and Conservation Advisory (Compass)",
+      "revision": "6/22",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "26-26"
+     },
+     {
+      "code": "EHA",
+      "name": "Environmental Hazards Advisory, Acknowledgement, and Agreement (Compass)",
+      "revision": "11/19",
+      "signed": "",
+      "seller": "",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "27-27"
+     },
+     {
+      "code": "LAD",
+      "name": "Local Area Disclosures - Greater Los Angeles and Surrounding Areas (Compass)",
+      "revision": "9/25",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "28-32"
+     },
+     {
+      "code": "Booklet Receipt",
+      "name": "Earthquake/Environmental Hazards Booklet Receipt (Compass Receipt for Links to Booklets)",
+      "revision": "",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "33-33"
+     },
+     {
+      "code": "ABA",
+      "name": "Affiliated Business Arrangement Disclosure Statement (Compass)",
+      "revision": "1/25",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "34-35"
+     },
+     {
+      "code": "AAA",
+      "name": "Additional Agent Acknowledgement",
+      "revision": "12/21",
+      "signed": "12/2/2025",
+      "seller": "Joanna Carson Living Trust (Robert Ulrich, Trustee; Frank Nicoletti, Trustee)",
+      "document": "Seller Disclosures - 400 St Cloud.pdf",
+      "pages": "36-36"
+     }
+    ],
+    "dropped": []
+   },
+   "review:0": {
+    "responseFlags": [],
+    "keyAnswers": {
+     "spq_7e": "na",
+     "hoa_any_no": "na",
+     "fire_clearance": "na",
+     "fire_clearance_item": "",
+     "fhds": "na",
+     "tds_section_iii": "na",
+     "fhds_boxes": null
+    },
+    "dropped": [],
+    "incomplete": false,
+    "selections": [
+     "Seller Disclosures - 400 St Cloud.pdf: image-classified 3/36pp [3,21,23] -vendor copy [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,28,29,30,31,32,33,34,35,36]"
+    ],
+    "reviewedPages": {}
+   }
+  }
+ },
+ "expect": {
+  "email": [
+   "Trust Advisory"
+  ],
+  "notInEmail": [],
+  "glance": [],
+  "setAside": [
+   "TA, ESD, SBSA",
+   "Keeva's seller is Robert Smith"
+  ],
+  "exempt": "no"
+ },
+ "sellerNames": [
+  "Robert Smith",
+  "Joanna Lee"
+ ]
+}

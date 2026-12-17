@@ -666,19 +666,20 @@ async function writeBody({ topics, firstName = '', call, model, note = '' }) {
 }
 
 /** The summary she reads above the draft (and deletes before sending). */
-function summaryOf({ topics, held, glance, trimmed, written, rejected = [], bullets, auto = [], attachments = 0 }) {
+function summaryOf({ topics, held, glance, trimmed, written, rejected = [], bullets, auto = [], attachments = 0, setAside = [] }) {
   // The checklist items as they read in the email (two forms fixed by one bullet count once).
   const items = Number.isFinite(bullets) ? bullets : topics.reduce((n, t) => n + t.items.length, 0);
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const head = `${topics.length} topic${topics.length === 1 ? '' : 's'} and ${items} checklist item${items === 1 ? '' : 's'} in this email, ${held.length + glance.length} item${held.length + glance.length === 1 ? '' : 's'} held back.`;
   const flags = [
+    setAside.length ? 'SOME FORMS CAME IN BUT WERE SET ASIDE as a previous sale, and NOT counted as received. See the list below.' : '',
     // Shown on every draft (Megan, 2026-12-02): what the approved rules settled without a person.
     `${plural(auto.length, 'item', 'items')} auto-resolved (details in the saved record).`,
     attachments ? `${plural(attachments, 'attachment', 'attachments')} referred to in the forms ${attachments === 1 ? 'is' : 'are'} not in the package.` : '',
     trimmed ? `TRIMMED TO ${MAX_TOPICS} TOPICS: the rest are in the held-back list.` : '',
     written ? '' : `THE WORDING COULD NOT BE WRITTEN: the bullets below are plain; edit them before sending.${rejected.length ? ` (Why: ${rejected[rejected.length - 1]}.)` : ''}`,
   ].filter(Boolean);
-  return { head, flags, glance, held };
+  return { head, flags, glance, held, setAside };
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -686,7 +687,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /** The red box above the draft, text and HTML. */
 function summaryBox(s) {
   const section = (title, list) => (list.length ? [`${title}:`, ...list.map((h) => `- ${h.item}: ${h.why}`)] : []);
-  const textLines = [s.head, ...s.flags, ...section('Needs a human glance', s.glance), ...section('Held back', s.held)];
+  const textLines = [s.head, ...s.flags, ...section('Set aside, not counted', s.setAside || []), ...section('Needs a human glance', s.glance), ...section('Held back', s.held)];
   const text = `*** SUMMARY (delete this section before you send) ***\n${textLines.join('\n')}\n---------- delete through here ----------\n\n`;
   const list = (title, l) => (l.length
     ? `<p style="margin:8px 0 4px 0;color:#c62828"><strong>${esc(title)}</strong></p><ul style="margin:0 0 6px 0;padding-left:22px;color:#c62828">${l.map((h) => `<li style="margin:0 0 4px 0">${esc(h.item)}: ${esc(h.why)}</li>`).join('')}</ul>`
@@ -694,7 +695,7 @@ function summaryBox(s) {
   const html = '<p style="margin:0 0 6px 0;color:#c62828"><strong>SUMMARY (delete from here to the line below before you send)</strong></p>'
     + `<p style="margin:0 0 6px 0;color:#c62828">${esc(s.head)}</p>`
     + s.flags.map((f) => `<p style="margin:0 0 6px 0;color:#c62828"><strong>${esc(f)}</strong></p>`).join('')
-    + list('Needs a human glance', s.glance) + list('Held back', s.held)
+    + list('Set aside, not counted', s.setAside || []) + list('Needs a human glance', s.glance) + list('Held back', s.held)
     + '<p style="margin:0 0 16px 0;color:#c62828">---------- delete through here ----------</p>\n';
   return { text, html };
 }
@@ -722,11 +723,11 @@ function bodyHtml(body) {
 }
 
 /** Everything the email step needs: the summary box and the body, text and HTML, and the held lists for the deal. */
-async function composeEmail({ flags, verify, stillNeeded, outdated, autoNotes = [], firstName, call, model, note }) {
+async function composeEmail({ flags, verify, stillNeeded, outdated, autoNotes = [], setAside = [], firstName, call, model, note }) {
   const t = triage({ flags, verify, stillNeeded, outdated, autoNotes });
   const { body, written, rejected } = await writeBody({ topics: t.topics, firstName, call, model, note });
   const bullets = String(body || '').split('\n').filter((l) => /^\s*-\s+/.test(l)).length;
-  const s = summaryOf({ ...t, written, rejected, bullets });
+  const s = summaryOf({ ...t, written, rejected, bullets, setAside });
   const box = summaryBox(s);
   return {
     ...t,

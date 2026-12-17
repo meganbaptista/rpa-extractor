@@ -183,6 +183,7 @@ async function buildForJob(ctx, deps = {}) {
   // THE PLAIN FACTS (2026-12-03): what identify read, with pages (only when they are on).
   const identified = {};
   const priorSale = {};
+  let sellers = null;
   const lite = (await J.getOut(store, job.id, 'plan').catch(() => null)) || [];
   for (let i = 0; i < lite.length; i++) {
     const idr = await J.getOut(store, job.id, `identify:${i}`).catch(() => null);
@@ -192,7 +193,12 @@ async function buildForJob(ctx, deps = {}) {
       if (file) (identified[file.n] = identified[file.n] || []).push(f);
     }
     if (core.priorSalePages) {
-      for (const [doc, pages] of core.priorSalePages(forms, Date.now())) {
+      let old = core.priorSalePages(forms, Date.now());
+      if (old.size) {
+        if (!sellers) sellers = await require('./keeva-audit').keevaSellers(store, address, ctx.log);
+        old = core.priorSalePages(forms, Date.now(), sellers);
+      }
+      for (const [doc, pages] of old) {
         const file = files.find((x) => x.name === doc);
         if (file) priorSale[file.n] = [...new Set([...(priorSale[file.n] || []), ...pages])];
       }

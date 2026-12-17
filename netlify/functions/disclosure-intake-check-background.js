@@ -427,7 +427,8 @@ function applyExemptSellerRules(result, received) {
 //   under 6 months    current; counted normally
 //   6 to 12 months    counted, plus a VERIFY line asking a human to confirm it
 //                     belongs to this sale
-//   over 12 months    HISTORICAL; quarantined. Never counted, never seen by
+//   over 12 months    HISTORICAL (unless signed by this deal's own seller, as Keeva
+//                     has it: then counted + VERIFY, 2026-12-16); quarantined. Never counted, never seen by
 //                     reconcile or by the deterministic rules, and reported
 //                     under its own heading so current versions can be asked for
 //
@@ -574,7 +575,29 @@ function isDifferentParty(form, dealTokens) {
   return true;
 }
 
-function vintageOf(form, nowMs, dealTokens) {
+/**
+ * THE SAME SELLER, A YEAR LATER, IS NOT A PREVIOUS SALE (Megan, 2026-12-16). A
+ * listing that sat carries disclosures signed over 12 months ago by the seller
+ * who is selling now. Age alone set the whole package aside and the email asked
+ * for every form in it. `sellers` are the deal's sellers as Keeva holds them.
+ * The match is on the SURNAME of any one name (the last word left once "living
+ * trust", "trustee" and the like are dropped), never a shared first name. No
+ * sellers known, or no match = the age rule stands.
+ */
+function surnames(s) {
+  const out = new Set();
+  for (const part of String(s || '').split(/[,;&()/]|\band\b/i)) {
+    const t = [...nameTokens(part)];
+    if (t.length) out.add(t[t.length - 1]);
+  }
+  return out;
+}
+function isDealSeller(form, sellers) {
+  const deal = new Set((sellers || []).flatMap((n) => [...surnames(n)]));
+  return [...surnames(form && form.seller)].some((t) => deal.has(t));
+}
+
+function vintageOf(form, nowMs, dealTokens, sellers) {
   const otherParty = isDifferentParty(form, dealTokens);
   const t = parseSignedDate(form && form.signed);
 
@@ -589,7 +612,11 @@ function vintageOf(form, nowMs, dealTokens) {
   const months = monthsSince(t, nowMs);
   if (months < 0) return { band: 'current', months: null, signed: '', reason: 'none' };  // misread year
   const signed = String(form.signed).trim();
-  if (months > HISTORICAL_AFTER_MONTHS) return { band: 'historical', months, signed, reason: 'age' };
+  if (months > HISTORICAL_AFTER_MONTHS) {
+    // This deal's own seller: counted, with a line asking whether it is still accurate.
+    if (isDealSeller(form, sellers)) return { band: 'aging', months, signed, reason: 'same-seller' };
+    return { band: 'historical', months, signed, reason: 'age' };
+  }
   if (months > QUERY_VINTAGE_AFTER_MONTHS) return { band: 'aging', months, signed, reason: 'age' };
   // Current date, different name. Ambiguous rather than historical, so a person
   // decides: see the header on why this is not a quarantine.
@@ -611,12 +638,15 @@ function vintageOf(form, nowMs, dealTokens) {
  * this year's: its blanks were asked as if they were this seller's). A form with
  * no pages reported changes nothing.
  */
-function priorSalePages(forms, nowMs) {
+function priorSalePages(forms, nowMs, sellers) {
   const out = new Map();
+  // The same seller's old copy is reviewed only when no newer copy of that form came with it.
+  const codeOf = (f) => String((f && f.code) || '').trim().toUpperCase();
+  const newer = new Set((forms || []).filter((f) => f && vintageOf(f, nowMs, null).band !== 'historical').map(codeOf));
   for (const f of forms || []) {
     const m = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(String((f && f.pages) || ''));
     if (!m || !f.document) continue;
-    if (vintageOf(f, nowMs, null).band !== 'historical') continue;
+    if (vintageOf(f, nowMs, null, newer.has(codeOf(f)) ? [] : sellers).band !== 'historical') continue;
     const a = Number(m[1]); const b = Number(m[2] || m[1]);
     if (!(a >= 1) || b < a || b - a > 60) continue;
     const list = out.get(f.document) || [];
@@ -626,12 +656,12 @@ function priorSalePages(forms, nowMs) {
   return out;
 }
 
-function historicalFormCodes(forms, nowMs) {
+function historicalFormCodes(forms, nowMs, sellers) {
   const old = new Set(), live = new Set();
   for (const f of forms || []) {
     const code = String((f && f.code) || '').trim().toUpperCase();
     if (!code) continue;
-    const v = vintageOf(f, nowMs, null);
+    const v = vintageOf(f, nowMs, null, sellers);
     (v.band === 'historical' ? old : live).add(code);
   }
   return new Set([...old].filter((c) => !live.has(c)));
@@ -641,18 +671,31 @@ function historicalFormCodes(forms, nowMs) {
 // belongs to an earlier transaction. `current` is what reconcile and every
 // deterministic rule consume; `historical` is reported and never counted; `aging`
 // is a subset of `current` that also earns a VERIFY line.
-function partitionByVintage(received, nowMs) {
+function partitionByVintage(received, nowMs, sellers) {
   const current = [], historical = [], aging = [];
   const dealTokens = dealSellerTokens(received, nowMs);
   for (const f of (received || [])) {
     if (!f) continue;
-    const vintage = vintageOf(f, nowMs, dealTokens);
+    const vintage = vintageOf(f, nowMs, dealTokens, sellers);
     if (vintage.band === 'historical') { historical.push({ ...f, vintage }); continue; }
     current.push(f);
     if (vintage.band === 'aging') aging.push({ ...f, vintage });
   }
   const { leases, prior } = splitLeasePaperwork(historical);
   return { current, historical: prior, aging, dealTokens, leases };
+}
+
+/** Forms signed together by the same seller, as one entry: { codes: 'TA, ESD', signed, seller }. */
+function groupBySigning(forms) {
+  const groups = new Map();
+  for (const f of forms || []) {
+    const signed = String(f.signed || '').trim();
+    const seller = String(f.seller || '').trim();
+    const key = `${signed}|${seller.toLowerCase()}`;
+    if (!groups.has(key)) groups.set(key, { names: [], signed, seller });
+    groups.get(key).names.push(f.code || f.name || 'form');
+  }
+  return [...groups.values()].map((g) => ({ codes: g.names.join(', '), signed: g.signed, seller: g.seller }));
 }
 
 /*
@@ -4514,7 +4557,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   // must not put this deal on the exempt path, and a prior sale's TDS must not
   // count as this seller's. See the historical-documents section.
   // opts.now: the day a stored test case ran (tests/run.js), so a signature does not age into "prior sale" later.
-  const { current: currentForms, historical, aging, dealTokens, leases } = partitionByVintage(received, opts.now || Date.now());
+  const { current: currentForms, historical, aging, dealTokens, leases } = partitionByVintage(received, opts.now || Date.now(), opts.sellerNames);
   if (leases.length) console.log(`[disclosure-intake] ${address}: ${leases.length} tenant lease document(s) set aside (not this sale's disclosures): ${leases.map(vintageLabel).join('; ')}`);
   if (historical.length) {
     console.warn(`[disclosure-intake] ${address}: ${historical.length} form(s) read as a PRIOR TRANSACTION `
@@ -4838,7 +4881,16 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   // legitimately produces disclosures signed months before the offer, so this is a
   // question for a person and never a reason to drop the form. See the
   // historical-documents section for the bands.
+  // This seller's own forms from over a year ago: one line per signing, not one per form.
+  for (const g of groupBySigning(aging.filter((f) => f.vintage.reason === 'same-seller'))) {
+    verify.push({
+      item: g.codes,
+      // One sentence: the red box drops a trailing "Confirm ..." sentence, and here that IS the ask.
+      note: `counted as received, but signed ${g.signed}, over ${HISTORICAL_AFTER_MONTHS} months ago, by this deal's seller: confirm they are still accurate or ask for an update`,
+    });
+  }
   for (const f of aging) {
+    if (f.vintage.reason === 'same-seller') continue;
     verify.push({
       item: [f.code, f.name].filter(Boolean).join(' ') || 'received form',
       note: f.vintage.reason === 'party'
@@ -5377,10 +5429,20 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     and listed, with what needs a human glance, in the red box above the draft.
     The audit above is untouched.
   */
+  const knownSellers = (opts.sellerNames || []).filter(Boolean);
+  const setAside = groupBySigning(historical).map((g) => ({
+    item: g.codes,
+    why: `${g.signed ? `signed ${g.signed}` : 'no signature date'}, seller ${g.seller || 'not readable'}. `
+      + (knownSellers.length
+        ? `Keeva's seller is ${knownSellers.join(', ')}.`
+        : "Keeva does not have this deal's seller yet. If this IS the seller, these forms are in hand: take them off the request below."),
+  }));
   const composed = await composeEmail({
     flags,
     verify,
     autoNotes,
+    // Said in the red box on the draft itself: set aside in silence, it looked like nothing came in (Megan, 2026-12-16).
+    setAside,
     stillNeeded,
     outdated,
     firstName: String(greetName(senderName) || '').trim(),
@@ -5464,6 +5526,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     historical_count: historical.length,
     historical_alert: historicalAlert,
     historical_text: historical.map(vintageLabel).join('; '),
+    set_aside_lines: setAside.map((x) => `${x.item}: ${x.why}`).join('\n'),
     lease_note: leaseNote,
     lease_text: leases.map(vintageLabel).join('; '),
     historical_lines: historical.map(vintageLabel).join('\n'),
@@ -5516,7 +5579,7 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
 // convention. Netlify only reads exports.handler, so this is inert in production -
 // and the vintage bands decide whether a disclosure counts at all, which is not a
 // thing to leave provable only by deploying and emailing a package at it.
-module.exports._internal = { isAddendumFile, isAddendumForm, planBatches, markUnseenAddendum, offItsSubject, keptToItsSubject, readsAgree, itemCode, reviewFlagKey, unionReviewFlags, priorSalePages, applyTdsSectionIIIRule, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, pairNeverAsked, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
+module.exports._internal = { isAddendumFile, isAddendumForm, planBatches, markUnseenAddendum, offItsSubject, keptToItsSubject, readsAgree, itemCode, reviewFlagKey, unionReviewFlags, priorSalePages, applyTdsSectionIIIRule, formMatchesKey, findOutdatedForms, claimsPresentFormMissing, historicalFormCodes, isSellerAddendum, splitLeasePaperwork, isLeaseDocument, applyNhdStatementRule, isBlockedName, is7ACoveredBy7B, isSolarDateVsRecord, isMeteringTierWording, isCondoBrushFlag, rewriteCodeRemarks, LIST_CODE_GLOSSARY, fetchAuditListByAddress, isBlankFollowUpOnly, isClaimExplained6H, validateAddendumFlags, reviseLineFor, isSpq19B, reviewUnits, packReviewBatches, renderPagesAsImages, renderQAPageImages, isUpkeepNotProblem, pairNeverAsked, isFactOnlyYes, isTdsSectionIII, validateAddendumFlags, checkBeforeSending, greetName, wantsDetailOnly, groupReviseLines, reviseLineFor, routeUnconfirmedFlags, unsignedSellerForms, requiresSellerSignature, selectQAPagesFromText, pdfPageTexts, pageTextLen, QA_FORM_CODES, eqStatementLayout, markEqBookletStatements, relabelEarthquakeFlags, parseSignedDate, isDealSeller, vintageOf, partitionByVintage, mergeForms, vintageLabel, applyExemptSellerRules, nameTokens, dealSellerTokens, isDifferentParty, verifyItemDisposition, RX_SPQ, RX_FHDS };
 
 // The audit, for the job pipeline (lib/intake-job.js + disclosure-intake-job-*).
 // Same functions the handler below uses, so the two paths cannot drift.
