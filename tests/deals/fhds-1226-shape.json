@@ -1,0 +1,90 @@
+{
+ "deal": "FHDS 12/26: 1D against the year built, unmarked 2A/2B lines, 1B without 1B(1)/(2), 1B outside a local zone",
+ "rule": "Megan 2026-12-17: the 12/26 FHDS is read in its own numbering. Section I 1A-1C blank -> asked; 1D against the year built -> asked; Section II 2A/2B lines with no Yes or No -> asked (no explanation required); Section III 1B with neither 1B(1) nor 1B(2) -> asked; 1B checked where myNHD shows no local zone -> Needs a human glance with her line: \"FHDS: Per the seller and myNHD, property does not have local area management, so please have the seller revisit their 1B checkmark. I think they could have left 1A as default since there is no local ordinance.\"",
+ "date": "2026-12-17",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "12/15/2026",
+   "seller": "Seller One"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/26",
+   "signed": "12/15/2026",
+   "seller": "Seller One"
+  },
+  {
+   "code": "FHDS",
+   "name": "Fire Hardening and Defensible Space Disclosure and Addendum",
+   "revision": "12/26",
+   "signed": "12/15/2026",
+   "seller": "Seller One"
+  }
+ ],
+ "flags": [
+  {
+   "form": "FHDS",
+   "item": "Section III",
+   "issue": "verify_mismatch",
+   "reason": "the FHDS Section III is not completed"
+  }
+ ],
+ "keyAnswers": {
+  "fhds_boxes": {
+   "version": "12/26",
+   "i_1a": "yes",
+   "i_1b": "yes",
+   "i_1c": "yes",
+   "i_1d": "no",
+   "unmarked_2a": [
+    3
+   ],
+   "unmarked_2b": [
+    7,
+    8
+   ],
+   "iii": [
+    "1B"
+   ]
+  }
+ },
+ "dealContext": {
+  "yearBuilt": 1955,
+  "hasHoa": null,
+  "highFireHazard": true,
+  "localFireZone": "OUT"
+ },
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [
+   "TDS",
+   "SPQ",
+   "FHDS"
+  ],
+  "still_needed": [],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "email": [
+   "1D",
+   "2A(3), 2B(7), 2B(8)",
+   "neither 1B(1) nor 1B(2)"
+  ],
+  "notInEmail": [
+   "revisit their 1B",
+   "Section III is not completed",
+   "3C"
+  ],
+  "glance": [
+   "revisit their 1B checkmark"
+  ]
+ },
+ "source": "fixture built from the rule (made-up property)",
+ "address": "100 Example Ave, Exampleville, CA 90000"
+}

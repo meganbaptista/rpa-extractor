@@ -1843,11 +1843,24 @@ const FHDS_FACTS_ADDON = '\n\nALSO, if a SELLER-SIGNED FHDS (C.A.R. Form FHDS) i
   + 'report), add to "key_answers" "fhds_boxes": {"box_2010":"checked|unchecked","unmarked_2b":[the numbers of the 2B lines with '
   + 'neither Yes nor No marked],"unmarked_2c":[the numbers of the 2C lines with neither marked],"a3":"IS|IS NOT|blank","b3":[the '
   + 'numbers of the checked 3B boxes],"c3":[the numbers of the checked 3C boxes]}, read off the boxes themselves (3B(1) and 3C(1) '
-  + 'have no box: never list them). Omit "fhds_boxes" when no seller-signed FHDS is among these pages.';
+  + 'have no box: never list them). Omit "fhds_boxes" when no seller-signed FHDS is among these pages. '
+  // THE 12/26 FHDS is renumbered (Megan, 2026-12-17): its footer reads "FHDS REVISED 12/26", Section I asks 1A-1D Yes/No,
+  // Section II is 2A/2B, Section III is 1A-1D. Read it in its own shape; lib/fhds-rules decides by version.
+  + 'IF THAT FHDS\'S FOOTER READS "FHDS REVISED 12/26", report it in this shape instead: {"version":"12/26","i_1a":"yes|no|blank",'
+  + '"i_1b":"yes|no|blank","i_1c":"yes|no|blank","i_1d":"yes|no|blank" (the Section I Yes/No marks; 1D asks whether any home was '
+  + 'built before January 1, 2010),"unmarked_2a":[the numbers of the Section II 2A lines with neither Yes nor No marked],'
+  + '"unmarked_2b":[the same for the 2B retrofit lines],"iii":[the checked Section III boxes among "1B","1B(1)","1B(2)","1C","1D"; '
+  + 'Section III 1A has no box: never list it]}.';
+// THE SPQ'S DECEMBER 2026 REPRINT (Megan, 2026-12-17). C.A.R. kept "Revised 6/26" on it, so the footer cannot tell the printings
+// apart; the reprint alone has "If yes, how many HOAs are there?" under 14B. An older printing with 14B Yes asks for the current SPQ.
+const SPQ_FACTS_ADDON = '\n\nALSO, if a SELLER-SIGNED SPQ (C.A.R. Form SPQ) is among these pages, add to "key_answers" "spq_printing": '
+  + '"dec-2026" when the line "If yes, how many HOAs are there?" is printed under 14B, "earlier" when 14B has no such line, '
+  + 'and "spq_14b": the marked answer to 14B (any Homeowners\' Association with authority over the property): "yes", "no" or '
+  + '"blank". Omit both when no seller-signed SPQ is among these pages.';
 // The FHDS boxes are part of the review's plain facts (measured 2026-12-04 on two past deals, then switched on with them).
-const reviewPrompt = () => ANSWER_REVIEW_PROMPT + (FACTS_REVIEW ? REVIEW_FACTS_ADDON + FHDS_FACTS_ADDON : '');
+const reviewPrompt = () => ANSWER_REVIEW_PROMPT + (FACTS_REVIEW ? REVIEW_FACTS_ADDON + FHDS_FACTS_ADDON + SPQ_FACTS_ADDON : '');
 
-const EMPTY_KEY_ANSWERS = { spq_7e: 'na', hoa_any_no: 'na', fire_clearance: 'na', fire_clearance_item: '', fhds: 'na', tds_section_iii: 'na', fhds_boxes: null };
+const EMPTY_KEY_ANSWERS = { spq_7e: 'na', hoa_any_no: 'na', fire_clearance: 'na', fire_clearance_item: '', fhds: 'na', tds_section_iii: 'na', fhds_boxes: null, spq_printing: 'na', spq_14b: 'na' };
 
 // ----------------------------------------------------------------------------
 // IDENTIFY MEMOIZATION — the most expensive call in the pipeline, cached on content.
@@ -2858,8 +2871,22 @@ function parseAnswerReview(raw, extraEntries = []) {
     fhds: String(ka.fhds || 'na').toLowerCase().trim(),
     tds_section_iii: String(ka.tds_section_iii || 'na').toLowerCase().trim(),
     fhds_boxes: ka.fhds_boxes && typeof ka.fhds_boxes === 'object' ? ka.fhds_boxes : null,
+    spq_printing: String(ka.spq_printing || 'na').toLowerCase().trim(),
+    spq_14b: String(ka.spq_14b || 'na').toLowerCase().trim(),
   };
   return { responseFlags: validateAddendumFlags(responseFlags, [...addendumEntries, ...(extraEntries || [])]), keyAnswers, addendumEntries };
+}
+
+/**
+ * The SPQ's printing and its 14B, from whichever read saw them. "dec-2026" wins over "earlier": the
+ * new line is either printed or not, and a read that saw it was looking at it.
+ */
+function mergeSpqPrinting(acc, next) {
+  if (!next) return acc;
+  const p = String(next.spq_printing || 'na');
+  if (p === 'dec-2026' || (p === 'earlier' && (!acc.spq_printing || acc.spq_printing === 'na'))) acc.spq_printing = p;
+  if ((!acc.spq_14b || acc.spq_14b === 'na') && next.spq_14b && next.spq_14b !== 'na') acc.spq_14b = next.spq_14b;
+  return acc;
 }
 
 // The entry a sub-item would be explained under, as the addendum numbers them: the SPQ numbers at
@@ -3028,6 +3055,7 @@ function mergeKeyAnswers(acc, next) {
   }
   acc.fhds = mergeFhdsAnswer(acc.fhds, next.fhds);
   if ((!acc.tds_section_iii || acc.tds_section_iii === 'na') && next.tds_section_iii && next.tds_section_iii !== 'na') acc.tds_section_iii = next.tds_section_iii;
+  mergeSpqPrinting(acc, next);
   // The FHDS boxes from every read, combined so a box counts only when the reads agree (lib/fhds-rules combineFhdsReads).
   if (next.fhds_boxes) {
     acc.fhds_reads = [...(acc.fhds_reads || []), next.fhds_boxes];
@@ -4287,6 +4315,7 @@ function mergeBatchResults(batches, outcomes) {
       keyAnswers.fhds = mergeFhdsAnswer(keyAnswers.fhds, r.keyAnswers.fhds);
       if ((!keyAnswers.tds_section_iii || keyAnswers.tds_section_iii === 'na') && r.keyAnswers.tds_section_iii && r.keyAnswers.tds_section_iii !== 'na') keyAnswers.tds_section_iii = r.keyAnswers.tds_section_iii;
       if (!keyAnswers.fhds_boxes && r.keyAnswers.fhds_boxes) keyAnswers.fhds_boxes = r.keyAnswers.fhds_boxes;
+      mergeSpqPrinting(keyAnswers, r.keyAnswers);
     }
     if (!address && r.propertyAddress) address = r.propertyAddress;
     if (r.dropped && r.dropped.length) dropped = dropped.concat(r.dropped);
@@ -4951,6 +4980,17 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
     if (d.stillNeeded.length) result.still_needed = (result.still_needed || []).concat(d.stillNeeded);
     console.log(`[disclosure-intake] FHDS from its boxes: ${d.asks.length} ask(s), ${d.glance.length} glance, ${d.stillNeeded.length} document(s); ${before} review note(s) set aside`);
   }
+  /*
+    THE SPQ'S DECEMBER 2026 REPRINT (Megan, 2026-12-17; lib/form-printing): an older printing is
+    accepted unless 14B is Yes, where the current SPQ is asked for in her words. A team note until
+    the first of the month after the reprint.
+  */
+  {
+    const p = require('./lib/form-printing').spqPrintingDecision(ka, opts.now || new Date());
+    if (p.asks.length) responseFlags = (Array.isArray(responseFlags) ? responseFlags : []).concat(p.asks);
+    for (const g of p.glance) verify.push({ item: g.item, note: `${g.why}.`, short: g.why });
+    if (p.asks.length || p.glance.length) console.log(`[disclosure-intake] SPQ printing ${ka.spq_printing}, 14B ${ka.spq_14b}: ${p.asks.length} ask, ${p.glance.length} glance`);
+  }
   const explainedOnSheet = new Set((Array.isArray(responseFlags) ? responseFlags : [])
     .filter((f) => f && f.issue === 'explanation_on_addendum')
     .map((f) => `${String(f.form || '').toUpperCase()}|${String(f.item || '').toUpperCase()}`));
@@ -5300,7 +5340,17 @@ async function reconcileAndCallback(address, received, auditList, callback, resp
   // than the current version listed in the Current Form Versions sheet, so we can
   // request the up-to-date version from the listing side.
   const formVersions = opts.formVersions || await fetchFormVersions();
-  const outdated = findOutdatedForms(currentForms, formVersions);
+  /*
+    A NEW REVISION GETS UNTIL THE FIRST OF THE NEXT MONTH (Megan, 2026-12-17; lib/form-printing):
+    other agents' form libraries update on their own schedule, so a form only just superseded is a
+    note for the team, not an ask to the listing agent.
+  */
+  const outdatedSplit = require('./lib/form-printing').splitOutdated(findOutdatedForms(currentForms, formVersions), opts.now || new Date());
+  const outdated = outdatedSplit.ask;
+  for (const o of outdatedSplit.note) {
+    const why = `received ${o.received}; C.A.R. only just released ${o.current}, so it is asked of the agent from the 1st of next month: check whether to ask now`;
+    verify.push({ item: o.name, note: `${why}.`, short: why });
+  }
   const outdatedLine = (o) => `${o.name}: received ${o.received}, current ${o.current}`;
   const revisionsRead = (currentForms || []).filter((f) => f.revision).map((f) => `${f.code || f.name}=${f.revision}`).join(', ') || '(none read)';
   const versionsDebug = `versionsSheetRows=${formVersions.length} outdated=${outdated.length} | revisionsRead: ${revisionsRead}`;
@@ -5671,6 +5721,7 @@ exports.handler = async function (event) {
             }
             batchKeyAnswers.fhds = mergeFhdsAnswer(batchKeyAnswers.fhds, item.keyAnswers.fhds);
             if (batchKeyAnswers.tds_section_iii === 'na' && item.keyAnswers.tds_section_iii && item.keyAnswers.tds_section_iii !== 'na') batchKeyAnswers.tds_section_iii = item.keyAnswers.tds_section_iii;
+            mergeSpqPrinting(batchKeyAnswers, item.keyAnswers);
           }
         }
       }

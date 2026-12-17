@@ -1,0 +1,52 @@
+{
+ "deal": "SPQ printing earlier, 14B yes, on 2026-12-17",
+ "rule": "Megan 2026-12-17: C.A.R.'s December 2026 SPQ reprint kept \"Revised 6/26\", so the footer cannot tell the printings apart. An earlier printing is accepted unless 14B is Yes; then (from 2027-01-01, a team note before) the agent is asked: \"SPQ: Could the seller complete the current SPQ? The version received doesn't include the \"how many HOAs\" question under 14B, and the property has an HOA.\"",
+ "date": "2026-12-17",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "12/15/2026",
+   "seller": "Seller One"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/26",
+   "signed": "12/15/2026",
+   "seller": "Seller One"
+  }
+ ],
+ "flags": [],
+ "keyAnswers": {
+  "spq_printing": "earlier",
+  "spq_14b": "yes"
+ },
+ "dealContext": {
+  "yearBuilt": 1990,
+  "hasHoa": true,
+  "highFireHazard": false
+ },
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [
+   "TDS",
+   "SPQ"
+  ],
+  "still_needed": [],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "notInEmail": [
+   "how many HOAs"
+  ],
+  "glance": [
+   "no \"how many HOAs\" line"
+  ]
+ },
+ "source": "fixture built from the rule (made-up property)",
+ "address": "100 Example Ave, Exampleville, CA 90000"
+}

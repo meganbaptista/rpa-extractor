@@ -1,0 +1,60 @@
+{
+ "deal": "DIA 12/25 received while 12/26 is brand new",
+ "rule": "Megan 2026-12-17: a form older than a revision C.A.R. only just released is a team note (Needs a human glance) until the first of the next month, then asked as before.",
+ "date": "2026-12-17",
+ "forms": [
+  {
+   "code": "TDS",
+   "name": "Real Estate Transfer Disclosure Statement",
+   "revision": "6/24",
+   "signed": "12/15/2026",
+   "seller": "Seller One"
+  },
+  {
+   "code": "SPQ",
+   "name": "Seller Property Questionnaire",
+   "revision": "6/26",
+   "signed": "12/15/2026",
+   "seller": "Seller One"
+  },
+  {
+   "code": "DIA",
+   "name": "Disclosure Information Advisory",
+   "revision": "12/25",
+   "signed": "12/15/2026",
+   "seller": "Seller One"
+  }
+ ],
+ "flags": [],
+ "formVersions": [
+  {
+   "key": "DIA",
+   "version": "12/26"
+  }
+ ],
+ "dealContext": {
+  "yearBuilt": 1990,
+  "hasHoa": null,
+  "highFireHazard": false
+ },
+ "reconciled": {
+  "overall": "outstanding",
+  "present": [
+   "TDS",
+   "SPQ",
+   "DIA"
+  ],
+  "still_needed": [],
+  "verify": [],
+  "not_applicable": [],
+  "summary": ""
+ },
+ "expect": {
+  "noEmail": true,
+  "glance": [
+   "only just released 12/26"
+  ]
+ },
+ "source": "fixture built from the rule (made-up property)",
+ "address": "100 Example Ave, Exampleville, CA 90000"
+}

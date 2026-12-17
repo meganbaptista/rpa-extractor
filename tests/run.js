@@ -171,7 +171,7 @@ async function runOne(file) {
   let checksFailed = 0;
   if (!only.length) {
     realLog('');
-    for (const c of ['email-triage', 'form-conditions', 'addendum-batching', 'seller-answer-rules', 'seller-voice', 'intake-claim-guard', 'audit-reuse-extraction', 'drive-share']) {
+    for (const c of ['email-triage', 'form-conditions', 'fhds-rules', 'addendum-batching', 'seller-answer-rules', 'seller-voice', 'intake-claim-guard', 'audit-reuse-extraction', 'drive-share']) {
       const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, '..', 'checks', `${c}.js`)], { encoding: 'utf8' });
       if (r.status !== 0) checksFailed++;
       realLog(`${r.status === 0 ? 'PASS' : 'FAIL'}  check: ${c}`);

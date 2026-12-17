@@ -74,4 +74,48 @@ ok('the reads must agree: a box one read saw and the other did not goes to a per
   const dl = fhdsDecisions(lines, deal());
   assert.ok(dl.asks.some((x) => /^2C\(4\)$/.test(x.item)) && dl.glance.some((g) => /2C\(5\)/.test(g.item)), 'line both saw asked, line one saw to a person');
 });
+// THE 12/26 FHDS (Megan, 2026-12-17): its own numbering, decided by version.
+const v26 = (o = {}) => ({ version: '12/26', i_1a: 'yes', i_1b: 'yes', i_1c: 'yes', i_1d: 'yes', unmarked_2a: [], unmarked_2b: [], iii: [], ...o });
+ok('12/26: a complete form with nothing in Section III (1A applies) asks nothing', () => {
+  const d = fhdsDecisions(v26(), deal());
+  assert.deepStrictEqual(d.asks, []);
+});
+ok('12/26: a No in Section I 1A-1C is the exemption: nothing more is asked', () => {
+  const d = fhdsDecisions(v26({ i_1b: 'no', unmarked_2a: [1], iii: ['1B'] }), deal());
+  assert.deepStrictEqual(d.asks, []);
+});
+ok('12/26: 1D against the year built is asked both ways', () => {
+  assert.ok(fhdsDecisions(v26({ i_1d: 'yes' }), deal({ yearBuilt: 2015 })).asks.some((a) => a.item === '1D'));
+  assert.ok(fhdsDecisions(v26({ i_1d: 'no' }), deal({ yearBuilt: 1960 })).asks.some((a) => a.item === '1D'));
+});
+ok('12/26: unmarked Section II lines are asked only for a home before 2010', () => {
+  assert.ok(fhdsDecisions(v26({ unmarked_2b: [3] }), deal()).asks.some((a) => a.item === '2B(3)'));
+  assert.deepStrictEqual(fhdsDecisions(v26({ i_1d: 'no', unmarked_2b: [3] }), deal({ yearBuilt: 2015 })).asks, []);
+});
+ok('12/26: Section III 1B needs 1B(1) or 1B(2), and one of 1B/1C/1D at most', () => {
+  assert.ok(fhdsDecisions(v26({ iii: ['1B'] }), deal()).asks.some((a) => /neither 1B\(1\) nor 1B\(2\)/.test(a.reason)));
+  assert.ok(fhdsDecisions(v26({ iii: ['1B', '1B(1)', '1D'] }), deal()).asks.some((a) => /more than one/.test(a.reason)));
+  assert.deepStrictEqual(fhdsDecisions(v26({ iii: ['1B', '1B(2)'] }), deal()).asks, []);
+});
+ok('12/26: 1B outside a local zone goes to a person, never the email (rule 9)', () => {
+  const d = fhdsDecisions(v26({ iii: ['1B', '1B(1)'] }), deal({ localZone: 'OUT' }));
+  assert.deepStrictEqual(d.asks, []);
+  assert.ok(d.glance.some((g) => /revisit their 1B checkmark/.test(g.why)));
+});
+ok('12/26: 1C with no compliance document asks for the document', () => {
+  assert.ok(fhdsDecisions(v26({ iii: ['1C'] }), deal()).stillNeeded.length === 1);
+  assert.ok(fhdsDecisions(v26({ iii: ['1C'] }), deal({ complianceDoc: true })).stillNeeded.length === 0);
+});
+ok('12/26: two reads disagreeing on a mark go to a person; reads of different revisions decide nothing', () => {
+  const { combineFhdsReads } = require('../netlify/functions/lib/fhds-rules');
+  const d = fhdsDecisions(combineFhdsReads([v26({ i_1d: 'no' }), v26({ i_1d: 'yes' })]), deal());
+  assert.ok(!d.asks.some((a) => a.item === '1D') && d.glance.some((g) => g.item === 'FHDS 1D'));
+  const mixed = fhdsDecisions(combineFhdsReads([v26(), box()]), deal());
+  assert.deepStrictEqual(mixed.asks, []);
+  assert.ok(mixed.glance.some((g) => /which revision/.test(g.why)));
+});
+ok('12/26: not owed without a TDS or outside a high fire zone', () => {
+  assert.deepStrictEqual(fhdsDecisions(v26({ i_1a: 'blank' }), deal({ tds: false })).asks, []);
+  assert.deepStrictEqual(fhdsDecisions(v26({ i_1a: 'blank' }), deal({ highFire: false })).asks, []);
+});
 console.log(`\nall ${n} fhds checks pass`);
