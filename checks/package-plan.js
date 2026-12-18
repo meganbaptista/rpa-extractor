@@ -216,5 +216,22 @@ ok('no guide label says "other documents"', [dn, w, s].some((x) => x.guide.some(
   ok('no seller report made of them', plan.attachments.some((a) => /Seller Report/.test(a.name)), false);
 }
 
+// AN NHD REPORT FROM A VENDOR WE HAVE NEVER SEEN (2026-12-18): unknown section
+// titles, any length, inside a combined file or a file of its own. Identify's
+// page span decides, not a list of titles.
+for (const [start, len] of [[4, 48], [4, 92], [1, 92]]) {
+  const run = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const last = start + len - 1;
+  const forms = start > 1 ? [{ name: 'REAL ESTATE TRANSFER DISCLOSURE STATEMENT', code: 'TDS', pages: run(1, start - 1) }] : [];
+  for (let p = start; p <= last; p += 10) forms.push({ name: `Vendor Section ${p}`, code: '', pages: run(p, Math.min(p + 9, last)) });
+  const plan = P.planPackage({
+    files: [{ n: 0, name: 'combined.pdf', pages: last, forms }], extras: [], dropIns: {},
+    identified: { 0: [{ code: 'NHD', name: 'Natural Hazard Disclosure Report', signed: '', seller: '', pages: `${start}-${last}` }] },
+  });
+  const nhd = plan.attachments.find((a) => a.name === 'Natural Hazard Disclosure Report');
+  ok(`unknown NHD vendor, ${len} pages from p${start}: all attached separately`, nhd && nhd.src.pages.length, len);
+  ok(`unknown NHD vendor, ${len} pages from p${start}: none in the package`, plan.units.some((u) => u.pages && u.pages.some((p) => p >= start)), false);
+}
+
 console.log(failed ? `\n${failed} check(s) FAILED` : '\nall package-plan checks pass');
 process.exit(failed ? 1 : 0);

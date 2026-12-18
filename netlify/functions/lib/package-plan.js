@@ -462,7 +462,9 @@ function planPackage(input) {
       signed is never part of the report, and neither is a C.A.R. form identify
       did not list as unsigned.
     */
-    const ident = ((input.identified || {})[file.n] || []).map((f) => ({ f, pg: pageList(f.pages) })).filter((x) => x.pg);
+    // Its own page reader: pageList stops at 61 pages, and these reports run past 90.
+    const spanPages = (v) => { const m = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(String(v || '')); if (!m) return null; const a = Number(m[1]); const b = Math.min(Number(m[2] || m[1]), file.pages); return a >= 1 && b >= a ? range(b - a + 1).map((k) => a + k - 1) : null; };
+    const ident = ((input.identified || {})[file.n] || []).map((f) => ({ f, pg: spanPages(f.pages) })).filter((x) => x.pg);
     const isNhdReport = (x) => x.pg.length > 5 && (/^nhd\b/i.test(x.f.code || '') || /\bnhd\b|natural hazard/i.test(x.f.name || ''));
     const formsOn = (u) => ident.filter((x) => !isNhdReport(x) && x.pg.some((p) => u.pages.includes(p)));
     const sellerSigned = (u) => Boolean(u.signedForm) || formsOn(u).some((x) => String(x.f.signed || '').trim());
