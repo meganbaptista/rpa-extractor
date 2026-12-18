@@ -90,11 +90,11 @@ const RX = {
     the forms, and both went out with the seller's paperwork). Strong titles
     start a run; weak ones only join a run they touch.
   */
-  nhdSection: /flood,? fire (?:&|and) tax|natural hazard disclosure report summary|explanations and notices|city\/county hazard disclosure|mello-?roos|1915 bond act|breakdown of the .*property tax|supplemental property tax|naturally occurring asbestos|2013 energy efficiency/i,
-  nhdWeak: /environmental report|notice of database disclosure|mold addendum|terms and conditions/i,
+  nhdSection: /^\s*report snapshot\s*$|^\s*california natural hazard disclosures\s*$|flood,? fire (?:&|and) tax|natural hazard disclosure report summary|explanations and notices|city\/county hazard disclosure|mello-?roos|1915 bond act|breakdown of the .*property tax|supplemental property tax|naturally occurring asbestos|2013 energy efficiency/i,
+  nhdWeak: /environmental report|notice of database disclosure|mold addendum|terms (?:and|&) conditions|^\s*(?:table of contents|additional disclosures|tax information|notices (?:and|&) advisories|environmental disclosures)\s*$/i,
   // The vendor's own header on every page of its report (100 Example St p83:
   // myNHD's "Notice of Database Disclosure" read as a seller's form).
-  nhdVendorPage: /mynhd|disclosure source|first american natural hazard|jcp-?lgs|snapnhd|property i\.?d\.?\s+natural hazard|report number:?[\s\S]{0,80}subject property/i,
+  nhdVendorPage: /mynhd|clearnhd|disclosure source|first american natural hazard|jcp-?lgs|snapnhd|property i\.?d\.?\s+natural hazard|report number:?[\s\S]{0,80}subject property/i,
   prelimSection: /^\s*schedule\s*"?[ab]"?\b|list of printed exceptions|informational notes|preliminary (?:title )?report\b(?!.*advisory)/i,
   prelimWeak: /^\s*exhibit\s*"?a"?\b|^\s*notes?\s*$|^\s*notice\s*$|what does .*title company|^\s*facts\b/i,
 };
@@ -195,7 +195,7 @@ function classifyFile(file) {
   // ...and Property ID's MAX product (2026-12-11: file "<street>_PIDMAXReport_<n>.pdf",
   // first page "RESIDENTIAL NHD"; it matched neither, so its 92 pages were
   // planned section by section and the report went into the package in pieces).
-  const NHD_VENDOR = /\bnhd\b|natural hazard|fanhd|mynhd|snapnhd|disclosure\s*source|\bjcp\b|property\s*id|pid(?:max)?_?report/i;
+  const NHD_VENDOR = /\bnhd\b|natural hazard|fanhd|mynhd|snapnhd|clearnhd|disclosure\s*source|\bjcp\b|property\s*id|pid(?:max)?_?report/i;
   const NHD_FIRST = /\bnhd\b.*report|natural hazard.*report|residential resale disclosure|property disclosure summary|^\s*(?:max\s+)?(?:residential|commercial)\s+nhd\b/i;
   if ((NHD_VENDOR.test(name) || NHD_FIRST.test(first)) && file.pages > 5) return { attach: 'Natural Hazard Disclosure Report', nhdReport: true };
   if (RX.booklet.test(name) && file.pages > 3) return { leave: 'state booklet (never in; the email links the booklets)' };
@@ -452,10 +452,41 @@ function planPackage(input) {
       u.blankStatement = true;
     }
 
+    /*
+      THE NHD REPORT'S PAGES, AS IDENTIFY READ THEM (2026-12-18: a report whose
+      section titles were not in nhdSection went into the package in pieces,
+      although identify had named the whole run as the NHD report). When identify
+      gives one natural hazard document more than 5 pages of a combined file,
+      every page of it is the report, whatever the vendor calls its sections,
+      including the vendor's own blank FHDS / DSDT copies. A form the seller
+      signed is never part of the report, and neither is a C.A.R. form identify
+      did not list as unsigned.
+    */
+    const ident = ((input.identified || {})[file.n] || []).map((f) => ({ f, pg: pageList(f.pages) })).filter((x) => x.pg);
+    const isNhdReport = (x) => x.pg.length > 5 && (/^nhd\b/i.test(x.f.code || '') || /\bnhd\b|natural hazard/i.test(x.f.name || ''));
+    const formsOn = (u) => ident.filter((x) => !isNhdReport(x) && x.pg.some((p) => u.pages.includes(p)));
+    const sellerSigned = (u) => Boolean(u.signedForm) || formsOn(u).some((x) => String(x.f.signed || '').trim());
+    for (const r of ident.filter(isNhdReport)) {
+      const inReport = new Set(r.pg);
+      for (let i = units.length - 1; i >= 0; i--) {
+        const u = units[i];
+        const inside = u.pages.filter((p) => inReport.has(p));
+        if (!inside.length || sellerSigned(u)) continue;
+        if (u.code && (inside.length < u.pages.length || !formsOn(u).length)) continue;
+        // An uncoded run that crosses the report's edge: only the report's pages leave.
+        const outside = u.pages.filter((p) => !inReport.has(p));
+        const part = { ...u, pages: inside, attachAs: 'Natural Hazard Disclosure Report' };
+        if (!outside.length) { units[i] = part; continue; }
+        const before = outside.filter((p) => p < inside[0]);
+        const after = outside.filter((p) => p > inside[inside.length - 1]);
+        units.splice(i, 1, ...[before.length ? { ...u, pages: before } : null, part, after.length ? { ...u, pages: after } : null].filter(Boolean));
+      }
+    }
+
     // NHD report or prelim file already is (classifyFile).
     for (const [as, strong, weak] of [['Natural Hazard Disclosure Report', RX.nhdSection, RX.nhdWeak], ['Preliminary Title Report', RX.prelimSection, RX.prelimWeak]]) {
       units.forEach((u) => {
-        if (u.code || u.signedForm) return;
+        if (u.attachAs || u.code || sellerSigned(u)) return;
         const vendorPage = as.startsWith('Natural') && RX.nhdVendorPage.test(String(firstText[`${file.n}:${u.pages[0]}`] || ''));
         if (strong.test(u.name || '') || vendorPage) u.attachAs = as;
       });
@@ -463,7 +494,7 @@ function planPackage(input) {
       for (let pass = 0; pass < 2; pass++) {
         for (let i = 0; i < units.length; i++) {
           const u = units[i];
-          if (u.attachAs || u.code || u.signedForm || !(weak.test(u.name || '') || (as.startsWith('Natural') && RX.nhdStatement.test(u.name || '')))) continue;
+          if (u.attachAs || u.code || sellerSigned(u) || !(weak.test(u.name || '') || (as.startsWith('Natural') && RX.nhdStatement.test(u.name || '')))) continue;
           const touch = (v) => v && v.attachAs === as && (v.pages[0] === u.pages[u.pages.length - 1] + 1 || u.pages[0] === v.pages[v.pages.length - 1] + 1);
           if (touch(units[i - 1]) || touch(units[i + 1])) u.attachAs = as;
         }

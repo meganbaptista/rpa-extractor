@@ -1,0 +1,722 @@
+{
+ "deal": "135 Chaumont Cir",
+ "address": "135 Chaumont Cir, Lake Forest, CA 92610",
+ "source": "stored job j_1a286cd885c2d137",
+ "correction": "Megan, 2026-12-18: \"The NHD report is still being added to the disclosures in GD\". One 106-page file carried a 48-page ClearNHD report on pages 56-103; its sections went into the package as seller documents. The whole report is one separate attachment; its blank statement page and blank FHDS / DSDT copies stay out of the package; the signed forms stay in.",
+ "files": [
+  {
+   "n": 0,
+   "name": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+   "pages": 106,
+   "forms": [
+    {
+     "name": "DISCLOSURE INFORMATION ADVISORY",
+     "code": "DIA",
+     "pages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "REAL ESTATE TRANSFER DISCLOSURE STATEMENT",
+     "code": "TDS",
+     "pages": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "name": "SELLER PROPERTY QUESTIONNAIRE",
+     "code": "SPQ",
+     "pages": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "name": "TEXT OVERFLOW ADDENDUM No.",
+     "code": "TOA",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "name": "TRUST ADVISORY",
+     "code": "TA",
+     "pages": [
+      13,
+      14
+     ]
+    },
+    {
+     "name": "REPRESENTATIVE CAPACITY SIGNATURE DISCLOSURE (FOR SELLER REPRESENTATIVES)",
+     "code": "RCSD-S",
+     "pages": [
+      15
+     ]
+    },
+    {
+     "name": "FIRE HARDENING AND DEFENSIBLE SPACE DISCLOSURE AND ADDENDUM",
+     "code": "FHDS",
+     "pages": [
+      16,
+      17
+     ]
+    },
+    {
+     "name": "DEFENSIBLE SPACE DECISION TREE",
+     "code": "DSDT",
+     "pages": [
+      18,
+      19
+     ]
+    },
+    {
+     "name": "STATEWIDE BUYER AND SELLER ADVISORY",
+     "code": "SBSA",
+     "pages": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "name": "WATER-CONSERVING PLUMBING FIXTURES AND CARBON MONOXIDE DETECTOR ADVISORY",
+     "code": "WCMD",
+     "pages": [
+      35
+     ]
+    },
+    {
+     "name": "SQUARE FOOTAGE AND LOT SIZE ADVISORY AND DISCLOSURE",
+     "code": "SFLS",
+     "pages": [
+      36
+     ]
+    },
+    {
+     "name": "MARKET CONDITIONS ADVISORY",
+     "code": "MCA",
+     "pages": [
+      37,
+      38
+     ]
+    },
+    {
+     "name": "AFFILIATED BUSINESS ARRANGEMENT DISCLOSURE STATEMENT",
+     "code": "",
+     "pages": [
+      39,
+      40
+     ]
+    },
+    {
+     "name": "BUYER PRELIMINARY TITLE REPORT (“PTR”) ADVISORY",
+     "code": "",
+     "pages": [
+      41
+     ]
+    },
+    {
+     "name": "CALIFORNIA WATER RESTRICTIONS, SHORTAGES AND CONSERVATION ADVISORY",
+     "code": "",
+     "pages": [
+      42
+     ]
+    },
+    {
+     "name": "Environmental Hazards Advisory, Acknowledgement, and Agreement",
+     "code": "",
+     "pages": [
+      43
+     ]
+    },
+    {
+     "name": "Receipt for Links to Booklets",
+     "code": "",
+     "pages": [
+      44
+     ]
+    },
+    {
+     "name": "LOCAL AREA DISCLOSURES",
+     "code": "",
+     "pages": [
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+     ]
+    },
+    {
+     "name": "WILDFIRE DISASTER ADVISORY",
+     "code": "WFDA",
+     "pages": [
+      52,
+      53
+     ]
+    },
+    {
+     "name": "BUYERS HOMEOWNERS' ASSOCIATION ADVISORY",
+     "code": "BHAA",
+     "pages": [
+      54,
+      55
+     ]
+    },
+    {
+     "name": "NATURAL HAZARD DISCLOSURE STATEMENT",
+     "code": "",
+     "pages": [
+      56
+     ]
+    },
+    {
+     "name": "REPORT SNAPSHOT",
+     "code": "",
+     "pages": [
+      57
+     ]
+    },
+    {
+     "name": "FIRE HARDENING AND DEFENSIBLE SPACE DISCLOSURE AND ADDENDUM",
+     "code": "FHDS",
+     "pages": [
+      58,
+      59
+     ]
+    },
+    {
+     "name": "DEFENSIBLE SPACE DECISION TREE",
+     "code": "DSDT",
+     "pages": [
+      60,
+      61
+     ]
+    },
+    {
+     "name": "TABLE OF CONTENTS",
+     "code": "",
+     "pages": [
+      62,
+      63,
+      64
+     ]
+    },
+    {
+     "name": "California Natural Hazard Disclosures",
+     "code": "",
+     "pages": [
+      65,
+      66
+     ]
+    },
+    {
+     "name": "ADDITIONAL DISCLOSURES",
+     "code": "",
+     "pages": [
+      67,
+      68,
+      69,
+      70
+     ]
+    },
+    {
+     "name": "ADDITIONAL DISCLOSURES",
+     "code": "",
+     "pages": [
+      71
+     ]
+    },
+    {
+     "name": "ADDITIONAL DISCLOSURES",
+     "code": "",
+     "pages": [
+      72
+     ]
+    },
+    {
+     "name": "ADDITIONAL DISCLOSURES",
+     "code": "",
+     "pages": [
+      73
+     ]
+    },
+    {
+     "name": "ADDITIONAL DISCLOSURES",
+     "code": "",
+     "pages": [
+      74
+     ]
+    },
+    {
+     "name": "ADDITIONAL DISCLOSURES",
+     "code": "",
+     "pages": [
+      75
+     ]
+    },
+    {
+     "name": "TAX INFORMATION",
+     "code": "",
+     "pages": [
+      76
+     ]
+    },
+    {
+     "name": "TAX INFORMATION",
+     "code": "",
+     "pages": [
+      77
+     ]
+    },
+    {
+     "name": "TAX INFORMATION",
+     "code": "",
+     "pages": [
+      78
+     ]
+    },
+    {
+     "name": "TAX INFORMATION",
+     "code": "",
+     "pages": [
+      79
+     ]
+    },
+    {
+     "name": "TAX INFORMATION",
+     "code": "",
+     "pages": [
+      80
+     ]
+    },
+    {
+     "name": "TAX INFORMATION",
+     "code": "",
+     "pages": [
+      81
+     ]
+    },
+    {
+     "name": "NOTICES & ADVISORIES",
+     "code": "",
+     "pages": [
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88
+     ]
+    },
+    {
+     "name": "ENVIRONMENTAL DISCLOSURES",
+     "code": "",
+     "pages": [
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101
+     ]
+    },
+    {
+     "name": "TERMS & CONDITIONS",
+     "code": "",
+     "pages": [
+      102,
+      103
+     ]
+    },
+    {
+     "name": "AGENT VISUAL INSPECTION DISCLOSURE",
+     "code": "AVID",
+     "pages": [
+      104,
+      105,
+      106
+     ]
+    }
+   ]
+  }
+ ],
+ "flags": {
+  "duplicates": [],
+  "wrongProperty": [],
+  "firstText": {
+   "0:1": "DISCLOSURE INFORMATION ADVISORY (DIA PAGE 1 OF 3) DISCLOSURE INFORMATION ADVISORY (FOR SELLERS) (C.A.R. Form DIA, Revised 12/25) DIA REVISED 12/25 (PAGE 1 OF 3) © 2025, California Association of REALTORS®, Inc. 1. INTRODUCTION: All sellers ",
+   "0:2": "DISCLOSURE INFORMATION ADVISORY (DIA PAGE 2 OF 3) DIA REVISED 12/25 (PAGE 2 OF 3) G. Even if you have learned to live with an issue, condition, or problem, disclose it. H. Even if you believe that an issue, condition, or problem has been re",
+   "0:3": "DISCLOSURE INFORMATION ADVISORY (DIA PAGE 3 OF 3) DIA REVISED 12/25 (PAGE 3 OF 3) EXEMPT SELLER DISCLOSURE (“ESD”) Some sellers of real property may be legally exempt from completing the TDS. For example, probate and bankruptcy court sales ",
+   "0:4": "REAL ESTATE TRANSFER DISCLOSURE STATEMENT (CALIFORNIA CIVIL CODE §1102, ET SEQ.) (C.A.R. Form TDS, Revised 6/24) REAL ESTATE TRANSFER DISCLOSURE STATEMENT (TDS PAGE 1 OF 3) TDS REVISED 6/24 (PAGE 1 OF 3) © 2024, California Association of RE",
+   "0:5": "REAL ESTATE TRANSFER DISCLOSURE STATEMENT (TDS PAGE 2 OF 3) If this Property is a duplex, triplex, triplex, fourplex or otherwise has additional dwelling units, this TDS is for unit # ____________. B. Are you (Seller) aware of any significa",
+   "0:6": "REAL ESTATE TRANSFER DISCLOSURE STATEMENT (TDS PAGE 3 OF 3) If this Property is a duplex, triplex, triplex, fourplex or otherwise has additional dwelling units, this TDS is for unit # ____________. III. AGENT’S INSPECTION DISCLOSURE (To be ",
+   "0:7": "SELLER PROPERTY QUESTIONNAIRE (SPQ PAGE 1 OF 5) SPQ REVISED 6/26 (PAGE 1 OF 5) SELLER PROPERTY QUESTIONNAIRE (C.A.R. Form SPQ, Revised 6/26) © 2026, California Association of REALTORS®, Inc. This form is not a substitute for the Real Estate",
+   "0:8": "SPQ REVISED 6/26 (PAGE 2 OF 5) SELLER PROPERTY QUESTIONNAIRE (SPQ PAGE 2 OF 5) B. An Order from a government health official identifying the Property as being contaminated by methamphetamine. (If yes, attach a copy of the Order.) ..........",
+   "0:9": "B. Receiving domestic water storage tank assistance pursuant to § 13194 of the Water Code or whether the real property ever received such assistance and the real property currently still has the domestic storage tank ...............□ Yes □ ",
+   "0:10": "SELLER PROPERTY QUESTIONNAIRE (SPQ PAGE 4 OF 5) SPQ REVISED 6/26 (PAGE 4 OF 5) (2) If Yes to F, any improvements made on or to the Property without the required approval of an HOA Committee ..................................................",
+   "0:11": "SELLER PROPERTY QUESTIONNAIRE (SPQ PAGE 5 OF 5) SPQ REVISED 6/26 (PAGE 5 OF 5) F. Whether the Property was previously tenant occupied even if vacant now.................................................................□ Yes □ No If Yes, disc",
+   "0:12": "C A L I F O R N I A ASSOCIATION OF REALTORS® TEXT OVERFLOW ADDENDUM No. ________ (C.A.R. Form TOA, Revised 6/23) TEXT OVERFLOW ADDENDUM (TOA PAGE 1 OF 1) TOA REVISED 6/23 (PAGE 1 OF 1) This addendum is given in connection with the property ",
+   "0:13": "TRUST ADVISORY For Properties Being Sold by the Trustee of a Trust (C.A.R. Form TA, Reviewed 6/25) TRUST ADVISORY (TA PAGE 1 OF 2) TA REVIEWED 6/25 (PAGE 1 OF 2) Property is being held in a revocable or irrevocable trust for the benefit of ",
+   "0:14": "TA REVIEWED 6/25 (PAGE 2 OF 2) H. Tax Withholding: The sale is not exempt from providing information pertaining to the withholding obligation under either the federal “FIRPTA” or the California withholding requirements upon the sale of real",
+   "0:15": "REPRESENTATIVE CAPACITY SIGNATURE DISCLOSURE (FOR SELLER REPRESENTATIVES) (C.A.R. Form RCSD-S, Revised 6/23) REPRESENTATIVE CAPACITY SIGNATURE DISCLOSURE (RCSD-S PAGE 1 OF 1) RCSD-S REVISED 6/23 (PAGE 1 OF 1) This form is not an assignment.",
+   "0:16": "FHDS REVISED 6/25 (PAGE 1 OF 2) FIRE HARDENING AND DEFENSIBLE SPACE DISCLOSURE AND ADDENDUM (C.A.R. Form FHDS, Revised 6/25) FIRE HARDENING AND DEFENSIBLE SPACE DISCLOSURE AND ADDENDUM (FHDS PAGE 1 OF 2) C A L I F O R N I A ASSOCIATION OF R",
+   "0:17": "(11) Cover openings to operable skylights with a noncombustible metal mesh screen with openings in the screen not to exceed 1/8 inch............................................................................................................",
+   "0:18": "DSDT 6/22 (PAGE 1 OF 2) DEFENSIBLE SPACE DECISION TREE (C.A.R. Form DSDT, 6/22) DEFENSIBLE SPACE DECISION TREE (DSDT PAGE 1 OF 2) C A L I F O R N I A ASSOCIATION OF REALTORS® The purpose of this form is to help a seller complete Paragraph 3",
+   "0:19": "Published and Distributed by: REAL ESTATE BUSINESS SERVICES, LLC. a subsidiary of the CALIFORNIA ASSOCIATION OF REALTORS® 525 South Virgil Avenue, Los Angeles, California 90020 © 2022, California Association of REALTORS®, Inc. United States",
+   "0:20": "STATEWIDE BUYER AND SELLER ADVISORY (This Form Does Not Replace Local Condition Disclosures. Additional Advisories or Disclosures May Be Attached) (C.A.R. Form SBSA, Revised 6/26) C A L I F O R N I A ASSOCIATION OF REALTORS ® BUYER RIGHTS A",
+   "0:21": "TABLE OF CONTENTS SBSA CATEGORIES AND ALPHABETICAL INDEX A B C D E F G Investigation of Physical Condition Pages 2-5 Property Use and Ownership Pages 5-8 Off-Site and Neighborhood Conditions Pages 9-10 Legal Requirements (Federal, State and",
+   "0:22": "SBSA REVISED 6/26 (PAGE 3 OF 15) STATEWIDE BUYER AND SELLER ADVISORY (SBSA PAGE 3 OF 15) A2. ENVIRONMENTAL HAZARDS: Buyer and Seller are advised that the presence of certain kinds of organisms, toxins, and contaminants, including, but not l",
+   "0:23": "limited to, flooding, and leaks in windows, pipes, and roofing. Seller is advised to disclose the existence of any such conditions of which he or she is aware. Buyer should carefully review all of Seller’s disclosures for any indication tha",
+   "0:24": "A12. WELL AND WATER SYSTEM(S): Buyer and Seller are advised that the Property may be served by one or more water wells, springs, or private community or public water systems. Any of these private or public water systems may contain bacteria",
+   "0:25": "B2. BUILDING PERMITS, ZONING AND CODE COMPLIANCE: Buyer and Seller are advised that any structure on the Property, including the original structure and any addition, modification, remodel, or improvement, may have been built without permits",
+   "0:26": "in a planned unit development or other common interest subdivision, Buyer and Seller are advised to determine if the individual unit is covered by the Homeowner’s Association Insurance and the type of insurance coverage that Buyer may purch",
+   "0:27": "costs to do so, and the consequences of terminating a tenancy unlawfully. Even if property that is currently vacant was previously tenant occupied, the termination of that previous tenancy may affect a buyer’s rights such as the legal use o",
+   "0:28": "balls, resulting in personal injury or destruction to property. Golfers may attempt to trespass on adjacent property to retrieve golf balls even though the project restrictions may expressly prohibit such retrieval. (ii) Noise and lighting ",
+   "0:29": "C7. SEA LEVEL RISE/COASTAL PROPERTIES: Sea level rise has the potential to affect coastal residents, recreation, and development. Coastal communities may or may not have addressed the potential impact. The following is a non- exclusive list",
+   "0:30": "D6. FLOOD HAZARDS: Buyer and Seller are advised that if the Property is located within a Special Flood Hazard Area, as designated by the Federal Emergency Management Agency (FEMA), or an area of Potential Flooding pursuant to California Gov",
+   "0:31": "SBSA REVISED 6/26 (PAGE 12 OF 15) STATEWIDE BUYER AND SELLER ADVISORY (SBSA PAGE 12 OF 15) enforceable. For any additional deposits to be covered by the liquidated damages clause, there generally must be another separately signed or initial",
+   "0:32": "F. Other Factors Affecting Property F1. COMMUNITY ENHANCEMENT AND PRIVATE TRANSFER FEES: Buyer and Seller are advised that some areas or communities may have enhancement fees or user-type fees, or private transfer taxes and fees, over and a",
+   "0:33": "STATEWIDE BUYER AND SELLER ADVISORY (SBSA PAGE 14 OF 15) SBSA REVISED 6/26 (PAGE 14 OF 15) F5. MARKETING; INTERNET ADVERTISING; INTERNET BLOGS; SOCIAL MEDIA: Buyer and Seller are advised that Broker may employ a “staging” company to assist ",
+   "0:34": "STATEWIDE BUYER AND SELLER ADVISORY (SBSA PAGE 15 OF 15) SBSA REVISED 6/26 (PAGE 15 OF 15) G. Local Disclosures and Advisories LOCAL ADVISORIES OR DISCLOSURES (IF CHECKED): The following disclosures or advisories are attached: A. □ ________",
+   "0:35": "WATER-CONSERVING PLUMBING FIXTURES AND CARBON MONOXIDE DETECTOR ADVISORY (C.A.R. Form WCMD, Revised 6/24) WCMD REVISED 6/24 (PAGE 1 OF 1) 1. WATER-CONSERVING PLUMBING FIXTURES A. INSTALLATION: (1) Requirements: California law (Civil Code §§",
+   "0:36": "SFLS REVISED 12/24 (PAGE 1 OF 1) SQUARE FOOTAGE AND LOT SIZE ADVISORY AND DISCLOSURE (C.A.R. Form SFLS, Revised 12/24) SQUARE FOOTAGE AND LOT SIZE ADVISORY AND DISCLOSURE (SFLS PAGE 1 OF 1) Property Address: ________________________________",
+   "0:37": "Copyright © 2024, CALIFORNIA ASSOCIATION OF REALTORS® Inc. MARKET CONDITIONS ADVISORY (C.A.R. Form MCA, Revised 6/24) MARKET CONDITIONS ADVISORY (MCA PAGE 1 OF 2) MCA REVISED 6/24 (PAGE 1 OF 2) 1. MARKET CONDITIONS: Real estate markets are ",
+   "0:38": "(4) INSURANCE CONTINGENCY: If you cannot obtain insurance or disapprove of the cost, and you do not purchase the property, you may legally be in default under the contract and required to pay damages to, or forfeit your deposit to, the Sell",
+   "0:39": "For SoCal Use Only Rev. 10.2026 AFFILIATED BUSINESS ARRANGEMENT DISCLOSURE STATEMENT To: From: Compass Property: Date: This is to give you notice that Compass, Inc. and its affiliated brokerages (“Compass”),1 have a business relationship wi",
+   "0:40": "For SoCal Use Only Rev. 10.2026 International ProInsurance Solutions, LLC Homeowner’s and other Insurance Products Annual Premium Homeowner’s insurance policies typically range from $750-$5,000, but may exceed $40,000 depending upon product",
+   "0:41": "BUYER PRELIMINARY TITLE REPORT (“PTR”) ADVISORY PROPERTY ADDRESS:___________________________________________________ As the buyer, you have or will receive a copy of a Preliminary Title Report (PTR) in the “Disclosure Package” prior to subm",
+   "0:42": "CALIFORNIA WATER RESTRICTIONS, SHORTAGES AND CONSERVATION ADVISORY Buyer is advised that California is currently facing drought conditions across the state. In some areas the state, local municipalities and water districts have, or may impl",
+   "0:43": "Environmental Hazards Advisory, Acknowledgement, and Agreement Property Address_______________________________________________________ Buyer is hereby advised that the presence of certain kinds of organisms, toxins and contaminants includin",
+   "0:44": "Receipt for Links to Booklets Property Address_______________________________________________________ The following hazard booklets can be accessed at: sites.google.com/compass.com/cahazardbooklets You will need a compatible PDF reader to v",
+   "0:45": "LOCAL AREA DISCLOSURES Property Address: (hereafter “Property”) Seller and Buyer understand and agree that this Local Area Disclosures statement is not a complete list of all matters concerning or affecting Property or residing in the Count",
+   "0:46": "Buyer’s Initials ( ) ( ) Seller’s Initials ( ) ( ) LOCAL AREA DISCLOSURES – ORANGE COUNTY 10/24 © 2024 Orange County REALTORS® Page 2 of 7 Infrastructure and Transportation Projects 1. Transportation Corridors Buyer and Seller are advised t",
+   "0:47": "Buyer’s Initials ( ) ( ) Seller’s Initials ( ) ( ) LOCAL AREA DISCLOSURES – ORANGE COUNTY 10/24 © 2024 Orange County REALTORS® Page 3 of 7 Vicinity and Potential Impacts 1. Landfills and Refuse Disposal Stations Buyer and Seller are advised",
+   "0:48": "Buyer’s Initials ( ) ( ) Seller’s Initials ( ) ( ) LOCAL AREA DISCLOSURES – ORANGE COUNTY 10/24 © 2024 Orange County REALTORS® Page 4 of 7 6. Musick County Correctional Facility Buyer and Seller are advised that the Musick County Correction",
+   "0:49": "Buyer’s Initials ( ) ( ) Seller’s Initials ( ) ( ) LOCAL AREA DISCLOSURES – ORANGE COUNTY 10/24 © 2024 Orange County REALTORS® Page 5 of 7 New and Proposed Developments Buyer and Seller are advised that state housing law mandates that citie",
+   "0:50": "Buyer’s Initials ( ) ( ) Seller’s Initials ( ) ( ) LOCAL AREA DISCLOSURES – ORANGE COUNTY 10/24 © 2024 Orange County REALTORS® Page 6 of 7 5. Pier, Slip/Float Buyer and Seller are advised that the pier and slip/float associated with Propert",
+   "0:51": "Buyer’s Initials ( ) ( ) Seller’s Initials ( ) ( ) LOCAL AREA DISCLOSURES – ORANGE COUNTY 10/24 © 2024 Orange County REALTORS® Page 7 of 7 THERE IS NO SUBSTITUTE FOR A DILIGENT AND THOROUGH INVESTIGATION BY BUYER. NOTHING CONTAINED HEREIN I",
+   "0:52": "WFDA REVISED 12/25 (PAGE 1 OF 2) WILDFIRE DISASTER ADVISORY (For use with properties in or around areas affected by a wildfire) (C.A.R. Form WFDA, Revised 12/25) WILDFIRE DISASTER ADVISORY (WFDA PAGE 1 OF 2) 1. WILDFIRE DISASTERS: Buyer/Ten",
+   "0:53": "WFDA REVISED 12/25 (PAGE 2 OF 2) WILDFIRE DISASTER ADVISORY (WFDA PAGE 2 OF 2) C. POST CLOSING ISSUES: A buyer who agrees to bring the property into compliance with defensible space laws after Close of Escrow, and does not do so: (i) May be",
+   "0:54": "BHAA 6/24 (PAGE 1 OF 2) BUYERS HOMEOWNERS’ ASSOCIATION ADVISORY (C.A.R. Form BHAA, 6/24) BUYERS HOMEOWNERS’ ASSOCIATION ADVISORY (BHAA PAGE 1 OF 2) C A L I F O R N I A ASSOCIATION OF REALTORS ® California Civil Code section 4525 requires se",
+   "0:55": "5. Rental Restrictions: The HOA may have restrictions and/or prohibitions on your ability to rent your unit. These restrictions may be based on the number/percentage of units that are allowed to be rented, and the approval process associate",
+   "0:56": "Natural Hazard Disclosure Statement Natural Hazard Disclosure Statement THIS NATURAL HAZARD DISCLOSURE STATEMENT APPLIES TO THE FOLLOWING PROPERTY: 135 CHAUMONT CIR, FOOTHILL RANCH, CA, 92610 (\"PROPERTY\") The seller and the seller’s agent(s",
+   "0:57": "Report Snapshot Report Snapshot The Natural Hazards Disclosure Act under Sec. 1103 of the California Civil Code states that real estate sellers and brokers are legally required to disclose if the property being sold lies within one or more ",
+   "0:58": "FHDS REVISED 6/25 (PAGE 1 OF 2) FIRE HARDENING AND DEFENSIBLE SPACE DISCLOSURE AND ADDENDUM (C.A.R. Form FHDS, Revised 6/25) FIRE HARDENING AND DEFENSIBLE SPACE DISCLOSURE AND ADDENDUM (FHDS PAGE 1 OF 2) C A L I F O R N I A ASSOCIATION OF R",
+   "0:59": "(11) Cover openings to operable skylights with a noncombustible metal mesh screen with openings in the screen not to exceed 1/8 inch............................................................................................................",
+   "0:60": "DSDT 6/22 (PAGE 1 OF 2) DEFENSIBLE SPACE DECISION TREE ƼC.A.R. Form DSDT, 6/22) DEFENSIBLE SPACE DECISION TREE (DSDT PAGE 1 OF 2) C A L I F O R N I A ASSOCIATION OF REALTORS ® The purpose of this forÃ is to help a seller ¹oÃplete Paragraph ",
+   "0:61": "DSDT 6/22 (PAGE 2 OF 2) DEFENSIBLE SPACE DECISION TREE (DSDT PAGE 2 OF 2) \u0014uestion Dire¹tion Additional InforÃation Step 3.1 (A local law applies and requires compliance as a result of the sale of the property) Does the law require seller t",
+   "0:62": "Table of Contents 1a 1b 1 3 3 4 4 4 5 5 5 5 6 6 7 7 8 8 8 9 9 10 11 11 12 13 13 14 NATURAL HAZARD DISCLOSURE STATEMENT REPORT SNAPSHOT TABLE OF CONTENTS CALIFORNIA NATURAL HAZARD DISCLOSURES INCLUDED INCLUDED MAP OF CALIFORNIA NATURAL HAZAR",
+   "0:63": "15 15 15 16 17 18 19 20 21 21 21 21 22 22 23 23 24 24 24 24 25 25 26 26 26 27 28 28 29 30 31 32 33 34 41 TAX INFORMATION INCLUDED INCLUDED TRANSFER FEE NOTICE INCLUDED INCLUDED NOTICE OF SUPPLEMENTAL PROPERTY TAX BILL IN IN OUT OUT PROPERTY",
+   "0:64": "California Natural Hazard Disclosures California Natural Hazard Disclosures Special Flood Potential Flooding Very High Fire High Fire Wildland Area Earthquake Fault Landslide Liquefaction MAP OF CALIFORNIA NATURAL HAZARD DISCLOSURES MAP OF ",
+   "0:65": "Pursuant to the Natural Hazards Disclosure Act (California Civil Code sections 1103-1103.14), sellers of real property and their agents are required to provide prospective buyers with a “Natural Hazard Disclosure Statement” when the propert",
+   "0:66": "WILDLAND (FIRE) AREA WILDLAND (FIRE) AREA The State of California Department of Forestry and Fire Protection (CAL FIRE) designates the Wildland Area or State Fire Responsibility Areas (SRA). SRA lands are those where the State of California",
+   "0:67": "Additional Disclosures Additional Disclosures AB38 FIRE HARDENING AND DEFENSIBLE SPACE DISCLOSURE AB38 FIRE HARDENING AND DEFENSIBLE SPACE DISCLOSURE In 2007, CalFire mapped the State into various Fire Hazard Severity Zones consisting of Mo",
+   "0:68": "AIRPORT INFLUENCE AREA AIRPORT INFLUENCE AREA Pursuant to California Civil Code Section 1103.4, notice to potential buyers is required if a property is encompassed within an airport influence area, which is defined as \"an area in which curr",
+   "0:69": "COMMERCIAL/INDUSTRIAL USE ZONE (1 MILE) COMMERCIAL/INDUSTRIAL USE ZONE (1 MILE) Pursuant to California Civil Code Section 1102 .17, certain sellers of residential real property who have actual knowledge that the property is adjacent to, or ",
+   "0:70": "TSUNAMI INUNDATION HAZARD AREA TSUNAMI INUNDATION HAZARD AREA A tsunami is a sea wave typically generated by a submarine earthquake, but may be caused by an offshore landslide or volcanic action. A large offshore earthquake, typically a mag",
+   "0:71": "MINING OPERATIONS (1 MILE) MINING OPERATIONS (1 MILE) The California Department of Conservation, Office of Mine Reclamation, maintains a database of map coordinate data submitted annually by mine operators in the State. Section 1103.4 of th",
+   "0:72": "CRITICAL HABITAT AREA CRITICAL HABITAT AREA The California Endangered Species Act establishes critical habitats for any species listed under the Act. A critical habitat is defined as a specific area within the geographical area occupied by ",
+   "0:73": "RADON POTENTIAL AREAS RADON POTENTIAL AREAS Radon is a gas that is produced from the radioactive decay of uranium and thorium found in certain rock and soil types. Radon, an odorless and colorless gas, can move from the soil into buildings.",
+   "0:74": "FOGHORN PROXIMITY DISCLOSURE FOGHORN PROXIMITY DISCLOSURE Foghorns, are navigational aids used to assist mariners in periods of reduced visibility and are maintained by the Coast Guard. Foghorns can be activated manually, remotely, by sensi",
+   "0:75": "GOVERNMENT BOOKLETS GOVERNMENT BOOKLETS Government agencies have provided booklets for the education of homeowners containing important information about Mold, Home Energy Conservation, Earthquake Safety, Lead in the Home, and other hazards",
+   "0:76": "Tax Information Tax Information TRANSFER FEE NOTICE TRANSFER FEE NOTICE This is commonly known as a \"Private Transfer Tax.\" It is a fee imposed by a private entity such as a property developer, home builder, or home owner association, when ",
+   "0:77": "PROPERTY ASSESSED CLEAN ENERGY (PACE) ASSESSMENT PROPERTY ASSESSED CLEAN ENERGY (PACE) ASSESSMENT Property Assessed Clean Energy (PACE) Assessments are contractual assessment liens against the property for financing energy efficiency and re",
+   "0:78": "1915 BOND ACT ASSESSMENT DISTRICT 1915 BOND ACT ASSESSMENT DISTRICT xxImprovement Bond Act of 1915 Assessments Districts, also known as the 1915 Act bond, help to finance certain public capital improvements and infrastructure like streets, ",
+   "0:79": "MELLO-ROOS COMMUNITY FACILITIES DISTRICT MELLO-ROOS COMMUNITY FACILITIES DISTRICT Community Facilities Districts (CFD), also known as Mello-Roos Districts, are special districts established by local agencies as a means to finance certain pu",
+   "0:80": "ASSESSMENT NAME CONTACT AGENCY CONTACT NUMBER LEVY $3,381.66 $3,381.66 2026-2027 PROPERTY TAX BILL BREAKDOWN 2026-2027 PROPERTY TAX BILL BREAKDOWN This is an estimate of the original secured property tax charges for the reported subject pro",
+   "0:81": "Month Factor Month Factor Month Factor Month Factor This worksheet contains two sections to assist buyers in estimating their property taxes and supplemental tax bills. This worksheet is for estimation purposes only and is not a substitute ",
+   "0:82": "Notices & Advisories Notices & Advisories These notices are not substitutes for seller's disclosure obligations pursuant to state law. Please see Real Estate Transfer Disclosure Statement for more information. TOXIC MOLD ADDENDUM TOXIC MOLD",
+   "0:83": "WATER-CONSERVING PLUMBING FIXTURES WATER-CONSERVING PLUMBING FIXTURES Pursuant to California Civil Code 1101.4, all residences built on or before January 1, 1994, are to be equipped with water-conserving plumbing fixtures after January 1, 2",
+   "0:84": "FEDERAL FLOOD INSURANCE NOTICE FEDERAL FLOOD INSURANCE NOTICE Floods can have a devastating effect on communities, causing loss of life, property damage, and loss of income, and can have an adverse effect on government functioning. As such,",
+   "0:85": "ABANDONED MINES ADVISORY ABANDONED MINES ADVISORY According to the Abandoned Mine Lands Unit of the State of California Department of Conservation, there are more than 165,000 mine features on more than 47,000 abandoned mine sites in the St",
+   "0:86": "HOME ENERGY EFFICIENCY IMPROVEMENTS TAX CREDIT ADVISORY HOME ENERGY EFFICIENCY IMPROVEMENTS TAX CREDIT ADVISORY According to the DOE, the higher replacement cost of SEER 13-compliant air conditioning system will be offset by a savings of up",
+   "0:87": "ENDANGERED SPECIES ACT ADVISORY ENDANGERED SPECIES ACT ADVISORY The Federal Endangered Species Act of 1973 (ESA), as amended, requires that plant and animal species identified and classified (\"listed\") by the Federal government as \"threaten",
+   "0:88": "CARBON MONOXIDE ALARM REQUIREMENT ADVISORY CARBON MONOXIDE ALARM REQUIREMENT ADVISORY Carbon Monoxide is created when fuels, such as gasoline, wood, coal, natural gas, propane, oil, or menthane, burn incompletely. Carbon monoxide poisoning ",
+   "0:89": "Environmental Disclosures Environmental Disclosures This report identifies known hazardous waste/contaminated sites, solid waste landfills, and leaking underground fuel tanks in proximity to the subject site. The databases used were obtaine",
+   "0:90": "ENVIROSTOR FACILITY OR SITE (1 MILE) ENVIROSTOR FACILITY OR SITE (1 MILE) According to the Department of Toxic Substance Control (DTSC), EnviroStor is the department’s data management system for tracking the cleanup, permitting, enforcement",
+   "0:91": "SPILLS, LEAKS, INVESTIGATIONS, AND CLEANUPS SITE [SLIC] (1/2 MILE) SPILLS, LEAKS, INVESTIGATIONS, AND CLEANUPS SITE [SLIC] (1/2 MILE) The California State Water Resources Control Board Spills, Leaks, Investigations & Cleanups (SLIC) program",
+   "0:92": "LEAKING UNDERGROUND STORAGE TANKS [LUST] (1/4 MILE) LEAKING UNDERGROUND STORAGE TANKS [LUST] (1/4 MILE) The California Environmental Protection Agency’s State Water Resources Control Board administers the Underground Storage Tank (UST) Prog",
+   "0:93": "NATIONAL PRIORITY LIST [SUPERFUND SITES] (1 MILE) NATIONAL PRIORITY LIST [SUPERFUND SITES] (1 MILE) The United States Environmental Protection Agency (EPA) maintains a list of national priorities, sometimes referred to as Superfund sites, a",
+   "0:94": "RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) According to the United States Environmental Protection Agency (EPA), the Resource Conservation and Recovery Act (RCRA) is the law",
+   "0:95": "MUNICIPAL SOLID WASTE FACILITES [MSWF] (1/2 MILE) MUNICIPAL SOLID WASTE FACILITES [MSWF] (1/2 MILE) According to the United States Environmental Protection Agency (EPA), a municipal solid waste landfill (MSWLF) is a discrete area of land or",
+   "0:96": "APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) FACILITIES AND SITES SITE NAME: 19431 RUE DE VALORE ADDRESS: 19431 RUE DE VALORE, LAKE FOREST, CA DISTAN",
+   "0:97": "APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) (CONTINUED) APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) (CONTINUED) SITE NAME: AZURE MICRODYNAMICS INC, DBA AZURE ORTHO ADDRESS: 19652 DESCARTES, LA",
+   "0:98": "APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) (CONTINUED) APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) (CONTINUED) SITE NAME: ASSA ABLOY AMERICAS RESIDENTIAL INC LAKE FOREST ADDRESS: 1907 DA VINC",
+   "0:99": "APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) (CONTINUED) APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) (CONTINUED) SITE NAME: OSSUR AMERICAS ADDRESS: 27051 TOWNE CENTRE DR, FOOTHILL RANCH, CA DIS",
+   "0:100": "APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) (CONTINUED) APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) (CONTINUED) SITE NAME: 41 BONITA VISTA ADDRESS: 41 BONITA VISTA, FOOTHILL RANCH, CA DISTANCE",
+   "0:101": "APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) (CONTINUED) APPENDIX FOR RESOURCE CONSERVATION AND RECOVERY ACT [RCRA] (1 MILE) (CONTINUED) SITE NAME: 99 CENTS ONLY STORES ADDRESS: 26542 TOWNE CENTRE DR, FOOTHILL RANCH, ",
+   "0:102": "Terms & Conditions Terms & Conditions This ClearNHD Natural Hazard Disclosure Report (\"Report\") is subject to each of the following Terms and Conditions. Each recipient of the Report, including transferor, seller, transferee, buyer, and the",
+   "0:103": "8. Tax Disclosures (if included in Report). The purposes of the tax disclosures are to make preliminary determinations regarding whether secured tax rolls contain Mello-Roos Community Facilities District Special Taxes or Improvement Bond Ac",
+   "0:104": "AGENT VISUAL INSPECTION DISCLOSURE (CALIFORNIA CIVIL CODE § 2079 ET SEQ.) For use by an agent when a transfer disclosure statement is required or when a seller is exempt from completing a TDS (C.A.R. Form AVID, Revised 6/24) This inspection",
+   "0:105": "If this Property is a duplex, triplex, or fourplex, or otherwise has additional dwelling units this AVID is for unit # . THE UNDERSIGNED, BASED ON A REASONABLY COMPETENT AND DILIGENT VISUAL INSPECTION OF THE REASONABLY AND NORMALLY ACCESSIB",
+   "0:106": "If this Property is a duplex, triplex, or fourplex, or otherwise has additional dwelling units this AVID is for unit # . Other: Other: Other: See Addendum for additional rooms/structures: Garage/Parking (excluding common areas): Exterior Bu"
+  }
+ },
+ "identified": {
+  "0": [
+   {
+    "code": "DIA",
+    "name": "Disclosure Information Advisory (For Sellers)",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "1-3"
+   },
+   {
+    "code": "TDS",
+    "name": "Real Estate Transfer Disclosure Statement",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "4-6"
+   },
+   {
+    "code": "SPQ",
+    "name": "Seller Property Questionnaire",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "7-11"
+   },
+   {
+    "code": "TOA",
+    "name": "Text Overflow Addendum No. 1",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "12-12"
+   },
+   {
+    "code": "TA",
+    "name": "Trust Advisory",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "13-14"
+   },
+   {
+    "code": "RCSD-S",
+    "name": "Representative Capacity Signature Disclosure (For Seller Representatives)",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "15-15"
+   },
+   {
+    "code": "FHDS",
+    "name": "Fire Hardening and Defensible Space Disclosure and Addendum",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "16-17"
+   },
+   {
+    "code": "DSDT",
+    "name": "Defensible Space Decision Tree",
+    "signed": "",
+    "seller": "",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "18-19"
+   },
+   {
+    "code": "SBSA",
+    "name": "Statewide Buyer and Seller Advisory",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "20-34"
+   },
+   {
+    "code": "WCMD",
+    "name": "Water-Conserving Plumbing Fixtures and Carbon Monoxide Detector Advisory",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "35-35"
+   },
+   {
+    "code": "SFLS",
+    "name": "Square Footage and Lot Size Advisory and Disclosure",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "36-36"
+   },
+   {
+    "code": "MCA",
+    "name": "Market Conditions Advisory",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "37-38"
+   },
+   {
+    "code": "ABAD",
+    "name": "Affiliated Business Arrangement Disclosure Statement (Compass)",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "39-40"
+   },
+   {
+    "code": "PTR Advisory",
+    "name": "Buyer Preliminary Title Report (PTR) Advisory (Compass)",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "41-41"
+   },
+   {
+    "code": "Water Advisory",
+    "name": "California Water Restrictions, Shortages and Conservation Advisory (Compass)",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "42-42"
+   },
+   {
+    "code": "EHA",
+    "name": "Environmental Hazards Advisory, Acknowledgement, and Agreement (Compass)",
+    "signed": "",
+    "seller": "",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "43-43"
+   },
+   {
+    "code": "Booklet Receipt",
+    "name": "Earthquake/Environmental Hazards Booklet Receipt (Compass Receipt for Links to Booklets)",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "44-44"
+   },
+   {
+    "code": "LAD",
+    "name": "Local Area Disclosures - Orange County (Orange County REALTORS)",
+    "signed": "12/17/2026",
+    "seller": "(named)",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "45-51"
+   },
+   {
+    "code": "WFDA",
+    "name": "Wildfire Disaster Advisory",
+    "signed": "",
+    "seller": "",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "52-53"
+   },
+   {
+    "code": "BHAA",
+    "name": "Buyers Homeowners' Association Advisory",
+    "signed": "",
+    "seller": "",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "54-55"
+   },
+   {
+    "code": "NHD",
+    "name": "Natural Hazard Disclosure Statement and Report (ClearNHD Premium Residential Report)",
+    "signed": "",
+    "seller": "",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "56-103"
+   },
+   {
+    "code": "FHDS",
+    "name": "Fire Hardening and Defensible Space Disclosure and Addendum",
+    "signed": "",
+    "seller": "",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "58-59"
+   },
+   {
+    "code": "DSDT",
+    "name": "Defensible Space Decision Tree",
+    "signed": "",
+    "seller": "",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "60-61"
+   },
+   {
+    "code": "AVID",
+    "name": "Agent Visual Inspection Disclosure",
+    "signed": "",
+    "seller": "",
+    "document": "Please_Sign_135_Chaumont__DISCLOSURES_.pdf",
+    "pages": "104-106"
+   }
+  ]
+ },
+ "expect": {
+  "attached": [
+   "Natural Hazard Disclosure Report"
+  ],
+  "in": [
+   "TRANSFER DISCLOSURE",
+   "PROPERTY QUESTIONNAIRE",
+   "FIRE HARDENING",
+   "STATEWIDE BUYER",
+   "LOCAL AREA",
+   "Receipt for Links",
+   "AGENT VISUAL"
+  ],
+  "notIn": [
+   "REPORT SNAPSHOT",
+   "TABLE OF CONTENTS",
+   "Natural Hazard",
+   "ADDITIONAL DISCLOSURES",
+   "TAX INFORMATION",
+   "NOTICES",
+   "ENVIRONMENTAL DISCLOSURES",
+   "TERMS"
+  ],
+  "onceOnly": [
+   "FIRE HARDENING"
+  ],
+  "noPages": [
+   {
+    "file": 0,
+    "from": 56,
+    "to": 103,
+    "why": "the NHD report"
+   }
+  ],
+  "attachedPages": [
+   {
+    "name": "Natural Hazard Disclosure Report",
+    "count": 48
+   }
+  ]
+ }
+}

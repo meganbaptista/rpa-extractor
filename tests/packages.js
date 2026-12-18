@@ -33,6 +33,14 @@ function runPackages(only = []) {
       if (bad.length) fails.push(`nothing from file ${x.file} (${x.why}), found: ${bad.map((u) => u.label).join('; ')}`);
     }
     for (const s of e.attached || []) if (!plan.attachments.some((a) => String(a.name).toLowerCase().includes(s.toLowerCase()))) fails.push(`should be attached separately: "${s}"`);
+    for (const x of e.noPages || []) {
+      const bad = plan.units.filter((u) => u.src && u.src.type === 'file' && u.src.n === x.file && (u.pages || []).some((p) => p >= x.from && p <= x.to));
+      if (bad.length) fails.push(`no page ${x.from}-${x.to} of file ${x.file} (${x.why}), found: ${bad.map((u) => u.label).join('; ')}`);
+    }
+    for (const x of e.attachedPages || []) {
+      const n = plan.attachments.filter((a) => a.name === x.name).reduce((k, a) => k + ((a.src && a.src.pages) || []).length, 0);
+      if (n !== x.count) fails.push(`"${x.name}" should hold ${x.count} pages, holds ${n}`);
+    }
     for (const s of e.leftOutWhy || []) if (!plan.leftOut.some((l) => String(l.why).toLowerCase().includes(s.toLowerCase()))) fails.push(`"left out" should give the reason "${s}"`);
     return { t, fails, labels };
   });
