@@ -31,6 +31,7 @@ ok('one of two buyers initialed LD: flagged', issues(checkOptionalInitials(t({ b
 ok('buyers only, seller blank: flagged as Seller', issues(checkOptionalInitials(t(null, { buyer: ['AB', 'EF'], seller: ['BLANK'] }), two)),
   ['RPA paragraph 31 Arbitration of Disputes: Seller initials missing while another party initialed']);
 ok('one buyer: the unused second box is not judged', issues(checkOptionalInitials(t({ buyer: ['AB', 'BLANK'], seller: ['CD'] }, null), { buyerCount: 1, sellerCount: 1 })), []);
+ok('blank with a note is blank', issues(checkOptionalInitials(t({ buyer: ['BLANK (not initialed)'], seller: ['BLANK - empty box'] }, null), { buyerCount: 1, sellerCount: 1 })), []);
 ok('no transcription: nothing', issues(checkOptionalInitials({ rpa: {} }, two)), []);
 
 // apply: adds when the model said nothing, sets issues_found, no duplicate.

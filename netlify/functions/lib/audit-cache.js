@@ -33,7 +33,7 @@
 
 const crypto = require('crypto');
 
-const AUDIT_VERSION = 'v10'; // v10 (2026-12-03): the S3 examples use made-up names, no real agents
+const AUDIT_VERSION = 'v11'; // v11 (2026-12-18): "BLANK (a note)" is blank, never a different seller; v10 (2026-12-03): the S3 examples use made-up names, no real agents
 const STORE_NAME = 'audit-cache';
 
 function auditCacheKey(pdfBase64, tenant) {

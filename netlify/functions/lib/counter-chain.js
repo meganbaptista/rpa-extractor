@@ -42,8 +42,10 @@
 
 'use strict';
 
+const { saysBlank } = require('./blank-note');
+
 const BLANK = /^\s*(blank|none|n\/a|—|-)?\s*$/i;
-const isBlank = (v) => v == null || BLANK.test(String(v));
+const isBlank = (v) => v == null || BLANK.test(String(v)) || saysBlank(v);
 
 // ---------------------------------------------------------------- dates ----
 

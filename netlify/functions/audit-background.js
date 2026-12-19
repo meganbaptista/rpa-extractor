@@ -464,7 +464,7 @@ followed by a single JSON object (no markdown fences) with this shape:
     "rpa": {
       "date_prepared": "RPA page 1 'Date Prepared', literally as written",
       "buyer": "RPA paragraph 1A 'THIS IS AN OFFER FROM', every name including any continuation line",
-      "seller": "the seller as named on the RPA (Section 33D printed name, or 33B(2) entity name)",
+      "seller": "the seller as named on the RPA (Section 33D printed name, or 33B(2) entity name), or exactly 'BLANK' if both are empty: no explanation, and never a name taken from another document",
       "property": "RPA paragraph 1B property address, with its city and ZIP code",
       "optional_initials": {
         "liquidated_damages": { "buyer": ["each Buyer's Initials box on RPA paragraph 29, in order, literally (e.g. 'FF'), or 'BLANK'"], "seller": ["each Seller's Initials box on paragraph 29, literally, or 'BLANK'"] },

@@ -184,6 +184,23 @@ ok('wrong property: flagged', issues(wrongProperty), ["SCO #1 header: Property o
     issues(checkCounterChain({ rpa: lrpa, counters })).some((g) => /Addendum/.test(g)), false);
 }
 
+// ---- "BLANK" with an explanation after it (2026-12-18) -------------------
+// The RPA's seller lines were empty and the model said so in a sentence; every
+// counter was then accused of naming a different seller.
+const noted = {
+  rpa: { ...rpa, seller: 'BLANK (Section 33D printed-name field is blank; seller identified elsewhere in packet as SAMPLE FAMILY TRUST)' },
+  counters: [
+    { form: 'SCO', number: '1', packet_position: 1, date: '09/22/2026', counters: 'Buyer Counter Offer No. 1', dated: '09/21/2026', property: rpa.property, buyer: rpa.buyer, seller: 'SAMPLE FAMILY TRUST' },
+    { form: 'BCO', number: '1', packet_position: 2, date: '09/21/2026', counters: 'Seller Multiple Counter Offer No. 1', dated: '09/20/2026', property: rpa.property, buyer: rpa.buyer, seller: 'SAMPLE FAMILY TRUST' },
+    { form: 'SMCO', number: '1', packet_position: 3, date: '09/20/2026', counters: 'Purchase Agreement', dated: '09/19/2026', property: rpa.property, buyer: rpa.buyer, seller: 'SAMPLE FAMILY TRUST' },
+  ],
+};
+ok('blank with a note: no different-seller flags', issues(checkCounterChain(noted)), []);
+const strangerToo = { ...noted, counters: noted.counters.map((c) => (c.form === 'SMCO' ? { ...c, buyer: 'Casey Stranger' } : c)) };
+ok("blank with a note: another buyer's SMCO is still flagged", issues(checkCounterChain(strangerToo)), ["SMCO #1 header: Buyer on the counter is not the RPA's buyer"]);
+const namedBlank = { rpa: { ...rpa, seller: 'Blank Family Trust' }, counters: [{ ...noted.counters[2] }] };
+ok('a seller whose name is Blank is a name', issues(checkCounterChain(namedBlank)), ["SMCO #1 header: Seller on the counter is not the RPA's seller"]);
+
 // ---- folded into the audit ---------------------------------------------
 const part = {
   prose: 'The packet is signature-complete.',

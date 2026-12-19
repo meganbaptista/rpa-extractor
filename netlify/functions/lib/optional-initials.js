@@ -25,8 +25,10 @@
 
 'use strict';
 
+const { saysBlank } = require('./blank-note');
+
 const BLANK = /^\s*(blank|empty|none|n\/?a|-+|_+|\[\s*\])?\s*$/i;
-const isBlank = (v) => v == null || BLANK.test(String(v));
+const isBlank = (v) => v == null || BLANK.test(String(v)) || saysBlank(v);
 
 const CLAUSES = [
   { key: 'liquidated_damages', para: 29, name: 'Liquidated Damages', match: /liquidated|\b(para(graph)?|¶|§)\s*29\b/i },
